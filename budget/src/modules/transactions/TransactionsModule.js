@@ -19,7 +19,7 @@ import { downloadTransactionsCsv } from '../../utils/helpers.js';
 import { apiFetch, ApiError } from '../../utils/api.js';
 import { semanticColour } from '../../utils/amountColours.js';
 import { once } from '../../utils/submitGuard.js';
-import { selectPossiblyUnavailable, unavailableCategoryLabel } from '../../utils/formSelects.js';
+import { selectPossiblyUnavailable, unavailableCategoryLabel, categoryTypeFor } from '../../utils/formSelects.js';
 import { openAccounts, pickableAccounts, accountOptionLabel, selectAccountValue, usableCategories, categoryTreeOf, sharedAccountOwner, isReadOnlyShare } from '../../utils/accounts.js';
 import { offerableTags } from '../../utils/tags.js';
 import { chooseBill, linkableBills } from '../../utils/billLinkDialog.js';
@@ -2168,7 +2168,12 @@ export default class TransactionsModule {
                     if (isTransfer) this._checkCrossCurrencyTransfer();
                 };
 
-                typeSelect.onchange = handleTypeChange;
+                // A new type lists that type's categories (#497); not on the
+                // first call, as the saved row's own category is restored below
+                typeSelect.onchange = () => {
+                    handleTypeChange();
+                    this._refreshFormCategoryOptions();
+                };
                 handleTypeChange();
             }
 
@@ -2247,7 +2252,11 @@ export default class TransactionsModule {
 
     /**
      * Rebuild the form's category choices, and its split rows', for the
-     * account picked. A row in an account someone shared with you is filed
+     * account and type picked. An expense lists only expense categories and
+     * income only income ones (#497); a transfer lists them all, as before.
+     * A category of the other type is cleared when the type changes, but a
+     * saved row being opened keeps its own, whatever its type, so opening
+     * and saving it never drops it. A row in an account someone shared with you is filed
      * in their ledger, which only takes their categories: your own were
      * offered and then refused on save ("Category not found"). The category
      * the transaction already has is always kept, even one its owner didn't
@@ -2266,18 +2275,25 @@ export default class TransactionsModule {
             || select.selectedOptions?.[0]?.dataset.unavailable === '1';
         const current = recordCategoryId !== undefined ? String(recordCategoryId ?? '') : select.value;
         const scoped = usableCategories(this.categories, [account], [current]);
+        const type = document.getElementById('transaction-type')?.value;
+        // The saved row's own category stays listed while it keeps its type
+        const record = this._formTransaction;
+        const keepId = record && record.type === type ? record.categoryId : undefined;
         select.innerHTML = `<option value="">${t('budget', 'No category')}</option>`;
-        dom.populateCategorySelect(select, scoped ? categoryTreeOf(scoped) : (this.categoryTree || this.categories));
+        dom.populateCategorySelect(select, scoped ? categoryTreeOf(scoped) : (this.categoryTree || this.categories), {
+            typeFilter: categoryTypeFor(type) || undefined,
+            keepId,
+        });
         if (keepUnlisted) {
             // Only the saved row's own category can be kept unlisted
-            const record = this._formTransaction;
             const name = record && String(record.categoryId ?? '') === current ? record.categoryName : null;
             selectPossiblyUnavailable(select, current, name ? unavailableCategoryLabel(name) : null);
         } else {
             select.value = current;
+            // Not offered for this type: cleared rather than left blank-but-set
+            if (select.value !== current) select.value = '';
         }
 
-        const type = document.getElementById('transaction-type')?.value;
         document.querySelectorAll('#inline-splits-container .inline-split-category').forEach(splitSelect => {
             const value = splitSelect.value;
             const name = splitSelect.selectedOptions?.[0]?.dataset.categoryName || null;
@@ -5043,8 +5059,15 @@ export default class TransactionsModule {
             categoryData = this.categories;
         }
 
-        // Build flat list of categories for search
-        const flatCategories = categoryData ? this.getFlatCategoryList(categoryData) : [];
+        // Build flat list of categories for search: those of the row's type
+        // (#497), plus the row's own whatever its type. A linked transfer
+        // keeps them all, as before (both sides carry one category, #494).
+        const categoryType = transaction && transaction.linkedTransactionId == null
+            ? categoryTypeFor(transaction.type)
+            : null;
+        const flatCategories = (categoryData ? this.getFlatCategoryList(categoryData) : [])
+            .filter(c => !categoryType || !c.type || c.type === categoryType
+                || String(c.id) === String(currentCategoryId ?? ''));
 
         // Set current category name as value (one not shared with you is
         // kept as it is, named as the row came, as the cell shows it; only a
@@ -5663,7 +5686,7 @@ export default class TransactionsModule {
         let result = [];
 
         for (const cat of cats) {
-            result.push({ id: cat.id, name: cat.name, prefix });
+            result.push({ id: cat.id, name: cat.name, type: cat.type, prefix });
             if (cat.children && cat.children.length > 0) {
                 result = result.concat(this.getFlatCategoryList(cat.children, prefix + '  '));
             }

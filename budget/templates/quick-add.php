@@ -148,9 +148,9 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
 
     var accountSelect = document.getElementById('qa-account');
 
-    // Filter categories by type, and by the account's owner: an account
-    // someone shared with you takes only their categories (the server
-    // refuses any other there)
+    // Filter categories by type (#497), and by the account's owner: an
+    // account someone shared with you takes only their categories (the
+    // server refuses any other there)
     function offered(opt) {
         var catType = typeSelect.value === 'credit' ? 'income' : 'expense';
         var account = accountSelect.options[accountSelect.selectedIndex];
@@ -158,22 +158,35 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
         return opt.dataset.type === catType && (owner === '' || opt.dataset.owner === owner);
     }
 
+    // Every category the page came with, in order. Options not offered are
+    // taken out of the list rather than hidden: a phone's own picker (iOS
+    // Safari's) still shows hidden options, so the other type's categories
+    // were all still listed there.
+    var categoryOptions = Array.prototype.slice.call(categorySelect.querySelectorAll('option[data-type]'));
+
     function filterCategories() {
-        var options = categorySelect.querySelectorAll('option[data-type]');
-        options.forEach(function(opt) {
-            var show = offered(opt);
-            opt.style.display = show ? '' : 'none';
-            opt.disabled = !show;
+        var current = categorySelect.value;
+        categoryOptions.forEach(function(opt) {
+            if (opt.parentNode) {
+                opt.parentNode.removeChild(opt);
+            }
         });
-        // Reset selection if current is hidden
-        var selected = categorySelect.options[categorySelect.selectedIndex];
-        if (selected && selected.dataset.type && !offered(selected)) {
+        categoryOptions.forEach(function(opt) {
+            if (offered(opt)) {
+                categorySelect.appendChild(opt);
+            }
+        });
+        // A category not offered any more is cleared; Uncategorized stays
+        categorySelect.value = current;
+        if (categorySelect.value !== current) {
             categorySelect.value = '';
         }
     }
 
     typeSelect.addEventListener('change', filterCategories);
     accountSelect.addEventListener('change', filterCategories);
+    // Clear puts the type back to Expense once the reset is done
+    form.addEventListener('reset', function() { setTimeout(filterCategories, 0); });
     filterCategories();
 
     function showStatus(message, isError) {

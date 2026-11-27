@@ -14,6 +14,7 @@ import { showLoading, clearLoading, showLoadError } from '../../utils/loading.js
 import { apiFetch, ApiError } from '../../utils/api.js';
 import { renderTransactionRow } from '../transactions/transactionRow.js';
 import { showRowsOf } from '../../utils/rowsScroll.js';
+import { categoryTypeFor } from '../../utils/formSelects.js';
 
 // Which account attributes are rendered in the accounts view (tiles + list).
 // User-configurable through the gear menu in the accounts header, stored in
@@ -2447,6 +2448,8 @@ export default class AccountsModule {
             if (dateInput) {
                 setDateValue(dateInput, formatters.getTodayDateString());
             }
+            // The type is back to none chosen: list every category again
+            this._fillQuickAddCategories?.();
         }
         // Hide message
         const messageEl = document.getElementById('quick-add-message');
@@ -2486,21 +2489,32 @@ export default class AccountsModule {
 
         // Populate category dropdown (hierarchical with indentation), for the
         // account picked: one someone shared with you takes only their
-        // categories (usableCategories), so it follows the account
+        // categories (usableCategories), so it follows the account. Only the
+        // categories of the type chosen are listed (#497), every one while
+        // no type is chosen; a category of the other type is cleared.
         const categorySelect = document.getElementById('quick-add-category');
+        const typeSelect = document.getElementById('quick-add-type');
         const fillCategories = () => {
             if (!categorySelect) return;
             const current = categorySelect.value;
             const account = (this.accounts || []).find(a => String(a.id) === accountSelect?.value);
             const scoped = usableCategories(this.categories, [account], [current]);
             categorySelect.innerHTML = '<option value="">' + t('budget', 'No category') + '</option>';
-            dom.populateCategorySelect(categorySelect, scoped ? categoryTreeOf(scoped) : (this.categoryTree || this.categories));
+            dom.populateCategorySelect(categorySelect, scoped ? categoryTreeOf(scoped) : (this.categoryTree || this.categories), {
+                typeFilter: categoryTypeFor(typeSelect?.value) || undefined,
+            });
             categorySelect.value = current;
+            if (categorySelect.value !== current) categorySelect.value = '';
         };
+        this._fillQuickAddCategories = fillCategories;
         fillCategories();
         if (accountSelect && !accountSelect.dataset.categoryScopeBound) {
             accountSelect.dataset.categoryScopeBound = '1';
-            accountSelect.addEventListener('change', fillCategories);
+            accountSelect.addEventListener('change', () => this._fillQuickAddCategories?.());
+        }
+        if (typeSelect && !typeSelect.dataset.categoryScopeBound) {
+            typeSelect.dataset.categoryScopeBound = '1';
+            typeSelect.addEventListener('change', () => this._fillQuickAddCategories?.());
         }
 
         // Set today's date as default

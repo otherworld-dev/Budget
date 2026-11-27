@@ -43,15 +43,18 @@ export function closeModal(modal) {
  * @param {string} [options.typeFilter] - Only include categories matching this type (e.g. 'expense', 'income')
  * @param {number} [options.excludeId] - Exclude this category and everything under it (the parent picker for it)
  * @param {number|string} [options.selectedId] - Pre-select this category ID
+ * @param {number|string} [options.keepId] - Include this category even when it doesn't match typeFilter
+ *   (a saved record's own category, so opening it doesn't silently drop it)
  * @param {number} [level=0] - Current nesting depth (used internally for recursion)
  */
 export function populateCategorySelect(selectElement, categoryTree, options = {}, level = 0) {
     if (!selectElement || !Array.isArray(categoryTree)) return;
 
-    const { typeFilter, excludeId, selectedId } = options;
+    const { typeFilter, excludeId, selectedId, keepId } = options;
 
     categoryTree.forEach(category => {
-        const matchesType = !typeFilter || category.type === typeFilter;
+        const matchesType = !typeFilter || category.type === typeFilter
+            || (keepId != null && keepId !== '' && String(category.id) === String(keepId));
         const isExcluded = excludeId != null && category.id === excludeId;
         // The whole branch: a category can't go under one of its own
         // subcategories either
