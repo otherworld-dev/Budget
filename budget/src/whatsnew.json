@@ -1,5 +1,17 @@
 [
     {
+        "version": "3.5.0",
+        "title": "Forecast: planned payments and What If?",
+        "items": [
+            "The forecast puts bills, recurring income and future transactions in the month they fall in.",
+            "A What If? section on the Forecast page lets you try a pay rise, a new bill or a one-off purchase.",
+            "The forecast can follow your budget periods, and learns only from complete months.",
+            "Exclude from forecast can be set for many transactions at once in Bulk Edit.",
+            "The Uncategorized and Low Balance Alert dashboard tiles now work."
+        ],
+        "link": "https://budget.otherworld.dev/docs/forecast.html"
+    },
+    {
         "version": "3.4.0",
         "title": "Runway, Enable Banking and promotional rates",
         "items": [
