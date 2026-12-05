@@ -344,6 +344,59 @@ class TransactionServiceTest extends TestCase {
 		$this->assertEquals('Updated', $result->getDescription());
 	}
 
+	// ===== bulkEdit() =====
+
+	/**
+	 * Bulk "Exclude from forecast" (#491) writes the flag on every selected
+	 * row as a real bool and leaves the rest of each row as it was.
+	 */
+	public function testBulkEditSetsExcludedFromForecastOnEveryRow(): void {
+		$first = $this->makeTransaction(['id' => 1, 'vendor' => 'Shop', 'notes' => 'keep me', 'categoryId' => 5]);
+		$second = $this->makeTransaction(['id' => 2, 'vendor' => 'Garage', 'notes' => null, 'categoryId' => 7]);
+		$first->setExcludedFromForecast(false);
+		$second->setExcludedFromForecast(true);
+		$this->mapper->method('find')->willReturnMap([
+			[1, 'user1', $first],
+			[2, 'user1', $second],
+		]);
+		$this->mapper->expects($this->exactly(2))->method('update')->willReturnArgument(0);
+		$this->accountMapper->expects($this->never())->method('updateBalance');
+
+		$result = $this->service->bulkEdit('user1', [1, 2], ['excludedFromForecast' => true]);
+
+		$this->assertSame(['success' => 2, 'failed' => 0, 'errors' => []], $result);
+		$this->assertTrue($first->getExcludedFromForecast());
+		$this->assertTrue($second->getExcludedFromForecast());
+		$this->assertSame('Shop', $first->getVendor());
+		$this->assertSame('keep me', $first->getNotes());
+		$this->assertSame(5, $first->getCategoryId());
+		$this->assertSame('Garage', $second->getVendor());
+		$this->assertSame(7, $second->getCategoryId());
+	}
+
+	public function testBulkEditClearsExcludedFromForecastFromAStringForm(): void {
+		$tx = $this->makeTransaction();
+		$tx->setExcludedFromForecast(true);
+		$this->mapper->method('find')->willReturn($tx);
+		$this->mapper->method('update')->willReturnArgument(0);
+
+		$this->service->bulkEdit('user1', [1], ['excludedFromForecast' => 'false']);
+
+		$this->assertFalse($tx->getExcludedFromForecast());
+	}
+
+	public function testBulkEditWithoutTheFlagLeavesItAlone(): void {
+		$tx = $this->makeTransaction();
+		$tx->setExcludedFromForecast(true);
+		$this->mapper->method('find')->willReturn($tx);
+		$this->mapper->method('update')->willReturnArgument(0);
+
+		$this->service->bulkEdit('user1', [1], ['notes' => 'checked']);
+
+		$this->assertTrue($tx->getExcludedFromForecast());
+		$this->assertSame('checked', $tx->getNotes());
+	}
+
 	public function testUpdateClearsCategoryWhenIdIsNull(): void {
 		// Bulk "No Category" (#332) relies on update() applying an explicit null
 		// categoryId to clear it, rather than treating null as "leave unchanged".
@@ -1998,6 +2051,133 @@ class TransactionServiceTest extends TestCase {
 		$this->mapper->expects($this->never())->method('findUnlinkedWithMatches');
 
 		$this->service->bulkFindAndMatch('user1', 3, 100, [10, 20], []);
+	}
+
+	// ===== createTransfer(): the category on both sides (#494) =====
+
+	/**
+	 * A transfer of 30 from account 10 (user1's) into account 20, owned by
+	 * $targetOwner, filed under category 7. Returns [first side, other
+	 * side, counterpart_category_error].
+	 *
+	 * @return array{0: Transaction, 1: Transaction, 2: ?string}
+	 */
+	private function transferWithCategory(string $targetOwner, ?\OCA\Budget\Service\GranularShareService $shares): array {
+		$this->accountById[10] = $this->makeAccount(['id' => 10, 'userId' => 'user1']);
+		$this->accountById[20] = $this->makeAccount(['id' => 20, 'userId' => $targetOwner]);
+		$this->accountMapper->method('find')->willReturnCallback(
+			fn (int $id, string $userId) => $this->accountById[$id]
+		);
+		$rows = [];
+		$this->mapper->method('insert')->willReturnCallback(
+			function (Transaction $tx) use (&$rows) {
+				$tx->setId(count($rows) + 1);
+				$rows[$tx->getId()] = $tx;
+				return $tx;
+			}
+		);
+		$this->mapper->method('findForAccounts')->willReturnCallback(
+			function (int $id) use (&$rows) {
+				return $rows[$id];
+			}
+		);
+
+		$service = new TransactionService(
+			$this->mapper,
+			$this->accountMapper,
+			$this->transactionTagMapper,
+			$this->splitMapper,
+			$this->expenseShareMapper,
+			$this->createMock(DismissedImportMapper::class),
+			$this->attachmentMapper,
+			$this->createMock(\OCA\Budget\Service\AuditService::class),
+			$this->createMock(\OCA\Budget\Db\PensionContributionMapper::class),
+			$this->userClock,
+			granularShareService: $shares,
+		);
+
+		$error = 'unset';
+		$first = $service->createTransfer('user1', 'user1', 10, 20, [10, 20], '2026-01-15', 'Move', 30.0, 'debit', 7, null, null, null, $error);
+
+		$this->assertCount(2, $rows);
+		return [$first, $rows[2], $error];
+	}
+
+	public function testATransferBetweenOnesOwnAccountsPutsTheCategoryOnBothSides(): void {
+		$shares = $this->createMock(\OCA\Budget\Service\GranularShareService::class);
+		$shares->expects($this->never())->method('requireUsableCategory');
+
+		[$first, $other, $error] = $this->transferWithCategory('user1', $shares);
+
+		$this->assertSame(7, $first->getCategoryId());
+		$this->assertSame(7, $other->getCategoryId());
+		$this->assertSame(20, $other->getAccountId());
+		$this->assertNull($error);
+	}
+
+	public function testATransferIntoAnotherOwnersAccountCopiesACategoryTheyCanUse(): void {
+		$shares = $this->createMock(\OCA\Budget\Service\GranularShareService::class);
+		$shares->expects($this->once())->method('requireUsableCategory')->with('owner2', 7);
+		$shares->expects($this->once())->method('requireCategoryVisibleToWriter')->with('owner2', 'user1', 7);
+
+		[$first, $other, $error] = $this->transferWithCategory('owner2', $shares);
+
+		$this->assertSame(7, $first->getCategoryId());
+		$this->assertSame(7, $other->getCategoryId());
+		$this->assertNull($error);
+	}
+
+	public function testATransferIntoAnotherOwnersAccountLeavesTheirSideUncategorisedWhenTheyCannotUseIt(): void {
+		$shares = $this->createMock(\OCA\Budget\Service\GranularShareService::class);
+		$shares->method('requireUsableCategory')->willThrowException(new \InvalidArgumentException('Category not found'));
+
+		[$first, $other, $error] = $this->transferWithCategory('owner2', $shares);
+
+		$this->assertSame(7, $first->getCategoryId());
+		$this->assertNull($other->getCategoryId());
+		$this->assertIsString($error);
+	}
+
+	public function testATransferIntoAnotherOwnersAccountLeavesTheirSideUncategorisedWhenTheCallerCannotSeeIt(): void {
+		$shares = $this->createMock(\OCA\Budget\Service\GranularShareService::class);
+		$shares->method('requireCategoryVisibleToWriter')->willThrowException(new \InvalidArgumentException('Category not found'));
+
+		[, $other, $error] = $this->transferWithCategory('owner2', $shares);
+
+		$this->assertNull($other->getCategoryId());
+		$this->assertIsString($error);
+	}
+
+	public function testWithoutTheShareServiceAnotherOwnersSideIsLeftUncategorised(): void {
+		[$first, $other, $error] = $this->transferWithCategory('owner2', null);
+
+		$this->assertSame(7, $first->getCategoryId());
+		$this->assertNull($other->getCategoryId());
+		$this->assertIsString($error);
+	}
+
+	public function testConvertToTransferWithoutACategoryLeavesTheOtherSideUncategorised(): void {
+		$source = $this->makeTransaction(['id' => 1, 'accountId' => 10, 'categoryId' => 7]);
+		$counterpart = null;
+		$this->mapper->method('find')->willReturnCallback(
+			function (int $id) use ($source, &$counterpart) {
+				return $id === 1 ? $source : $counterpart;
+			}
+		);
+		$this->mapper->method('insert')->willReturnCallback(
+			function (Transaction $tx) use (&$counterpart) {
+				$tx->setId(2);
+				$counterpart = $tx;
+				return $tx;
+			}
+		);
+		$this->accountMapper->method('find')->willReturnCallback(
+			fn (int $id) => $this->makeAccount(['id' => $id])
+		);
+
+		$this->service->convertToTransfer(1, 20, 'user1');
+
+		$this->assertNull($counterpart->getCategoryId());
 	}
 
 	private function serviceWithMapperReturning(Transaction $tx): TransactionService {
