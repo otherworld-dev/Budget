@@ -203,6 +203,9 @@ export default class DashboardModule {
 
             // The runway tiles fetch once per load, after edits included
             this._resetRunwayTiles();
+            // So does the Uncategorized count, or categorising rows elsewhere
+            // would leave it stale until a page reload
+            delete this.widgetDataLoaded.uncategorizedCount;
 
             // Projects tile (#391): asked for alongside the rest and never
             // rejects, so a failure only leaves the tile out
@@ -2878,19 +2881,17 @@ export default class DashboardModule {
         `;
     }
 
-    updateUncategorizedCountWidget() {
-        const container = document.getElementById('uncategorized-count-content');
-        if (!container) return;
+    /**
+     * The Uncategorized hero tile. It is a hero, so the lazy loader calls
+     * update…Hero; this only existed as update…Widget, aimed at a container
+     * the page never had, so the tile sat at "--" forever (#493).
+     */
+    updateUncategorizedCountHero() {
+        const el = document.getElementById('hero-uncategorized-value');
+        if (!el) return;
 
-        const transactions = this.widgetData.uncategorizedCount;
-        const count = Array.isArray(transactions) ? transactions.length : 0;
-
-        container.innerHTML = `
-            <div class="widget-stat">
-                <div class="widget-stat-value">${count}</div>
-                <div class="widget-stat-label">${t('budget', 'Uncategorized transactions')}</div>
-            </div>
-        `;
+        const count = Number(this.widgetData.uncategorizedCount) || 0;
+        el.textContent = count.toLocaleString(formatters.userLocale());
     }
 
     // ===========================
@@ -4845,7 +4846,12 @@ export default class DashboardModule {
         try {
             switch(widgetKey) {
                 case 'uncategorizedCount': {
-                    this.widgetData.uncategorizedCount = await apiFetch('/apps/budget/api/transactions/uncategorized?limit=100');
+                    // The total the Transactions list shows for its
+                    // Uncategorized filter, so the tile and the list agree
+                    // (#493). The old /transactions/uncategorized fetch was
+                    // capped at 100 rows and only counted own accounts.
+                    const page = await apiFetch('/apps/budget/api/transactions?category=uncategorized&limit=1');
+                    this.widgetData.uncategorizedCount = Number(page?.total ?? 0);
                     break;
                 }
 
