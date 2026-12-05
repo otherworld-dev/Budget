@@ -565,7 +565,7 @@ style('budget', 'budget-app');
                     </div>
                     <div class="hero-content">
                         <span class="hero-label"><?php p($l->t('Runway')); ?></span>
-                        <span id="hero-runway-value" class="hero-value" data-runway-part="value">--</span>
+                        <span id="hero-runway-value" class="hero-value hero-value--phrase" data-runway-part="value">--</span>
                         <span id="hero-runway-until" class="hero-subtext" data-runway-part="until"></span>
                         <span id="hero-runway-budget" class="hero-subtext hero-runway-budget" data-runway-part="budget" hidden></span>
                         <span id="hero-runway-drain" class="hero-subtext" data-runway-part="drain" hidden></span>
@@ -7428,6 +7428,15 @@ style('budget', 'budget-app');
                 <label for="bulk-edit-notes"><?php p($l->t('Notes')); ?></label>
                 <textarea id="bulk-edit-notes" name="notes" rows="3" aria-describedby="bulk-edit-notes-help" maxlength="500"></textarea>
                 <small id="bulk-edit-notes-help" class="form-text"><?php p($l->t('Update notes for all selected transactions (optional)')); ?></small>
+            </div>
+
+            <div class="form-group">
+                <label for="bulk-edit-excluded-from-forecast"><?php p($l->t('Forecast')); ?></label>
+                <select id="bulk-edit-excluded-from-forecast" name="excludedFromForecast">
+                    <option value=""><?php p($l->t('Don\'t change')); ?></option>
+                    <option value="true"><?php p($l->t('Exclude from forecast')); ?></option>
+                    <option value="false"><?php p($l->t('Include in forecast')); ?></option>
+                </select>
             </div>
 
             <div class="modal-buttons">

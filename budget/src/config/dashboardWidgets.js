@@ -24,7 +24,7 @@ export const DASHBOARD_WIDGETS = {
 
         // Phase 2 - Moderate Complexity (lazy loaded)
         uncategorizedCount: { id: 'hero-uncategorized', name: t('budget', 'Uncategorized'), defaultSize: 'hero', defaultVisible: false, category: 'alerts', settingsSchema: {} },
-        lowBalanceAlert: { id: 'hero-low-balance', name: t('budget', 'Low Balance Alert'), defaultSize: 'hero', defaultVisible: false, category: 'alerts', settingsSchema: {} },
+        lowBalanceAlert: { id: 'hero-low-balance', name: t('budget', 'Low Balance Alert'), defaultSize: 'hero', defaultVisible: false, category: 'alerts', settingsSchema: { lowBalanceThreshold: true } },
 
         // Phase 3 - Advanced Features (lazy loaded with charts)
         // Replaces the old Burn Rate tile, which never showed anything; a
