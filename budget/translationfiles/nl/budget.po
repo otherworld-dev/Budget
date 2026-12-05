@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
-"POT-Creation-Date: 2026-11-18 00:43+0000\n"
+"POT-Creation-Date: 2026-12-05 17:22+0000\n"
 "PO-Revision-Date: 2026-09-17 01:50+0000\n"
 "Last-Translator: GitHub webhook <noreply-webhook-github@weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -26,8 +26,8 @@ msgstr "Ophalen van rekeningen mislukt"
 
 #: /app/lib/Controller/AccountController.php:90
 #: /app/lib/Controller/AccountController.php:705
-#: /app/lib/Controller/ApiV1TransactionController.php:827
-#: /app/lib/Controller/ApiV1TransactionController.php:879
+#: /app/lib/Controller/ApiV1TransactionController.php:834
+#: /app/lib/Controller/ApiV1TransactionController.php:886
 #: /app/lib/Controller/CategoryController.php:681
 #: /app/lib/Controller/TransactionController.php:550
 msgid "Account not found"
@@ -50,8 +50,8 @@ msgstr "Rekening niet gevonden"
 #: /app/lib/Service/Export/TransactionCsvExporter.php:34
 #: /app/lib/Service/Report/ReportExporter.php:269
 #: /app/lib/Service/Report/ReportExporter.php:482
-#: /app/src/modules/dashboard/DashboardModule.js:5496
-#: /app/src/modules/dashboard/DashboardModule.js:5497
+#: /app/src/modules/dashboard/DashboardModule.js:5558
+#: /app/src/modules/dashboard/DashboardModule.js:5559
 #: /app/src/modules/rules/components/CriteriaBuilder.js:195
 #: /app/templates/index.php:508 /app/templates/index.php:524
 #: /app/templates/index.php:596 /app/templates/index.php:619
@@ -142,7 +142,7 @@ msgid "Invalid request data"
 msgstr "Ongeldige data aanvraag"
 
 #: /app/lib/Controller/AccountController.php:505
-#: /app/lib/Controller/ApiV1TransactionController.php:1409
+#: /app/lib/Controller/ApiV1TransactionController.php:1416
 #: /app/lib/Controller/BillController.php:834
 #: /app/lib/Controller/CategoryController.php:356
 #: /app/lib/Controller/CategoryController.php:454
@@ -199,7 +199,7 @@ msgstr ""
 
 #: /app/lib/Controller/AccountController.php:869
 #: /app/lib/Controller/ReconciliationController.php:169
-#: /app/src/modules/transactions/TransactionsModule.js:1918
+#: /app/src/modules/transactions/TransactionsModule.js:1925
 msgid "Failed to complete reconciliation"
 msgstr ""
 
@@ -293,7 +293,7 @@ msgid "Failed to retrieve categories"
 msgstr ""
 
 #: /app/lib/Controller/ApiV1ReceiptController.php:73
-#: /app/lib/Controller/ApiV1TransactionController.php:1350
+#: /app/lib/Controller/ApiV1TransactionController.php:1357
 #: /app/lib/Controller/AttachmentController.php:91
 #: /app/lib/Controller/ImportController.php:112
 #: /app/lib/Controller/MigrationController.php:99
@@ -346,7 +346,7 @@ msgstr ""
 
 #: /app/lib/Controller/ApiV1TransactionController.php:205
 #: /app/lib/Controller/ApiV1TransactionController.php:617
-#: /app/lib/Controller/ApiV1TransactionController.php:1676
+#: /app/lib/Controller/ApiV1TransactionController.php:1683
 #: /app/lib/Controller/TransactionController.php:332
 #: /app/lib/Controller/TransactionController.php:448
 msgid "Invalid transaction type. Must be credit or debit"
@@ -388,7 +388,7 @@ msgid "Failed to retrieve transaction"
 msgstr ""
 
 #: /app/lib/Controller/ApiV1TransactionController.php:582
-#: /app/lib/Controller/ApiV1TransactionController.php:1661
+#: /app/lib/Controller/ApiV1TransactionController.php:1668
 msgid "Amount must be a number"
 msgstr ""
 
@@ -401,7 +401,7 @@ msgid "An account is required"
 msgstr ""
 
 #: /app/lib/Controller/ApiV1TransactionController.php:597
-#: /app/lib/Controller/ApiV1TransactionController.php:1651
+#: /app/lib/Controller/ApiV1TransactionController.php:1658
 #: /app/lib/Controller/AssetController.php:326
 #: /app/lib/Controller/PensionController.php:358
 #: /app/lib/Controller/PensionController.php:430
@@ -421,7 +421,7 @@ msgstr ""
 #: /app/templates/index.php:2672 /app/templates/index.php:5659
 #: /app/templates/index.php:5684 /app/templates/index.php:5720
 #: /app/templates/index.php:5898 /app/templates/index.php:6072
-#: /app/templates/index.php:6759 /app/templates/index.php:7574
+#: /app/templates/index.php:6759 /app/templates/index.php:7583
 #: /app/templates/quick-add.php:34
 msgid "Date"
 msgstr ""
@@ -430,156 +430,156 @@ msgstr ""
 msgid "Idempotency key too long (64 characters maximum)"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:793
+#: /app/lib/Controller/ApiV1TransactionController.php:800
 msgid "The transaction was recorded, but it could not be split"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:816
+#: /app/lib/Controller/ApiV1TransactionController.php:823
 msgid "The transaction was recorded, but its tags could not be set"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:831
-#: /app/lib/Controller/ApiV1TransactionController.php:901
+#: /app/lib/Controller/ApiV1TransactionController.php:838
+#: /app/lib/Controller/ApiV1TransactionController.php:908
 #: /app/lib/Controller/TransactionController.php:398
 msgid "Failed to create transaction"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:860
+#: /app/lib/Controller/ApiV1TransactionController.php:867
 #, fuzzy
 #| msgid "Failed to delete account"
 msgid "A transfer needs two different accounts"
 msgstr "Kon account niet verwijderen"
 
-#: /app/lib/Controller/ApiV1TransactionController.php:870
+#: /app/lib/Controller/ApiV1TransactionController.php:877
 msgid "A transfer cannot be split"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:896
+#: /app/lib/Controller/ApiV1TransactionController.php:903
 msgid ""
 "The two accounts are in different currencies. Record this transfer in the "
 "web UI, where each side has its own amount"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:930
+#: /app/lib/Controller/ApiV1TransactionController.php:937
 msgid "This account is closed. Reopen it to record anything in it"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1003
+#: /app/lib/Controller/ApiV1TransactionController.php:1010
 msgid "This idempotency key was already used for a different transaction"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1012
+#: /app/lib/Controller/ApiV1TransactionController.php:1019
 msgid "This request is still being processed. Try again shortly"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1131
+#: /app/lib/Controller/ApiV1TransactionController.php:1138
 msgid ""
 "The transaction was recorded, but the photo could not be attached: this app "
 "password has no access to your Files"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1132
+#: /app/lib/Controller/ApiV1TransactionController.php:1139
 msgid "The transaction was recorded, but the photo could not be attached"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1207
+#: /app/lib/Controller/ApiV1TransactionController.php:1214
 msgid "Failed to split the transaction"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1275
+#: /app/lib/Controller/ApiV1TransactionController.php:1282
 msgid ""
 "splits must be an array of {\"amount\", \"category_id\", \"description\"} "
 "objects"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1294
-#: /app/lib/Controller/ApiV1TransactionController.php:1316
+#: /app/lib/Controller/ApiV1TransactionController.php:1301
+#: /app/lib/Controller/ApiV1TransactionController.php:1323
 #: /app/lib/Controller/AttachmentController.php:46
 #: /app/lib/Controller/AttachmentController.php:59
-#: /app/src/modules/transactions/TransactionsModule.js:3025
+#: /app/src/modules/transactions/TransactionsModule.js:3032
 msgid "Failed to load attachments"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1314
+#: /app/lib/Controller/ApiV1TransactionController.php:1321
 #: /app/lib/Controller/AttachmentController.php:114
 msgid "Attachment not found"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1370
+#: /app/lib/Controller/ApiV1TransactionController.php:1377
 #: /app/lib/Controller/AttachmentController.php:101
-#: /app/src/modules/transactions/TransactionsModule.js:3036
-#: /app/src/modules/transactions/TransactionsModule.js:3041
+#: /app/src/modules/transactions/TransactionsModule.js:3043
+#: /app/src/modules/transactions/TransactionsModule.js:3048
 msgid "Failed to upload receipt"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1450
-#: /app/lib/Controller/ApiV1TransactionController.php:1514
-#: /app/lib/Controller/ApiV1TransactionController.php:1561
+#: /app/lib/Controller/ApiV1TransactionController.php:1457
+#: /app/lib/Controller/ApiV1TransactionController.php:1521
+#: /app/lib/Controller/ApiV1TransactionController.php:1568
 #: /app/lib/Controller/TransactionController.php:560
-#: /app/src/modules/transactions/TransactionsModule.js:5617
-#: /app/src/modules/transactions/TransactionsModule.js:5631
+#: /app/src/modules/transactions/TransactionsModule.js:5624
+#: /app/src/modules/transactions/TransactionsModule.js:5638
 msgid "Failed to update transaction"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1480
-#: /app/src/modules/transactions/TransactionsModule.js:3736
-#: /app/src/modules/transactions/TransactionsModule.js:3759
+#: /app/lib/Controller/ApiV1TransactionController.php:1487
+#: /app/src/modules/transactions/TransactionsModule.js:3743
+#: /app/src/modules/transactions/TransactionsModule.js:3766
 msgid "Failed to delete transaction"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1548
+#: /app/lib/Controller/ApiV1TransactionController.php:1555
 msgid ""
 "A scheduled transaction cannot be reconciled, as it has not happened yet"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1617
-#: /app/lib/Controller/TransactionController.php:1065
+#: /app/lib/Controller/ApiV1TransactionController.php:1624
+#: /app/lib/Controller/TransactionController.php:1083
 msgid "Category not found. It must be one of the account owner's categories"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1641
+#: /app/lib/Controller/ApiV1TransactionController.php:1648
 #, php-format
 msgid "%s cannot be changed through the API"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1668
+#: /app/lib/Controller/ApiV1TransactionController.php:1675
 msgid "Amount must be more than zero. Use type to say which way the money went"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1730
+#: /app/lib/Controller/ApiV1TransactionController.php:1737
 msgid ""
 "This transaction is one side of a transfer, so its amount, type and date "
 "cannot be changed on their own"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1747
+#: /app/lib/Controller/ApiV1TransactionController.php:1754
 msgid ""
 "This transaction is split, so its categories are changed through its splits"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1762
+#: /app/lib/Controller/ApiV1TransactionController.php:1769
 msgid ""
 "This transaction has been reconciled against a statement. Send "
 "confirm_reconciled to go ahead"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1801
+#: /app/lib/Controller/ApiV1TransactionController.php:1808
 #, php-format
 msgid "%s must be a single value"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1815
+#: /app/lib/Controller/ApiV1TransactionController.php:1822
 msgid "category_id must be a category id or null"
 msgstr ""
 
-#: /app/lib/Controller/ApiV1TransactionController.php:1822
+#: /app/lib/Controller/ApiV1TransactionController.php:1829
 #: /app/lib/Controller/AttachmentController.php:57
 #: /app/lib/Controller/AttachmentController.php:72
 #: /app/lib/Controller/AttachmentController.php:97 /app/src/main.js:3392
 #: /app/src/main.js:3631
-#: /app/src/modules/transactions/TransactionsModule.js:3928
-#: /app/src/modules/transactions/TransactionsModule.js:4040
-#: /app/src/modules/transactions/TransactionsModule.js:4123
+#: /app/src/modules/transactions/TransactionsModule.js:3935
+#: /app/src/modules/transactions/TransactionsModule.js:4047
+#: /app/src/modules/transactions/TransactionsModule.js:4130
 msgid "Transaction not found"
 msgstr ""
 
@@ -598,7 +598,7 @@ msgstr ""
 #: /app/lib/Controller/PensionController.php:215
 #: /app/lib/Controller/PensionController.php:342
 #: /app/lib/Controller/PensionController.php:409
-#: /app/lib/Controller/TransactionController.php:1350
+#: /app/lib/Controller/TransactionController.php:1381
 msgid "Invalid JSON data"
 msgstr ""
 
@@ -707,8 +707,8 @@ msgid "File not found"
 msgstr ""
 
 #: /app/lib/Controller/AttachmentController.php:78
-#: /app/src/modules/transactions/TransactionsModule.js:3051
-#: /app/src/modules/transactions/TransactionsModule.js:3056
+#: /app/src/modules/transactions/TransactionsModule.js:3058
+#: /app/src/modules/transactions/TransactionsModule.js:3063
 msgid "Failed to attach file"
 msgstr ""
 
@@ -717,7 +717,7 @@ msgid "Attachment removed"
 msgstr ""
 
 #: /app/lib/Controller/AttachmentController.php:118
-#: /app/src/modules/transactions/TransactionsModule.js:3066
+#: /app/src/modules/transactions/TransactionsModule.js:3073
 msgid "Failed to remove attachment"
 msgstr ""
 
@@ -838,7 +838,7 @@ msgstr ""
 #: /app/lib/Controller/BillController.php:944
 #: /app/lib/Controller/BillController.php:1534
 #: /app/lib/Controller/BillController.php:1718
-#: /app/lib/Service/TransactionService.php:1302 /app/templates/index.php:3743
+#: /app/lib/Service/TransactionService.php:1305 /app/templates/index.php:3743
 #: /app/templates/index.php:6406
 msgid "Bill"
 msgstr ""
@@ -858,7 +858,7 @@ msgstr ""
 #: /app/lib/Controller/ProjectController.php:188
 #: /app/lib/Controller/RecurringIncomeController.php:93
 #: /app/lib/Controller/TransactionController.php:978
-#: /app/lib/Service/TransactionService.php:1302
+#: /app/lib/Service/TransactionService.php:1305
 #: /app/lib/Traits/ApiErrorHandlerTrait.php:246
 #, php-format
 msgid "%1$s not found"
@@ -990,7 +990,7 @@ msgstr ""
 
 #: /app/lib/Controller/BillController.php:991
 #: /app/lib/Service/BillService.php:506
-#: /app/src/modules/transactions/TransactionsModule.js:5828
+#: /app/src/modules/transactions/TransactionsModule.js:5835
 msgid "The payment could not be merged"
 msgstr ""
 
@@ -1112,13 +1112,13 @@ msgstr ""
 #: /app/src/modules/rules/RulesModule.js:974
 #: /app/src/modules/rules/RulesModule.js:1176
 #: /app/src/modules/rules/components/CriteriaBuilder.js:190
-#: /app/src/modules/transactions/TransactionsModule.js:2123
-#: /app/src/modules/transactions/TransactionsModule.js:3471
-#: /app/src/modules/transactions/TransactionsModule.js:3472
-#: /app/src/modules/transactions/TransactionsModule.js:3556
-#: /app/src/modules/transactions/TransactionsModule.js:3884
-#: /app/src/modules/transactions/TransactionsModule.js:4212
-#: /app/src/modules/transactions/TransactionsModule.js:4213
+#: /app/src/modules/transactions/TransactionsModule.js:2130
+#: /app/src/modules/transactions/TransactionsModule.js:3478
+#: /app/src/modules/transactions/TransactionsModule.js:3479
+#: /app/src/modules/transactions/TransactionsModule.js:3563
+#: /app/src/modules/transactions/TransactionsModule.js:3891
+#: /app/src/modules/transactions/TransactionsModule.js:4219
+#: /app/src/modules/transactions/TransactionsModule.js:4220
 #: /app/src/modules/transfers/TransfersModule.js:471
 #: /app/templates/index.php:1101 /app/templates/index.php:1598
 #: /app/templates/index.php:1851 /app/templates/index.php:1905
@@ -1153,7 +1153,7 @@ msgstr ""
 #: /app/lib/Service/Report/ReportExporter.php:598
 #: /app/lib/Service/Report/ReportExporter.php:673
 #: /app/src/modules/categories/CategoriesModule.js:2599
-#: /app/src/modules/reports/ReportsModule.js:1954 /app/templates/index.php:7568
+#: /app/src/modules/reports/ReportsModule.js:1954 /app/templates/index.php:7577
 msgid "Total"
 msgstr ""
 
@@ -1164,7 +1164,7 @@ msgid "%s (budget)"
 msgstr ""
 
 #: /app/lib/Controller/BillController.php:1680
-#: /app/src/modules/dashboard/DashboardModule.js:3421
+#: /app/src/modules/dashboard/DashboardModule.js:3476
 #: /app/src/modules/reports/ReportsModule.js:2108
 #: /app/src/modules/transactions/transactionRow.js:214
 msgid "Projected balance"
@@ -1293,13 +1293,13 @@ msgstr ""
 #: /app/lib/Service/Report/ReportExporter.php:653
 #: /app/lib/Service/Report/ReportExporter.php:690
 #: /app/lib/Service/Report/ReportExporter.php:736 /app/src/main.js:3728
-#: /app/src/main.js:3729 /app/src/modules/dashboard/DashboardModule.js:2383
+#: /app/src/main.js:3729 /app/src/modules/dashboard/DashboardModule.js:2440
 #: /app/src/modules/reports/ReportsModule.js:1179
 #: /app/src/modules/reports/ReportsModule.js:1627
-#: /app/src/modules/transactions/TransactionsModule.js:3476
-#: /app/src/modules/transactions/TransactionsModule.js:3477
-#: /app/src/modules/transactions/TransactionsModule.js:4217
-#: /app/src/modules/transactions/TransactionsModule.js:4218
+#: /app/src/modules/transactions/TransactionsModule.js:3483
+#: /app/src/modules/transactions/TransactionsModule.js:3484
+#: /app/src/modules/transactions/TransactionsModule.js:4224
+#: /app/src/modules/transactions/TransactionsModule.js:4225
 #: /app/src/modules/transfers/TransfersModule.js:563
 #: /app/templates/index.php:1109 /app/templates/index.php:1517
 #: /app/templates/index.php:1596 /app/templates/index.php:1683
@@ -2227,7 +2227,7 @@ msgid "A reconciliation is already in progress for this account"
 msgstr ""
 
 #: /app/lib/Controller/ReconciliationController.php:117
-#: /app/src/modules/transactions/TransactionsModule.js:1577
+#: /app/src/modules/transactions/TransactionsModule.js:1584
 msgid "Failed to start reconciliation"
 msgstr ""
 
@@ -2235,7 +2235,7 @@ msgstr ""
 #: /app/lib/Controller/ReconciliationController.php:142
 #: /app/lib/Controller/ReconciliationController.php:156
 #: /app/lib/Controller/ReconciliationController.php:181
-#: /app/src/modules/transactions/TransactionsModule.js:1780
+#: /app/src/modules/transactions/TransactionsModule.js:1787
 msgid "Failed to update reconciliation"
 msgstr ""
 
@@ -2954,11 +2954,11 @@ msgstr ""
 #: /app/lib/Controller/TransactionController.php:821
 #: /app/lib/Controller/TransactionController.php:844
 #: /app/lib/Controller/TransactionController.php:978
-#: /app/lib/Controller/TransactionController.php:1261
-#: /app/lib/Controller/TransactionController.php:1312
-#: /app/lib/Controller/TransactionController.php:1335
-#: /app/lib/Controller/TransactionController.php:1398 /app/src/main.js:1941
-#: /app/src/modules/dashboard/DashboardModule.js:1410
+#: /app/lib/Controller/TransactionController.php:1292
+#: /app/lib/Controller/TransactionController.php:1343
+#: /app/lib/Controller/TransactionController.php:1366
+#: /app/lib/Controller/TransactionController.php:1429 /app/src/main.js:1941
+#: /app/src/modules/dashboard/DashboardModule.js:1467
 #: /app/templates/index.php:6032
 msgid "Transaction"
 msgstr ""
@@ -2976,19 +2976,19 @@ msgid "Failed to categorize transactions"
 msgstr ""
 
 #: /app/lib/Controller/TransactionController.php:803 /app/src/main.js:3619
-#: /app/src/modules/transactions/TransactionsModule.js:4028
+#: /app/src/modules/transactions/TransactionsModule.js:4035
 msgid "Failed to unlink transaction"
 msgstr ""
 
 #: /app/lib/Controller/TransactionController.php:826
-#: /app/src/modules/transactions/TransactionsModule.js:4062
+#: /app/src/modules/transactions/TransactionsModule.js:4069
 #, fuzzy
 #| msgid "Failed to update account"
 msgid "Failed to link the transaction to the bill"
 msgstr "Kan account niet updaten"
 
 #: /app/lib/Controller/TransactionController.php:849
-#: /app/src/modules/transactions/TransactionsModule.js:4105
+#: /app/src/modules/transactions/TransactionsModule.js:4112
 #, fuzzy
 #| msgid "Failed to update account"
 msgid "Failed to unlink the transaction from the bill"
@@ -3015,73 +3015,74 @@ msgstr ""
 msgid "This shared item is read-only"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1081
-#: /app/lib/Controller/TransactionController.php:1102
-#: /app/lib/Controller/TransactionController.php:1124
-#: /app/lib/Controller/TransactionController.php:1202
-#: /app/lib/Controller/TransactionController.php:1235
+#: /app/lib/Controller/TransactionController.php:1099
+#: /app/lib/Controller/TransactionController.php:1120
+#: /app/lib/Controller/TransactionController.php:1142
+#: /app/lib/Controller/TransactionController.php:1233
+#: /app/lib/Controller/TransactionController.php:1266
 msgid "No transaction IDs provided"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1089
+#: /app/lib/Controller/TransactionController.php:1107
 #: /app/src/modules/transactions/TransactionsModule.js:1149
 msgid "Failed to delete transactions"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1111
+#: /app/lib/Controller/TransactionController.php:1129
 msgid "Failed to update reconcile status"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1128
+#: /app/lib/Controller/TransactionController.php:1146
 msgid "No update fields provided"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1136
+#: /app/lib/Controller/TransactionController.php:1154
+#: /app/lib/Controller/TransactionController.php:1165
 #, php-format
 msgid "Invalid fields: %1$s"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1184
+#: /app/lib/Controller/TransactionController.php:1215
 msgid "Failed to bulk edit transactions"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1206
+#: /app/lib/Controller/TransactionController.php:1237
 msgid "No tags provided"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1218
+#: /app/lib/Controller/TransactionController.php:1249
 #, fuzzy
 #| msgid "Failed to update account"
 msgid "Failed to update transaction tags"
 msgstr "Kan account niet updaten"
 
-#: /app/lib/Controller/TransactionController.php:1245
+#: /app/lib/Controller/TransactionController.php:1276
 #, fuzzy
 #| msgid "Failed to update account"
 msgid "Failed to load tag options"
 msgstr "Kan account niet updaten"
 
-#: /app/lib/Controller/TransactionController.php:1276
+#: /app/lib/Controller/TransactionController.php:1307
 msgid "Invalid splits data"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1291
+#: /app/lib/Controller/TransactionController.php:1322
 #: /app/lib/Service/TransactionSplitService.php:64
 #, php-format
 msgid "Split %1$s: amount is required"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1294
+#: /app/lib/Controller/TransactionController.php:1325
 #: /app/lib/Service/TransactionSplitService.php:69
 #, php-format
 msgid "Split %1$s: amount cannot be zero"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1376
+#: /app/lib/Controller/TransactionController.php:1407
 #: /app/src/modules/bills/BillsModule.js:449
-#: /app/src/modules/dashboard/DashboardModule.js:1364
+#: /app/src/modules/dashboard/DashboardModule.js:1421
 #: /app/src/modules/rules/RulesModule.js:1023
-#: /app/src/modules/transactions/TransactionsModule.js:5880
+#: /app/src/modules/transactions/TransactionsModule.js:5887
 #: /app/src/modules/transactions/transactionRow.js:107
 #: /app/src/modules/transactions/transactionRow.js:273
 #: /app/src/modules/transactions/transactionRow.js:315
@@ -3089,15 +3090,15 @@ msgstr ""
 msgid "Split"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1422
+#: /app/lib/Controller/TransactionController.php:1453
 msgid "Failed to set transaction tags"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1438
+#: /app/lib/Controller/TransactionController.php:1469
 msgid "Failed to clear transaction tags"
 msgstr ""
 
-#: /app/lib/Controller/TransactionController.php:1456
+#: /app/lib/Controller/TransactionController.php:1487
 msgid "Failed to find duplicates"
 msgstr ""
 
@@ -3155,11 +3156,11 @@ msgstr ""
 #: /app/src/modules/categories/CategoriesModule.js:878
 #: /app/src/modules/categories/CategoriesModule.js:1049
 #: /app/src/modules/categories/CategoriesModule.js:1866
-#: /app/src/modules/dashboard/DashboardModule.js:2548
-#: /app/src/modules/dashboard/DashboardModule.js:3116
-#: /app/src/modules/dashboard/DashboardModule.js:3441
-#: /app/src/modules/dashboard/DashboardModule.js:3504
-#: /app/src/modules/dashboard/DashboardModule.js:5914
+#: /app/src/modules/dashboard/DashboardModule.js:2605
+#: /app/src/modules/dashboard/DashboardModule.js:3171
+#: /app/src/modules/dashboard/DashboardModule.js:3496
+#: /app/src/modules/dashboard/DashboardModule.js:3559
+#: /app/src/modules/dashboard/DashboardModule.js:5994
 #: /app/src/modules/help/HelpModule.js:33
 #: /app/src/modules/reports/ReportsModule.js:813
 #: /app/src/modules/reports/ReportsModule.js:1209
@@ -3186,10 +3187,10 @@ msgstr ""
 #: /app/lib/Service/Report/ReportExporter.php:484
 #: /app/lib/Service/Report/ReportExporter.php:559
 #: /app/lib/Service/Report/ReportExporter.php:610
-#: /app/src/modules/dashboard/DashboardModule.js:2553
-#: /app/src/modules/dashboard/DashboardModule.js:3125
-#: /app/src/modules/dashboard/DashboardModule.js:3442
-#: /app/src/modules/dashboard/DashboardModule.js:3511
+#: /app/src/modules/dashboard/DashboardModule.js:2610
+#: /app/src/modules/dashboard/DashboardModule.js:3180
+#: /app/src/modules/dashboard/DashboardModule.js:3497
+#: /app/src/modules/dashboard/DashboardModule.js:3566
 #: /app/src/modules/reports/ReportsModule.js:820
 #: /app/src/modules/reports/ReportsModule.js:1217
 #: /app/src/modules/reports/ReportsModule.js:1518
@@ -3201,8 +3202,8 @@ msgid "Expenses"
 msgstr ""
 
 #: /app/lib/Controller/YearOverYearController.php:250
-#: /app/src/modules/dashboard/DashboardModule.js:1118
-#: /app/src/modules/dashboard/DashboardModule.js:2467
+#: /app/src/modules/dashboard/DashboardModule.js:1175
+#: /app/src/modules/dashboard/DashboardModule.js:2524
 #: /app/src/modules/reports/ReportsModule.js:1539
 #: /app/src/utils/categoryIcons.js:84 /app/src/utils/formatters.js:269
 msgid "Savings"
@@ -3216,7 +3217,7 @@ msgstr ""
 #: /app/lib/Service/Report/ReportExporter.php:587
 #: /app/lib/Service/Report/ReportExporter.php:630
 #: /app/src/core/KeyboardShortcuts.js:350
-#: /app/src/modules/dashboard/DashboardModule.js:5913
+#: /app/src/modules/dashboard/DashboardModule.js:5993
 #: /app/src/modules/help/HelpModule.js:29 /app/templates/index.php:63
 #: /app/templates/index.php:1476 /app/templates/index.php:1630
 #: /app/templates/index.php:2062 /app/templates/index.php:2674
@@ -3248,13 +3249,13 @@ msgstr ""
 #: /app/lib/Service/Report/ReportExporter.php:243 /app/src/main.js:2379
 #: /app/src/main.js:2382 /app/src/main.js:3454
 #: /app/src/modules/accounts/AccountsModule.js:3571
-#: /app/src/modules/dashboard/DashboardModule.js:2576
-#: /app/src/modules/dashboard/DashboardModule.js:2654
-#: /app/src/modules/dashboard/DashboardModule.js:2818
-#: /app/src/modules/dashboard/DashboardModule.js:2965
+#: /app/src/modules/dashboard/DashboardModule.js:2633
+#: /app/src/modules/dashboard/DashboardModule.js:2711
+#: /app/src/modules/dashboard/DashboardModule.js:2875
+#: /app/src/modules/dashboard/DashboardModule.js:3020
 #: /app/src/modules/exchange-rates/ExchangeRatesModule.js:175
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:795
-#: /app/src/modules/transactions/TransactionsModule.js:3990
+#: /app/src/modules/transactions/TransactionsModule.js:3997
 #: /app/src/modules/transfers/TransfersModule.js:1414
 msgid "Unknown"
 msgstr ""
@@ -3272,7 +3273,7 @@ msgid "Budget: Overview"
 msgstr ""
 
 #: /app/lib/Dashboard/BudgetOverviewWidget.php:79
-#: /app/src/modules/dashboard/DashboardModule.js:1100
+#: /app/src/modules/dashboard/DashboardModule.js:1157
 msgid "No accounts yet"
 msgstr ""
 
@@ -3322,7 +3323,7 @@ msgid "Budget: Upcoming bills"
 msgstr ""
 
 #: /app/lib/Dashboard/UpcomingBillsWidget.php:80
-#: /app/src/modules/dashboard/DashboardModule.js:1922
+#: /app/src/modules/dashboard/DashboardModule.js:1979
 #: /app/templates/index.php:730
 msgid "No upcoming bills"
 msgstr ""
@@ -3351,7 +3352,7 @@ msgstr[1] ""
 #: /app/src/core/KeyboardShortcuts.js:353
 #: /app/src/modules/categories/CategoriesModule.js:1070
 #: /app/src/modules/categories/CategoriesModule.js:2648
-#: /app/src/modules/dashboard/DashboardModule.js:2384
+#: /app/src/modules/dashboard/DashboardModule.js:2441
 #: /app/src/modules/help/HelpModule.js:32
 #: /app/src/modules/projects/ProjectsModule.js:147
 #: /app/src/modules/reports/ReportsModule.js:2021 /app/templates/index.php:93
@@ -3705,7 +3706,7 @@ msgstr ""
 #: /app/lib/Service/AccountClosureService.php:93
 #: /app/lib/Service/Bill/BillIcsService.php:55
 #: /app/src/core/KeyboardShortcuts.js:355
-#: /app/src/modules/dashboard/DashboardModule.js:5917
+#: /app/src/modules/dashboard/DashboardModule.js:5997
 #: /app/src/modules/help/HelpModule.js:34
 #: /app/src/modules/reports/ReportsModule.js:1925
 #: /app/src/modules/sharing/SharingModule.js:274
@@ -3881,12 +3882,12 @@ msgid ""
 msgstr ""
 
 #: /app/lib/Service/BillService.php:1626
-#: /app/lib/Service/TransactionService.php:1325
+#: /app/lib/Service/TransactionService.php:1328
 msgid "That transaction can't pay this bill"
 msgstr ""
 
 #: /app/lib/Service/BillService.php:1726
-#: /app/lib/Service/TransactionService.php:1317
+#: /app/lib/Service/TransactionService.php:1320
 msgid "That transaction already pays another bill"
 msgstr ""
 
@@ -3926,7 +3927,7 @@ msgstr ""
 #: /app/src/modules/transfers/TransfersModule.js:464
 #: /app/templates/index.php:1154 /app/templates/index.php:2889
 #: /app/templates/index.php:5383 /app/templates/index.php:5812
-#: /app/templates/index.php:7483
+#: /app/templates/index.php:7492
 msgid "Name"
 msgstr ""
 
@@ -4118,10 +4119,10 @@ msgstr[1] ""
 #: /app/src/modules/rules/components/ActionBuilder.js:232
 #: /app/src/modules/rules/components/ActionBuilder.js:256
 #: /app/src/modules/rules/components/CriteriaBuilder.js:188
-#: /app/src/modules/transactions/TransactionsModule.js:3483
-#: /app/src/modules/transactions/TransactionsModule.js:3484
-#: /app/src/modules/transactions/TransactionsModule.js:4224
-#: /app/src/modules/transactions/TransactionsModule.js:4225
+#: /app/src/modules/transactions/TransactionsModule.js:3490
+#: /app/src/modules/transactions/TransactionsModule.js:3491
+#: /app/src/modules/transactions/TransactionsModule.js:4231
+#: /app/src/modules/transactions/TransactionsModule.js:4232
 #: /app/templates/index.php:1105 /app/templates/index.php:1106
 #: /app/templates/index.php:1593 /app/templates/index.php:1835
 #: /app/templates/index.php:1890 /app/templates/index.php:2494
@@ -4184,7 +4185,7 @@ msgstr ""
 #: /app/templates/index.php:5491 /app/templates/index.php:6151
 #: /app/templates/index.php:6526 /app/templates/index.php:6679
 #: /app/templates/index.php:6994 /app/templates/index.php:7426
-#: /app/templates/index.php:7533 /app/templates/index.php:7579
+#: /app/templates/index.php:7542 /app/templates/index.php:7588
 #: /app/templates/quick-add.php:82
 msgid "Notes"
 msgstr ""
@@ -4835,7 +4836,7 @@ msgid "Net Income"
 msgstr ""
 
 #: /app/lib/Service/Report/ReportExporter.php:219
-#: /app/src/modules/dashboard/DashboardModule.js:1853
+#: /app/src/modules/dashboard/DashboardModule.js:1910
 msgid "On track"
 msgstr ""
 
@@ -4857,16 +4858,16 @@ msgstr ""
 #: /app/src/config/dashboardWidgets.js:26 /app/src/main.js:1943
 #: /app/src/main.js:3730 /app/src/modules/accounts/AccountsModule.js:1931
 #: /app/src/modules/categories/CategoriesModule.js:954
-#: /app/src/modules/dashboard/DashboardModule.js:1333
+#: /app/src/modules/dashboard/DashboardModule.js:1390
 #: /app/src/modules/import/ImportModule.js:200
 #: /app/src/modules/reports/ReportsModule.js:23
 #: /app/src/modules/rules/RulesModule.js:1028
 #: /app/src/modules/transactions/TransactionsModule.js:544
 #: /app/src/modules/transactions/TransactionsModule.js:1242
-#: /app/src/modules/transactions/TransactionsModule.js:2277
-#: /app/src/modules/transactions/TransactionsModule.js:3478
-#: /app/src/modules/transactions/TransactionsModule.js:4219
-#: /app/src/modules/transactions/TransactionsModule.js:5086
+#: /app/src/modules/transactions/TransactionsModule.js:2284
+#: /app/src/modules/transactions/TransactionsModule.js:3485
+#: /app/src/modules/transactions/TransactionsModule.js:4226
+#: /app/src/modules/transactions/TransactionsModule.js:5093
 #: /app/src/modules/transactions/transactionRow.js:161
 #: /app/src/modules/transactions/transactionRow.js:274
 #: /app/src/modules/transactions/transactionRow.js:316
@@ -4925,8 +4926,8 @@ msgstr ""
 #: /app/src/modules/accounts/AccountsModule.js:32
 #: /app/src/modules/accounts/AccountsModule.js:516
 #: /app/src/modules/accounts/AccountsModule.js:517
-#: /app/src/modules/dashboard/DashboardModule.js:3200
-#: /app/src/modules/dashboard/DashboardModule.js:3435
+#: /app/src/modules/dashboard/DashboardModule.js:3255
+#: /app/src/modules/dashboard/DashboardModule.js:3490
 #: /app/src/modules/pensions/PensionsModule.js:652 /app/src/utils/runway.js:95
 #: /app/templates/index.php:1155 /app/templates/index.php:1600
 #: /app/templates/index.php:1855 /app/templates/index.php:1908
@@ -4999,7 +5000,7 @@ msgstr ""
 #: /app/lib/Service/Report/ReportExporter.php:416
 #: /app/lib/Service/Report/ReportExporter.php:655
 #: /app/src/modules/categories/CategoriesModule.js:2672
-#: /app/src/modules/dashboard/DashboardModule.js:2385
+#: /app/src/modules/dashboard/DashboardModule.js:2442
 #: /app/src/modules/projects/ProjectsModule.js:148
 #: /app/templates/index.php:2299 /app/templates/index.php:5363
 msgid "Spent"
@@ -5008,7 +5009,7 @@ msgstr ""
 #: /app/lib/Service/Report/ReportExporter.php:417
 #: /app/lib/Service/Report/ReportExporter.php:656
 #: /app/src/modules/categories/CategoriesModule.js:2675
-#: /app/src/modules/dashboard/DashboardModule.js:2386
+#: /app/src/modules/dashboard/DashboardModule.js:2443
 #: /app/src/modules/projects/ProjectsModule.js:149
 #: /app/templates/index.php:2267 /app/templates/index.php:2300
 #: /app/templates/index.php:5364
@@ -5150,29 +5151,35 @@ msgstr ""
 msgid "Shared expense"
 msgstr ""
 
-#: /app/lib/Service/TransactionService.php:1312
+#: /app/lib/Service/TransactionService.php:1315
 msgid ""
 "This transaction is still scheduled, so it can't be a bill's payment yet"
 msgstr ""
 
-#: /app/lib/Service/TransactionService.php:1369
+#: /app/lib/Service/TransactionService.php:1372
 msgid "This transaction isn't linked to a bill"
 msgstr ""
 
-#: /app/lib/Service/TransactionService.php:1374
+#: /app/lib/Service/TransactionService.php:1377
 msgid ""
 "This is the upcoming payment of a bill, so it stays linked to it. Edit or "
 "skip the bill instead."
 msgstr ""
 
-#: /app/lib/Service/TransactionService.php:1391
-#: /app/src/modules/transactions/TransactionsModule.js:4088
+#: /app/lib/Service/TransactionService.php:1394
+#: /app/src/modules/transactions/TransactionsModule.js:4095
 msgid ""
 "This is the bill's latest payment. Use Mark Unpaid on the bill to undo it."
 msgstr ""
 
-#: /app/lib/Service/TransactionService.php:2408
+#: /app/lib/Service/TransactionService.php:2422
 msgid "The account this would transfer to is closed. Reopen it first"
+msgstr ""
+
+#: /app/lib/Service/TransactionService.php:2545
+msgid ""
+"The owner of the other account cannot use this category, so the other side "
+"of the transfer was left uncategorised"
 msgstr ""
 
 #: /app/lib/Service/TransactionTagService.php:335
@@ -5386,7 +5393,7 @@ msgid ""
 msgstr ""
 
 #: /app/src/config/dashboardWidgets.js:8
-#: /app/src/modules/dashboard/DashboardModule.js:3210
+#: /app/src/modules/dashboard/DashboardModule.js:3265
 #: /app/templates/index.php:371 /app/templates/index.php:1208
 msgid "Net Worth"
 msgstr ""
@@ -5404,8 +5411,8 @@ msgid "Net Savings"
 msgstr ""
 
 #: /app/src/config/dashboardWidgets.js:12
-#: /app/src/modules/dashboard/DashboardModule.js:2222
-#: /app/src/modules/dashboard/DashboardModule.js:2228
+#: /app/src/modules/dashboard/DashboardModule.js:2279
+#: /app/src/modules/dashboard/DashboardModule.js:2285
 #: /app/src/modules/pensions/PensionsModule.js:180
 #: /app/src/modules/pensions/PensionsModule.js:186 /app/templates/index.php:423
 msgid "Pension Worth"
@@ -5654,7 +5661,7 @@ msgid "Dashboard"
 msgstr ""
 
 #: /app/src/core/KeyboardShortcuts.js:351
-#: /app/src/modules/dashboard/DashboardModule.js:5544
+#: /app/src/modules/dashboard/DashboardModule.js:5606
 #: /app/src/modules/help/HelpModule.js:30
 #: /app/src/modules/sharing/SharingModule.js:273 /app/templates/index.php:73
 #: /app/templates/index.php:1931 /app/templates/index.php:4979
@@ -5670,8 +5677,8 @@ msgstr ""
 #: /app/src/modules/savings/SavingsModule.js:301
 #: /app/src/modules/tagsets/TagSetsModule.js:613
 #: /app/src/modules/transactions/TransactionsModule.js:582
-#: /app/src/modules/transactions/TransactionsModule.js:1408
-#: /app/src/modules/transactions/TransactionsModule.js:5286
+#: /app/src/modules/transactions/TransactionsModule.js:1415
+#: /app/src/modules/transactions/TransactionsModule.js:5293
 #: /app/src/modules/transfers/TransfersModule.js:1301
 #: /app/templates/index.php:83 /app/templates/index.php:1570
 #: /app/templates/index.php:1755 /app/templates/index.php:1847
@@ -5686,7 +5693,7 @@ msgid "Pensions"
 msgstr ""
 
 #: /app/src/core/KeyboardShortcuts.js:360
-#: /app/src/modules/dashboard/DashboardModule.js:3217
+#: /app/src/modules/dashboard/DashboardModule.js:3272
 #: /app/src/modules/help/HelpModule.js:40 /app/templates/index.php:173
 #: /app/templates/index.php:1235 /app/templates/index.php:4016
 #: /app/templates/index.php:4099
@@ -5695,12 +5702,13 @@ msgstr ""
 
 #: /app/src/core/KeyboardShortcuts.js:361
 #: /app/src/modules/help/HelpModule.js:41 /app/templates/index.php:183
-#: /app/templates/index.php:4293 /app/templates/index.php:7612
+#: /app/templates/index.php:4293 /app/templates/index.php:7621
 msgid "Shared Expenses"
 msgstr ""
 
 #: /app/src/core/KeyboardShortcuts.js:362
 #: /app/src/modules/help/HelpModule.js:42 /app/templates/index.php:193
+#: /app/templates/index.php:7432
 msgid "Forecast"
 msgstr ""
 
@@ -5790,7 +5798,7 @@ msgstr ""
 #: /app/src/modules/import/ImportModule.js:2559
 #: /app/src/modules/import/ImportModule.js:2572
 #: /app/src/modules/sharing/SharingModule.js:126
-#: /app/src/modules/transactions/TransactionsModule.js:5682
+#: /app/src/modules/transactions/TransactionsModule.js:5689
 #: /app/src/modules/transfers/TransfersModule.js:175
 #: /app/src/modules/transfers/TransfersModule.js:455
 #: /app/src/utils/billLinkDialog.js:127 /app/src/utils/matchingDialog.js:80
@@ -5804,8 +5812,8 @@ msgstr ""
 #: /app/templates/index.php:5748 /app/templates/index.php:5802
 #: /app/templates/index.php:5892 /app/templates/index.php:6001
 #: /app/templates/index.php:6859 /app/templates/index.php:7280
-#: /app/templates/index.php:7629 /app/templates/index.php:7691
-#: /app/templates/index.php:7819 /app/templates/index.php:7829
+#: /app/templates/index.php:7638 /app/templates/index.php:7700
+#: /app/templates/index.php:7828 /app/templates/index.php:7838
 msgid "Close"
 msgstr ""
 
@@ -5835,8 +5843,8 @@ msgid "Link to bill…"
 msgstr ""
 
 #: /app/src/main.js:540
-#: /app/src/modules/transactions/TransactionsModule.js:4089
 #: /app/src/modules/transactions/TransactionsModule.js:4096
+#: /app/src/modules/transactions/TransactionsModule.js:4103
 msgid "Unlink from bill"
 msgstr ""
 
@@ -5946,7 +5954,7 @@ msgstr ""
 msgid "{displayed} of {total} transactions"
 msgstr ""
 
-#: /app/src/main.js:1583 /app/src/modules/dashboard/DashboardModule.js:2826
+#: /app/src/main.js:1583 /app/src/modules/dashboard/DashboardModule.js:2883
 #: /app/src/modules/import/ImportModule.js:2357
 msgid "%n transaction"
 msgid_plural "%n transactions"
@@ -6135,12 +6143,12 @@ msgid "Repair failed: {error}"
 msgstr ""
 
 #: /app/src/main.js:2204 /app/src/modules/settings/SettingsModule.js:809
-#: /app/src/modules/transactions/TransactionsModule.js:5941
+#: /app/src/modules/transactions/TransactionsModule.js:5948
 msgid "Deleting..."
 msgstr ""
 
 #: /app/src/main.js:2233 /app/src/modules/settings/SettingsModule.js:836
-#: /app/templates/index.php:7675
+#: /app/templates/index.php:7684
 msgid "Delete Everything"
 msgstr ""
 
@@ -6251,7 +6259,7 @@ msgstr ""
 msgid "Failed to calculate scenario"
 msgstr ""
 
-#: /app/src/main.js:2775 /app/src/modules/dashboard/DashboardModule.js:1030
+#: /app/src/main.js:2775 /app/src/modules/dashboard/DashboardModule.js:1087
 #: /app/src/modules/reports/ReportsModule.js:1635
 msgid "N/A"
 msgstr ""
@@ -6379,30 +6387,30 @@ msgid "Show"
 msgstr ""
 
 #: /app/src/main.js:3411
-#: /app/src/modules/transactions/TransactionsModule.js:3947
+#: /app/src/modules/transactions/TransactionsModule.js:3954
 #: /app/src/modules/transactions/transactionRow.js:378
 msgid "Unknown Account"
 msgstr ""
 
 #: /app/src/main.js:3456
-#: /app/src/modules/transactions/TransactionsModule.js:3992
+#: /app/src/modules/transactions/TransactionsModule.js:3999
 msgid "Link as Transfer"
 msgstr ""
 
 #: /app/src/main.js:3465
-#: /app/src/modules/transactions/TransactionsModule.js:4001
+#: /app/src/modules/transactions/TransactionsModule.js:4008
 msgid "Failed to search for matches. Please try again."
 msgstr ""
 
 #: /app/src/main.js:3475
-#: /app/src/modules/transactions/TransactionsModule.js:4008
+#: /app/src/modules/transactions/TransactionsModule.js:4015
 msgid "Transactions linked as transfer"
 msgstr ""
 
 #: /app/src/main.js:3481
-#: /app/src/modules/transactions/TransactionsModule.js:4014
-#: /app/src/modules/transactions/TransactionsModule.js:4773
-#: /app/src/modules/transactions/TransactionsModule.js:4845
+#: /app/src/modules/transactions/TransactionsModule.js:4021
+#: /app/src/modules/transactions/TransactionsModule.js:4780
+#: /app/src/modules/transactions/TransactionsModule.js:4852
 msgid "Failed to link transactions"
 msgstr ""
 
@@ -6415,7 +6423,7 @@ msgid "Transfer created and linked"
 msgstr ""
 
 #: /app/src/main.js:3516
-#: /app/src/modules/transactions/TransactionsModule.js:3200
+#: /app/src/modules/transactions/TransactionsModule.js:3207
 msgid "Failed to create transfer"
 msgstr ""
 
@@ -6424,23 +6432,23 @@ msgid "Could not navigate to linked transaction"
 msgstr ""
 
 #: /app/src/main.js:3610
-#: /app/src/modules/transactions/TransactionsModule.js:4019
+#: /app/src/modules/transactions/TransactionsModule.js:4026
 msgid ""
 "Are you sure you want to unlink this transaction from its transfer pair?"
 msgstr ""
 
 #: /app/src/main.js:3616
-#: /app/src/modules/transactions/TransactionsModule.js:4025
+#: /app/src/modules/transactions/TransactionsModule.js:4032
 msgid "Transaction unlinked"
 msgstr ""
 
 #: /app/src/main.js:3647
-#: /app/src/modules/transactions/TransactionsModule.js:4139
+#: /app/src/modules/transactions/TransactionsModule.js:4146
 msgid "Edit Transaction Splits"
 msgstr ""
 
 #: /app/src/main.js:3647
-#: /app/src/modules/transactions/TransactionsModule.js:4139
+#: /app/src/modules/transactions/TransactionsModule.js:4146
 #: /app/templates/index.php:7345
 msgid "Split Transaction"
 msgstr ""
@@ -6450,52 +6458,52 @@ msgid "Total Amount"
 msgstr ""
 
 #: /app/src/main.js:3737
-#: /app/src/modules/transactions/TransactionsModule.js:3484
-#: /app/src/modules/transactions/TransactionsModule.js:4226
+#: /app/src/modules/transactions/TransactionsModule.js:3491
+#: /app/src/modules/transactions/TransactionsModule.js:4233
 #: /app/templates/index.php:5779
 msgid "Optional note"
 msgstr ""
 
 #: /app/src/main.js:3741 /app/src/modules/bills/BillsModule.js:1109
-#: /app/src/modules/transactions/TransactionsModule.js:4230
+#: /app/src/modules/transactions/TransactionsModule.js:4237
 msgid "Remove split"
 msgstr ""
 
 #: /app/src/main.js:3852
-#: /app/src/modules/transactions/TransactionsModule.js:4298
+#: /app/src/modules/transactions/TransactionsModule.js:4305
 msgid "A split transaction must have at least 2 parts"
 msgstr ""
 
 #: /app/src/main.js:3858
-#: /app/src/modules/transactions/TransactionsModule.js:4304
+#: /app/src/modules/transactions/TransactionsModule.js:4311
 msgid ""
 "Split amounts ({splitTotal}) must equal transaction amount ({totalAmount})"
 msgstr ""
 
 #: /app/src/main.js:3869
-#: /app/src/modules/transactions/TransactionsModule.js:4315
+#: /app/src/modules/transactions/TransactionsModule.js:4322
 msgid "Transaction split successfully"
 msgstr ""
 
 #: /app/src/main.js:3873
-#: /app/src/modules/transactions/TransactionsModule.js:4319
+#: /app/src/modules/transactions/TransactionsModule.js:4326
 msgid "Failed to save splits"
 msgstr ""
 
 #: /app/src/main.js:3884
-#: /app/src/modules/transactions/TransactionsModule.js:4327
+#: /app/src/modules/transactions/TransactionsModule.js:4334
 msgid ""
 "Are you sure you want to remove the split and revert to a single transaction?"
 msgstr ""
 
 #: /app/src/main.js:3892
-#: /app/src/modules/transactions/TransactionsModule.js:4335
+#: /app/src/modules/transactions/TransactionsModule.js:4342
 msgid "Transaction unsplit successfully"
 msgstr ""
 
 #: /app/src/main.js:3896
-#: /app/src/modules/transactions/TransactionsModule.js:3243
-#: /app/src/modules/transactions/TransactionsModule.js:4339
+#: /app/src/modules/transactions/TransactionsModule.js:3250
+#: /app/src/modules/transactions/TransactionsModule.js:4346
 msgid "Failed to unsplit transaction"
 msgstr ""
 
@@ -6782,21 +6790,21 @@ msgstr ""
 #: /app/src/modules/reports/ReportsModule.js:512
 #: /app/src/modules/tagsets/TagSetsModule.js:603
 #: /app/src/modules/transactions/TransactionsModule.js:599
-#: /app/src/modules/transactions/TransactionsModule.js:1383
+#: /app/src/modules/transactions/TransactionsModule.js:1390
 msgid "No tags available"
 msgstr ""
 
 #: /app/src/modules/accounts/AccountsModule.js:1996
 #: /app/src/modules/reports/ReportsModule.js:524
 #: /app/src/modules/transactions/TransactionsModule.js:610
-#: /app/src/modules/transactions/TransactionsModule.js:5262
+#: /app/src/modules/transactions/TransactionsModule.js:5269
 msgid "Type to filter tags..."
 msgstr ""
 
 #: /app/src/modules/accounts/AccountsModule.js:2079
 #: /app/src/modules/reports/ReportsModule.js:590
 #: /app/src/modules/transactions/TransactionsModule.js:694
-#: /app/src/modules/transactions/TransactionsModule.js:5344
+#: /app/src/modules/transactions/TransactionsModule.js:5351
 msgid "No tags found"
 msgstr ""
 
@@ -6840,9 +6848,9 @@ msgstr ""
 
 #: /app/src/modules/accounts/AccountsModule.js:2324
 #: /app/src/modules/accounts/AccountsModule.js:2343
-#: /app/src/modules/transactions/TransactionsModule.js:3250
 #: /app/src/modules/transactions/TransactionsModule.js:3257
-#: /app/src/modules/transactions/TransactionsModule.js:3307
+#: /app/src/modules/transactions/TransactionsModule.js:3264
+#: /app/src/modules/transactions/TransactionsModule.js:3314
 #: /app/templates/quick-add.php:104
 msgid "Failed to save transaction"
 msgstr ""
@@ -6864,8 +6872,8 @@ msgstr ""
 #: /app/src/modules/bills/BillsModule.js:1025
 #: /app/src/modules/bills/BillsModule.js:1087
 #: /app/src/modules/income/IncomeModule.js:478
-#: /app/src/modules/transactions/TransactionsModule.js:2037
-#: /app/src/modules/transactions/TransactionsModule.js:2262
+#: /app/src/modules/transactions/TransactionsModule.js:2044
+#: /app/src/modules/transactions/TransactionsModule.js:2269
 #: /app/src/modules/transfers/TransfersModule.js:565
 #: /app/templates/index.php:1111 /app/templates/index.php:6093
 #: /app/templates/index.php:6495 /app/templates/index.php:6966
@@ -7050,25 +7058,25 @@ msgid "Savings Account"
 msgstr ""
 
 #: /app/src/modules/accounts/AccountsModule.js:3544
-#: /app/src/modules/dashboard/DashboardModule.js:1119
+#: /app/src/modules/dashboard/DashboardModule.js:1176
 #: /app/src/utils/formatters.js:270 /app/templates/index.php:6210
 msgid "Credit Card"
 msgstr ""
 
 #: /app/src/modules/accounts/AccountsModule.js:3549
-#: /app/src/modules/dashboard/DashboardModule.js:1120
+#: /app/src/modules/dashboard/DashboardModule.js:1177
 #: /app/src/utils/formatters.js:271
 msgid "Investment"
 msgstr ""
 
 #: /app/src/modules/accounts/AccountsModule.js:3554
-#: /app/src/modules/dashboard/DashboardModule.js:1122
+#: /app/src/modules/dashboard/DashboardModule.js:1179
 #: /app/src/utils/formatters.js:273
 msgid "Loan"
 msgstr ""
 
 #: /app/src/modules/accounts/AccountsModule.js:3559
-#: /app/src/modules/dashboard/DashboardModule.js:1121
+#: /app/src/modules/dashboard/DashboardModule.js:1178
 #: /app/src/utils/categoryIcons.js:82 /app/src/utils/formatters.js:272
 #: /app/templates/index.php:6215
 msgid "Cash"
@@ -7125,8 +7133,8 @@ msgid "Collectibles"
 msgstr ""
 
 #: /app/src/modules/assets/AssetsModule.js:111
-#: /app/src/modules/dashboard/DashboardModule.js:2471
-#: /app/src/modules/dashboard/DashboardModule.js:5920
+#: /app/src/modules/dashboard/DashboardModule.js:2528
+#: /app/src/modules/dashboard/DashboardModule.js:6000
 #: /app/src/utils/categoryIcons.js:90 /app/templates/index.php:5824
 msgid "Other"
 msgstr ""
@@ -7146,7 +7154,7 @@ msgid "View Details"
 msgstr ""
 
 #: /app/src/modules/assets/AssetsModule.js:215
-#: /app/src/modules/dashboard/DashboardModule.js:2266
+#: /app/src/modules/dashboard/DashboardModule.js:2323
 msgid "%n asset"
 msgid_plural "%n assets"
 msgstr[0] ""
@@ -7309,7 +7317,7 @@ msgstr ""
 #: /app/src/modules/bank-sync/BankSyncModule.js:536
 #: /app/templates/index.php:1618 /app/templates/index.php:1873
 #: /app/templates/index.php:1923 /app/templates/index.php:2653
-#: /app/templates/index.php:7768
+#: /app/templates/index.php:7777
 msgid "Next"
 msgstr ""
 
@@ -7362,7 +7370,7 @@ msgid "No banks found for this country."
 msgstr ""
 
 #: /app/src/modules/bank-sync/BankSyncModule.js:728
-#: /app/templates/index.php:7795
+#: /app/templates/index.php:7804
 msgid "Connect"
 msgstr ""
 
@@ -7392,7 +7400,7 @@ msgid "Authorization check failed: {error}"
 msgstr ""
 
 #: /app/src/modules/bank-sync/BankSyncModule.js:774
-#: /app/templates/index.php:7818
+#: /app/templates/index.php:7827
 msgid "I've Completed Authorization"
 msgstr ""
 
@@ -7497,7 +7505,7 @@ msgstr ""
 
 #: /app/src/modules/bills/BillsModule.js:77
 #: /app/src/modules/bills/BillsModule.js:80
-#: /app/src/modules/transactions/TransactionsModule.js:4047
+#: /app/src/modules/transactions/TransactionsModule.js:4054
 msgid "Failed to load bills"
 msgstr ""
 
@@ -7537,7 +7545,7 @@ msgstr ""
 
 #: /app/src/modules/bills/BillsModule.js:129
 #: /app/src/modules/bills/BillsModule.js:303
-#: /app/src/modules/transactions/TransactionsModule.js:1843
+#: /app/src/modules/transactions/TransactionsModule.js:1850
 msgid "Dismiss"
 msgstr ""
 
@@ -8085,7 +8093,7 @@ msgid "Category reordered successfully"
 msgstr ""
 
 #: /app/src/modules/categories/CategoriesModule.js:788
-#: /app/src/modules/dashboard/DashboardModule.js:5488
+#: /app/src/modules/dashboard/DashboardModule.js:5550
 #: /app/src/modules/reports/ReportsModule.js:259
 #: /app/src/modules/reports/ReportsModule.js:262
 #: /app/src/modules/reports/ReportsModule.js:264
@@ -8381,10 +8389,10 @@ msgstr ""
 #: /app/templates/index.php:7110 /app/templates/index.php:7140
 #: /app/templates/index.php:7171 /app/templates/index.php:7210
 #: /app/templates/index.php:7241 /app/templates/index.php:7337
-#: /app/templates/index.php:7393 /app/templates/index.php:7433
-#: /app/templates/index.php:7459 /app/templates/index.php:7497
-#: /app/templates/index.php:7539 /app/templates/index.php:7585
-#: /app/templates/index.php:7672 /app/templates/index.php:7769
+#: /app/templates/index.php:7393 /app/templates/index.php:7442
+#: /app/templates/index.php:7468 /app/templates/index.php:7506
+#: /app/templates/index.php:7548 /app/templates/index.php:7594
+#: /app/templates/index.php:7681 /app/templates/index.php:7778
 msgid "Cancel"
 msgstr ""
 
@@ -8403,8 +8411,8 @@ msgid "Budget adjustment created."
 msgstr ""
 
 #: /app/src/modules/categories/CategoriesModule.js:2203
-#: /app/src/modules/transactions/TransactionsModule.js:4602
-#: /app/src/modules/transactions/TransactionsModule.js:4757
+#: /app/src/modules/transactions/TransactionsModule.js:4609
+#: /app/src/modules/transactions/TransactionsModule.js:4764
 #: /app/src/utils/notifications.js:73
 msgid "Undo"
 msgstr ""
@@ -8532,754 +8540,776 @@ msgstr ""
 msgid "{income} in, {budgeted} budgeted"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:425
-#: /app/src/modules/dashboard/DashboardModule.js:444
-#: /app/src/modules/dashboard/DashboardModule.js:532
+#: /app/src/modules/dashboard/DashboardModule.js:432
+#: /app/src/modules/dashboard/DashboardModule.js:451
+#: /app/src/modules/dashboard/DashboardModule.js:589
 msgid "{percent}% vs last month"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:460
+#: /app/src/modules/dashboard/DashboardModule.js:467
 #, no-javascript-format
 msgid "{percent}% savings rate"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:509
+#: /app/src/modules/dashboard/DashboardModule.js:538
+msgid "Lowest: {account} at {balance}"
+msgstr ""
+
+#: /app/src/modules/dashboard/DashboardModule.js:543
+#, fuzzy
+#| msgid "Account not found"
+msgid "No accounts overdrawn"
+msgstr "Rekening niet gevonden"
+
+#: /app/src/modules/dashboard/DashboardModule.js:545
+#, fuzzy
+#| msgid "Account not found"
+msgid "No accounts below {amount}"
+msgstr "Rekening niet gevonden"
+
+#: /app/src/modules/dashboard/DashboardModule.js:566
 msgid "Great"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:509
+#: /app/src/modules/dashboard/DashboardModule.js:566
 msgid "Good"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:509
+#: /app/src/modules/dashboard/DashboardModule.js:566
 msgid "Low"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:634
-#: /app/src/modules/dashboard/DashboardModule.js:704
+#: /app/src/modules/dashboard/DashboardModule.js:691
+#: /app/src/modules/dashboard/DashboardModule.js:761
 msgid "Last 7 days"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:635
-#: /app/src/modules/dashboard/DashboardModule.js:707
+#: /app/src/modules/dashboard/DashboardModule.js:692
+#: /app/src/modules/dashboard/DashboardModule.js:764
 msgid "Last 30 days"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:636
-#: /app/src/modules/dashboard/DashboardModule.js:708
+#: /app/src/modules/dashboard/DashboardModule.js:693
+#: /app/src/modules/dashboard/DashboardModule.js:765
 msgid "Last 90 days"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:637
-#: /app/src/modules/dashboard/DashboardModule.js:709
+#: /app/src/modules/dashboard/DashboardModule.js:694
+#: /app/src/modules/dashboard/DashboardModule.js:766
 msgid "Last 6 months"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:638
-#: /app/src/modules/dashboard/DashboardModule.js:710
+#: /app/src/modules/dashboard/DashboardModule.js:695
+#: /app/src/modules/dashboard/DashboardModule.js:767
 msgid "Last year"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:639
-#: /app/src/modules/dashboard/DashboardModule.js:713
+#: /app/src/modules/dashboard/DashboardModule.js:696
+#: /app/src/modules/dashboard/DashboardModule.js:770
 msgid "Current budget period"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:721
-#: /app/src/modules/dashboard/DashboardModule.js:722
+#: /app/src/modules/dashboard/DashboardModule.js:778
+#: /app/src/modules/dashboard/DashboardModule.js:779
 #: /app/templates/index.php:2675
 msgid "Date Range"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:743
+#: /app/src/modules/dashboard/DashboardModule.js:800
 msgid "Exclude shared bills"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:759
+#: /app/src/modules/dashboard/DashboardModule.js:816
 msgid "Show bills overdue for more than a week"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:862
-#: /app/src/modules/dashboard/DashboardModule.js:864
+#: /app/src/modules/dashboard/DashboardModule.js:919
+#: /app/src/modules/dashboard/DashboardModule.js:921
 msgid "All accounts"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:981
+#: /app/src/modules/dashboard/DashboardModule.js:1038
 msgid "%n category under budget"
 msgid_plural "%n categories under budget"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1013
+#: /app/src/modules/dashboard/DashboardModule.js:1070
 msgid "{onTrack}/{total} on track"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1044
+#: /app/src/modules/dashboard/DashboardModule.js:1101
 msgid "Debt free by {date}"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1070
+#: /app/src/modules/dashboard/DashboardModule.js:1127
 msgid "Rates unavailable for {currencies}"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1072
+#: /app/src/modules/dashboard/DashboardModule.js:1129
 msgid "Converted to {currency} at current rates"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1117
-#: /app/src/modules/dashboard/DashboardModule.js:2466
+#: /app/src/modules/dashboard/DashboardModule.js:1174
+#: /app/src/modules/dashboard/DashboardModule.js:2523
 #: /app/src/utils/formatters.js:268
 msgid "Checking"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1147
+#: /app/src/modules/dashboard/DashboardModule.js:1204
 msgid "All accounts hidden"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1193
+#: /app/src/modules/dashboard/DashboardModule.js:1250
 msgid "No accounts"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1219
+#: /app/src/modules/dashboard/DashboardModule.js:1276
 #: /app/src/modules/rules/components/ActionBuilder.js:150
 msgid "Move up"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1220
+#: /app/src/modules/dashboard/DashboardModule.js:1277
 #: /app/src/modules/rules/components/ActionBuilder.js:151
 msgid "Move down"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1364
+#: /app/src/modules/dashboard/DashboardModule.js:1421
 #: /app/src/modules/transactions/transactionRow.js:107
 msgid "Split transaction"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1388
+#: /app/src/modules/dashboard/DashboardModule.js:1445
 msgid "No recent transactions"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1470
+#: /app/src/modules/dashboard/DashboardModule.js:1527
 msgid "No budget alerts. %n category is muted."
 msgid_plural "No budget alerts. %n categories are muted."
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1471
+#: /app/src/modules/dashboard/DashboardModule.js:1528
 msgid "No budget alerts from the budgets you set."
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1489
+#: /app/src/modules/dashboard/DashboardModule.js:1546
 #, no-javascript-format
 msgid "{percent}% over"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1490
+#: /app/src/modules/dashboard/DashboardModule.js:1547
 msgid "{percent}% used"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1526
+#: /app/src/modules/dashboard/DashboardModule.js:1583
 msgid "(from a bill)"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1562
+#: /app/src/modules/dashboard/DashboardModule.js:1619
 msgid "No category has a budget yet."
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1601
+#: /app/src/modules/dashboard/DashboardModule.js:1658
 msgid "Failed to save the budget alert filter"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1639
+#: /app/src/modules/dashboard/DashboardModule.js:1696
 #: /app/templates/index.php:2003 /app/templates/index.php:2309
 msgid "No categories yet"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1713
+#: /app/src/modules/dashboard/DashboardModule.js:1770
 msgid "Highest rate: {rate}% APR"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1744
+#: /app/src/modules/dashboard/DashboardModule.js:1801
 #: /app/templates/index.php:774 /app/templates/index.php:4224
 msgid "Total Debt"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1745
+#: /app/src/modules/dashboard/DashboardModule.js:1802
 msgid "Debt Free"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1820
+#: /app/src/modules/dashboard/DashboardModule.js:1877
 msgid "remaining"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1823
+#: /app/src/modules/dashboard/DashboardModule.js:1880
 msgid "paid off"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1851
+#: /app/src/modules/dashboard/DashboardModule.js:1908
 msgid "Ahead of schedule"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1852
+#: /app/src/modules/dashboard/DashboardModule.js:1909
 msgid "Behind schedule"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1937
-#: /app/src/modules/dashboard/DashboardModule.js:2713
+#: /app/src/modules/dashboard/DashboardModule.js:1994
+#: /app/src/modules/dashboard/DashboardModule.js:2770
 msgid "Overdue by %n day"
 msgid_plural "Overdue by %n days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1940
-#: /app/src/modules/dashboard/DashboardModule.js:2716
+#: /app/src/modules/dashboard/DashboardModule.js:1997
+#: /app/src/modules/dashboard/DashboardModule.js:2773
 #: /app/src/modules/pensions/PensionsModule.js:34
 msgid "Due today"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1943
-#: /app/src/modules/dashboard/DashboardModule.js:2719
+#: /app/src/modules/dashboard/DashboardModule.js:2000
+#: /app/src/modules/dashboard/DashboardModule.js:2776
 msgid "Due in %n day"
 msgid_plural "Due in %n days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1945
+#: /app/src/modules/dashboard/DashboardModule.js:2002
 #: /app/src/utils/billLinkDialog.js:95
 msgid "Due {date}"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:1965
-#: /app/src/modules/dashboard/DashboardModule.js:1983
+#: /app/src/modules/dashboard/DashboardModule.js:2022
+#: /app/src/modules/dashboard/DashboardModule.js:2040
 #: /app/templates/index.php:741
 msgid "No budgets configured"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2104
+#: /app/src/modules/dashboard/DashboardModule.js:2161
 #: /app/templates/index.php:752 /app/templates/index.php:3075
 msgid "No savings goals yet"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2120
+#: /app/src/modules/dashboard/DashboardModule.js:2177
 msgid "Target: {amount}"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2126
+#: /app/src/modules/dashboard/DashboardModule.js:2183
 msgid "{amount} saved"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2189
+#: /app/src/modules/dashboard/DashboardModule.js:2246
 #: /app/src/modules/projects/ProjectsModule.js:79
 msgid "{spent} of {total}"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2225
+#: /app/src/modules/dashboard/DashboardModule.js:2282
 #: /app/src/modules/pensions/PensionsModule.js:183
 msgid "Pension Income"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2232
+#: /app/src/modules/dashboard/DashboardModule.js:2289
 #: /app/src/modules/pensions/PensionsModule.js:190
 msgid "%n pension"
 msgid_plural "%n pensions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2235
+#: /app/src/modules/dashboard/DashboardModule.js:2292
 #: /app/src/modules/pensions/PensionsModule.js:193
 msgid "{amount}/yr income"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2275
+#: /app/src/modules/dashboard/DashboardModule.js:2332
 msgid "{amount} ({percent}%) vs 30d ago"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2292
-#: /app/src/modules/dashboard/DashboardModule.js:2299
-#: /app/src/modules/dashboard/DashboardModule.js:2304
+#: /app/src/modules/dashboard/DashboardModule.js:2349
+#: /app/src/modules/dashboard/DashboardModule.js:2356
+#: /app/src/modules/dashboard/DashboardModule.js:2361
 #: /app/templates/index.php:852
 msgid "No spending data"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2338
-#: /app/src/modules/dashboard/DashboardModule.js:2450
+#: /app/src/modules/dashboard/DashboardModule.js:2395
+#: /app/src/modules/dashboard/DashboardModule.js:2507
 #: /app/templates/index.php:861 /app/templates/index.php:888
 msgid "No account data"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2371
+#: /app/src/modules/dashboard/DashboardModule.js:2428
 #: /app/templates/index.php:870
 msgid "No budget data"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2415
+#: /app/src/modules/dashboard/DashboardModule.js:2472
 #: /app/templates/index.php:879
 msgid "No savings goals"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2468
+#: /app/src/modules/dashboard/DashboardModule.js:2525
 msgid "Credit Cards"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2469
+#: /app/src/modules/dashboard/DashboardModule.js:2526
 #: /app/src/utils/categoryIcons.js:85
 msgid "Investments"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2470
+#: /app/src/modules/dashboard/DashboardModule.js:2527
 msgid "Loans"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2478
+#: /app/src/modules/dashboard/DashboardModule.js:2535
 msgid "%n account"
 msgid_plural "%n accounts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2490
+#: /app/src/modules/dashboard/DashboardModule.js:2547
 #: /app/templates/index.php:897
 msgid "No accounts to reconcile"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2503
+#: /app/src/modules/dashboard/DashboardModule.js:2560
 msgid "All accounts reconciled"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2511
+#: /app/src/modules/dashboard/DashboardModule.js:2568
 msgid "Up to date"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2527
+#: /app/src/modules/dashboard/DashboardModule.js:2584
 msgid "No data available"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2566
+#: /app/src/modules/dashboard/DashboardModule.js:2623
 msgid "No large transactions"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2590
+#: /app/src/modules/dashboard/DashboardModule.js:2647
 msgid "No spending data for this period"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2609
+#: /app/src/modules/dashboard/DashboardModule.js:2666
 msgid "Daily average"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2620
+#: /app/src/modules/dashboard/DashboardModule.js:2677
 msgid "No pensions to project"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2625
+#: /app/src/modules/dashboard/DashboardModule.js:2682
 msgid ""
 "Set your date of birth in your Nextcloud profile for an accurate horizon"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2631
+#: /app/src/modules/dashboard/DashboardModule.js:2688
 msgid "Projected at retirement"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2635
+#: /app/src/modules/dashboard/DashboardModule.js:2692
 msgid "Projected income / yr"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2647
+#: /app/src/modules/dashboard/DashboardModule.js:2704
 msgid "No unmatched transfers"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2667
+#: /app/src/modules/dashboard/DashboardModule.js:2724
 msgid "No category trends available"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2699
+#: /app/src/modules/dashboard/DashboardModule.js:2756
 msgid "No bills due soon"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2774
+#: /app/src/modules/dashboard/DashboardModule.js:2831
 msgid "No recurring income set up"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2789
+#: /app/src/modules/dashboard/DashboardModule.js:2846
 msgid "Monthly income"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2790
+#: /app/src/modules/dashboard/DashboardModule.js:2847
 msgid "{received} of {due} received this month"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2794
+#: /app/src/modules/dashboard/DashboardModule.js:2851
 msgid "Income received this month"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2813
+#: /app/src/modules/dashboard/DashboardModule.js:2870
 #: /app/src/modules/import/ImportModule.js:2851
 msgid "No recent imports"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2839
+#: /app/src/modules/dashboard/DashboardModule.js:2896
 msgid "No import rules configured"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2847
+#: /app/src/modules/dashboard/DashboardModule.js:2904
 msgid "Active rules"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2851
+#: /app/src/modules/dashboard/DashboardModule.js:2908
 msgid "Total rules"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2862
+#: /app/src/modules/dashboard/DashboardModule.js:2919
 msgid "No spending data available"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2872
+#: /app/src/modules/dashboard/DashboardModule.js:2929
 msgid "Per day"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2876
+#: /app/src/modules/dashboard/DashboardModule.js:2933
 msgid "Projected monthly"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:2891
-msgid "Uncategorized transactions"
-msgstr ""
-
-#: /app/src/modules/dashboard/DashboardModule.js:3013
+#: /app/src/modules/dashboard/DashboardModule.js:3068
 #: /app/src/modules/reports/ReportsModule.js:958
 msgid "Click to view transactions"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3038
+#: /app/src/modules/dashboard/DashboardModule.js:3093
 msgid "%n category hidden"
 msgid_plural "%n categories hidden"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3043
+#: /app/src/modules/dashboard/DashboardModule.js:3098
 msgid "Total Spending"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3146
+#: /app/src/modules/dashboard/DashboardModule.js:3201
 msgid "{month} (so far)"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3224
+#: /app/src/modules/dashboard/DashboardModule.js:3279
 #: /app/templates/index.php:1244
 msgid "Liabilities"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3317
+#: /app/src/modules/dashboard/DashboardModule.js:3372
 msgid "Asset Value"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3340
+#: /app/src/modules/dashboard/DashboardModule.js:3395
 msgid "Portfolio"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3413
+#: /app/src/modules/dashboard/DashboardModule.js:3468
 #: /app/templates/index.php:804
 msgid "Now"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3560
+#: /app/src/modules/dashboard/DashboardModule.js:3615
 msgid "just now"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3562
+#: /app/src/modules/dashboard/DashboardModule.js:3617
 msgid "%n hour ago"
 msgid_plural "%n hours ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3565
+#: /app/src/modules/dashboard/DashboardModule.js:3620
 msgid "yesterday"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3567
+#: /app/src/modules/dashboard/DashboardModule.js:3622
 msgid "%n day ago"
 msgid_plural "%n days ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3570
-#: /app/src/modules/dashboard/DashboardModule.js:3572
+#: /app/src/modules/dashboard/DashboardModule.js:3625
+#: /app/src/modules/dashboard/DashboardModule.js:3627
 msgid "Snapshots recorded automatically daily"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3570
+#: /app/src/modules/dashboard/DashboardModule.js:3625
 msgid "Last: {time}"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3575
+#: /app/src/modules/dashboard/DashboardModule.js:3630
 msgid "Record now"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3855
+#: /app/src/modules/dashboard/DashboardModule.js:3910
 msgid "Net worth snapshot recorded"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:3863
+#: /app/src/modules/dashboard/DashboardModule.js:3918
 msgid "Failed to record snapshot"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:4124
+#: /app/src/modules/dashboard/DashboardModule.js:4179
 msgid "Failed to save dashboard layout"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:4186
+#: /app/src/modules/dashboard/DashboardModule.js:4241
 #: /app/templates/index.php:653
 msgid "No net worth history yet"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:4187
+#: /app/src/modules/dashboard/DashboardModule.js:4242
 msgid "Snapshots are recorded automatically every day."
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:4201
+#: /app/src/modules/dashboard/DashboardModule.js:4256
 #: /app/templates/index.php:677
 msgid "No asset value history yet"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:4202
+#: /app/src/modules/dashboard/DashboardModule.js:4257
 #: /app/templates/index.php:678
 msgid "Add snapshots to your assets to track their combined value over time."
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:4210
+#: /app/src/modules/dashboard/DashboardModule.js:4265
 #: /app/templates/index.php:691 /app/templates/index.php:727
 msgid "View All"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5163
+#: /app/src/modules/dashboard/DashboardModule.js:5224
 msgid "Failed to save dashboard lock state"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5181
-#: /app/src/modules/dashboard/DashboardModule.js:5192
+#: /app/src/modules/dashboard/DashboardModule.js:5242
+#: /app/src/modules/dashboard/DashboardModule.js:5253
 #: /app/templates/index.php:352
 msgid "Unlock Dashboard"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5181
-#: /app/src/modules/dashboard/DashboardModule.js:5207
+#: /app/src/modules/dashboard/DashboardModule.js:5242
+#: /app/src/modules/dashboard/DashboardModule.js:5268
 msgid "Lock Dashboard"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5193
+#: /app/src/modules/dashboard/DashboardModule.js:5254
 #: /app/templates/index.php:329
 msgid "Dashboard is locked. Click unlock to reorder tiles."
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5209
+#: /app/src/modules/dashboard/DashboardModule.js:5270
 msgid "Use the arrows on each tile to reorder your dashboard"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5210
+#: /app/src/modules/dashboard/DashboardModule.js:5271
 msgid "Drag tiles to reorder your dashboard"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5255
+#: /app/src/modules/dashboard/DashboardModule.js:5316
 msgid "Extra small"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5256
+#: /app/src/modules/dashboard/DashboardModule.js:5317
 msgid "Small"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5257
+#: /app/src/modules/dashboard/DashboardModule.js:5318
 msgid "Medium"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5258
+#: /app/src/modules/dashboard/DashboardModule.js:5319
 msgid "Large"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5285
+#: /app/src/modules/dashboard/DashboardModule.js:5346
 msgid "Move earlier"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5285
+#: /app/src/modules/dashboard/DashboardModule.js:5346
 msgid "Move later"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5314
-#: /app/src/modules/dashboard/DashboardModule.js:5418
-#: /app/templates/index.php:7684
+#: /app/src/modules/dashboard/DashboardModule.js:5376
+#: /app/src/modules/dashboard/DashboardModule.js:5480
+#: /app/templates/index.php:7693
 msgid "Tile Settings"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5332
+#: /app/src/modules/dashboard/DashboardModule.js:5394
 msgid "Remove tile"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5332
+#: /app/src/modules/dashboard/DashboardModule.js:5394
 msgid "Hide tile"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5448
+#: /app/src/modules/dashboard/DashboardModule.js:5510
 msgid "Look ahead"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5451
+#: /app/src/modules/dashboard/DashboardModule.js:5513
 msgid "Next 30 days"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5452
+#: /app/src/modules/dashboard/DashboardModule.js:5514
 msgid "Next 60 days"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5453
+#: /app/src/modules/dashboard/DashboardModule.js:5515
 msgid "Next 90 days"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5462
+#: /app/src/modules/dashboard/DashboardModule.js:5524
 msgid "Forecast horizon"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5465
+#: /app/src/modules/dashboard/DashboardModule.js:5527
 msgid "Next 3 months"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5466
+#: /app/src/modules/dashboard/DashboardModule.js:5528
 msgid "Next 6 months"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5467
+#: /app/src/modules/dashboard/DashboardModule.js:5529
 msgid "Next 12 months"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5476
+#: /app/src/modules/dashboard/DashboardModule.js:5538
 msgid "Years to compare"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5479
+#: /app/src/modules/dashboard/DashboardModule.js:5541
 msgid "Last 2 years"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5480
+#: /app/src/modules/dashboard/DashboardModule.js:5542
 msgid "Last 3 years"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5481
+#: /app/src/modules/dashboard/DashboardModule.js:5543
 msgid "Last 5 years"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5512
+#: /app/src/modules/dashboard/DashboardModule.js:5574
 #: /app/templates/index.php:3307
 msgid "Exclude shared accounts"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5533
+#: /app/src/modules/dashboard/DashboardModule.js:5595
 msgid "Show legend"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5548
+#: /app/src/modules/dashboard/DashboardModule.js:5610
 msgid "Show top-level categories only"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5563
-#: /app/src/modules/dashboard/DashboardModule.js:5564
+#: /app/src/modules/dashboard/DashboardModule.js:5625
+#: /app/src/modules/dashboard/DashboardModule.js:5626
 msgid "Chart Type"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5574
-#: /app/src/modules/dashboard/DashboardModule.js:5575
+#: /app/src/modules/dashboard/DashboardModule.js:5636
+#: /app/src/modules/dashboard/DashboardModule.js:5637
 msgid "Rows to show"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5590
-#: /app/src/modules/dashboard/DashboardModule.js:5591
-msgid "Display Format"
+#: /app/src/modules/dashboard/DashboardModule.js:5649
+msgid "Alert below balance"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5603
-msgid "Show change indicator"
-msgstr ""
-
-#: /app/src/modules/dashboard/DashboardModule.js:5617
-msgid "No settings available for this tile."
-msgstr ""
-
-#: /app/src/modules/dashboard/DashboardModule.js:5624
-msgid "Drag to reorder. Toggle visibility for each item."
-msgstr ""
-
-#: /app/src/modules/dashboard/DashboardModule.js:5642
-msgid "Only categories with a budget I set"
-msgstr ""
-
-#: /app/src/modules/dashboard/DashboardModule.js:5644
-msgid "Leaves out the budgets worked out from your bills and recurring income."
-msgstr ""
-
-#: /app/src/modules/dashboard/DashboardModule.js:5645
-msgid "Untick a category to stop it alerting, here and in notifications."
-msgstr ""
-
-#: /app/src/modules/dashboard/DashboardModule.js:5665
-msgid "Categories to show"
+#: /app/src/modules/dashboard/DashboardModule.js:5652
+msgid ""
+"Counts open accounts whose balance is below this amount, in each account's "
+"own currency. Leave it at 0 to count overdrawn accounts."
 msgstr ""
 
 #: /app/src/modules/dashboard/DashboardModule.js:5666
+#: /app/src/modules/dashboard/DashboardModule.js:5667
+msgid "Display Format"
+msgstr ""
+
+#: /app/src/modules/dashboard/DashboardModule.js:5679
+msgid "Show change indicator"
+msgstr ""
+
+#: /app/src/modules/dashboard/DashboardModule.js:5693
+msgid "No settings available for this tile."
+msgstr ""
+
+#: /app/src/modules/dashboard/DashboardModule.js:5700
+msgid "Drag to reorder. Toggle visibility for each item."
+msgstr ""
+
+#: /app/src/modules/dashboard/DashboardModule.js:5718
+msgid "Only categories with a budget I set"
+msgstr ""
+
+#: /app/src/modules/dashboard/DashboardModule.js:5720
+msgid "Leaves out the budgets worked out from your bills and recurring income."
+msgstr ""
+
+#: /app/src/modules/dashboard/DashboardModule.js:5721
+msgid "Untick a category to stop it alerting, here and in notifications."
+msgstr ""
+
+#: /app/src/modules/dashboard/DashboardModule.js:5741
+msgid "Categories to show"
+msgstr ""
+
+#: /app/src/modules/dashboard/DashboardModule.js:5742
 msgid ""
 "Untick a category to leave it off this tile, along with its subcategories. "
 "Reports and totals still count it."
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5904
+#: /app/src/modules/dashboard/DashboardModule.js:5984
 msgid "All tiles are visible"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5910
+#: /app/src/modules/dashboard/DashboardModule.js:5990
 msgid "Insights & Analytics"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5911
+#: /app/src/modules/dashboard/DashboardModule.js:5991
 msgid "Budgeting"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5912
+#: /app/src/modules/dashboard/DashboardModule.js:5992
 msgid "Forecasting"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5915
+#: /app/src/modules/dashboard/DashboardModule.js:5995
 #: /app/templates/index.php:5965
 msgid "Debts"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5916
+#: /app/src/modules/dashboard/DashboardModule.js:5996
 msgid "Goals"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5918
+#: /app/src/modules/dashboard/DashboardModule.js:5998
 msgid "Alerts"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5919
+#: /app/src/modules/dashboard/DashboardModule.js:5999
 msgid "Interactive"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5941
+#: /app/src/modules/dashboard/DashboardModule.js:6021
 msgid "Hero"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5950
-#: /app/src/modules/dashboard/DashboardModule.js:5984
+#: /app/src/modules/dashboard/DashboardModule.js:6030
+#: /app/src/modules/dashboard/DashboardModule.js:6064
 msgid "Add {name}"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:5972
+#: /app/src/modules/dashboard/DashboardModule.js:6052
 msgid "Add Another"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:6046
+#: /app/src/modules/dashboard/DashboardModule.js:6126
 msgid "Maximum of {max} instances reached"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:6116
+#: /app/src/modules/dashboard/DashboardModule.js:6196
 msgid "Tile added"
 msgstr ""
 
-#: /app/src/modules/dashboard/DashboardModule.js:6154
+#: /app/src/modules/dashboard/DashboardModule.js:6234
 msgid "Tile removed"
 msgstr ""
 
@@ -9320,7 +9350,7 @@ msgstr ""
 #: /app/templates/index.php:5784 /app/templates/index.php:6179
 #: /app/templates/index.php:6387 /app/templates/index.php:6621
 #: /app/templates/index.php:6791 /app/templates/index.php:7008
-#: /app/templates/index.php:7109 /app/templates/index.php:7496
+#: /app/templates/index.php:7109 /app/templates/index.php:7505
 msgid "Save"
 msgstr ""
 
@@ -9507,8 +9537,8 @@ msgstr ""
 #: /app/src/modules/rules/RulesModule.js:932
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:514
 #: /app/src/modules/sharing/SharingModule.js:32
-#: /app/src/modules/transactions/TransactionsModule.js:1352
-#: /app/src/modules/transactions/TransactionsModule.js:5225
+#: /app/src/modules/transactions/TransactionsModule.js:1359
+#: /app/src/modules/transactions/TransactionsModule.js:5232
 #: /app/src/utils/loading.js:33 /app/templates/index.php:906
 #: /app/templates/index.php:916 /app/templates/index.php:925
 #: /app/templates/index.php:934 /app/templates/index.php:943
@@ -9528,7 +9558,7 @@ msgid "Open transaction"
 msgstr "Kan account niet updaten"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:164
-#: /app/src/modules/transactions/TransactionsModule.js:5856
+#: /app/src/modules/transactions/TransactionsModule.js:5863
 #: /app/src/utils/matchingDialog.js:49
 msgid "(no description)"
 msgstr ""
@@ -9902,7 +9932,7 @@ msgid ""
 msgstr ""
 
 #: /app/src/modules/help/HelpModule.js:53 /app/templates/index.php:287
-#: /app/templates/index.php:5186 /app/templates/index.php:7835
+#: /app/templates/index.php:5186 /app/templates/index.php:7844
 msgid "Help & Docs"
 msgstr ""
 
@@ -11257,7 +11287,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: /app/src/modules/reports/ReportsModule.js:2018
-#: /app/src/modules/transactions/TransactionsModule.js:2071
+#: /app/src/modules/transactions/TransactionsModule.js:2078
 #: /app/src/modules/transactions/transactionRow.js:94
 #: /app/src/modules/transfers/TransfersModule.js:462
 #: /app/templates/index.php:6041 /app/templates/index.php:6047
@@ -11946,7 +11976,7 @@ msgstr ""
 
 #: /app/src/modules/rules/components/ActionBuilder.js:314
 #: /app/src/modules/rules/components/ActionBuilder.js:315
-#: /app/src/modules/transactions/TransactionsModule.js:4151
+#: /app/src/modules/transactions/TransactionsModule.js:4158
 #: /app/templates/index.php:7350
 msgid "Description:"
 msgstr ""
@@ -12033,10 +12063,12 @@ msgid "Forecast:"
 msgstr ""
 
 #: /app/src/modules/rules/components/ActionBuilder.js:450
+#: /app/templates/index.php:7435
 msgid "Exclude from forecast"
 msgstr ""
 
 #: /app/src/modules/rules/components/ActionBuilder.js:451
+#: /app/templates/index.php:7436
 msgid "Include in forecast"
 msgstr ""
 
@@ -12404,7 +12436,7 @@ msgid "Remove {folder}"
 msgstr ""
 
 #: /app/src/modules/settings/ImportFolders.js:160
-#: /app/src/modules/transactions/TransactionsModule.js:3489
+#: /app/src/modules/transactions/TransactionsModule.js:3496
 msgid "Remove"
 msgstr ""
 
@@ -12590,7 +12622,7 @@ msgid "Edit Contact"
 msgstr ""
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:269
-#: /app/templates/index.php:4297 /app/templates/index.php:7468
+#: /app/templates/index.php:4297 /app/templates/index.php:7477
 msgid "Add Contact"
 msgstr ""
 
@@ -12621,7 +12653,7 @@ msgid "Failed to load contact details"
 msgstr ""
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:439
-#: /app/templates/index.php:7618
+#: /app/templates/index.php:7627
 msgid "No shared expenses"
 msgstr ""
 
@@ -12638,7 +12670,7 @@ msgid "Open"
 msgstr ""
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:474
-#: /app/templates/index.php:7624
+#: /app/templates/index.php:7633
 msgid "No settlements yet"
 msgstr ""
 
@@ -12837,7 +12869,7 @@ msgid "Budgets shared with you by other users."
 msgstr ""
 
 #: /app/src/modules/sharing/SharingModule.js:155
-#: /app/src/modules/transactions/TransactionsModule.js:1689
+#: /app/src/modules/transactions/TransactionsModule.js:1696
 msgid "Leave"
 msgstr ""
 
@@ -12894,7 +12926,7 @@ msgid "Save Configuration"
 msgstr ""
 
 #: /app/src/modules/sharing/SharingModule.js:345
-#: /app/src/modules/transactions/TransactionsModule.js:5843
+#: /app/src/modules/transactions/TransactionsModule.js:5850
 msgid "Deselect All"
 msgstr ""
 
@@ -13010,10 +13042,10 @@ msgstr ""
 
 #: /app/src/modules/tagsets/TagSetsModule.js:317
 #: /app/src/modules/tagsets/TagSetsModule.js:326
-#: /app/src/modules/transactions/TransactionsModule.js:1474
-#: /app/src/modules/transactions/TransactionsModule.js:1498
-#: /app/src/modules/transactions/TransactionsModule.js:5477
-#: /app/src/modules/transactions/TransactionsModule.js:5490
+#: /app/src/modules/transactions/TransactionsModule.js:1481
+#: /app/src/modules/transactions/TransactionsModule.js:1505
+#: /app/src/modules/transactions/TransactionsModule.js:5484
+#: /app/src/modules/transactions/TransactionsModule.js:5497
 #, fuzzy
 #| msgid "Failed to update account"
 msgid "Failed to update tags"
@@ -13196,7 +13228,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: /app/src/modules/transactions/TransactionsModule.js:1145
-#: /app/src/modules/transactions/TransactionsModule.js:5978
+#: /app/src/modules/transactions/TransactionsModule.js:5985
 msgid "Failed to delete %n transaction"
 msgid_plural "Failed to delete %n transactions"
 msgstr[0] ""
@@ -13247,37 +13279,37 @@ msgid "Failed to unreconcile transactions"
 msgstr ""
 
 #: /app/src/modules/transactions/TransactionsModule.js:1241
-#: /app/templates/index.php:7408
+#: /app/templates/index.php:7408 /app/templates/index.php:7434
 msgid "Don't change"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1277
+#: /app/src/modules/transactions/TransactionsModule.js:1284
 msgid "Please fill in at least one field to update"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1281
+#: /app/src/modules/transactions/TransactionsModule.js:1288
 msgid "Are you sure you want to update %n transaction?"
 msgid_plural "Are you sure you want to update %n transactions?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1295
+#: /app/src/modules/transactions/TransactionsModule.js:1302
 msgid "Successfully updated %n transaction"
 msgid_plural "Successfully updated %n transactions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1306
+#: /app/src/modules/transactions/TransactionsModule.js:1313
 msgid "Failed to update %n transaction"
 msgid_plural "Failed to update %n transactions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1310
+#: /app/src/modules/transactions/TransactionsModule.js:1317
 msgid "Failed to update transactions"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1346
+#: /app/src/modules/transactions/TransactionsModule.js:1353
 msgid ""
 "Add or remove tags on %n selected transaction. Tags you leave unchecked are "
 "not touched."
@@ -13287,22 +13319,22 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1412
+#: /app/src/modules/transactions/TransactionsModule.js:1419
 msgid "applies to {count} of {total}"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1428
+#: /app/src/modules/transactions/TransactionsModule.js:1435
 msgid "%n selected transaction is in a category these tags do not cover."
 msgid_plural ""
 "%n selected transactions are in categories these tags do not cover."
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1460
+#: /app/src/modules/transactions/TransactionsModule.js:1467
 msgid "Please select at least one tag to add or remove"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1494
+#: /app/src/modules/transactions/TransactionsModule.js:1501
 #, fuzzy
 #| msgid "Failed to update account"
 msgid "Failed to update tags on %n transaction"
@@ -13310,46 +13342,46 @@ msgid_plural "Failed to update tags on %n transactions"
 msgstr[0] "Kan account niet updaten"
 msgstr[1] "Kan account niet updaten"
 
-#: /app/src/modules/transactions/TransactionsModule.js:1512
+#: /app/src/modules/transactions/TransactionsModule.js:1519
 msgid "Updated tags on %n transaction"
 msgid_plural "Updated tags on %n transactions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1520
+#: /app/src/modules/transactions/TransactionsModule.js:1527
 msgid "{tag} applied to {count} of them"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1553
+#: /app/src/modules/transactions/TransactionsModule.js:1560
 msgid "Server error ({status}) — check the Nextcloud logs"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1564
+#: /app/src/modules/transactions/TransactionsModule.js:1571
 msgid "Please fill in all reconciliation fields"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1581
+#: /app/src/modules/transactions/TransactionsModule.js:1588
 msgid "A reconciliation is already in progress for this account. Resume it?"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1590
+#: /app/src/modules/transactions/TransactionsModule.js:1597
 msgid "Failed to start reconciliation: {message}"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1638
+#: /app/src/modules/transactions/TransactionsModule.js:1645
 msgid "Reconciliation started — tick the transactions on your statement"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1669
+#: /app/src/modules/transactions/TransactionsModule.js:1676
 #: /app/src/modules/transfers/TransfersModule.js:480
 msgid "Statement balance"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1673
+#: /app/src/modules/transactions/TransactionsModule.js:1680
 msgid "Starting balance"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1674
+#: /app/src/modules/transactions/TransactionsModule.js:1681
 msgid ""
 "Where the account stood before this statement: the balance at your last "
 "reconciliation, or — the first time — the account’s opening balance plus "
@@ -13357,621 +13389,621 @@ msgid ""
 "opening balance."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1677
+#: /app/src/modules/transactions/TransactionsModule.js:1684
 msgid "Ticked ({count})"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1681
+#: /app/src/modules/transactions/TransactionsModule.js:1688
 msgid "Difference"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1686
+#: /app/src/modules/transactions/TransactionsModule.js:1693
 msgid "Finish"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1687
+#: /app/src/modules/transactions/TransactionsModule.js:1694
 msgid "Tick %n transaction up to {date}"
 msgid_plural "Tick all %n transactions up to {date}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1688
+#: /app/src/modules/transactions/TransactionsModule.js:1695
 msgid "Create {amount} adjustment"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1689
+#: /app/src/modules/transactions/TransactionsModule.js:1696
 msgid "Keep the session and come back later"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1690
+#: /app/src/modules/transactions/TransactionsModule.js:1697
 msgid "Cancel session"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1719
+#: /app/src/modules/transactions/TransactionsModule.js:1726
 msgid "Failed to tick transactions"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1729
+#: /app/src/modules/transactions/TransactionsModule.js:1736
 msgid "Failed to tick transactions: {message}"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1791
+#: /app/src/modules/transactions/TransactionsModule.js:1798
 msgid "Failed to update reconciliation: {message}"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1841
+#: /app/src/modules/transactions/TransactionsModule.js:1848
 msgid "A reconciliation is in progress for this account (statement of {date})"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1842
+#: /app/src/modules/transactions/TransactionsModule.js:1849
 msgid "Resume"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1888
+#: /app/src/modules/transactions/TransactionsModule.js:1895
 msgid ""
 "Cancel this reconciliation? Ticked transactions will be released (nothing is "
 "marked reconciled)."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1896
+#: /app/src/modules/transactions/TransactionsModule.js:1903
 msgid "Failed to cancel"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1899
+#: /app/src/modules/transactions/TransactionsModule.js:1906
 msgid "Reconciliation cancelled"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1901
+#: /app/src/modules/transactions/TransactionsModule.js:1908
 msgid "Failed to cancel reconciliation: {message}"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1923
+#: /app/src/modules/transactions/TransactionsModule.js:1930
 msgid "Reconciliation completed — {count} transactions marked as reconciled"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1926
+#: /app/src/modules/transactions/TransactionsModule.js:1933
 msgid "%n older uncleared transaction was not ticked and remains unreconciled"
 msgid_plural ""
 "%n older uncleared transactions were not ticked and remain unreconciled"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1931
+#: /app/src/modules/transactions/TransactionsModule.js:1938
 msgid "Failed to complete reconciliation: {error}"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1950
+#: /app/src/modules/transactions/TransactionsModule.js:1957
 msgid "Reconciliation Adjustment"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1951
+#: /app/src/modules/transactions/TransactionsModule.js:1958
 msgid "Adjustment to match statement balance of {amount}"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1953
+#: /app/src/modules/transactions/TransactionsModule.js:1960
 msgid "Failed to create adjustment"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1966
+#: /app/src/modules/transactions/TransactionsModule.js:1973
 msgid "Adjustment transaction created"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1971
+#: /app/src/modules/transactions/TransactionsModule.js:1978
 msgid "Failed to create adjustment: {message}"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:1995
+#: /app/src/modules/transactions/TransactionsModule.js:2002
 #: /app/templates/index.php:6062
 msgid "Choose an account"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2016
+#: /app/src/modules/transactions/TransactionsModule.js:2023
 #: /app/src/modules/transfers/TransfersModule.js:506
 #: /app/src/modules/transfers/TransfersModule.js:518
 #: /app/templates/index.php:2596 /app/templates/quick-add.php:41
 msgid "Select account..."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2057
+#: /app/src/modules/transactions/TransactionsModule.js:2064
 #: /app/src/modules/transactions/transactionRow.js:302
 #: /app/src/modules/transactions/transactionRow.js:384
 #: /app/src/modules/transactions/transactionRow.js:385
 msgid "Edit transaction"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2058
+#: /app/src/modules/transactions/TransactionsModule.js:2065
 #: /app/templates/index.php:6023
 #, fuzzy
 #| msgid "Failed to update account"
 msgid "New transaction"
 msgstr "Kan account niet updaten"
 
-#: /app/src/modules/transactions/TransactionsModule.js:2388
-#: /app/src/modules/transactions/TransactionsModule.js:2410
+#: /app/src/modules/transactions/TransactionsModule.js:2395
+#: /app/src/modules/transactions/TransactionsModule.js:2417
 msgid "Failed to load transaction"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2514
-#: /app/src/modules/transactions/TransactionsModule.js:2525
+#: /app/src/modules/transactions/TransactionsModule.js:2521
+#: /app/src/modules/transactions/TransactionsModule.js:2532
 #: /app/templates/quick-add.php:107
 msgid "The receipt could not be read"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2555
+#: /app/src/modules/transactions/TransactionsModule.js:2562
 #: /app/templates/quick-add.php:112
 msgid "date"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2559
+#: /app/src/modules/transactions/TransactionsModule.js:2566
 #: /app/templates/quick-add.php:113
 msgid "amount"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2562
+#: /app/src/modules/transactions/TransactionsModule.js:2569
 #: /app/templates/quick-add.php:114
 msgid "description"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2563
+#: /app/src/modules/transactions/TransactionsModule.js:2570
 #: /app/templates/quick-add.php:115
 msgid "vendor"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2569
+#: /app/src/modules/transactions/TransactionsModule.js:2576
 #: /app/templates/quick-add.php:116
 msgid "category"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2669
+#: /app/src/modules/transactions/TransactionsModule.js:2676
 msgid "Savings / discount"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2674
+#: /app/src/modules/transactions/TransactionsModule.js:2681
 msgid "VAT / tax"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2727
+#: /app/src/modules/transactions/TransactionsModule.js:2734
 msgid ""
 "Split into {count} lines from the receipt. Your rules set a category on "
 "{suggested} of them; check them and set the rest."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2728
+#: /app/src/modules/transactions/TransactionsModule.js:2735
 msgid "Split into {count} lines from the receipt. Set a category on each."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2762
-#: /app/src/modules/transactions/TransactionsModule.js:2771
+#: /app/src/modules/transactions/TransactionsModule.js:2769
+#: /app/src/modules/transactions/TransactionsModule.js:2778
 msgid "Remember"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2763
+#: /app/src/modules/transactions/TransactionsModule.js:2770
 msgid "Use this category for \"{item}\" on future receipts"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2781
+#: /app/src/modules/transactions/TransactionsModule.js:2788
 msgid "Receipt items"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2785
-#: /app/src/modules/transactions/TransactionsModule.js:2791
+#: /app/src/modules/transactions/TransactionsModule.js:2792
+#: /app/src/modules/transactions/TransactionsModule.js:2798
 #, fuzzy
 #| msgid "Failed to update account"
 msgid "Could not save the rule"
 msgstr "Kan account niet updaten"
 
-#: /app/src/modules/transactions/TransactionsModule.js:2788
+#: /app/src/modules/transactions/TransactionsModule.js:2795
 msgid "Remembered"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2803
+#: /app/src/modules/transactions/TransactionsModule.js:2810
 #: /app/templates/quick-add.php:108
 msgid "Filled in: {fields}. Check them before saving."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2804
+#: /app/src/modules/transactions/TransactionsModule.js:2811
 msgid ""
 "Nothing was filled in — the fields already had values. Clear one and scan "
 "again to use the receipt."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2808
+#: /app/src/modules/transactions/TransactionsModule.js:2815
 msgid "Read {count} items from the receipt."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2811
+#: /app/src/modules/transactions/TransactionsModule.js:2818
 msgid "The items do not add up to the total — worth a look."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2814
+#: /app/src/modules/transactions/TransactionsModule.js:2821
 msgid "Receipt currency: {currency}."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2816
+#: /app/src/modules/transactions/TransactionsModule.js:2823
 #: /app/templates/quick-add.php:109
 msgid "The photo will be attached when you save."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2834
+#: /app/src/modules/transactions/TransactionsModule.js:2841
 msgid ""
 "These items cannot be split individually: they do not add up to the total, "
 "so the parts would not balance."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2843
+#: /app/src/modules/transactions/TransactionsModule.js:2850
 msgid "Split into {count} lines"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2845
+#: /app/src/modules/transactions/TransactionsModule.js:2852
 msgid "the savings as a negative line"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2846
+#: /app/src/modules/transactions/TransactionsModule.js:2853
 msgid "the tax as its own line"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2848
+#: /app/src/modules/transactions/TransactionsModule.js:2855
 msgid " and "
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2848
+#: /app/src/modules/transactions/TransactionsModule.js:2855
 msgid "One line per item, plus {extras}"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2849
+#: /app/src/modules/transactions/TransactionsModule.js:2856
 msgid "One line per item on the receipt"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2910
+#: /app/src/modules/transactions/TransactionsModule.js:2917
 msgid "Select receipt"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2948
+#: /app/src/modules/transactions/TransactionsModule.js:2955
 msgid "No receipts yet — they are attached when you save."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2956
+#: /app/src/modules/transactions/TransactionsModule.js:2963
 msgid "on save"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:2957
-#: /app/src/modules/transactions/TransactionsModule.js:3013
+#: /app/src/modules/transactions/TransactionsModule.js:2964
+#: /app/src/modules/transactions/TransactionsModule.js:3020
 #: /app/templates/quick-add.php:28
 msgid "Remove attachment"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3005
+#: /app/src/modules/transactions/TransactionsModule.js:3012
 #: /app/templates/quick-add.php:21
 msgid "Receipt"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3007
+#: /app/src/modules/transactions/TransactionsModule.js:3014
 msgid "The file no longer exists in your Files"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3015
+#: /app/src/modules/transactions/TransactionsModule.js:3022
 msgid "No receipts attached"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3099
-#: /app/src/modules/transactions/TransactionsModule.js:5571
+#: /app/src/modules/transactions/TransactionsModule.js:3106
+#: /app/src/modules/transactions/TransactionsModule.js:5578
 msgid ""
 "This transaction was reconciled against a bank statement. Changing its "
 "amount, type, account or date will make past reconciliations no longer "
 "match. Continue?"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3121
+#: /app/src/modules/transactions/TransactionsModule.js:3128
 msgid "Please select destination account"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3125
+#: /app/src/modules/transactions/TransactionsModule.js:3132
 msgid "Cannot transfer to same account"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3185
+#: /app/src/modules/transactions/TransactionsModule.js:3192
 msgid "Transfer created successfully"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3289
+#: /app/src/modules/transactions/TransactionsModule.js:3296
 msgid "The transaction was saved, but {count} receipt(s) could not be attached"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3293
-#: /app/src/modules/transactions/TransactionsModule.js:5627
+#: /app/src/modules/transactions/TransactionsModule.js:3300
+#: /app/src/modules/transactions/TransactionsModule.js:5634
 msgid "Transaction updated"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3293
+#: /app/src/modules/transactions/TransactionsModule.js:3300
 msgid "Transaction created"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3527
+#: /app/src/modules/transactions/TransactionsModule.js:3534
 msgid "Fully allocated"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3528
+#: /app/src/modules/transactions/TransactionsModule.js:3535
 msgid "Remaining: {amount}"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3553
+#: /app/src/modules/transactions/TransactionsModule.js:3560
 msgid "Auto-calculated from the transaction total minus the other splits"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3556
+#: /app/src/modules/transactions/TransactionsModule.js:3563
 msgid "Amount (remaining)"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3610
+#: /app/src/modules/transactions/TransactionsModule.js:3617
 msgid "A split needs at least two parts with an amount."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3616
+#: /app/src/modules/transactions/TransactionsModule.js:3623
 msgid "Split amounts must add up to the transaction total ({total})."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3687
+#: /app/src/modules/transactions/TransactionsModule.js:3694
 msgid "The transaction was saved, but not split: {reason}"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3688
+#: /app/src/modules/transactions/TransactionsModule.js:3695
 msgid "The transaction was saved, but its splits could not be stored"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3694
-#: /app/src/modules/transactions/TransactionsModule.js:3716
+#: /app/src/modules/transactions/TransactionsModule.js:3701
+#: /app/src/modules/transactions/TransactionsModule.js:3723
 msgid "Are you sure you want to delete this transaction?"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3703
+#: /app/src/modules/transactions/TransactionsModule.js:3710
 msgid "This will decrease the account balance by {amount}."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3704
+#: /app/src/modules/transactions/TransactionsModule.js:3711
 msgid "This will increase the account balance by {amount}."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3711
+#: /app/src/modules/transactions/TransactionsModule.js:3718
 msgid ""
 "This is the upcoming payment of a bill, not money that has moved. Deleting "
 "it removes the scheduled entry until the bill is next paid; the bill itself "
 "stays, and the account balance does not change. Are you sure?"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3712
+#: /app/src/modules/transactions/TransactionsModule.js:3719
 msgid ""
 "This transaction is scheduled and not in the account balance yet, so the "
 "balance does not change. Are you sure you want to delete it?"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3714
+#: /app/src/modules/transactions/TransactionsModule.js:3721
 msgid "This transaction was auto-generated from a bill payment."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3714
+#: /app/src/modules/transactions/TransactionsModule.js:3721
 msgid ""
 "If this is a real payment, deleting it will cause your balance to diverge "
 "from your bank statement. Are you sure?"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3721
+#: /app/src/modules/transactions/TransactionsModule.js:3728
 msgid ""
 "This transaction was reconciled against a bank statement. Deleting it will "
 "make past reconciliations no longer match."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3725
+#: /app/src/modules/transactions/TransactionsModule.js:3732
 msgid ""
 "This transaction funds a pension contribution. Deleting it will unlink it "
 "from that contribution (the contribution itself is kept)."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3746
+#: /app/src/modules/transactions/TransactionsModule.js:3753
 msgid "Transaction deleted"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3876
+#: /app/src/modules/transactions/TransactionsModule.js:3883
 msgid "Amount ({currency})"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:3877
+#: /app/src/modules/transactions/TransactionsModule.js:3884
 msgid "Destination Amount ({currency})"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4071
+#: /app/src/modules/transactions/TransactionsModule.js:4078
 msgid "Transaction linked to {bill}"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4095
+#: /app/src/modules/transactions/TransactionsModule.js:4102
 msgid ""
 "Unlink this transaction from its bill? It stays in the account, but the bill "
 "no longer counts it as a payment."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4114
+#: /app/src/modules/transactions/TransactionsModule.js:4121
 msgid "Transaction unlinked from its bill"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4147
+#: /app/src/modules/transactions/TransactionsModule.js:4154
 #: /app/templates/index.php:7358
 msgid "Date:"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4155
+#: /app/src/modules/transactions/TransactionsModule.js:4162
 msgid "Total Amount:"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4385
+#: /app/src/modules/transactions/TransactionsModule.js:4392
 msgid "Date window (days):"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4390
+#: /app/src/modules/transactions/TransactionsModule.js:4397
 msgid ""
 "Matches must be within this many days of each other. Use 0 for exact date "
 "match."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4393
+#: /app/src/modules/transactions/TransactionsModule.js:4400
 msgid "Matching mode:"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4398
+#: /app/src/modules/transactions/TransactionsModule.js:4405
 msgid "Auto-link exact matches"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4399
+#: /app/src/modules/transactions/TransactionsModule.js:4406
 msgid "Single-match pairs linked automatically. Multi-match shown for review."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4405
+#: /app/src/modules/transactions/TransactionsModule.js:4412
 msgid "Review all matches"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4406
+#: /app/src/modules/transactions/TransactionsModule.js:4413
 msgid "All candidates shown for your confirmation before linking."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4438
+#: /app/src/modules/transactions/TransactionsModule.js:4445
 #: /app/templates/index.php:7296
 msgid "Scanning for matching transactions..."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4449
+#: /app/src/modules/transactions/TransactionsModule.js:4456
 #: /app/templates/index.php:7329
 msgid "No matching transactions found."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4464
+#: /app/src/modules/transactions/TransactionsModule.js:4471
 msgid "Failed to scan for matches. Please try again."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4484
+#: /app/src/modules/transactions/TransactionsModule.js:4491
 msgid "Linking %n exact match pair..."
 msgid_plural "Linking %n exact match pairs..."
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4552
+#: /app/src/modules/transactions/TransactionsModule.js:4559
 msgid "Exact Matches"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4553
+#: /app/src/modules/transactions/TransactionsModule.js:4560
 msgid ""
 "These transactions have exactly one match. Uncheck any you don't want to "
 "link."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4679
+#: /app/src/modules/transactions/TransactionsModule.js:4686
 msgid "Select a match (%n option):"
 msgid_plural "Select a match (%n options):"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4683
+#: /app/src/modules/transactions/TransactionsModule.js:4690
 msgid "Link Selected"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4711
+#: /app/src/modules/transactions/TransactionsModule.js:4718
 msgid "No matches selected"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4718
+#: /app/src/modules/transactions/TransactionsModule.js:4725
 msgid "Linking..."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4725
+#: /app/src/modules/transactions/TransactionsModule.js:4732
 msgid "Linked %n pair"
 msgid_plural "Linked %n pairs"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4727
+#: /app/src/modules/transactions/TransactionsModule.js:4734
 msgid "%n failed"
 msgid_plural "%n failed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4739
+#: /app/src/modules/transactions/TransactionsModule.js:4746
 msgid "Linked Pairs"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4740
+#: /app/src/modules/transactions/TransactionsModule.js:4747
 msgid "These transactions have been linked. Click Undo to unlink a pair."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4777
+#: /app/src/modules/transactions/TransactionsModule.js:4784
 #: /app/templates/index.php:7336
 msgid "Confirm Selected"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4804
+#: /app/src/modules/transactions/TransactionsModule.js:4811
 msgid "Match undone"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4806
+#: /app/src/modules/transactions/TransactionsModule.js:4813
 msgid "Failed to undo match"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4815
+#: /app/src/modules/transactions/TransactionsModule.js:4822
 msgid "Please select a match first"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4843
+#: /app/src/modules/transactions/TransactionsModule.js:4850
 msgid "Transactions linked"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:4990
+#: /app/src/modules/transactions/TransactionsModule.js:4997
 msgid "Enter description..."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5020
-#: /app/src/utils/userPicker.js:66 /app/templates/index.php:7478
+#: /app/src/modules/transactions/TransactionsModule.js:5027
+#: /app/src/utils/userPicker.js:66 /app/templates/index.php:7487
 msgid "Type to search..."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5070
+#: /app/src/modules/transactions/TransactionsModule.js:5077
 msgid "No categories found"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5243
+#: /app/src/modules/transactions/TransactionsModule.js:5250
 msgid "No tags"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5465
+#: /app/src/modules/transactions/TransactionsModule.js:5472
 msgid "Error loading tags"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5681
+#: /app/src/modules/transactions/TransactionsModule.js:5688
 msgid "Find Duplicate Transactions"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5687
+#: /app/src/modules/transactions/TransactionsModule.js:5694
 msgid "Scanning for duplicates..."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5735
+#: /app/src/modules/transactions/TransactionsModule.js:5742
 msgid "No duplicate transactions found."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5746
+#: /app/src/modules/transactions/TransactionsModule.js:5753
 msgid "Failed to scan for duplicates. Please try again."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5764
-#: /app/src/modules/transactions/TransactionsModule.js:5870
+#: /app/src/modules/transactions/TransactionsModule.js:5771
+#: /app/src/modules/transactions/TransactionsModule.js:5877
 msgid "scheduled"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5765
-#: /app/src/modules/transactions/TransactionsModule.js:5871
+#: /app/src/modules/transactions/TransactionsModule.js:5772
+#: /app/src/modules/transactions/TransactionsModule.js:5878
 msgid "pending"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5778
+#: /app/src/modules/transactions/TransactionsModule.js:5785
 msgid "Bill payments with a bank row beside them"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5779
+#: /app/src/modules/transactions/TransactionsModule.js:5786
 msgid ""
 "Each bill payment below has a bank row of the same amount a few days away, "
 "so the money may be counted twice. Merge keeps the bank row, with its date "
@@ -13979,55 +14011,55 @@ msgid ""
 "is deleted."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5790
+#: /app/src/modules/transactions/TransactionsModule.js:5797
 msgid "bill, not yet paid"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5790
+#: /app/src/modules/transactions/TransactionsModule.js:5797
 msgid "booked by the bill"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5791
+#: /app/src/modules/transactions/TransactionsModule.js:5798
 msgid "from the bank"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5796
+#: /app/src/modules/transactions/TransactionsModule.js:5803
 msgid "Merge"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5816
+#: /app/src/modules/transactions/TransactionsModule.js:5823
 msgid "Payment merged into the bank row"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5838
+#: /app/src/modules/transactions/TransactionsModule.js:5845
 msgid ""
 "Found {groupCount} group(s) with {duplicateCount} suspected duplicate(s). "
 "The oldest transaction in each group is kept by default. Review and adjust "
 "the selection, then delete the checked items."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5841
-#: /app/src/modules/transactions/TransactionsModule.js:5986
+#: /app/src/modules/transactions/TransactionsModule.js:5848
+#: /app/src/modules/transactions/TransactionsModule.js:5993
 #: /app/templates/index.php:1992
 msgid "Delete Selected"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5867
+#: /app/src/modules/transactions/TransactionsModule.js:5874
 msgid "keep"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5868
+#: /app/src/modules/transactions/TransactionsModule.js:5875
 msgid "bill"
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5932
+#: /app/src/modules/transactions/TransactionsModule.js:5939
 msgid "Delete %n suspected duplicate transaction? This cannot be undone."
 msgid_plural ""
 "Delete %n suspected duplicate transactions? This cannot be undone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5934
+#: /app/src/modules/transactions/TransactionsModule.js:5941
 msgid ""
 "%n of these was generated from bill payments. Make sure they are truly "
 "duplicates before deleting."
@@ -14037,17 +14069,17 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5950
+#: /app/src/modules/transactions/TransactionsModule.js:5957
 msgid "Deleted %n duplicate transaction"
 msgid_plural "Deleted %n duplicate transactions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5973
+#: /app/src/modules/transactions/TransactionsModule.js:5980
 msgid "All duplicates have been resolved."
 msgstr ""
 
-#: /app/src/modules/transactions/TransactionsModule.js:5982
+#: /app/src/modules/transactions/TransactionsModule.js:5989
 msgid "Failed to delete duplicates"
 msgstr ""
 
@@ -15151,7 +15183,7 @@ msgstr ""
 msgid "Tools & Settings"
 msgstr ""
 
-#: /app/templates/index.php:217 /app/templates/index.php:7828
+#: /app/templates/index.php:217 /app/templates/index.php:7837
 msgid "Help"
 msgstr ""
 
@@ -15656,7 +15688,7 @@ msgstr ""
 msgid "250 per page"
 msgstr ""
 
-#: /app/templates/index.php:1883 /app/templates/index.php:7562
+#: /app/templates/index.php:1883 /app/templates/index.php:7571
 msgid "Select all"
 msgstr ""
 
@@ -16728,7 +16760,7 @@ msgid "Edit pension"
 msgstr ""
 
 #: /app/templates/index.php:3912 /app/templates/index.php:5085
-#: /app/templates/index.php:5567 /app/templates/index.php:7704
+#: /app/templates/index.php:5567 /app/templates/index.php:7713
 msgid "Provider"
 msgstr ""
 
@@ -17726,7 +17758,7 @@ msgstr ""
 msgid "Open docs site"
 msgstr ""
 
-#: /app/templates/index.php:5199 /app/templates/index.php:7836
+#: /app/templates/index.php:5199 /app/templates/index.php:7845
 msgid "Report an Issue"
 msgstr ""
 
@@ -18351,7 +18383,7 @@ msgstr ""
 #: /app/templates/index.php:6622 /app/templates/index.php:6792
 #: /app/templates/index.php:7009 /app/templates/index.php:7028
 #: /app/templates/index.php:7110 /app/templates/index.php:7393
-#: /app/templates/index.php:7433 /app/templates/index.php:7459
+#: /app/templates/index.php:7442 /app/templates/index.php:7468
 msgid "Cancel and close dialog"
 msgstr ""
 
@@ -19183,343 +19215,343 @@ msgstr ""
 msgid "Update notes for all selected transactions (optional)"
 msgstr ""
 
-#: /app/templates/index.php:7432
+#: /app/templates/index.php:7441
 msgid "Update selected transactions"
 msgstr ""
 
-#: /app/templates/index.php:7432
+#: /app/templates/index.php:7441
 msgid "Update Transactions"
 msgstr ""
 
-#: /app/templates/index.php:7442
+#: /app/templates/index.php:7451
 msgid "Bulk Edit Tags"
 msgstr ""
 
-#: /app/templates/index.php:7444
+#: /app/templates/index.php:7453
 msgid "Bulk tag form"
 msgstr ""
 
-#: /app/templates/index.php:7446
+#: /app/templates/index.php:7455
 msgid "Add these tags"
 msgstr ""
 
-#: /app/templates/index.php:7451
+#: /app/templates/index.php:7460
 msgid "Remove these tags"
 msgstr ""
 
-#: /app/templates/index.php:7458
+#: /app/templates/index.php:7467
 msgid "Apply tag changes to selected transactions"
 msgstr ""
 
-#: /app/templates/index.php:7458
+#: /app/templates/index.php:7467
 msgid "Apply Tags"
 msgstr ""
 
-#: /app/templates/index.php:7469
+#: /app/templates/index.php:7478
 msgid "Contact form"
 msgstr ""
 
-#: /app/templates/index.php:7477
+#: /app/templates/index.php:7486
 msgid "Nextcloud User"
 msgstr ""
 
-#: /app/templates/index.php:7479
+#: /app/templates/index.php:7488
 msgid ""
 "Type a name, user ID or email to link a Nextcloud user, or leave it empty "
 "for someone without an account"
 msgstr ""
 
-#: /app/templates/index.php:7484
+#: /app/templates/index.php:7493
 msgid "e.g., John, Roommate, Partner"
 msgstr ""
 
-#: /app/templates/index.php:7488
+#: /app/templates/index.php:7497
 msgid "Email"
 msgstr ""
 
-#: /app/templates/index.php:7489
+#: /app/templates/index.php:7498
 msgid "Optional email address"
 msgstr ""
 
-#: /app/templates/index.php:7506
+#: /app/templates/index.php:7515
 msgid "Share Expense"
 msgstr ""
 
-#: /app/templates/index.php:7507
+#: /app/templates/index.php:7516
 msgid "Share expense form"
 msgstr ""
 
-#: /app/templates/index.php:7517
+#: /app/templates/index.php:7526
 msgid "Split Method"
 msgstr ""
 
-#: /app/templates/index.php:7519
+#: /app/templates/index.php:7528
 msgid "Equally"
 msgstr ""
 
-#: /app/templates/index.php:7520
+#: /app/templates/index.php:7529
 msgid "By percentage"
 msgstr ""
 
-#: /app/templates/index.php:7521
+#: /app/templates/index.php:7530
 msgid "By amount"
 msgstr ""
 
-#: /app/templates/index.php:7526
+#: /app/templates/index.php:7535
 msgid "Split between"
 msgstr ""
 
-#: /app/templates/index.php:7534
+#: /app/templates/index.php:7543
 msgid "Optional notes about this split"
 msgstr ""
 
-#: /app/templates/index.php:7538
+#: /app/templates/index.php:7547
 msgid "Save Split"
 msgstr ""
 
-#: /app/templates/index.php:7548
+#: /app/templates/index.php:7557
 msgid "Settle Expenses"
 msgstr ""
 
-#: /app/templates/index.php:7549
+#: /app/templates/index.php:7558
 msgid "Settlement form"
 msgstr ""
 
-#: /app/templates/index.php:7558
+#: /app/templates/index.php:7567
 msgid "Select expenses to settle"
 msgstr ""
 
-#: /app/templates/index.php:7580 /app/templates/quick-add.php:83
+#: /app/templates/index.php:7589 /app/templates/quick-add.php:83
 msgid "Optional notes"
 msgstr ""
 
-#: /app/templates/index.php:7584
+#: /app/templates/index.php:7593
 msgid "Settle Selected"
 msgstr ""
 
-#: /app/templates/index.php:7594
+#: /app/templates/index.php:7603
 msgid "Contact Details"
 msgstr ""
 
-#: /app/templates/index.php:7601
+#: /app/templates/index.php:7610
 msgid "Balance:"
 msgstr ""
 
-#: /app/templates/index.php:7607
+#: /app/templates/index.php:7616
 msgid "Settle All"
 msgstr ""
 
-#: /app/templates/index.php:7608
+#: /app/templates/index.php:7617
 msgid "Record Payment"
 msgstr ""
 
-#: /app/templates/index.php:7613
+#: /app/templates/index.php:7622
 msgid "Settlement History"
 msgstr ""
 
-#: /app/templates/index.php:7639
+#: /app/templates/index.php:7648
 msgid "Confirm Factory Reset"
 msgstr ""
 
-#: /app/templates/index.php:7643
+#: /app/templates/index.php:7652
 msgid "WARNING: This action cannot be undone!"
 msgstr ""
 
-#: /app/templates/index.php:7644
+#: /app/templates/index.php:7653
 msgid "A factory reset will permanently delete ALL of your data including:"
 msgstr ""
 
-#: /app/templates/index.php:7646
+#: /app/templates/index.php:7655
 msgid "All accounts and their balances"
 msgstr ""
 
-#: /app/templates/index.php:7647
+#: /app/templates/index.php:7656
 msgid "All transactions and transaction history"
 msgstr ""
 
-#: /app/templates/index.php:7648
+#: /app/templates/index.php:7657
 msgid "All bills and recurring income"
 msgstr ""
 
-#: /app/templates/index.php:7649
+#: /app/templates/index.php:7658
 msgid "All categories and budget settings"
 msgstr ""
 
-#: /app/templates/index.php:7650
+#: /app/templates/index.php:7659
 msgid "All savings goals and pension accounts"
 msgstr ""
 
-#: /app/templates/index.php:7651
+#: /app/templates/index.php:7660
 msgid "All import rules and settings"
 msgstr ""
 
-#: /app/templates/index.php:7652
+#: /app/templates/index.php:7661
 msgid "All shared expenses and contacts"
 msgstr ""
 
-#: /app/templates/index.php:7654
+#: /app/templates/index.php:7663
 msgid "Only audit logs will be preserved for compliance purposes."
 msgstr ""
 
-#: /app/templates/index.php:7655
+#: /app/templates/index.php:7664
 msgid "You will need to set up everything from scratch after this operation."
 msgstr ""
 
-#: /app/templates/index.php:7660
+#: /app/templates/index.php:7669
 msgid "Type DELETE to confirm:"
 msgstr ""
 
-#: /app/templates/index.php:7665
+#: /app/templates/index.php:7674
 msgid "Type DELETE to confirm"
 msgstr ""
 
-#: /app/templates/index.php:7668
+#: /app/templates/index.php:7677
 msgid "You must type DELETE (all caps) exactly to proceed"
 msgstr ""
 
-#: /app/templates/index.php:7697 /app/templates/index.php:7701
+#: /app/templates/index.php:7706 /app/templates/index.php:7710
 msgid "Add Bank Connection"
 msgstr ""
 
-#: /app/templates/index.php:7706
+#: /app/templates/index.php:7715
 msgid "Select a provider..."
 msgstr ""
 
-#: /app/templates/index.php:7707
+#: /app/templates/index.php:7716
 msgid "GoCardless (UK/Europe)"
 msgstr ""
 
-#: /app/templates/index.php:7708
+#: /app/templates/index.php:7717
 msgid "Enable Banking (Europe)"
 msgstr ""
 
-#: /app/templates/index.php:7709
+#: /app/templates/index.php:7718
 msgid "SimpleFIN Bridge (US)"
 msgstr ""
 
-#: /app/templates/index.php:7714
+#: /app/templates/index.php:7723
 msgid "Connection Name"
 msgstr ""
 
-#: /app/templates/index.php:7715
+#: /app/templates/index.php:7724
 msgid "e.g. My Bank"
 msgstr ""
 
-#: /app/templates/index.php:7721
+#: /app/templates/index.php:7730
 msgid "Setup Token"
 msgstr ""
 
-#: /app/templates/index.php:7722
+#: /app/templates/index.php:7731
 msgid "Paste your SimpleFIN setup token"
 msgstr ""
 
-#: /app/templates/index.php:7723
+#: /app/templates/index.php:7732
 msgid "Get a token from beta-bridge.simplefin.org"
 msgstr ""
 
-#: /app/templates/index.php:7730
+#: /app/templates/index.php:7739
 msgid "Secret ID"
 msgstr ""
 
-#: /app/templates/index.php:7731
+#: /app/templates/index.php:7740
 msgid "Your GoCardless Secret ID"
 msgstr ""
 
-#: /app/templates/index.php:7734
+#: /app/templates/index.php:7743
 msgid "Secret Key"
 msgstr ""
 
-#: /app/templates/index.php:7735
+#: /app/templates/index.php:7744
 msgid "Your GoCardless Secret Key"
 msgstr ""
 
-#: /app/templates/index.php:7737
+#: /app/templates/index.php:7746
 msgid "Get API keys from bankaccountdata.gocardless.com"
 msgstr ""
 
-#: /app/templates/index.php:7743
+#: /app/templates/index.php:7752
 msgid "Your Enable Banking keys are stored."
 msgstr ""
 
-#: /app/templates/index.php:7744
+#: /app/templates/index.php:7753
 msgid "Replace keys"
 msgstr ""
 
-#: /app/templates/index.php:7748
+#: /app/templates/index.php:7757
 msgid "Application ID"
 msgstr ""
 
-#: /app/templates/index.php:7749
+#: /app/templates/index.php:7758
 msgid "Your Enable Banking application ID"
 msgstr ""
 
-#: /app/templates/index.php:7752
+#: /app/templates/index.php:7761
 msgid "Private Key (PEM)"
 msgstr ""
 
-#: /app/templates/index.php:7754
+#: /app/templates/index.php:7763
 msgid "Load private key from file"
 msgstr ""
 
-#: /app/templates/index.php:7758
+#: /app/templates/index.php:7767
 msgid "Redirect URL to register in Enable Banking"
 msgstr ""
 
-#: /app/templates/index.php:7760
+#: /app/templates/index.php:7769
 msgid "Copy"
 msgstr ""
 
-#: /app/templates/index.php:7762
+#: /app/templates/index.php:7771
 msgid "Register an application and create its keys at"
 msgstr ""
 
-#: /app/templates/index.php:7775
+#: /app/templates/index.php:7784
 msgid "Select Your Bank"
 msgstr ""
 
-#: /app/templates/index.php:7778
+#: /app/templates/index.php:7787
 msgid "Country"
 msgstr ""
 
-#: /app/templates/index.php:7783
+#: /app/templates/index.php:7792
 msgid "Search banks..."
 msgstr ""
 
-#: /app/templates/index.php:7783
+#: /app/templates/index.php:7792
 msgid "Search banks"
 msgstr ""
 
-#: /app/templates/index.php:7787
+#: /app/templates/index.php:7796
 msgid "Loading banks..."
 msgstr ""
 
-#: /app/templates/index.php:7796
+#: /app/templates/index.php:7805
 msgid "Back"
 msgstr ""
 
-#: /app/templates/index.php:7802
+#: /app/templates/index.php:7811
 msgid "Authorize with Your Bank"
 msgstr ""
 
-#: /app/templates/index.php:7805
+#: /app/templates/index.php:7814
 msgid ""
 "Confirm in your bank's app. When the new tab says 'Connected', come back "
 "here."
 msgstr ""
 
-#: /app/templates/index.php:7806
+#: /app/templates/index.php:7815
 msgid "A new window has been opened for you to authorize access at your bank."
 msgstr ""
 
-#: /app/templates/index.php:7807
+#: /app/templates/index.php:7816
 msgid "Once you have completed the authorization, click the button below."
 msgstr ""
 
-#: /app/templates/index.php:7809
+#: /app/templates/index.php:7818
 msgid "If the window did not open, "
 msgstr ""
 
-#: /app/templates/index.php:7810
+#: /app/templates/index.php:7819
 msgid "click here to authorize"
 msgstr ""
 
