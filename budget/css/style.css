@@ -602,6 +602,13 @@
     white-space: nowrap;
 }
 
+/* A value that is words, not an amount (the Runway hero): wrap it to the tile
+   instead, since a translated phrase can be far wider than any number (#492). */
+.hero-value--phrase {
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
 .hero-value.income {
     color: var(--budget-color-positive);
 }

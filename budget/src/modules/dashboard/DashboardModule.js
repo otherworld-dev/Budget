@@ -20,6 +20,8 @@ import 'gridstack/dist/gridstack.min.css';
 import { groupProjects, progressFor } from '../projects/projectMath.js';
 import { progressBarAttrs, overBudgetText } from '../../utils/budgetProgress.js';
 import { apiFetch, ApiError } from '../../utils/api.js';
+import { isClosedAccount } from '../../utils/accounts.js';
+import { isLiabilityType } from '../../utils/helpers.js';
 import { semanticColour } from '../../utils/amountColours.js';
 import { hiddenCategoryBranch, withoutHiddenCategories, categoryPickerRows } from '../../utils/categoryVisibility.js';
 import { rowCategoryName } from '../transactions/transactionRow.js';
@@ -203,6 +205,9 @@ export default class DashboardModule {
 
             // The runway tiles fetch once per load, after edits included
             this._resetRunwayTiles();
+            // So does the Uncategorized count, or categorising rows elsewhere
+            // would leave it stale until a page reload
+            delete this.widgetDataLoaded.uncategorizedCount;
 
             // Projects tile (#391): asked for alongside the rest and never
             // rejects, so a failure only leaves the tile out
@@ -297,6 +302,8 @@ export default class DashboardModule {
             this.updateCashFlowHero(summary);
             this.updateBudgetRemainingHero(budgetData);
             this.updateBudgetHealthHero(budgetAlerts, budgetData);
+            this._lowBalanceSummaryAccounts = summary.accounts || [];
+            this.updateLowBalanceAlertHero();
 
             // Per-Account Hero Tiles
             this._lastSummary = summary;
@@ -489,6 +496,56 @@ export default class DashboardModule {
             }
             hint.textContent = label;
         });
+    }
+
+    /** The Low Balance Alert threshold from the tile's settings; 0 (overdrawn) by default. */
+    _lowBalanceThreshold() {
+        const value = Number(this.dashboardConfig?.hero?.tileSettings?.lowBalanceAlert?.lowBalanceThreshold);
+        return Number.isFinite(value) ? value : 0;
+    }
+
+    /**
+     * Low Balance Alert: open asset accounts whose balance is below the
+     * tile's threshold, each compared in its own currency. Liabilities are
+     * left out, as their balance is what is owed and is negative by design.
+     * This tile never had a writer or a threshold, so it sat at "--".
+     */
+    updateLowBalanceAlertHero() {
+        const el = document.getElementById('hero-low-balance-value');
+        if (!el) return;
+
+        const threshold = this._lowBalanceThreshold();
+        // Type and closed come from the account list; the balance from this
+        // load's summary where it has the account, as it is the fresher one
+        const freshBalance = new Map((this._lowBalanceSummaryAccounts || []).map(a => [String(a.id), a.balance]));
+        const low = (this.accounts || [])
+            .filter(a => !isClosedAccount(a) && !isLiabilityType(a.type))
+            .map(a => ({
+                account: a,
+                balance: Number(freshBalance.has(String(a.id)) ? freshBalance.get(String(a.id)) : a.balance),
+            }))
+            .filter(({ balance }) => Number.isFinite(balance) && balance < threshold)
+            .sort((a, b) => a.balance - b.balance);
+
+        el.textContent = low.length.toLocaleString(formatters.userLocale());
+        el.classList.toggle('expenses', low.length > 0);
+        el.title = low.map(({ account, balance }) => `${account.name}: ${this.formatCurrency(balance, account.currency)}`).join('\n');
+
+        const subEl = document.getElementById('hero-low-balance-change');
+        if (!subEl) return;
+        if (low.length > 0) {
+            const lowest = low[0];
+            subEl.textContent = t('budget', 'Lowest: {account} at {balance}', {
+                account: lowest.account.name,
+                balance: this.formatCurrency(lowest.balance, lowest.account.currency),
+            }, undefined, { escape: false });
+        } else if (threshold === 0) {
+            subEl.textContent = t('budget', 'No accounts overdrawn');
+        } else {
+            subEl.textContent = t('budget', 'No accounts below {amount}', {
+                amount: this.formatCurrency(threshold),
+            }, undefined, { escape: false });
+        }
     }
 
     updateSavingsRateHero(summary) {
@@ -2878,19 +2935,17 @@ export default class DashboardModule {
         `;
     }
 
-    updateUncategorizedCountWidget() {
-        const container = document.getElementById('uncategorized-count-content');
-        if (!container) return;
+    /**
+     * The Uncategorized hero tile. It is a hero, so the lazy loader calls
+     * update…Hero; this only existed as update…Widget, aimed at a container
+     * the page never had, so the tile sat at "--" forever (#493).
+     */
+    updateUncategorizedCountHero() {
+        const el = document.getElementById('hero-uncategorized-value');
+        if (!el) return;
 
-        const transactions = this.widgetData.uncategorizedCount;
-        const count = Array.isArray(transactions) ? transactions.length : 0;
-
-        container.innerHTML = `
-            <div class="widget-stat">
-                <div class="widget-stat-value">${count}</div>
-                <div class="widget-stat-label">${t('budget', 'Uncategorized transactions')}</div>
-            </div>
-        `;
+        const count = Number(this.widgetData.uncategorizedCount) || 0;
+        el.textContent = count.toLocaleString(formatters.userLocale());
     }
 
     // ===========================
@@ -3408,9 +3463,7 @@ export default class DashboardModule {
         if (emptyState) emptyState.style.display = 'none';
 
         const currency = this.getPrimaryCurrency();
-        // `yearMonth` is formatted in the user's language; `month` is the
-        // English label a forecast cached before it existed still carries
-        const labels = [t('budget', 'Now'), ...projections.map((p) => (p.yearMonth ? formatters.formatYearMonth(p.yearMonth) : p.month))];
+        const labels = [t('budget', 'Now'), ...projections.map(formatters.projectionMonthLabel)];
         const balances = [forecast.currentBalance ?? 0, ...projections.map((p) => p.balance)];
 
         this.charts[instanceId] = new Chart(canvas.getContext('2d'), {
@@ -4818,7 +4871,8 @@ export default class DashboardModule {
         const phase1Tiles = [
             'savingsRate', 'cashFlow', 'budgetRemaining', 'budgetHealth',
             'topCategories', 'accountPerformance', 'budgetBreakdown',
-            'goalsSummary', 'paymentBreakdown', 'reconciliationStatus'
+            'goalsSummary', 'paymentBreakdown', 'reconciliationStatus',
+            'lowBalanceAlert'
         ];
         return !phase1Tiles.includes(widgetKey);
     }
@@ -4845,7 +4899,12 @@ export default class DashboardModule {
         try {
             switch(widgetKey) {
                 case 'uncategorizedCount': {
-                    this.widgetData.uncategorizedCount = await apiFetch('/apps/budget/api/transactions/uncategorized?limit=100');
+                    // The total the Transactions list shows for its
+                    // Uncategorized filter, so the tile and the list agree
+                    // (#493). The old /transactions/uncategorized fetch was
+                    // capped at 100 rows and only counted own accounts.
+                    const page = await apiFetch('/apps/budget/api/transactions?category=uncategorized&limit=1');
+                    this.widgetData.uncategorizedCount = Number(page?.total ?? 0);
                     break;
                 }
 
@@ -5306,8 +5365,9 @@ export default class DashboardModule {
             controls.appendChild(moveDivider);
 
             // Gear icon (widgets only — hero tiles have no settings, except
-            // the runway hero, which opens the setup every runway tile shares)
-            if (category !== 'hero' || widgetDef?.settingsSchema?.runwaySetup) {
+            // the runway hero, which opens the setup every runway tile shares,
+            // and Low Balance Alert's threshold)
+            if (category !== 'hero' || widgetDef?.settingsSchema?.runwaySetup || widgetDef?.settingsSchema?.lowBalanceThreshold) {
                 const gearBtn = document.createElement('button');
                 gearBtn.className = 'tile-gear-btn';
                 gearBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>';
@@ -5578,6 +5638,20 @@ export default class DashboardModule {
             `);
         }
 
+        // Low Balance Alert threshold: an amount box, so a decimal comma
+        // works (#442); never a number field
+        if (schema.lowBalanceThreshold) {
+            const current = this._lowBalanceThreshold();
+            fields.push(`
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="tile-setting-low-balance">${t('budget', 'Alert below balance')}</label>
+                    <input id="tile-setting-low-balance" type="text" inputmode="decimal" data-amount
+                        class="tile-setting-input" data-setting="lowBalanceThreshold" value="${dom.escapeHtml(String(current))}">
+                    <p class="tile-config-hint" style="margin-bottom: 0;">${t('budget', "Counts open accounts whose balance is below this amount, in each account's own currency. Leave it at 0 to count overdrawn accounts.")}</p>
+                </div>
+            `);
+        }
+
         // Display format (hero tiles)
         if (schema.displayFormat && Array.isArray(schema.displayFormat)) {
             const current = currentSettings.displayFormat || schema.displayFormat[0];
@@ -5700,6 +5774,9 @@ export default class DashboardModule {
             value = input.checked;
         } else if (input.type === 'number') {
             value = parseInt(input.value) || 0;
+        } else if ('amount' in input.dataset) {
+            const amount = parseFloat(input.value);
+            value = Number.isFinite(amount) ? amount : 0;
         } else {
             value = input.value;
         }
@@ -5766,6 +5843,7 @@ export default class DashboardModule {
             // Hero widgets
             'accountIncome': () => this.updateAccountIncomeHero?.(),
             'accountExpenses': () => this.updateAccountExpensesHero?.(),
+            'lowBalanceAlert': () => this.updateLowBalanceAlertHero(),
         };
 
         const refreshFn = refreshMap[widgetId];

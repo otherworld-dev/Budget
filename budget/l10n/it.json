@@ -237,7 +237,6 @@
     "Failed to generate forecast" : "Generazione delle previsioni non riuscita",
     "Failed to generate cash flow forecast" : "Generazione della previsione del movimento di cassa non riuscito",
     "Failed to retrieve spending trends" : "Recupero delle tendenze di spesa non riuscito",
-    "Failed to run forecast scenarios" : "Esecuzione degli scenari di previsioni non riuscita",
     "Failed to generate enhanced forecast" : "Generazione delle previsioni migliorate non riuscita",
     "Failed to retrieve live forecast" : "Recupero delle previsioni dal vivo non riuscito",
     "Failed to export forecast" : "Esportazione delle previsioni non riuscito",
