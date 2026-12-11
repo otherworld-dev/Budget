@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud Budget\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-05 17:22+0000\n"
-"PO-Revision-Date: 2026-12-11 16:51+0000\n"
+"PO-Revision-Date: 2026-12-11 19:59+0000\n"
 "Last-Translator: Bernardo <bernacbs@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "nextcloud-budget/budget/pt_BR/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: /app/lib/Controller/AccountController.php:80
 #: /app/lib/Controller/ApiV1AccountController.php:57
@@ -9411,10 +9411,8 @@ msgstr "Portfólio"
 
 #: /app/src/modules/dashboard/DashboardModule.js:3468
 #: /app/templates/index.php:804
-#, fuzzy
-#| msgid "Nov"
 msgid "Now"
-msgstr "Nov"
+msgstr "Agora"
 
 #: /app/src/modules/dashboard/DashboardModule.js:3615
 msgid "just now"
@@ -9529,28 +9527,22 @@ msgid "Medium"
 msgstr "Médio"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5319
-#, fuzzy
-#| msgid "Target date"
 msgid "Large"
-msgstr "Data alvo"
+msgstr "Grande"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5346
 msgid "Move earlier"
 msgstr "Mover para antes"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5346
-#, fuzzy
-#| msgid "accounts"
 msgid "Move later"
-msgstr "contas financeiras"
+msgstr "Mover para depois"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5376
 #: /app/src/modules/dashboard/DashboardModule.js:5480
 #: /app/templates/index.php:7693
-#, fuzzy
-#| msgid "settings"
 msgid "Tile Settings"
-msgstr "configurações"
+msgstr "Configurações do bloco"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5394
 msgid "Remove tile"
@@ -9565,38 +9557,28 @@ msgid "Look ahead"
 msgstr "Olhar adiante"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5513
-#, fuzzy
-#| msgid "Next date"
 msgid "Next 30 days"
-msgstr "Próxima data"
+msgstr "Próximos 30 dias"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5514
-#, fuzzy
-#| msgid "Next date"
 msgid "Next 60 days"
-msgstr "Próxima data"
+msgstr "Próximos 60 dias"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5515
-#, fuzzy
-#| msgid "Next date"
 msgid "Next 90 days"
-msgstr "Próxima data"
+msgstr "Próximos 90 dias"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5524
 msgid "Forecast horizon"
 msgstr "Horizonte de previsão"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5527
-#, fuzzy
-#| msgid "Budget this month"
 msgid "Next 3 months"
-msgstr "Orçamento deste mês"
+msgstr "Próximos 3 meses"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5528
-#, fuzzy
-#| msgid "Budget this month"
 msgid "Next 6 months"
-msgstr "Orçamento deste mês"
+msgstr "Próximos 6 meses"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5529
 msgid "Next 12 months"
@@ -9642,10 +9624,8 @@ msgid "Rows to show"
 msgstr "Linhas a mostrar"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5649
-#, fuzzy
-#| msgid "Balance"
 msgid "Alert below balance"
-msgstr "Saldo"
+msgstr "Alertar abaixo do saldo"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5652
 msgid ""
@@ -9689,10 +9669,8 @@ msgstr ""
 "notificações."
 
 #: /app/src/modules/dashboard/DashboardModule.js:5741
-#, fuzzy
-#| msgid "Categories"
 msgid "Categories to show"
-msgstr "Categorias"
+msgstr "Categorias a exibir"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5742
 msgid ""
@@ -9753,10 +9731,8 @@ msgid "Maximum of {max} instances reached"
 msgstr "Máximo de {max} instâncias atingido"
 
 #: /app/src/modules/dashboard/DashboardModule.js:6196
-#, fuzzy
-#| msgid "No file uploaded"
 msgid "Tile added"
-msgstr "Nenhum arquivo carregado"
+msgstr "Bloco adicionado"
 
 #: /app/src/modules/dashboard/DashboardModule.js:6234
 msgid "Tile removed"
@@ -9789,10 +9765,8 @@ msgstr "Saídas"
 
 #: /app/src/modules/dashboard/runway/RunwayOneOffs.js:67
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:197
-#, fuzzy
-#| msgid "Monthly"
 msgid "Money in"
-msgstr "Mensal"
+msgstr "Entradas"
 
 #: /app/src/modules/dashboard/runway/RunwayOneOffs.js:87
 #: /app/src/modules/dashboard/runway/RunwaySetup.js:147
@@ -9811,28 +9785,20 @@ msgid "Add"
 msgstr "Adicionar"
 
 #: /app/src/modules/dashboard/runway/RunwayOneOffs.js:94
-#, fuzzy
-#| msgid "Description"
 msgid "Direction"
-msgstr "Descrição"
+msgstr "Direção"
 
 #: /app/src/modules/dashboard/runway/RunwayOneOffs.js:108
-#, fuzzy
-#| msgid "Description"
 msgid "Enter a description"
-msgstr "Descrição"
+msgstr "Informe uma descrição"
 
 #: /app/src/modules/dashboard/runway/RunwayOneOffs.js:113
-#, fuzzy
-#| msgid "Name and amount are required"
 msgid "Enter an amount above zero"
-msgstr "Nome e quantidade são necessários"
+msgstr "Informe um valor maior que zero"
 
 #: /app/src/modules/dashboard/runway/RunwayOneOffs.js:118
-#, fuzzy
-#| msgid "Import rule"
 msgid "Choose a date"
-msgstr "Regra de importação"
+msgstr "Escolha uma data"
 
 #: /app/src/modules/dashboard/runway/RunwayOneOffs.js:165
 msgid "Delete the one-off \"{description}\"?"
@@ -9847,16 +9813,12 @@ msgid "Edit one-off"
 msgstr "Editar pontual"
 
 #: /app/src/modules/dashboard/runway/RunwayOneOffs.js:198
-#, fuzzy
-#| msgid "Delete rule"
 msgid "Delete one-off"
-msgstr "Excluir regra"
+msgstr "Excluir pontual"
 
 #: /app/src/modules/dashboard/runway/RunwayOneOffs.js:219
-#, fuzzy
-#| msgid "+ Add Action"
 msgid "+ Add one-off"
-msgstr "+ Adicionar Ação"
+msgstr "+ Adicionar pontual"
 
 #: /app/src/modules/dashboard/runway/RunwayOneOffs.js:222
 msgid ""
@@ -9868,10 +9830,8 @@ msgstr ""
 "imposto."
 
 #: /app/src/modules/dashboard/runway/RunwaySetup.js:48
-#, fuzzy
-#| msgid "{count} updated"
 msgid "{amount} taken off"
-msgstr "{count} atualizado(s)"
+msgstr "{amount} abatido"
 
 #: /app/src/modules/dashboard/runway/RunwaySetup.js:61
 msgid "(closed)"
@@ -9882,10 +9842,8 @@ msgid "Every runway tile uses this setup."
 msgstr "Todos os blocos de autonomia financeira usam esta configuração."
 
 #: /app/src/modules/dashboard/runway/RunwaySetup.js:93
-#, fuzzy
-#| msgid "Account holder name"
 msgid "Accounts to count"
-msgstr "Nome do titular da conta"
+msgstr "Contas a considerar"
 
 #: /app/src/modules/dashboard/runway/RunwaySetup.js:95
 msgid ""
@@ -9896,20 +9854,16 @@ msgstr ""
 "espécie e cartões de crédito. Altere a seleção para escolher as suas."
 
 #: /app/src/modules/dashboard/runway/RunwaySetup.js:97
-#, fuzzy
-#| msgid "Failed to delete account"
 msgid "Use the default accounts"
-msgstr "Falha ao excluir a conta"
+msgstr "Usar as contas padrão"
 
 #: /app/src/modules/dashboard/runway/RunwaySetup.js:111
 msgid "Money you have"
 msgstr "Dinheiro que você tem"
 
 #: /app/src/modules/dashboard/runway/RunwaySetup.js:112
-#, fuzzy
-#| msgid "Failed to create bill"
 msgid "Cards and loans"
-msgstr "Falha ao criar a conta"
+msgstr "Cartões e empréstimos"
 
 #: /app/src/modules/dashboard/runway/RunwaySetup.js:122
 msgid "No accounts yet."
@@ -9922,10 +9876,8 @@ msgstr ""
 "{name} foi deixada de fora: ainda não há taxa de câmbio para a moeda dela."
 
 #: /app/src/modules/dashboard/runway/RunwaySetup.js:130
-#, fuzzy
-#| msgid "Monthly Totals"
 msgid "Months to average"
-msgstr "Totais Mensais"
+msgstr "Meses para a média"
 
 #: /app/src/modules/dashboard/runway/RunwaySetup.js:131
 msgid "Last {count} full month"
@@ -9968,32 +9920,24 @@ msgid "On budget: {months}, {until}"
 msgstr "Dentro do orçamento: {months}, {until}"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:69
-#, fuzzy
-#| msgid "Budget this month"
 msgid "On budget: {months}"
-msgstr "Orçamento deste mês"
+msgstr "No orçamento: {months}"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:74
 msgid "More is coming in than going out"
 msgstr "Entra mais dinheiro do que sai"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:75
-#, fuzzy
-#| msgid "Failed to find matching transactions"
 msgid "It needs at least one full month of transactions"
-msgstr "Falha ao localizar transações correspondentes"
+msgstr "Requer pelo menos um mês completo de transações"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:84
-#, fuzzy
-#| msgid "{count} updated"
 msgid "{amount} a month going out"
-msgstr "{count} atualizado(s)"
+msgstr "{amount} por mês saindo"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:85
-#, fuzzy
-#| msgid "{count} updated"
 msgid "{amount} a month more coming in"
-msgstr "{count} atualizado(s)"
+msgstr "{amount} por mês a mais entrando"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:93
 msgid ""
@@ -10010,10 +9954,8 @@ msgstr "No ritmo de gastos atual"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:130
 #: /app/src/utils/runway.js:99
-#, fuzzy
-#| msgid "Budget"
 msgid "On budget"
-msgstr "Orçamento"
+msgstr "Dentro do orçamento"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:148
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:396
@@ -10035,10 +9977,8 @@ msgid "Loading..."
 msgstr "Carregando..."
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:161
-#, fuzzy
-#| msgid "transactions"
 msgid "Open transaction"
-msgstr "transações"
+msgstr "Abrir transação"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:164
 #: /app/src/modules/transactions/TransactionsModule.js:5863
@@ -10113,22 +10053,16 @@ msgstr ""
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:350
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:374
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:410
-#, fuzzy
-#| msgid "Failed to update import rule"
 msgid "The runway could not be loaded"
-msgstr "Falha ao atualizar as regras de importação"
+msgstr "Não foi possível carregar a autonomia financeira"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:258
-#, fuzzy
-#| msgid "{count} updated"
 msgid "No accounts are counted"
-msgstr "{count} atualizado(s)"
+msgstr "Nenhuma conta está sendo considerada"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:420
-#, fuzzy
-#| msgid "Failed to reset settings"
 msgid "Failed to save the runway settings"
-msgstr "Falha ao restaurar as configurações padrão"
+msgstr "Falha ao salvar as configurações de autonomia financeira"
 
 #: /app/src/modules/dashboard/runway/RunwayTiles.js:424
 msgid "Runway settings saved"
@@ -10501,10 +10435,8 @@ msgid "URL copied to clipboard"
 msgstr "URL copiada para a área de transferência"
 
 #: /app/src/modules/help/HelpModule.js:232
-#, fuzzy
-#| msgid "Failed to reset settings"
 msgid "Failed API Requests"
-msgstr "Falha ao restaurar as configurações padrão"
+msgstr "Requisições de API com falha"
 
 #: /app/src/modules/help/HelpModule.js:240
 msgid "JavaScript Errors"
@@ -10528,16 +10460,12 @@ msgstr "Nenhum erro do servidor registrado"
 
 #: /app/src/modules/help/HelpModule.js:296
 #: /app/src/modules/help/HelpModule.js:305
-#, fuzzy
-#| msgid "Failed to import data"
 msgid "Copied to clipboard"
-msgstr "Falha na importação de dados"
+msgstr "Copiado para a área de transferência"
 
 #: /app/src/modules/help/HelpModule.js:310
-#, fuzzy
-#| msgid "Failed to load transactions"
 msgid "Failed to load system info"
-msgstr "Falha no carregamento de transações"
+msgstr "Falha ao carregar as informações do sistema"
 
 #: /app/src/modules/import/ImportModule.js:102
 msgid ""
@@ -10626,10 +10554,8 @@ msgid "Upload failed"
 msgstr "Falha no envio"
 
 #: /app/src/modules/import/ImportModule.js:356
-#, fuzzy
-#| msgid "Import rule"
 msgid "Import Format"
-msgstr "Regra de importação"
+msgstr "Formato de importação"
 
 #: /app/src/modules/import/ImportModule.js:358
 msgid "Custom CSV (manual mapping)"
@@ -10641,10 +10567,8 @@ msgid "My Templates"
 msgstr "Meus modelos"
 
 #: /app/src/modules/import/ImportModule.js:360
-#, fuzzy
-#| msgid "Other"
 msgid "Other apps"
-msgstr "Outros"
+msgstr "Outros aplicativos"
 
 #: /app/src/modules/import/ImportModule.js:363
 msgid "Save mapping as template…"
@@ -10676,10 +10600,8 @@ msgstr "Informe um nome para o modelo"
 
 #: /app/src/modules/import/ImportModule.js:676
 #: /app/src/modules/import/ImportModule.js:699
-#, fuzzy
-#| msgid "Failed to retrieve import templates"
 msgid "Failed to save import template"
-msgstr "Falha ao buscar os modelos de importação"
+msgstr "Falha ao salvar o modelo de importação"
 
 #: /app/src/modules/import/ImportModule.js:678
 msgid "Import template saved"
@@ -10715,30 +10637,24 @@ msgstr "Novo nome do modelo"
 
 #: /app/src/modules/import/ImportModule.js:761
 #: /app/src/modules/import/ImportModule.js:773
-#, fuzzy
-#| msgid "Failed to retrieve import templates"
 msgid "Failed to rename import template"
-msgstr "Falha ao buscar os modelos de importação"
+msgstr "Falha ao renomear o modelo de importação"
 
 #: /app/src/modules/import/ImportModule.js:763
 msgid "Import template renamed"
 msgstr "Modelo de importação renomeado"
 
 #: /app/src/modules/import/ImportModule.js:778
-#, fuzzy
-#| msgid "Are you sure you want to delete this rule?"
 msgid "Are you sure you want to delete this import template?"
-msgstr "Tem certeza que deseja excluir esta regra?"
+msgstr "Tem certeza de que deseja excluir este modelo de importação?"
 
 #: /app/src/modules/import/ImportModule.js:782
 msgid "Import template deleted"
 msgstr "Modelo de importação excluído"
 
 #: /app/src/modules/import/ImportModule.js:791
-#, fuzzy
-#| msgid "Failed to retrieve import templates"
 msgid "Failed to delete import template"
-msgstr "Falha ao buscar os modelos de importação"
+msgstr "Falha ao excluir o modelo de importação"
 
 #: /app/src/modules/import/ImportModule.js:831
 msgid "Saved Account Routing"
@@ -10888,10 +10804,8 @@ msgstr ""
 "de importar."
 
 #: /app/src/modules/import/ImportModule.js:2053
-#, fuzzy
-#| msgid "accounts"
 msgid "this account"
-msgstr "contas financeiras"
+msgstr "esta conta"
 
 #: /app/src/modules/import/ImportModule.js:2058
 msgid "{matching} of {total} rows have no usable transaction type"
@@ -10946,10 +10860,8 @@ msgid "Could be the payment of more than one bill"
 msgstr "Pode ser o pagamento de mais de uma conta"
 
 #: /app/src/modules/import/ImportModule.js:2161
-#, fuzzy
-#| msgid "Failed to create bill"
 msgid "Check bill"
-msgstr "Falha ao criar a conta"
+msgstr "Verificar conta"
 
 #: /app/src/modules/import/ImportModule.js:2162
 msgid "Bill: {name}"
@@ -11134,10 +11046,8 @@ msgid "GB"
 msgstr "GB"
 
 #: /app/src/modules/import/ReviewQueue.js:61
-#, fuzzy
-#| msgid "Failed to create account"
 msgid "{folder}, into {account}"
-msgstr "Falha ao tentar criar a conta financeira"
+msgstr "{folder}, em {account}"
 
 #: /app/src/modules/import/ReviewQueue.js:76
 msgid "Review"
@@ -11162,10 +11072,8 @@ msgid "Failed to load recurring income"
 msgstr "Falha ao carregar a renda recorrente"
 
 #: /app/src/modules/income/IncomeModule.js:132
-#, fuzzy
-#| msgid "Rule enabled"
 msgid "Auto-create enabled"
-msgstr "Regra ativada"
+msgstr "Criação automática ativada"
 
 #: /app/src/modules/income/IncomeModule.js:132
 msgid "Auto-create"
@@ -11196,10 +11104,8 @@ msgid "Add Recurring Income"
 msgstr "Adicionar renda recorrente"
 
 #: /app/src/modules/income/IncomeModule.js:420 /app/templates/index.php:6938
-#, fuzzy
-#| msgid "Invalid request data"
 msgid "First payment date"
-msgstr "Pedido de dados inválido"
+msgstr "Data do primeiro pagamento"
 
 #: /app/src/modules/income/IncomeModule.js:423
 msgid "The date this income is expected. It can be in the past."
@@ -11271,10 +11177,8 @@ msgstr "Adiar este pagamento e avançar para a próxima data esperada?"
 
 #: /app/src/modules/income/IncomeModule.js:730
 #: /app/src/modules/income/IncomeModule.js:756
-#, fuzzy
-#| msgid "Failed to delete transactions"
 msgid "Failed to skip income"
-msgstr "Falha ao excluir as transações"
+msgstr "Falha ao ignorar a renda"
 
 #: /app/src/modules/income/IncomeModule.js:746
 msgid "Payment skipped. Advanced to next expected date."
@@ -11314,38 +11218,28 @@ msgstr "Falha ao adicionar as fontes de renda selecionadas"
 
 #: /app/src/modules/onboarding/OnboardingModule.js:37
 #: /app/src/modules/onboarding/OnboardingModule.js:71
-#, fuzzy
-#| msgid "Import rule"
 msgid "Import a statement"
-msgstr "Modelo de importação"
+msgstr "Importar um extrato"
 
 #: /app/src/modules/onboarding/OnboardingModule.js:39
-#, fuzzy
-#| msgid "Failed to connect bank"
 msgid "Connect a bank"
-msgstr "Falha ao conectar o banco"
+msgstr "Conectar um banco"
 
 #: /app/src/modules/onboarding/OnboardingModule.js:45
-#, fuzzy
-#| msgid "Failed to get base currency"
 msgid "Set your base currency"
-msgstr "Falha ao obter a moeda base"
+msgstr "Defina sua moeda base"
 
 #: /app/src/modules/onboarding/OnboardingModule.js:46
 msgid "The currency your totals and reports are shown in."
 msgstr "A moeda em que seus totais e relatórios são exibidos."
 
 #: /app/src/modules/onboarding/OnboardingModule.js:48
-#, fuzzy
-#| msgid "settings"
 msgid "Open settings"
-msgstr "configurações"
+msgstr "Abrir configurações"
 
 #: /app/src/modules/onboarding/OnboardingModule.js:53
-#, fuzzy
-#| msgid "Failed to retrieve categories"
 msgid "Create the default categories"
-msgstr "Falha ao restaurar as categorias padrão"
+msgstr "Criar as categorias padrão"
 
 #: /app/src/modules/onboarding/OnboardingModule.js:54
 msgid ""
@@ -11356,17 +11250,13 @@ msgstr ""
 "depois."
 
 #: /app/src/modules/onboarding/OnboardingModule.js:56
-#, fuzzy
-#| msgid "Failed to retrieve categories"
 msgid "Create default categories"
-msgstr "Falha ao restaurar as categorias padrão"
+msgstr "Criar categorias padrão"
 
 #: /app/src/modules/onboarding/OnboardingModule.js:61
 #: /app/src/modules/onboarding/OnboardingModule.js:64
-#, fuzzy
-#| msgid "accounts"
 msgid "Add an account"
-msgstr "contas financeiras"
+msgstr "Adicionar uma conta"
 
 #: /app/src/modules/onboarding/OnboardingModule.js:62
 msgid "A bank account, card or cash wallet to record money in and out of."
@@ -11413,10 +11303,8 @@ msgid "Getting started progress"
 msgstr "Progresso dos primeiros passos"
 
 #: /app/src/modules/onboarding/OnboardingModule.js:181
-#, fuzzy
-#| msgid "Total"
 msgid "{done} of {total} done"
-msgstr "Total"
+msgstr "{done} de {total} concluídos"
 
 #: /app/src/modules/onboarding/OnboardingModule.js:196
 msgid ""
@@ -11629,10 +11517,8 @@ msgstr "Valor projetado"
 
 #: /app/src/modules/pensions/PensionsModule.js:729
 #: /app/src/modules/rules/components/ActionBuilder.js:206
-#, fuzzy
-#| msgid "Target date"
 msgid "Target"
-msgstr "Data alvo"
+msgstr "Meta"
 
 #: /app/src/modules/pensions/PensionsModule.js:773
 msgid "Projected {projected} of {target} target ({pct} there)"
@@ -11648,10 +11534,8 @@ msgid "No activity yet"
 msgstr "Ainda sem atividade"
 
 #: /app/src/modules/pensions/PensionsModule.js:800
-#, fuzzy
-#| msgid "accounts"
 msgid "an account"
-msgstr "contas financeiras"
+msgstr "uma conta"
 
 #: /app/src/modules/pensions/PensionsModule.js:811
 msgid "Contribution from {account}"
@@ -11674,10 +11558,8 @@ msgid "Contribution"
 msgstr "Aporte"
 
 #: /app/src/modules/pensions/PensionsModule.js:838
-#, fuzzy
-#| msgid "Failed to unlink transaction"
 msgid "Linked to a bank transaction"
-msgstr "Falha ao desvincular a transação"
+msgstr "Vinculada a uma transação bancária"
 
 #: /app/src/modules/pensions/PensionsModule.js:838
 msgid "linked"
@@ -11706,10 +11588,8 @@ msgstr ""
 
 #: /app/src/modules/pensions/PensionsModule.js:893
 #: /app/src/modules/pensions/PensionsModule.js:1188
-#, fuzzy
-#| msgid "Delete"
 msgid "Deleted"
-msgstr "Excluir"
+msgstr "Excluído"
 
 #: /app/src/modules/pensions/PensionsModule.js:933
 msgid "Failed to update balance"
@@ -11735,26 +11615,20 @@ msgstr "Aporte registrado"
 
 #: /app/src/modules/pensions/PensionsModule.js:1020
 #: /app/templates/index.php:5726
-#, fuzzy
-#| msgid "Failed to create account"
 msgid "Not into a tracked account"
-msgstr "Falha ao tentar criar a conta financeira"
+msgstr "Não em uma conta monitorada"
 
 #: /app/src/modules/pensions/PensionsModule.js:1055
 msgid "Withdrawal recorded"
 msgstr "Retirada registrada"
 
 #: /app/src/modules/pensions/PensionsModule.js:1094
-#, fuzzy
-#| msgid "Failed to create contribution"
 msgid "No scheduled contributions"
-msgstr "Falha ao criar contribuição"
+msgstr "Nenhum aporte agendado"
 
 #: /app/src/modules/pensions/PensionsModule.js:1109
-#, fuzzy
-#| msgid "January"
 msgid "manual"
-msgstr "Janeiro"
+msgstr "manual"
 
 #: /app/src/modules/pensions/PensionsModule.js:1114
 #, fuzzy
@@ -17829,85 +17703,87 @@ msgstr "Tendência de renda x despesas"
 
 #: /app/templates/index.php:3491
 msgid "Category Breakdown"
-msgstr ""
+msgstr "Detalhamento por categoria"
 
 #: /app/templates/index.php:3512
 msgid "Top Vendors"
-msgstr ""
+msgstr "Principais fornecedores"
 
 #: /app/templates/index.php:3556
 msgid "Monthly Cash Flow"
-msgstr ""
+msgstr "Fluxo de caixa mensal"
 
 #: /app/templates/index.php:3593
 msgid "No income or expenses in this period."
-msgstr ""
+msgstr "Sem renda ou despesas neste período."
 
 #: /app/templates/index.php:3606
 msgid "Comparison Type"
-msgstr ""
+msgstr "Tipo de comparação"
 
 #: /app/templates/index.php:3608
 msgid "Full Year Comparison"
-msgstr ""
+msgstr "Comparação do ano completo"
 
 #: /app/templates/index.php:3609
 msgid "Same Month Comparison"
-msgstr ""
+msgstr "Comparação do mesmo mês"
 
 #: /app/templates/index.php:3610
 msgid "Category Spending"
-msgstr ""
+msgstr "Gastos por categoria"
 
 #: /app/templates/index.php:3614
 msgid "Years to Compare"
-msgstr ""
+msgstr "Anos a comparar"
 
 #: /app/templates/index.php:3616
 msgid "2 Years"
-msgstr ""
+msgstr "2 anos"
 
 #: /app/templates/index.php:3617
 msgid "3 Years"
-msgstr ""
+msgstr "3 anos"
 
 #: /app/templates/index.php:3618
 msgid "5 Years"
-msgstr ""
+msgstr "5 anos"
 
 #: /app/templates/index.php:3638
 msgid "Compare"
-msgstr ""
+msgstr "Comparar"
 
 #: /app/templates/index.php:3651
 msgid "Income & Expenses by Year"
-msgstr ""
+msgstr "Renda e despesas por ano"
 
 #: /app/templates/index.php:3661
 msgid "Category Spending by Year"
-msgstr ""
+msgstr "Gastos por categoria por ano"
 
 #: /app/templates/index.php:3688
 msgid "Bill Status"
-msgstr ""
+msgstr "Situação das contas"
 
 #: /app/templates/index.php:3690
 msgid "Active Only"
-msgstr ""
+msgstr "Somente ativas"
 
 #: /app/templates/index.php:3691
 msgid "Inactive Only"
-msgstr ""
+msgstr "Somente inativas"
 
 #: /app/templates/index.php:3698
 msgid "Include Recurring Transfers"
-msgstr ""
+msgstr "Incluir transferências recorrentes"
 
 #: /app/templates/index.php:3702
 msgid ""
 "Budgets you chose to show in the Bills Calendar, as estimated spending each "
 "month"
 msgstr ""
+"Orçamentos que você escolheu exibir no Calendário de contas a pagar, como "
+"gasto estimado em cada mês"
 
 #: /app/templates/index.php:3704
 #, fuzzy
@@ -17917,45 +17793,48 @@ msgstr "Padrão regex inválido"
 
 #: /app/templates/index.php:3714
 msgid "View"
-msgstr ""
+msgstr "Visualizar"
 
 #: /app/templates/index.php:3716
 msgid "Table View"
-msgstr ""
+msgstr "Visualização em tabela"
 
 #: /app/templates/index.php:3717
 msgid "Calendar Heatmap"
-msgstr ""
+msgstr "Mapa de calor do calendário"
 
 #: /app/templates/index.php:3720
 msgid "Generate"
-msgstr ""
+msgstr "Gerar"
 
 #: /app/templates/index.php:3722
 msgid ""
 "Budgeted spending is only shown for All Accounts, with Active Only or All "
 "Bills: a budget has no account and is never an inactive bill."
 msgstr ""
+"Os gastos orçados só são exibidos para Todas as contas, com Somente ativas "
+"ou Todas as contas a pagar: um orçamento não tem conta e nunca é uma conta a "
+"pagar inativa."
 
 #: /app/templates/index.php:3727
 msgid "Monthly Bill Totals"
-msgstr ""
+msgstr "Totais mensais das contas a pagar"
 
 #: /app/templates/index.php:3737
 msgid "Bills by Month"
-msgstr ""
+msgstr "Contas a pagar por mês"
 
 #: /app/templates/index.php:3769
 msgid "Bills Calendar Heatmap"
-msgstr ""
+msgstr "Mapa de calor do calendário de contas a pagar"
 
 #: /app/templates/index.php:3783
 msgid "Sort"
-msgstr ""
+msgstr "Ordenar"
 
 #: /app/templates/index.php:3785
 msgid "Alphabetical"
-msgstr ""
+msgstr "Alfabética"
 
 #: /app/templates/index.php:3786
 #, fuzzy
@@ -17968,14 +17847,16 @@ msgid ""
 "Income is shown positive, expenses negative. Parent categories include the "
 "totals of their sub-categories."
 msgstr ""
+"A renda é exibida como positiva e as despesas como negativas. As categorias "
+"principais incluem os totais de suas subcategorias."
 
 #: /app/templates/index.php:3804
 msgid "Add new pension"
-msgstr ""
+msgstr "Adicionar nova previdência"
 
 #: /app/templates/index.php:3816
 msgid "Note:"
-msgstr ""
+msgstr "Observação:"
 
 #: /app/templates/index.php:3816
 msgid ""
@@ -17984,86 +17865,93 @@ msgid ""
 "on market performance, contribution changes, and other factors. Please "
 "consult with a financial advisor for accurate retirement planning."
 msgstr ""
+"As projeções e os valores da previdência são estimativas baseadas nas "
+"informações fornecidas e nas taxas de crescimento presumidas. Os valores "
+"reais da previdência podem variar conforme o desempenho do mercado, mudanças "
+"nos aportes e outros fatores. Consulte um consultor financeiro para um "
+"planejamento de aposentadoria preciso."
 
 #: /app/templates/index.php:3830
 msgid "Total Pension Worth"
-msgstr ""
+msgstr "Valor total da previdência"
 
 #: /app/templates/index.php:3841
 msgid "Projected at Retirement"
-msgstr ""
+msgstr "Projetado na aposentadoria"
 
 #: /app/templates/index.php:3852
 msgid "Projected Income at Retirement"
-msgstr ""
+msgstr "Renda projetada na aposentadoria"
 
 #: /app/templates/index.php:3863
 msgid "Pension Accounts"
-msgstr ""
+msgstr "Contas de previdência"
 
 #: /app/templates/index.php:3881
 msgid "No pensions yet"
-msgstr ""
+msgstr "Nenhuma previdência ainda"
 
 #: /app/templates/index.php:3882
 msgid ""
 "Track your pension accounts to visualize your retirement savings and "
 "projections."
 msgstr ""
+"Acompanhe suas contas de previdência para visualizar suas economias para a "
+"aposentadoria e as projeções."
 
 #: /app/templates/index.php:3885
 msgid "Add Your First Pension"
-msgstr ""
+msgstr "Adicione sua primeira previdência"
 
 #: /app/templates/index.php:3895
 msgid "Pension Details"
-msgstr ""
+msgstr "Detalhes da previdência"
 
 #: /app/templates/index.php:3897
 msgid "Edit pension"
-msgstr ""
+msgstr "Editar previdência"
 
 #: /app/templates/index.php:3912 /app/templates/index.php:5085
 #: /app/templates/index.php:5567 /app/templates/index.php:7713
 msgid "Provider"
-msgstr ""
+msgstr "Provedor"
 
 #: /app/templates/index.php:3924 /app/templates/index.php:5591
 msgid "Monthly Contribution"
-msgstr ""
+msgstr "Aporte mensal"
 
 #: /app/templates/index.php:3928
 msgid "Expected Return"
-msgstr ""
+msgstr "Retorno esperado"
 
 #: /app/templates/index.php:3932 /app/templates/index.php:5603
 #: /app/templates/index.php:5630
 msgid "Retirement Age"
-msgstr ""
+msgstr "Idade de aposentadoria"
 
 #: /app/templates/index.php:3940 /app/templates/index.php:5650
 msgid "Update Balance"
-msgstr ""
+msgstr "Atualizar saldo"
 
 #: /app/templates/index.php:3944 /app/templates/index.php:5675
 msgid "Log Contribution"
-msgstr ""
+msgstr "Registrar aporte"
 
 #: /app/templates/index.php:3948 /app/templates/index.php:5711
 msgid "Record Withdrawal"
-msgstr ""
+msgstr "Registrar retirada"
 
 #: /app/templates/index.php:3954
 msgid "Balance History"
-msgstr ""
+msgstr "Histórico de saldo"
 
 #: /app/templates/index.php:3964
 msgid "Projected Growth"
-msgstr ""
+msgstr "Crescimento projetado"
 
 #: /app/templates/index.php:3967
 msgid "Today's money"
-msgstr ""
+msgstr "Valores de hoje"
 
 #: /app/templates/index.php:3980
 #, fuzzy
@@ -18073,100 +17961,105 @@ msgstr "Falha ao excluir a contribuição"
 
 #: /app/templates/index.php:3983
 msgid "Set up recurring"
-msgstr ""
+msgstr "Configurar recorrência"
 
 #: /app/templates/index.php:3993
 msgid "Recent Activity"
-msgstr ""
+msgstr "Atividade recente"
 
 #: /app/templates/index.php:4017
 msgid "Add new asset"
-msgstr ""
+msgstr "Adicionar novo ativo"
 
 #: /app/templates/index.php:4028
 msgid ""
 "Track non-cash assets like property, vehicles, and collectibles. Values and "
 "projections are estimates based on annual appreciation/depreciation rates."
 msgstr ""
+"Acompanhe ativos que não são dinheiro, como imóveis, veículos e itens de "
+"colecionador. Os valores e as projeções são estimativas baseadas nas taxas "
+"anuais de valorização/desvalorização."
 
 #: /app/templates/index.php:4041
 msgid "Total Asset Worth"
-msgstr ""
+msgstr "Valor total dos ativos"
 
 #: /app/templates/index.php:4052
 msgid "Projected Value (10yr)"
-msgstr ""
+msgstr "Valor projetado (10 anos)"
 
 #: /app/templates/index.php:4081
 msgid "No assets yet"
-msgstr ""
+msgstr "Nenhum ativo ainda"
 
 #: /app/templates/index.php:4082
 msgid ""
 "Track your non-cash assets like property, vehicles, and collectibles to see "
 "your full net worth."
 msgstr ""
+"Acompanhe seus ativos que não são dinheiro, como imóveis, veículos e itens "
+"de colecionador, para ver seu patrimônio líquido completo."
 
 #: /app/templates/index.php:4085
 msgid "Add Your First Asset"
-msgstr ""
+msgstr "Adicione seu primeiro ativo"
 
 #: /app/templates/index.php:4102 /app/templates/index.php:5810
 msgid "Asset Details"
-msgstr ""
+msgstr "Detalhes do ativo"
 
 #: /app/templates/index.php:4105
 msgid "Update value"
-msgstr ""
+msgstr "Atualizar valor"
 
 #: /app/templates/index.php:4107 /app/templates/index.php:5890
 #: /app/templates/index.php:5909
 msgid "Update Value"
-msgstr ""
+msgstr "Atualizar valor"
 
 #: /app/templates/index.php:4109
 msgid "Edit asset"
-msgstr ""
+msgstr "Editar ativo"
 
 #: /app/templates/index.php:4123
 msgid "Asset Name"
-msgstr ""
+msgstr "Nome do ativo"
 
 #: /app/templates/index.php:4137 /app/templates/index.php:5851
 msgid "Purchase Price"
-msgstr ""
+msgstr "Preço de compra"
 
 #: /app/templates/index.php:4141
 msgid "Gain / Loss"
-msgstr ""
+msgstr "Ganho / Perda"
 
 #: /app/templates/index.php:4156
 msgid "Annual Change Rate"
-msgstr ""
+msgstr "Taxa de variação anual"
 
 #: /app/templates/index.php:4165 /app/templates/index.php:5857
 msgid "Purchase Date"
-msgstr ""
+msgstr "Data de compra"
 
 #: /app/templates/index.php:4174
 msgid "10yr Projected Value"
-msgstr ""
+msgstr "Valor projetado em 10 anos"
 
 #: /app/templates/index.php:4183
 msgid "Value Snapshots"
-msgstr ""
+msgstr "Instantâneos de valor"
 
 #: /app/templates/index.php:4192
 msgid "Value History"
-msgstr ""
+msgstr "Histórico de valor"
 
 #: /app/templates/index.php:4198
 msgid "Projected Value"
-msgstr ""
+msgstr "Valor projetado"
 
 #: /app/templates/index.php:4214
 msgid "Debt Payoff Planner"
-msgstr ""
+msgstr "Planejador de quitação de dívidas"
 
 #: /app/templates/index.php:4228
 #, fuzzy
@@ -18176,49 +18069,51 @@ msgstr "Mensal"
 
 #: /app/templates/index.php:4232
 msgid "Debt Free By"
-msgstr ""
+msgstr "Livre de dívidas em"
 
 #: /app/templates/index.php:4244
 msgid "Repayment Timeline"
-msgstr ""
+msgstr "Cronograma de pagamento"
 
 #: /app/templates/index.php:4246
 msgid "Area"
-msgstr ""
+msgstr "Área"
 
 #: /app/templates/index.php:4247
 msgid "Lines"
-msgstr ""
+msgstr "Linhas"
 
 #: /app/templates/index.php:4258
 msgid "Scenarios"
-msgstr ""
+msgstr "Cenários"
 
 #: /app/templates/index.php:4266
 msgid "Payoff Order"
-msgstr ""
+msgstr "Ordem de quitação"
 
 #: /app/templates/index.php:4267
 msgid "Compare Strategies"
-msgstr ""
+msgstr "Comparar estratégias"
 
 #: /app/templates/index.php:4274
 msgid "Strategy Comparison"
-msgstr ""
+msgstr "Comparação de estratégias"
 
 #: /app/templates/index.php:4283
 msgid ""
 "No debt accounts found. Debts are pulled from your liability accounts "
 "(credit cards, loans, mortgages)."
 msgstr ""
+"Nenhuma conta de dívida encontrada. As dívidas são obtidas das suas contas "
+"de passivo (cartões de crédito, empréstimos, financiamentos imobiliários)."
 
 #: /app/templates/index.php:4305
 msgid "Owed to you"
-msgstr ""
+msgstr "A receber de terceiros"
 
 #: /app/templates/index.php:4310
 msgid "You owe"
-msgstr ""
+msgstr "Você deve"
 
 #: /app/templates/index.php:4334
 #, fuzzy
@@ -18231,54 +18126,56 @@ msgid ""
 "Expenses other people have split with you. The person who created the split "
 "manages settlement."
 msgstr ""
+"Despesas que outras pessoas dividiram com você. Quem criou a divisão "
+"gerencia a quitação."
 
 #: /app/templates/index.php:4345
 msgid "Refresh rates from online sources"
-msgstr ""
+msgstr "Atualizar taxas de fontes online"
 
 #: /app/templates/index.php:4358
 msgid "Rates shown as 1 base currency = X target currency."
-msgstr ""
+msgstr "Taxas exibidas como 1 moeda base = X moeda de destino."
 
 #: /app/templates/index.php:4359
 msgid "Fiat rates from"
-msgstr ""
+msgstr "Taxas de moedas fiduciárias de"
 
 #: /app/templates/index.php:4360
 msgid "crypto from"
-msgstr ""
+msgstr "criptomoedas de"
 
 #: /app/templates/index.php:4361
 msgid "Manual overrides take priority over automatic rates."
-msgstr ""
+msgstr "Os ajustes manuais têm prioridade sobre as taxas automáticas."
 
 #: /app/templates/index.php:4375
 msgid "Total Currencies"
-msgstr ""
+msgstr "Total de moedas"
 
 #: /app/templates/index.php:4386
 msgid "Auto Rates"
-msgstr ""
+msgstr "Taxas automáticas"
 
 #: /app/templates/index.php:4397
 msgid "Manual Overrides"
-msgstr ""
+msgstr "Ajustes manuais"
 
 #: /app/templates/index.php:4405
 msgid "Fiat"
-msgstr ""
+msgstr "Fiduciária"
 
 #: /app/templates/index.php:4406
 msgid "Crypto"
-msgstr ""
+msgstr "Cripto"
 
 #: /app/templates/index.php:4407
 msgid "Manual Only"
-msgstr ""
+msgstr "Somente manual"
 
 #: /app/templates/index.php:4408
 msgid "No Rate"
-msgstr ""
+msgstr "Sem taxa"
 
 #: /app/templates/index.php:4425
 #, fuzzy
@@ -18288,31 +18185,32 @@ msgstr "Orçamento"
 
 #: /app/templates/index.php:4441
 msgid "Bank Sync is disabled"
-msgstr ""
+msgstr "Bank Sync está desativado"
 
 #: /app/templates/index.php:4442
 msgid "An administrator must enable bank sync before it can be used."
 msgstr ""
+"Um administrador precisa ativar o Bank Sync antes de ele poder ser usado."
 
 #: /app/templates/index.php:4449
 msgid "Bank Sync is in beta. If you encounter any issues, please"
-msgstr ""
+msgstr "O Bank Sync está em beta. Se você encontrar algum problema,"
 
 #: /app/templates/index.php:4449
 msgid "report them on GitHub"
-msgstr ""
+msgstr "relate-o no GitHub"
 
 #: /app/templates/index.php:4455
 msgid "Bank Connections"
-msgstr ""
+msgstr "Conexões bancárias"
 
 #: /app/templates/index.php:4457
 msgid "Sync all active connections"
-msgstr ""
+msgstr "Sincronizar todas as conexões ativas"
 
 #: /app/templates/index.php:4459
 msgid "Sync All"
-msgstr ""
+msgstr "Sincronizar tudo"
 
 #: /app/templates/index.php:4463
 #, fuzzy
@@ -18328,17 +18226,19 @@ msgstr "Contas Financeiras"
 
 #: /app/templates/index.php:4476
 msgid "Refresh account list from bank"
-msgstr ""
+msgstr "Atualizar lista de contas do banco"
 
 #: /app/templates/index.php:4480
 msgid ""
 "Map your bank accounts to Budget accounts to enable automatic transaction "
 "import."
 msgstr ""
+"Associe suas contas bancárias às contas do Budget para ativar a importação "
+"automática de transações."
 
 #: /app/templates/index.php:4490
 msgid "Changes are saved as you make them."
-msgstr ""
+msgstr "As alterações são salvas conforme você as faz."
 
 #: /app/templates/index.php:4494
 #, fuzzy
@@ -18348,23 +18248,23 @@ msgstr "Configuração não encontrada"
 
 #: /app/templates/index.php:4495 /app/templates/index.php:4513
 msgid "General Settings"
-msgstr ""
+msgstr "Configurações gerais"
 
 #: /app/templates/index.php:4496 /app/templates/index.php:4582
 msgid "Display Settings"
-msgstr ""
+msgstr "Configurações de exibição"
 
 #: /app/templates/index.php:4497 /app/templates/index.php:4615
 msgid "Number Format"
-msgstr ""
+msgstr "Formato de números"
 
 #: /app/templates/index.php:4498 /app/templates/index.php:4663
 msgid "Colours"
-msgstr ""
+msgstr "Cores"
 
 #: /app/templates/index.php:4499 /app/templates/index.php:4715
 msgid "Notifications"
-msgstr ""
+msgstr "Notificações"
 
 #: /app/templates/index.php:4502 /app/templates/index.php:4859
 #, fuzzy
@@ -18374,15 +18274,15 @@ msgstr "Agendado"
 
 #: /app/templates/index.php:4503 /app/templates/index.php:4886
 msgid "Import & Export"
-msgstr ""
+msgstr "Importação e exportação"
 
 #: /app/templates/index.php:4504 /app/templates/index.php:4924
 msgid "Data Migration"
-msgstr ""
+msgstr "Migração de dados"
 
 #: /app/templates/index.php:4505 /app/templates/index.php:5030
 msgid "Maintenance"
-msgstr ""
+msgstr "Manutenção"
 
 #: /app/templates/index.php:4506 /app/templates/index.php:5057
 #, fuzzy
@@ -18392,33 +18292,36 @@ msgstr "configurações"
 
 #: /app/templates/index.php:4507 /app/templates/index.php:5150
 msgid "Danger Zone"
-msgstr ""
+msgstr "Zona de perigo"
 
 #: /app/templates/index.php:4518
 msgid "Default Currency"
-msgstr ""
+msgstr "Moeda padrão"
 
 #: /app/templates/index.php:4519
 msgid "Default currency for new accounts and transactions"
-msgstr ""
+msgstr "Moeda padrão para novas contas e transações"
 
 #: /app/templates/index.php:4528
 msgid "Budget Period"
-msgstr ""
+msgstr "Período do orçamento"
 
 #: /app/templates/index.php:4529
 msgid "Default period for budget tracking"
-msgstr ""
+msgstr "Período padrão para o acompanhamento do orçamento"
 
 #: /app/templates/index.php:4541
 msgid "Budget Cycle Start Day"
-msgstr ""
+msgstr "Dia de início do ciclo do orçamento"
 
 #: /app/templates/index.php:4542
 msgid ""
 "Day of the month when your budget cycle resets (1 = first of month, 31 = "
 "last day). Useful for aligning budgets with payday."
 msgstr ""
+"Dia do mês em que o ciclo do orçamento é reiniciado (1 = primeiro dia do "
+"mês, 31 = último dia). Útil para alinhar os orçamentos com o dia do "
+"pagamento."
 
 #: /app/templates/index.php:4552
 #, fuzzy
@@ -18433,10 +18336,14 @@ msgid ""
 "off to budget only the amounts you set. Bills keep working the same either "
 "way."
 msgstr ""
+"Uma categoria sem orçamento próprio usa como orçamento o total mensal de "
+"suas contas a pagar e rendas recorrentes, marcado como automático na página "
+"Orçamento. Desative para orçar apenas os valores que você definir. As contas "
+"a pagar continuam funcionando da mesma forma nos dois casos."
 
 #: /app/templates/index.php:4560
 msgid "Months in dashboard charts and reports"
-msgstr ""
+msgstr "Meses nos gráficos e relatórios do painel"
 
 #: /app/templates/index.php:4561
 msgid ""
@@ -18445,11 +18352,15 @@ msgid ""
 "periods. Budget periods run from your start day, the same as on the Budget "
 "page."
 msgstr ""
+"Com um dia de início do ciclo do orçamento diferente de 1, escolha se os "
+"gráficos do painel e os relatórios mês a mês contam meses do calendário ou "
+"períodos do orçamento. Os períodos do orçamento começam no seu dia de "
+"início, como na página Orçamento."
 
 #: /app/templates/index.php:4571
 #, php-format
 msgid "Budget alert threshold (%%)"
-msgstr ""
+msgstr "Limite de alerta do orçamento (%%)"
 
 #: /app/templates/index.php:4572
 msgid ""
@@ -18457,14 +18368,17 @@ msgid ""
 "percentage of its budget. Set to 100 to alert only when a category goes over "
 "budget."
 msgstr ""
+"Exibe uma categoria no bloco Alertas de orçamento quando seus gastos passam "
+"dessa porcentagem do orçamento. Defina como 100 para alertar apenas quando "
+"uma categoria ultrapassar o orçamento."
 
 #: /app/templates/index.php:4587
 msgid "Date Format"
-msgstr ""
+msgstr "Formato de data"
 
 #: /app/templates/index.php:4588
 msgid "How dates are displayed throughout the app"
-msgstr ""
+msgstr "Como as datas são exibidas em todo o aplicativo"
 
 #: /app/templates/index.php:4591
 msgid "YYYY-MM-DD (2025-10-12)"
@@ -18489,116 +18403,119 @@ msgstr "Seg D, AAAA (12 de out, 2025)"
 
 #: /app/templates/index.php:4601
 msgid "First Day of Week"
-msgstr ""
+msgstr "Primeiro dia da semana"
 
 #: /app/templates/index.php:4602
 msgid "Starting day for calendars and weekly reports"
-msgstr ""
+msgstr "Dia inicial para calendários e relatórios semanais"
 
 #: /app/templates/index.php:4620
 msgid "Decimal Places"
-msgstr ""
+msgstr "Casas decimais"
 
 #: /app/templates/index.php:4621
 msgid "Number of decimal places to display"
-msgstr ""
+msgstr "Número de casas decimais a exibir"
 
 #: /app/templates/index.php:4632
 msgid "Decimal Separator"
-msgstr ""
+msgstr "Separador decimal"
 
 #: /app/templates/index.php:4633
 msgid "Character used for decimal separation"
-msgstr ""
+msgstr "Caractere usado para separar as casas decimais"
 
 #: /app/templates/index.php:4636 /app/templates/index.php:4648
 msgid "Period (.)"
-msgstr ""
+msgstr "Ponto (.)"
 
 #: /app/templates/index.php:4643
 msgid "Thousands Separator"
-msgstr ""
+msgstr "Separador de milhares"
 
 #: /app/templates/index.php:4644
 msgid "Character used for thousands separation"
-msgstr ""
+msgstr "Caractere usado para separar os milhares"
 
 #: /app/templates/index.php:4649
 msgid "Space ( )"
-msgstr ""
+msgstr "Espaço ( )"
 
 #: /app/templates/index.php:4656 /app/templates/index.php:4704
 #: /app/templates/index.php:6754
 msgid "Preview:"
-msgstr ""
+msgstr "Prévia:"
 
 #: /app/templates/index.php:4668
 msgid "Money in and money out"
-msgstr ""
+msgstr "Dinheiro que entra e dinheiro que sai"
 
 #: /app/templates/index.php:4669
 msgid ""
 "The colours used for income and expenses, balances, budget bars and charts"
 msgstr ""
+"As cores usadas para renda e despesas, saldos, barras de orçamento e gráficos"
 
 #: /app/templates/index.php:4672
 msgid "Default"
-msgstr ""
+msgstr "Padrão"
 
 #: /app/templates/index.php:4673
 msgid "Colour-blind friendly (blue and orange)"
-msgstr ""
+msgstr "Amigável para daltônicos (azul e laranja)"
 
 #: /app/templates/index.php:4681
 msgid "Money in, light theme"
-msgstr ""
+msgstr "Entrada de dinheiro, tema claro"
 
 #: /app/templates/index.php:4683 /app/templates/index.php:4688
 #: /app/templates/index.php:4693 /app/templates/index.php:4698
 msgid "Hard to read on this background"
-msgstr ""
+msgstr "Difícil de ler neste fundo"
 
 #: /app/templates/index.php:4686
 msgid "Money out, light theme"
-msgstr ""
+msgstr "Saída de dinheiro, tema claro"
 
 #: /app/templates/index.php:4691
 msgid "Money in, dark theme"
-msgstr ""
+msgstr "Entrada de dinheiro, tema escuro"
 
 #: /app/templates/index.php:4696
 msgid "Money out, dark theme"
-msgstr ""
+msgstr "Saída de dinheiro, tema escuro"
 
 #: /app/templates/index.php:4723
 msgid "Notify when approaching or exceeding budget limits"
-msgstr ""
+msgstr "Notificar ao se aproximar ou ultrapassar os limites do orçamento"
 
 #: /app/templates/index.php:4732
 msgid "Forecast Warnings"
-msgstr ""
+msgstr "Avisos de previsão"
 
 #: /app/templates/index.php:4733
 msgid "Notify about negative cash flow predictions"
-msgstr ""
+msgstr "Notificar sobre previsões de fluxo de caixa negativo"
 
 #: /app/templates/index.php:4742
 msgid "Runway alerts"
-msgstr ""
+msgstr "Alertas de autonomia financeira"
 
 #: /app/templates/index.php:4743
 msgid "Notify when the date your money runs out moves earlier"
-msgstr ""
+msgstr "Notificar quando a data em que seu dinheiro acaba for antecipada"
 
 #: /app/templates/index.php:4752
 msgid "Unusual Spending Alerts"
-msgstr ""
+msgstr "Alertas de gastos incomuns"
 
 #: /app/templates/index.php:4753
 msgid ""
 "Notify when a category runs well above its 6-month typical spending (max one "
 "alert per category per month)"
 msgstr ""
+"Notificar quando uma categoria ficar bem acima do gasto típico dos últimos 6 "
+"meses (no máximo um alerta por categoria por mês)"
 
 #: /app/templates/index.php:4762
 #, fuzzy
@@ -18608,43 +18525,48 @@ msgstr "Orçamento"
 
 #: /app/templates/index.php:4763
 msgid "Periodic summary of spending, budgets, upcoming bills and goals"
-msgstr ""
+msgstr "Resumo periódico de gastos, orçamentos, contas a vencer e metas"
 
 #: /app/templates/index.php:4770
 msgid "Digest Frequency"
-msgstr ""
+msgstr "Frequência do resumo"
 
 #: /app/templates/index.php:4771
 msgid "How often the budget digest is sent"
-msgstr ""
+msgstr "Com que frequência o resumo do orçamento é enviado"
 
 #: /app/templates/index.php:4783
 msgid "Email Digest"
-msgstr ""
+msgstr "Resumo por e-mail"
 
 #: /app/templates/index.php:4784
 msgid "Also send the digest by email (requires a working mail server)"
 msgstr ""
+"Enviar também o resumo por e-mail (requer um servidor de e-mail funcionando)"
 
 #: /app/templates/index.php:4794
 msgid ""
 "Where uploaded receipts are filed in your Files. Year and month subfolders "
 "are created underneath. Receipts already attached stay where they are."
 msgstr ""
+"Onde os recibos enviados são arquivados em Arquivos. Subpastas de ano e mês "
+"são criadas dentro dela. Os recibos já anexados continuam onde estão."
 
 #: /app/templates/index.php:4797
 msgid "Receipts folder"
-msgstr ""
+msgstr "Pasta de recibos"
 
 #: /app/templates/index.php:4802 /app/templates/index.php:4821
 msgid "Browse…"
-msgstr ""
+msgstr "Procurar…"
 
 #: /app/templates/index.php:4805
 msgid ""
 "A path inside your Files, for example Applications/Budget. Leave empty for "
 "the default, Budget/Receipts."
 msgstr ""
+"Um caminho dentro de Arquivos, por exemplo Applications/Budget. Deixe vazio "
+"para usar o padrão, Budget/Receipts."
 
 #: /app/templates/index.php:4813
 msgid ""
@@ -18656,32 +18578,42 @@ msgid ""
 "subfolder, the people you share it with can add statements to it, and so "
 "transactions to that account."
 msgstr ""
+"Um extrato colocado em uma das subpastas abaixo é importado em segundo "
+"plano, na conta e com o modelo de importação que você escolher para ela. Em "
+"seguida, o arquivo é movido para uma pasta Imported ou Failed ao lado dela, "
+"e você recebe uma notificação. Uma subpasta configurada para reter os "
+"arquivos para revisão mantém cada um deles até você analisá-lo na página "
+"Importar. Se você compartilhar uma subpasta, as pessoas com quem a "
+"compartilhar poderão adicionar extratos a ela e, portanto, transações a essa "
+"conta."
 
 #: /app/templates/index.php:4813
 msgid "How it works"
-msgstr ""
+msgstr "Como funciona"
 
 #: /app/templates/index.php:4824
 msgid ""
 "A path inside your Files. Leave empty for the default, Budget/Import. "
 "Changing it does not move subfolders you already have."
 msgstr ""
+"Um caminho dentro de Arquivos. Deixe vazio para usar o padrão, Budget/"
+"Import. Alterá-lo não move as subpastas que você já tem."
 
 #: /app/templates/index.php:4830
 msgid "Subfolder"
-msgstr ""
+msgstr "Subpasta"
 
 #: /app/templates/index.php:4833 /app/templates/index.php:4845
 msgid "When a file arrives"
-msgstr ""
+msgstr "Quando um arquivo chegar"
 
 #: /app/templates/index.php:4834
 msgid "On"
-msgstr ""
+msgstr "Ativado"
 
 #: /app/templates/index.php:4840
 msgid "No subfolders yet. Add the first one below."
-msgstr ""
+msgstr "Ainda não há subpastas. Adicione a primeira abaixo."
 
 #: /app/templates/index.php:4842
 #, fuzzy
@@ -18710,7 +18642,7 @@ msgstr "Totais Mensais"
 #: /app/templates/index.php:4867
 msgid ""
 "Save a PDF summary of the previous month into Budget/Reports in your Files"
-msgstr ""
+msgstr "Salvar um resumo em PDF do mês anterior em Budget/Reports em Arquivos"
 
 #: /app/templates/index.php:4876
 #, fuzzy
@@ -18721,140 +18653,158 @@ msgstr "Totais Mensais"
 #: /app/templates/index.php:4877
 msgid "Email the monthly PDF report (requires a working mail server)"
 msgstr ""
+"Enviar o relatório mensal em PDF por e-mail (requer um servidor de e-mail "
+"funcionando)"
 
 #: /app/templates/index.php:4893
 msgid "Auto-apply Import Rules"
-msgstr ""
+msgstr "Aplicar regras de importação automaticamente"
 
 #: /app/templates/index.php:4894
 msgid "Automatically categorize transactions when importing"
-msgstr ""
+msgstr "Categorizar as transações automaticamente ao importar"
 
 #: /app/templates/index.php:4901
 msgid "Bill match window (days)"
-msgstr ""
+msgstr "Janela de correspondência de contas (dias)"
 
 #: /app/templates/index.php:4902
 msgid ""
 "How many days either side of a bill payment an imported row can be and still "
 "be matched to it by the bill's name. The amount must match to the penny."
 msgstr ""
+"Quantos dias antes ou depois do pagamento de uma conta uma linha importada "
+"pode estar e ainda ser associada a ela pelo nome da conta. O valor deve "
+"coincidir ao centavo."
 
 #: /app/templates/index.php:4910
 msgid "Default Export Format"
-msgstr ""
+msgstr "Formato de exportação padrão"
 
 #: /app/templates/index.php:4911
 msgid "Preferred format for data exports"
-msgstr ""
+msgstr "Formato preferido para exportações de dados"
 
 #: /app/templates/index.php:4914
 msgid "CSV"
-msgstr ""
+msgstr "CSV"
 
 #: /app/templates/index.php:4915 /app/templates/index.php:6638
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 #: /app/templates/index.php:4916
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: /app/templates/index.php:4925
 msgid ""
 "Export all your data for backup or migration to another Nextcloud instance. "
 "Import to restore or migrate data."
 msgstr ""
+"Exporte todos os seus dados para backup ou migração para outra instância do "
+"Nextcloud. Importe para restaurar ou migrar dados."
 
 #: /app/templates/index.php:4930
 msgid "Export Data"
-msgstr ""
+msgstr "Exportar dados"
 
 #: /app/templates/index.php:4931
 msgid ""
 "Download all your accounts, transactions, categories, bills, import rules, "
 "and settings as a ZIP file."
 msgstr ""
+"Baixe todas as suas contas, transações, categorias, contas a pagar, regras "
+"de importação e configurações como um arquivo ZIP."
 
 #: /app/templates/index.php:4934
 msgid "Security Notice:"
-msgstr ""
+msgstr "Aviso de segurança:"
 
 #: /app/templates/index.php:4934
 msgid ""
 "The export file contains sensitive data including decrypted banking details. "
 "Store it securely and delete after use."
 msgstr ""
+"O arquivo de exportação contém dados sensíveis, incluindo dados bancários "
+"descriptografados. Guarde-o com segurança e exclua-o após o uso."
 
 #: /app/templates/index.php:4938
 msgid "Export All Data"
-msgstr ""
+msgstr "Exportar todos os dados"
 
 #: /app/templates/index.php:4944
 msgid "Import Data"
-msgstr ""
+msgstr "Importar dados"
 
 #: /app/templates/index.php:4945
 msgid ""
 "Import data from a previously exported ZIP file. This will replace all "
 "existing data."
 msgstr ""
+"Importe dados de um arquivo ZIP exportado anteriormente. Isso substituirá "
+"todos os dados existentes."
 
 #: /app/templates/index.php:4948 /app/templates/index.php:5153
 msgid "Warning:"
-msgstr ""
+msgstr "Aviso:"
 
 #: /app/templates/index.php:4948
 msgid ""
 "Importing will permanently delete all your current data and replace it with "
 "the imported data. This cannot be undone."
 msgstr ""
+"A importação exclui permanentemente todos os seus dados atuais e os "
+"substitui pelos dados importados. Isso não pode ser desfeito."
 
 #: /app/templates/index.php:4954
 msgid "Drag and drop your export file here"
-msgstr ""
+msgstr "Arraste e solte seu arquivo de exportação aqui"
 
 #: /app/templates/index.php:4958
 msgid "Supported format: ZIP (exported from Budget app)"
-msgstr ""
+msgstr "Formato compatível: ZIP (exportado do aplicativo Budget)"
 
 #: /app/templates/index.php:4964
 msgid "Import Preview"
-msgstr ""
+msgstr "Prévia da importação"
 
 #: /app/templates/index.php:4968
 msgid "Export Version:"
-msgstr ""
+msgstr "Versão da exportação:"
 
 #: /app/templates/index.php:4972
 msgid "Exported At:"
-msgstr ""
+msgstr "Exportado em:"
 
 #: /app/templates/index.php:5008
 msgid "Confirm Import"
-msgstr ""
+msgstr "Confirmar importação"
 
 #: /app/templates/index.php:5016
 msgid "Processing import..."
-msgstr ""
+msgstr "Processando importação..."
 
 #: /app/templates/index.php:5034
 msgid "Recalculate Account Balances"
-msgstr ""
+msgstr "Recalcular saldos das contas"
 
 #: /app/templates/index.php:5035
 msgid ""
 "Recalculates all account balances from their opening balance and transaction "
 "history. Use this if account balances appear incorrect."
 msgstr ""
+"Recalcula todos os saldos das contas a partir do saldo inicial e do "
+"histórico de transações. Use isto se os saldos das contas parecerem "
+"incorretos."
 
 #: /app/templates/index.php:5039
 msgid "Recalculate"
-msgstr ""
+msgstr "Recalcular"
 
 #: /app/templates/index.php:5044
 msgid "Repair Data"
-msgstr ""
+msgstr "Reparar dados"
 
 #: /app/templates/index.php:5045
 msgid ""
@@ -18862,14 +18812,18 @@ msgid ""
 "bills with stuck due dates, and balance inconsistencies. Shows findings for "
 "your review before making any changes."
 msgstr ""
+"Procura problemas de integridade dos dados: transações geradas "
+"automaticamente duplicadas, contas a pagar com datas de vencimento travadas "
+"e inconsistências de saldo. Mostra os resultados para sua revisão antes de "
+"fazer qualquer alteração."
 
 #: /app/templates/index.php:5049
 msgid "Scan for Issues"
-msgstr ""
+msgstr "Procurar problemas"
 
 #: /app/templates/index.php:5062
 msgid "Experimental Feature"
-msgstr ""
+msgstr "Recurso experimental"
 
 #: /app/templates/index.php:5063
 msgid ""
@@ -18877,14 +18831,17 @@ msgid ""
 "If you encounter any issues, please submit a report on GitHub so we can "
 "resolve them."
 msgstr ""
+"O Bank Sync é um recurso novo que ainda está em teste e pode ser instável. "
+"Se você encontrar algum problema, envie um relatório no GitHub para que "
+"possamos resolvê-lo."
 
 #: /app/templates/index.php:5064
 msgid "Report an issue on GitHub"
-msgstr ""
+msgstr "Relatar um problema no GitHub"
 
 #: /app/templates/index.php:5071
 msgid "Enable Bank Sync"
-msgstr ""
+msgstr "Ativar o Bank Sync"
 
 #: /app/templates/index.php:5072
 msgid ""
@@ -18892,42 +18849,51 @@ msgid ""
 "imports. Supports GoCardless (UK/Europe) and SimpleFIN (US). Disabled by "
 "default for security."
 msgstr ""
+"Permite que os usuários conectem contas bancárias externas para importação "
+"automática de transações. Compatível com GoCardless (Reino Unido/Europa) e "
+"SimpleFIN (EUA). Desativado por padrão por segurança."
 
 #: /app/templates/index.php:5078
 msgid "Receipt scanning"
-msgstr ""
+msgstr "Leitura de recibos"
 
 #: /app/templates/index.php:5080
 msgid ""
 "Read a photographed receipt and fill in the transaction for the user. Off by "
 "default: while it is off, this app sends receipt images nowhere."
 msgstr ""
+"Lê um recibo fotografado e preenche a transação para o usuário. Desativado "
+"por padrão: enquanto estiver desativado, este aplicativo não envia imagens "
+"de recibos para lugar nenhum."
 
 #: /app/templates/index.php:5081
 msgid ""
 "The scan buttons themselves arrive with the next update — settings saved now "
 "take effect the moment they do."
 msgstr ""
+"Os próprios botões de leitura chegam na próxima atualização. As "
+"configurações salvas agora passam a valer assim que eles chegarem."
 
 #: /app/templates/index.php:5087
 msgid "Off — no receipt scanning"
-msgstr ""
+msgstr "Desativado — sem leitura de recibos"
 
 #: /app/templates/index.php:5088
 msgid "Nextcloud AI (uses this server's configured AI provider)"
-msgstr ""
+msgstr "Nextcloud AI (usa o provedor de IA configurado neste servidor)"
 
 #: /app/templates/index.php:5089
 msgid "Custom endpoint (OpenAI-compatible, e.g. a local Ollama)"
 msgstr ""
+"Endpoint personalizado (compatível com OpenAI, por exemplo um Ollama local)"
 
 #: /app/templates/index.php:5090
 msgid "Otherworld hosted relay (license key)"
-msgstr ""
+msgstr "Relay hospedado da Otherworld (chave de licença)"
 
 #: /app/templates/index.php:5096
 msgid "Endpoint URL"
-msgstr ""
+msgstr "URL do endpoint"
 
 #: /app/templates/index.php:5098
 msgid ""
@@ -18937,34 +18903,43 @@ msgid ""
 "allow_local_remote_servers enabled in config.php, or Nextcloud will refuse "
 "to call it."
 msgstr ""
+"A URL base de um servidor compatível com OpenAI. Este servidor faz a "
+"requisição, então funciona um endereço acessível apenas na sua rede local, o "
+"que mantém os recibos dentro de casa. Observe que um endereço de rede local "
+"(LAN) também exige que allow_local_remote_servers esteja ativado em "
+"config.php, ou o Nextcloud se recusará a chamá-lo."
 
 #: /app/templates/index.php:5102
 msgid "Model"
-msgstr ""
+msgstr "Modelo"
 
 #: /app/templates/index.php:5104
 msgid ""
 "The vision model to ask for, exactly as the endpoint names it. It must be "
 "able to read images."
 msgstr ""
+"O modelo de visão a solicitar, exatamente como o endpoint o nomeia. Ele "
+"precisa ser capaz de ler imagens."
 
 #: /app/templates/index.php:5108
 msgid "API key"
-msgstr ""
+msgstr "Chave de API"
 
 #: /app/templates/index.php:5109
 msgid "Leave blank to keep the saved key"
-msgstr ""
+msgstr "Deixe em branco para manter a chave salva"
 
 #: /app/templates/index.php:5110
 msgid ""
 "Stored encrypted, and never shown again after saving. Leave blank to keep "
 "the current key; clear it with the Remove key button."
 msgstr ""
+"Armazenada criptografada e nunca mais exibida depois de salva. Deixe em "
+"branco para manter a chave atual; remova-a com o botão Remover chave."
 
 #: /app/templates/index.php:5111
 msgid "Remove key"
-msgstr ""
+msgstr "Remover chave"
 
 #: /app/templates/index.php:5115
 #, fuzzy
@@ -18975,32 +18950,34 @@ msgstr "Descrição"
 #: /app/templates/index.php:5119
 #, php-format
 msgid "Standard — %s/month (500 scans)"
-msgstr ""
+msgstr "Padrão: %s/mês (500 leituras)"
 
 #: /app/templates/index.php:5120
 #, php-format
 msgid "Standard — %s/year (500 scans a month)"
-msgstr ""
+msgstr "Padrão: %s/ano (500 leituras por mês)"
 
 #: /app/templates/index.php:5121
 #, php-format
 msgid "Business — %s/month (1,500 scans)"
-msgstr ""
+msgstr "Empresarial: %s/mês (1.500 leituras)"
 
 #: /app/templates/index.php:5122
 #, php-format
 msgid "Business — %s/year (1,500 scans a month)"
-msgstr ""
+msgstr "Empresarial: %s/ano (1.500 leituras por mês)"
 
 #: /app/templates/index.php:5124
 msgid "Subscribe"
-msgstr ""
+msgstr "Assinar"
 
 #: /app/templates/index.php:5125
 msgid ""
 "Checkout opens in a new tab. Your license key is shown once after payment "
 "and emailed to you — paste it into the field above."
 msgstr ""
+"O checkout abre em uma nova aba. Sua chave de licença é exibida uma vez após "
+"o pagamento e enviada por e-mail. Cole-a no campo acima."
 
 #: /app/templates/index.php:5127
 #, fuzzy
@@ -19011,14 +18988,15 @@ msgstr "Descrição"
 #: /app/templates/index.php:5128
 msgid "Change plan, update the card, or cancel — opens Stripe in a new tab."
 msgstr ""
+"Altere o plano, atualize o cartão ou cancele. Abre o Stripe em uma nova aba."
 
 #: /app/templates/index.php:5135
 msgid "What gets sent"
-msgstr ""
+msgstr "O que é enviado"
 
 #: /app/templates/index.php:5137
 msgid "Receipt scanning documentation"
-msgstr ""
+msgstr "Documentação da leitura de recibos"
 
 #: /app/templates/index.php:5143
 #, fuzzy
@@ -19028,21 +19006,23 @@ msgstr "Falha ao buscar as configurações"
 
 #: /app/templates/index.php:5153
 msgid "Actions in this section are destructive and cannot be undone."
-msgstr ""
+msgstr "As ações desta seção são destrutivas e não podem ser desfeitas."
 
 #: /app/templates/index.php:5159 /app/templates/index.php:5164
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "Restaurar tudo para o padrão"
 
 #: /app/templates/index.php:5160
 msgid ""
 "Put every setting on this page back to its default. Your accounts, "
 "transactions and other data are not touched."
 msgstr ""
+"Volta todas as configurações desta página ao padrão. Suas contas, transações "
+"e outros dados não são afetados."
 
 #: /app/templates/index.php:5170 /app/templates/index.php:5175
 msgid "Factory Reset"
-msgstr ""
+msgstr "Restauração de fábrica"
 
 #: /app/templates/index.php:5171
 msgid ""
@@ -19050,46 +19030,54 @@ msgid ""
 "categories, settings, and more. Only audit logs will be preserved for "
 "compliance. This action cannot be undone."
 msgstr ""
+"Exclui permanentemente TODOS os seus dados, incluindo contas, transações, "
+"contas a pagar, categorias, configurações e mais. Apenas os registros de "
+"auditoria serão preservados por conformidade. Esta ação não pode ser "
+"desfeita."
 
 #: /app/templates/index.php:5191
 msgid "What's new"
-msgstr ""
+msgstr "Novidades"
 
 #: /app/templates/index.php:5195
 msgid "Open docs site"
-msgstr ""
+msgstr "Abrir o site de documentação"
 
 #: /app/templates/index.php:5199 /app/templates/index.php:7845
 msgid "Report an Issue"
-msgstr ""
+msgstr "Relatar um problema"
 
 #: /app/templates/index.php:5207
 msgid "Documentation"
-msgstr ""
+msgstr "Documentação"
 
 #: /app/templates/index.php:5208
 msgid ""
 "A guide for every part of the app. Each one opens the full page on the "
 "documentation site."
 msgstr ""
+"Um guia para cada parte do aplicativo. Cada um abre a página completa no "
+"site de documentação."
 
 #: /app/templates/index.php:5219
 msgid "Enjoying the app?"
-msgstr ""
+msgstr "Gostando do aplicativo?"
 
 #: /app/templates/index.php:5220
 msgid ""
 "Budget is free and open source. If it helps you keep your finances straight, "
 "a donation helps keep it maintained — everything works fully without one."
 msgstr ""
+"O Budget é gratuito e de código aberto. Se ele ajuda a manter suas finanças "
+"em ordem, uma doação ajuda a mantê-lo. Tudo funciona por completo sem doar."
 
 #: /app/templates/index.php:5237
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Atalhos de teclado"
 
 #: /app/templates/index.php:5241
 msgid "Drive Budget from the keyboard"
-msgstr ""
+msgstr "Controle o Budget pelo teclado"
 
 #: /app/templates/index.php:5242
 msgid ""
@@ -19097,65 +19085,72 @@ msgid ""
 "with g followed by a letter, focus search with /, and edit or select rows in "
 "the transaction list without reaching for the mouse."
 msgstr ""
+"Pressione ? em qualquer lugar do aplicativo para ver o guia rápido completo. "
+"Alterne entre páginas com g seguido de uma letra, foque a busca com / e "
+"edite ou selecione linhas na lista de transações sem precisar do mouse."
 
 #: /app/templates/index.php:5246
 msgid "Show shortcuts"
-msgstr ""
+msgstr "Mostrar atalhos"
 
 #: /app/templates/index.php:5254
 msgid "Quick Add Page"
-msgstr ""
+msgstr "Página de adição rápida"
 
 #: /app/templates/index.php:5255
 msgid ""
 "A minimal page for adding transactions on mobile. Bookmark this URL or add "
 "it to your home screen."
 msgstr ""
+"Uma página mínima para adicionar transações no celular. Adicione esta URL "
+"aos favoritos ou à tela inicial."
 
 #: /app/templates/index.php:5257
 msgid "Quick Add Page URL"
-msgstr ""
+msgstr "URL da página de adição rápida"
 
 #: /app/templates/index.php:5260
 msgid "Copy URL"
-msgstr ""
+msgstr "Copiar URL"
 
 #: /app/templates/index.php:5267
 msgid "System Info"
-msgstr ""
+msgstr "Informações do sistema"
 
 #: /app/templates/index.php:5268
 msgid "Copy this information when reporting issues."
-msgstr ""
+msgstr "Copie estas informações ao relatar problemas."
 
 #: /app/templates/index.php:5274
 msgid "Copy to Clipboard"
-msgstr ""
+msgstr "Copiar para a área de transferência"
 
 #: /app/templates/index.php:5291 /app/templates/index.php:7158
 #: /app/templates/index.php:7190
 msgid "Tag Name"
-msgstr ""
+msgstr "Nome da etiqueta"
 
 #: /app/templates/index.php:5292
 msgid "e.g., Business, Vacation, Groceries"
-msgstr ""
+msgstr "ex.: Trabalho, Férias, Mercado"
 
 #: /app/templates/index.php:5295 /app/templates/index.php:5483
 #: /app/templates/index.php:7067 /app/templates/index.php:7162
 #: /app/templates/index.php:7194
 msgid "Color"
-msgstr ""
+msgstr "Cor"
 
 #: /app/templates/index.php:5298
 msgid "Color (hex code)"
-msgstr ""
+msgstr "Cor (código hex)"
 
 #: /app/templates/index.php:5306 /app/templates/index.php:7202
 msgid ""
 "Stop offering this tag when tagging new transactions. Transactions that "
 "already have it keep it."
 msgstr ""
+"Deixa de oferecer esta etiqueta ao etiquetar novas transações. As transações "
+"que já a têm a mantêm."
 
 #: /app/templates/index.php:5320
 #, fuzzy
@@ -19165,21 +19160,23 @@ msgstr "Falha ao buscar os modelos de importação"
 
 #: /app/templates/index.php:5325
 msgid "Template Name"
-msgstr ""
+msgstr "Nome do modelo"
 
 #: /app/templates/index.php:5326
 msgid "e.g., My Bank Checking"
-msgstr ""
+msgstr "ex.: Minha conta corrente"
 
 #: /app/templates/index.php:5327
 msgid ""
 "Saves the current import settings (column mapping or account routing, plus "
 "options) so you can reuse them for future imports."
 msgstr ""
+"Salva as configurações de importação atuais (mapeamento de colunas ou "
+"roteamento de contas, mais opções) para reutilizá-las em importações futuras."
 
 #: /app/templates/index.php:5341
 msgid "Manage Import Templates"
-msgstr ""
+msgstr "Gerenciar modelos de importação"
 
 #: /app/templates/index.php:5359
 msgid ""
@@ -19187,6 +19184,9 @@ msgid ""
 "by people you share them with. View transactions only lists the ones in "
 "accounts you can see."
 msgstr ""
+"Os valores incluem tudo o que está classificado nas categorias do projeto, "
+"inclusive por pessoas com quem você as compartilha. Ver transações lista "
+"apenas as das contas que você pode ver."
 
 #: /app/templates/index.php:5361
 #, fuzzy
@@ -19202,17 +19202,19 @@ msgstr "transações"
 
 #: /app/templates/index.php:5381
 msgid "Project form"
-msgstr ""
+msgstr "Formulário do projeto"
 
 #: /app/templates/index.php:5384
 msgid "e.g., House renovation"
-msgstr ""
+msgstr "ex.: Reforma da casa"
 
 #: /app/templates/index.php:5389
 msgid ""
 "Everything filed under this category and its subcategories counts towards "
 "the project."
 msgstr ""
+"Tudo o que está classificado nesta categoria e em suas subcategorias conta "
+"para o projeto."
 
 #: /app/templates/index.php:5392
 #, fuzzy
@@ -19222,15 +19224,15 @@ msgstr "Total de Contas"
 
 #: /app/templates/index.php:5401
 msgid "End date (optional)"
-msgstr ""
+msgstr "Data final (opcional)"
 
 #: /app/templates/index.php:5406
 msgid "Subcategory amounts (optional)"
-msgstr ""
+msgstr "Valores das subcategorias (opcional)"
 
 #: /app/templates/index.php:5413
 msgid "Leave these categories out of monthly budgets"
-msgstr ""
+msgstr "Excluir estas categorias dos orçamentos mensais"
 
 #: /app/templates/index.php:5415
 msgid ""
@@ -19238,34 +19240,37 @@ msgid ""
 "show as over budget on the Budget page. The spending still counts in reports "
 "and on the dashboard."
 msgstr ""
+"Marca Excluir do orçamento na categoria, para que uma conta grande de "
+"projeto não apareça como acima do orçamento na página Orçamento. O gasto "
+"continua contando nos relatórios e no painel."
 
 #: /app/templates/index.php:5437
 msgid "Goal Name"
-msgstr ""
+msgstr "Nome da meta"
 
 #: /app/templates/index.php:5438
 msgid "e.g., Emergency Fund, Vacation, New Car"
-msgstr ""
+msgstr "ex.: Reserva de emergência, Férias, Carro novo"
 
 #: /app/templates/index.php:5442
 msgid "Target Amount"
-msgstr ""
+msgstr "Valor-alvo"
 
 #: /app/templates/index.php:5447
 msgid "Current Amount"
-msgstr ""
+msgstr "Valor atual"
 
 #: /app/templates/index.php:5452
 msgid "Target Date (optional)"
-msgstr ""
+msgstr "Data-alvo (opcional)"
 
 #: /app/templates/index.php:5461
 msgid "Linked Account (optional)"
-msgstr ""
+msgstr "Conta vinculada (opcional)"
 
 #: /app/templates/index.php:5469
 msgid "Linked Tag (optional)"
-msgstr ""
+msgstr "Etiqueta vinculada (opcional)"
 
 #: /app/templates/index.php:5475
 msgid ""
@@ -19274,157 +19279,167 @@ msgid ""
 "counts once, on the savings side. With a linked account, only transactions "
 "in that account count."
 msgstr ""
+"Entradas de dinheiro com esta etiqueta somam à meta e saídas a reduzem, "
+"incluindo contas e transferências. Uma transferência etiquetada entre suas "
+"contas conta uma vez, no lado da poupança. Com uma conta vinculada, apenas "
+"as transações dessa conta contam."
 
 #: /app/templates/index.php:5478
 msgid ""
 "Current amount will be automatically calculated from tagged transactions."
 msgstr ""
+"O valor atual será calculado automaticamente a partir das transações "
+"etiquetadas."
 
 #: /app/templates/index.php:5492
 msgid "Any notes about this goal..."
-msgstr ""
+msgstr "Anotações sobre esta meta..."
 
 #: /app/templates/index.php:5499
 msgid "Save Goal"
-msgstr ""
+msgstr "Salvar meta"
 
 #: /app/templates/index.php:5510
 msgid "Add to"
-msgstr ""
+msgstr "Adicionar a"
 
 #: /app/templates/index.php:5515
 msgid "Amount to Add"
-msgstr ""
+msgstr "Valor a adicionar"
 
 #: /app/templates/index.php:5547
 msgid "Basic Information"
-msgstr ""
+msgstr "Informações básicas"
 
 #: /app/templates/index.php:5549
 msgid "Pension Name"
-msgstr ""
+msgstr "Nome da previdência"
 
 #: /app/templates/index.php:5550
 msgid "e.g., Company Pension, Vanguard SIPP"
-msgstr ""
+msgstr "ex.: Previdência da empresa, Vanguard SIPP"
 
 #: /app/templates/index.php:5551
 msgid "A descriptive name for this pension"
-msgstr ""
+msgstr "Um nome descritivo para esta previdência"
 
 #: /app/templates/index.php:5555
 msgid "Pension Type"
-msgstr ""
+msgstr "Tipo de previdência"
 
 #: /app/templates/index.php:5557
 msgid "Workplace Pension"
-msgstr ""
+msgstr "Previdência da empresa"
 
 #: /app/templates/index.php:5558
 msgid "Personal Pension"
-msgstr ""
+msgstr "Previdência pessoal"
 
 #: /app/templates/index.php:5563
 msgid "Determines which fields are available below"
-msgstr ""
+msgstr "Determina quais campos estão disponíveis abaixo"
 
 #: /app/templates/index.php:5568
 msgid "e.g., Scottish Widows, Aviva"
-msgstr ""
+msgstr "ex.: Scottish Widows, Aviva"
 
 #: /app/templates/index.php:5569
 msgid "Pension provider or scheme administrator"
-msgstr ""
+msgstr "Provedor da previdência ou administrador do plano"
 
 #: /app/templates/index.php:5582
 msgid "Financial Details"
-msgstr ""
+msgstr "Detalhes financeiros"
 
 #: /app/templates/index.php:5587
 msgid "Current total value of the pension pot"
-msgstr ""
+msgstr "Valor total atual do montante da previdência"
 
 #: /app/templates/index.php:5593
 msgid "Combined employee and employer contribution"
-msgstr ""
+msgstr "Aporte combinado do empregado e do empregador"
 
 #: /app/templates/index.php:5597
 #, php-format
 msgid "Expected Annual Return (%%)"
-msgstr ""
+msgstr "Retorno anual esperado (%%)"
 
 #: /app/templates/index.php:5599
 msgid "Estimated yearly growth rate for projections"
-msgstr ""
+msgstr "Taxa de crescimento anual estimada para projeções"
 
 #: /app/templates/index.php:5605
 msgid "Age you plan to start drawing this pension"
-msgstr ""
+msgstr "Idade em que você planeja começar a receber esta previdência"
 
 #: /app/templates/index.php:5609
 msgid "Target Pot at Retirement"
-msgstr ""
+msgstr "Montante-alvo na aposentadoria"
 
 #: /app/templates/index.php:5611
 msgid ""
 "Goal pot value used for the projection progress bar (leave blank for the "
 "default)"
 msgstr ""
+"Valor-meta do montante usado na barra de progresso da projeção (deixe em "
+"branco para o padrão)"
 
 #: /app/templates/index.php:5615
 msgid "Income Details"
-msgstr ""
+msgstr "Detalhes da renda"
 
 #: /app/templates/index.php:5618
 msgid "Projected Annual Income"
-msgstr ""
+msgstr "Renda anual projetada"
 
 #: /app/templates/index.php:5620
 msgid "Expected yearly income at retirement"
-msgstr ""
+msgstr "Renda anual esperada na aposentadoria"
 
 #: /app/templates/index.php:5624
 msgid "Transfer Value"
-msgstr ""
+msgstr "Valor da transferência"
 
 #: /app/templates/index.php:5626
 msgid "Cash equivalent transfer value (CETV) if known"
-msgstr ""
+msgstr "Valor de transferência em dinheiro (CETV), se conhecido"
 
 #: /app/templates/index.php:5632
 msgid "Normal retirement age for this scheme"
-msgstr ""
+msgstr "Idade normal de aposentadoria neste plano"
 
 #: /app/templates/index.php:5639
 msgid "Save Pension"
-msgstr ""
+msgstr "Salvar previdência"
 
 #: /app/templates/index.php:5665
 msgid "Update"
-msgstr ""
+msgstr "Atualizar"
 
 #: /app/templates/index.php:5688
 msgid "Came from account"
-msgstr ""
+msgstr "Veio da conta"
 
 #: /app/templates/index.php:5692
 msgid ""
 "Optional: records a matching withdrawal in that account and keeps it out of "
 "your spending"
 msgstr ""
+"Opcional: registra uma retirada correspondente nessa conta e a mantém fora "
+"dos seus gastos"
 
 #: /app/templates/index.php:5695 /app/templates/index.php:5731
 #: /app/templates/index.php:5778
 msgid "Note"
-msgstr ""
+msgstr "Anotação"
 
 #: /app/templates/index.php:5696
 msgid "e.g., Bonus top-up"
-msgstr ""
+msgstr "ex.: Aporte extra de bônus"
 
 #: /app/templates/index.php:5701
 msgid "Log"
-msgstr ""
+msgstr "Registrar"
 
 #: /app/templates/index.php:5724
 #, fuzzy
@@ -19434,15 +19449,15 @@ msgstr "Falha ao tentar criar a conta financeira"
 
 #: /app/templates/index.php:5728
 msgid "Optional: records a matching deposit in that account"
-msgstr ""
+msgstr "Opcional: registra um depósito correspondente nessa conta"
 
 #: /app/templates/index.php:5732
 msgid "e.g., Tax-free lump sum"
-msgstr ""
+msgstr "ex.: Quantia isenta de impostos"
 
 #: /app/templates/index.php:5737
 msgid "Record"
-msgstr ""
+msgstr "Registrar"
 
 #: /app/templates/index.php:5747
 #, fuzzy
@@ -19464,66 +19479,72 @@ msgstr "contas financeiras"
 
 #: /app/templates/index.php:5774
 msgid "Auto-post when due"
-msgstr ""
+msgstr "Lançar automaticamente no vencimento"
 
 #: /app/templates/index.php:5775
 msgid ""
 "Automatically record the contribution (and transfer, if an account is set) "
 "on the due date"
 msgstr ""
+"Registra automaticamente o aporte (e a transferência, se houver conta "
+"definida) na data de vencimento"
 
 #: /app/templates/index.php:5813
 msgid "e.g., 42 Maple Street, Tesla Model 3"
-msgstr ""
+msgstr "ex.: Rua das Palmeiras, 42; Tesla Model 3"
 
 #: /app/templates/index.php:5814
 msgid "A descriptive name for this asset"
-msgstr ""
+msgstr "Um nome descritivo para este ativo"
 
 #: /app/templates/index.php:5830
 msgid "Optional notes about this asset"
-msgstr ""
+msgstr "Anotações opcionais sobre este ativo"
 
 #: /app/templates/index.php:5836
 msgid "Valuation"
-msgstr ""
+msgstr "Avaliação"
 
 #: /app/templates/index.php:5840
 msgid "Today's estimated market value"
-msgstr ""
+msgstr "Valor de mercado estimado de hoje"
 
 #: /app/templates/index.php:5853
 msgid "Original acquisition cost"
-msgstr ""
+msgstr "Custo original de aquisição"
 
 #: /app/templates/index.php:5862
 msgid "Growth / Depreciation"
-msgstr ""
+msgstr "Valorização / Depreciação"
 
 #: /app/templates/index.php:5864
 #, php-format
 msgid "Annual Change Rate (%%)"
-msgstr ""
+msgstr "Taxa de variação anual (%%)"
 
 #: /app/templates/index.php:5865
 msgid "e.g., 3.5"
-msgstr ""
+msgstr "ex.: 3,5"
 
 #: /app/templates/index.php:5866
 msgid ""
 "Positive for appreciation (e.g., 3.5), negative for depreciation (e.g., "
 "-15). Used for value projections."
 msgstr ""
+"Positivo para valorização (ex.: 3,5), negativo para depreciação (ex.: -15). "
+"Usado nas projeções de valor."
 
 #: /app/templates/index.php:5873
 msgid "Save Asset"
-msgstr ""
+msgstr "Salvar ativo"
 
 #: /app/templates/index.php:5896
 msgid ""
 "Record a new valuation for this asset. This creates a snapshot in the value "
 "history."
 msgstr ""
+"Registre uma nova avaliação para este ativo. Isso cria um instantâneo no "
+"histórico de valores."
 
 #: /app/templates/index.php:5924
 #, fuzzy
@@ -19533,15 +19554,15 @@ msgstr "Configuração não encontrada"
 
 #: /app/templates/index.php:5926
 msgid "Scenario Name"
-msgstr ""
+msgstr "Nome do cenário"
 
 #: /app/templates/index.php:5927
 msgid "e.g., Aggressive Payoff"
-msgstr ""
+msgstr "ex.: Quitação agressiva"
 
 #: /app/templates/index.php:5928
 msgid "A descriptive name for this scenario"
-msgstr ""
+msgstr "Um nome descritivo para este cenário"
 
 #: /app/templates/index.php:5932
 #, fuzzy
@@ -19551,29 +19572,31 @@ msgstr "Categoria"
 
 #: /app/templates/index.php:5934
 msgid "Avalanche (highest rate first)"
-msgstr ""
+msgstr "Avalanche (maior taxa primeiro)"
 
 #: /app/templates/index.php:5935
 msgid "Snowball (smallest balance first)"
-msgstr ""
+msgstr "Bola de neve (menor saldo primeiro)"
 
 #: /app/templates/index.php:5937
 msgid ""
 "Avalanche saves the most interest. Snowball pays off small debts first for "
 "motivation."
 msgstr ""
+"A avalanche economiza mais juros. A bola de neve quita primeiro as dívidas "
+"pequenas, para manter a motivação."
 
 #: /app/templates/index.php:5943
 msgid "Payments"
-msgstr ""
+msgstr "Pagamentos"
 
 #: /app/templates/index.php:5945
 msgid "Extra Monthly Payment"
-msgstr ""
+msgstr "Pagamento mensal extra"
 
 #: /app/templates/index.php:5947
 msgid "Additional amount paid each month beyond minimums"
-msgstr ""
+msgstr "Valor adicional pago a cada mês além dos mínimos"
 
 #: /app/templates/index.php:5951
 #, fuzzy
@@ -19583,63 +19606,63 @@ msgstr "Único"
 
 #: /app/templates/index.php:5953
 msgid "A single extra payment applied once"
-msgstr ""
+msgstr "Um único pagamento extra aplicado uma vez"
 
 #: /app/templates/index.php:5957
 msgid "Apply Lump Sum In Month"
-msgstr ""
+msgstr "Aplicar pagamento único no mês"
 
 #: /app/templates/index.php:5959
 msgid "Which month to apply the lump sum (1 = immediately)"
-msgstr ""
+msgstr "Em qual mês aplicar o pagamento único (1 = imediatamente)"
 
 #: /app/templates/index.php:5967
 msgid "Include Debts"
-msgstr ""
+msgstr "Incluir dívidas"
 
 #: /app/templates/index.php:5969
 msgid "Select which debts to include in this scenario"
-msgstr ""
+msgstr "Selecione quais dívidas incluir neste cenário"
 
 #: /app/templates/index.php:5973
 msgid "Rate Overrides"
-msgstr ""
+msgstr "Substituições de taxa"
 
 #: /app/templates/index.php:5974
 msgid "Optionally override interest rates for what-if analysis"
-msgstr ""
+msgstr "Substitua opcionalmente as taxas de juros para análises hipotéticas"
 
 #: /app/templates/index.php:5982
 msgid "Save & Calculate"
-msgstr ""
+msgstr "Salvar e calcular"
 
 #: /app/templates/index.php:6011
 msgid "This overrides the automatic rate for your account only."
-msgstr ""
+msgstr "Isso substitui a taxa automática apenas para a sua conta."
 
 #: /app/templates/index.php:6015
 msgid "Save Rate"
-msgstr ""
+msgstr "Salvar taxa"
 
 #: /app/templates/index.php:6044
 msgid "Choose transaction type"
-msgstr ""
+msgstr "Escolha o tipo de transação"
 
 #: /app/templates/index.php:6055
 msgid "Destination Amount"
-msgstr ""
+msgstr "Valor de destino"
 
 #: /app/templates/index.php:6057
 msgid "Auto-filled from the exchange rate, editable"
-msgstr ""
+msgstr "Preenchido automaticamente pela taxa de câmbio, editável"
 
 #: /app/templates/index.php:6068
 msgid "Choose destination account"
-msgstr ""
+msgstr "Escolha a conta de destino"
 
 #: /app/templates/index.php:6088
 msgid "Merchant or person"
-msgstr ""
+msgstr "Estabelecimento ou pessoa"
 
 #: /app/templates/index.php:6116
 #, fuzzy
@@ -19649,15 +19672,15 @@ msgstr "Nenhuma ação"
 
 #: /app/templates/index.php:6122
 msgid "Scan a receipt"
-msgstr ""
+msgstr "Ler um recibo"
 
 #: /app/templates/index.php:6126
 msgid "Drop a photo here, or click to choose one"
-msgstr ""
+msgstr "Solte uma foto aqui ou clique para escolher uma"
 
 #: /app/templates/index.php:6130 /app/templates/quick-add.php:106
 msgid "Reading the receipt…"
-msgstr ""
+msgstr "Lendo o recibo…"
 
 #: /app/templates/index.php:6135
 msgid ""
@@ -19665,34 +19688,41 @@ msgid ""
 "and fills in the form for you to check. It is attached to the transaction "
 "when you save."
 msgstr ""
+"A foto é lida pela leitura de recibos configurada nas Configurações de "
+"administração do Budget e preenche o formulário para você conferir. Ela é "
+"anexada à transação quando você salva."
 
 #: /app/templates/index.php:6142 /app/templates/quick-add.php:22
 msgid "Upload receipt"
-msgstr ""
+msgstr "Enviar recibo"
 
 #: /app/templates/index.php:6144
 msgid "Choose from Files"
-msgstr ""
+msgstr "Escolher em Arquivos"
 
 #: /app/templates/index.php:6146
 msgid ""
 "Receipts are stored in your Files (Budget/Receipts) and linked to this "
 "transaction."
 msgstr ""
+"Os recibos ficam armazenados em Arquivos (Budget/Receipts) e vinculados a "
+"esta transação."
 
 #: /app/templates/index.php:6158
 msgid "Exclude from forecast (extraordinary / one-time)"
-msgstr ""
+msgstr "Excluir da previsão (extraordinário / pontual)"
 
 #: /app/templates/index.php:6160
 msgid ""
 "Keeps this one-off amount out of forecast averages. It still affects your "
 "account balance."
 msgstr ""
+"Mantém este valor pontual fora das médias da previsão. Ele ainda afeta o "
+"saldo da sua conta."
 
 #: /app/templates/index.php:6170
 msgid "Split Details"
-msgstr ""
+msgstr "Detalhes da divisão"
 
 #: /app/templates/index.php:6174
 #, fuzzy
@@ -19702,7 +19732,7 @@ msgstr "Adicionar Regra"
 
 #: /app/templates/index.php:6179
 msgid "Save transaction"
-msgstr ""
+msgstr "Salvar transação"
 
 #: /app/templates/index.php:6180 /app/templates/index.php:6388
 #: /app/templates/index.php:6622 /app/templates/index.php:6792
@@ -19710,27 +19740,27 @@ msgstr ""
 #: /app/templates/index.php:7110 /app/templates/index.php:7393
 #: /app/templates/index.php:7442 /app/templates/index.php:7468
 msgid "Cancel and close dialog"
-msgstr ""
+msgstr "Cancelar e fechar a janela"
 
 #: /app/templates/index.php:6189
 msgid "Add/Edit Account"
-msgstr ""
+msgstr "Adicionar/Editar conta"
 
 #: /app/templates/index.php:6201
 msgid "e.g. Everyday Current"
-msgstr ""
+msgstr "ex.: Conta corrente do dia a dia"
 
 #: /app/templates/index.php:6207
 msgid "Choose account type"
-msgstr ""
+msgstr "Escolha o tipo de conta"
 
 #: /app/templates/index.php:6211
 msgid "Investment Account"
-msgstr ""
+msgstr "Conta de investimento"
 
 #: /app/templates/index.php:6212
 msgid "Loan Account"
-msgstr ""
+msgstr "Conta de empréstimo"
 
 #: /app/templates/index.php:6214
 #, fuzzy
@@ -19740,71 +19770,73 @@ msgstr "Crédito"
 
 #: /app/templates/index.php:6229
 msgid "This account is in credit — you have overpaid it"
-msgstr ""
+msgstr "Esta conta está com saldo credor, você pagou a mais"
 
 #: /app/templates/index.php:6231
 msgid ""
 "Tick this only if the lender owes you money. For a normal debt, leave it "
 "unticked and the app adds the minus sign for you."
 msgstr ""
+"Marque apenas se o credor lhe deve dinheiro. Para uma dívida normal, deixe "
+"desmarcado e o app adiciona o sinal de menos para você."
 
 #: /app/templates/index.php:6250
 msgid "e.g. Chase, NatWest"
-msgstr ""
+msgstr "ex.: Chase, NatWest"
 
 #: /app/templates/index.php:6259
 msgid "Banking"
-msgstr ""
+msgstr "Bancário"
 
 #: /app/templates/index.php:6261
 msgid "Account Holder Name"
-msgstr ""
+msgstr "Nome do titular da conta"
 
 #: /app/templates/index.php:6271
 msgid "Opening Date"
-msgstr ""
+msgstr "Data de abertura"
 
 #: /app/templates/index.php:6277
 msgid "9 digits (US banks)"
-msgstr ""
+msgstr "9 dígitos (bancos dos EUA)"
 
 #: /app/templates/index.php:6282
 msgid "6 digits (UK banks)"
-msgstr ""
+msgstr "6 dígitos (bancos do Reino Unido)"
 
 #: /app/templates/index.php:6291
 msgid "SWIFT/BIC Code"
-msgstr ""
+msgstr "Código SWIFT/BIC"
 
 #: /app/templates/index.php:6296
 msgid "Wallet Address"
-msgstr ""
+msgstr "Endereço da carteira"
 
 #: /app/templates/index.php:6298
 msgid "Stored encrypted"
-msgstr ""
+msgstr "Armazenado criptografado"
 
 #: /app/templates/index.php:6307
 msgid "Rates & limits"
-msgstr ""
+msgstr "Taxas e limites"
 
 #: /app/templates/index.php:6309
 #, php-format
 msgid "Interest Rate (%%)"
-msgstr ""
+msgstr "Taxa de juros (%%)"
 
 #: /app/templates/index.php:6314
 msgid "Compounding Frequency"
-msgstr ""
+msgstr "Frequência de capitalização"
 
 #: /app/templates/index.php:6319
 msgid "Simple (no compounding)"
-msgstr ""
+msgstr "Simples (sem capitalização)"
 
 #: /app/templates/index.php:6324
 #, php-format
 msgid "Promotional rate (%%)"
-msgstr ""
+msgstr "Taxa promocional (%%)"
 
 #: /app/templates/index.php:6326
 #, fuzzy
@@ -19814,7 +19846,7 @@ msgstr "Data de início"
 
 #: /app/templates/index.php:6328
 msgid "Ends on"
-msgstr ""
+msgstr "Termina em"
 
 #: /app/templates/index.php:6330
 #, php-format
@@ -19822,30 +19854,33 @@ msgid ""
 "e.g. 0%% on purchases or balance transfers. The normal rate applies from the "
 "end date."
 msgstr ""
+"ex.: 0%% em compras ou transferências de saldo. A taxa normal vale a partir "
+"da data final."
 
 #: /app/templates/index.php:6331
 msgid "Remove promotional rate"
-msgstr ""
+msgstr "Remover taxa promocional"
 
 #: /app/templates/index.php:6340
 msgid "Overdraft Limit"
-msgstr ""
+msgstr "Limite de cheque especial"
 
 #: /app/templates/index.php:6345
 msgid "Minimum Payment"
-msgstr ""
+msgstr "Pagamento mínimo"
 
 #: /app/templates/index.php:6347
 msgid "Used for debt payoff calculations"
-msgstr ""
+msgstr "Usado nos cálculos de quitação de dívidas"
 
 #: /app/templates/index.php:6353
 msgid "Day of the month the statement payment is due"
-msgstr ""
+msgstr "Dia do mês em que vence o pagamento da fatura"
 
 #: /app/templates/index.php:6359
 msgid "Track accrued interest over time, with variable rate support"
 msgstr ""
+"Acompanhe os juros acumulados ao longo do tempo, com suporte a taxa variável"
 
 #: /app/templates/index.php:6365
 #, fuzzy
@@ -19855,7 +19890,7 @@ msgstr "Saldo"
 
 #: /app/templates/index.php:6369
 msgid "Exclude from reports, dashboard & forecast"
-msgstr ""
+msgstr "Excluir de relatórios, painel e previsão"
 
 #: /app/templates/index.php:6371
 msgid ""
@@ -19864,6 +19899,10 @@ msgid ""
 "and budgets. The account still appears in your accounts list and on its own "
 "page."
 msgstr ""
+"Continue acompanhando esta conta, mas deixe suas transações e seu saldo fora "
+"de todos os totais de \"todas as contas\": relatórios, painel, previsão, "
+"patrimônio líquido e orçamentos. A conta continua aparecendo na sua lista de "
+"contas e na página própria."
 
 #: /app/templates/index.php:6376
 #, fuzzy
@@ -19878,58 +19917,62 @@ msgid ""
 "income or imports. The balance must be zero, with nothing scheduled to pay "
 "into or out of it."
 msgstr ""
+"Mantém o histórico e os valores nos relatórios, mas a conta deixa de "
+"aparecer onde você escolhe uma conta para novas transações, transferências, "
+"contas a pagar, renda ou importações. O saldo deve ser zero, sem nada "
+"agendado para entrar ou sair dela."
 
 #: /app/templates/index.php:6387
 msgid "Save account"
-msgstr ""
+msgstr "Salvar conta"
 
 #: /app/templates/index.php:6397
 msgid "Add/Edit Bill"
-msgstr ""
+msgstr "Adicionar/Editar conta a pagar"
 
 #: /app/templates/index.php:6408
 msgid "Bill Name / Vendor"
-msgstr ""
+msgstr "Nome da conta / Fornecedor"
 
 #: /app/templates/index.php:6409
 msgid "e.g., Netflix, Rent, Electric Bill"
-msgstr ""
+msgstr "ex.: Netflix, Aluguel, Conta de luz"
 
 #: /app/templates/index.php:6410
 msgid "Name of the vendor or recurring bill"
-msgstr ""
+msgstr "Nome do fornecedor ou da conta recorrente"
 
 #: /app/templates/index.php:6415 /app/templates/index.php:6900
 msgid "Transaction description (optional)"
-msgstr ""
+msgstr "Descrição da transação (opcional)"
 
 #: /app/templates/index.php:6416 /app/templates/index.php:6901
 msgid "Used as the description when transactions are auto-generated"
-msgstr ""
+msgstr "Usada como descrição quando as transações são geradas automaticamente"
 
 #: /app/templates/index.php:6422
 msgid "Expected bill amount"
-msgstr ""
+msgstr "Valor esperado da conta"
 
 #: /app/templates/index.php:6438
 msgid "How often this bill is due"
-msgstr ""
+msgstr "Com que frequência esta conta vence"
 
 #: /app/templates/index.php:6442
 msgid "Select Months"
-msgstr ""
+msgstr "Selecionar meses"
 
 #: /app/templates/index.php:6457
 msgid "Select which months this bill occurs"
-msgstr ""
+msgstr "Selecione em quais meses esta conta ocorre"
 
 #: /app/templates/index.php:6469 /app/templates/index.php:6946
 msgid "Select month..."
-msgstr ""
+msgstr "Selecione o mês..."
 
 #: /app/templates/index.php:6483
 msgid "Month when yearly bill is due"
-msgstr ""
+msgstr "Mês em que a conta anual vence"
 
 #: /app/templates/index.php:6491
 #, fuzzy
@@ -19939,41 +19982,44 @@ msgstr "Mensal"
 
 #: /app/templates/index.php:6497
 msgid "Categorize this bill (optional)"
-msgstr ""
+msgstr "Classifique esta conta em uma categoria (opcional)"
 
 #: /app/templates/index.php:6508
 msgid "Define how this bill should be split across categories when paid"
 msgstr ""
+"Defina como esta conta deve ser dividida entre categorias quando for paga"
 
 #: /app/templates/index.php:6512
 msgid "Pay From Account"
-msgstr ""
+msgstr "Pagar com a conta"
 
 #: /app/templates/index.php:6516
 msgid "Account used to pay this bill (optional)"
-msgstr ""
+msgstr "Conta usada para pagar esta conta (opcional)"
 
 #: /app/templates/index.php:6520 /app/templates/index.php:6988
 msgid "Auto-detect Pattern"
-msgstr ""
+msgstr "Padrão de detecção automática"
 
 #: /app/templates/index.php:6521
 msgid "e.g., NETFLIX, SPOTIFY"
-msgstr ""
+msgstr "ex.: NETFLIX, SPOTIFY"
 
 #: /app/templates/index.php:6522
 msgid ""
 "Imported transactions matching this pattern (similar amount, near the due "
 "date) automatically mark the bill as paid"
 msgstr ""
+"Transações importadas que correspondam a este padrão (valor semelhante, "
+"perto da data de vencimento) marcam a conta como paga automaticamente"
 
 #: /app/templates/index.php:6527 /app/templates/index.php:6995
 msgid "Additional notes..."
-msgstr ""
+msgstr "Anotações adicionais..."
 
 #: /app/templates/index.php:6528 /app/templates/index.php:6996
 msgid "Any additional notes (optional)"
-msgstr ""
+msgstr "Quaisquer anotações adicionais (opcional)"
 
 #: /app/templates/index.php:6536
 #, fuzzy
@@ -19983,67 +20029,69 @@ msgstr "Agendado"
 
 #: /app/templates/index.php:6545
 msgid "End Date"
-msgstr ""
+msgstr "Data final"
 
 #: /app/templates/index.php:6547
 msgid "Bill will automatically stop after this date (optional)"
-msgstr ""
+msgstr "A conta deixará de existir automaticamente após esta data (opcional)"
 
 #: /app/templates/index.php:6551
 msgid "Remaining Payments"
-msgstr ""
+msgstr "Pagamentos restantes"
 
 #: /app/templates/index.php:6552
 msgid "e.g., 10"
-msgstr ""
+msgstr "ex.: 10"
 
 #: /app/templates/index.php:6553
 msgid "Number of payments left before bill auto-deactivates (optional)"
 msgstr ""
+"Número de pagamentos restantes antes de a conta ser desativada "
+"automaticamente (opcional)"
 
 #: /app/templates/index.php:6557
 msgid "Reminder"
-msgstr ""
+msgstr "Lembrete"
 
 #: /app/templates/index.php:6559
 msgid "No reminder"
-msgstr ""
+msgstr "Sem lembrete"
 
 #: /app/templates/index.php:6560
 msgid "On due date"
-msgstr ""
+msgstr "No vencimento"
 
 #: /app/templates/index.php:6561
 msgid "1 day before"
-msgstr ""
+msgstr "1 dia antes"
 
 #: /app/templates/index.php:6562
 msgid "2 days before"
-msgstr ""
+msgstr "2 dias antes"
 
 #: /app/templates/index.php:6563
 msgid "3 days before"
-msgstr ""
+msgstr "3 dias antes"
 
 #: /app/templates/index.php:6564
 msgid "5 days before"
-msgstr ""
+msgstr "5 dias antes"
 
 #: /app/templates/index.php:6565
 msgid "1 week before"
-msgstr ""
+msgstr "1 semana antes"
 
 #: /app/templates/index.php:6566
 msgid "2 weeks before"
-msgstr ""
+msgstr "2 semanas antes"
 
 #: /app/templates/index.php:6568
 msgid "Receive a notification before bill is due"
-msgstr ""
+msgstr "Receber uma notificação antes do vencimento da conta"
 
 #: /app/templates/index.php:6574
 msgid "Create future transaction for this bill"
-msgstr ""
+msgstr "Criar transação futura para esta conta"
 
 #: /app/templates/index.php:6576
 msgid ""
@@ -20051,145 +20099,152 @@ msgid ""
 "shows in the transaction list and forecasts. Untick to never pre-create "
 "transactions for this bill."
 msgstr ""
+"Mantém uma transação agendada para o próximo vencimento, para que o "
+"pagamento futuro apareça na lista de transações e nas previsões. Desmarque "
+"para nunca pré-criar transações para esta conta."
 
 #: /app/templates/index.php:6588
 msgid "Auto-pay when due"
-msgstr ""
+msgstr "Pagar automaticamente no vencimento"
 
 #: /app/templates/index.php:6590
 msgid ""
 "Automatically mark this bill as paid when due date arrives (requires account)"
 msgstr ""
+"Marcar esta conta automaticamente como paga quando a data de vencimento "
+"chegar (requer conta)"
 
 #: /app/templates/index.php:6596 /app/templates/index.php:7002
 msgid "Exclude from forecast (extraordinary)"
-msgstr ""
+msgstr "Excluir da previsão (extraordinário)"
 
 #: /app/templates/index.php:6598
 msgid "Transactions generated by this bill are left out of forecast averages."
-msgstr ""
+msgstr "As transações geradas por esta conta ficam fora das médias da previsão."
 
 #: /app/templates/index.php:6603
 msgid "Auto-pay failed!"
-msgstr ""
+msgstr "Falha no pagamento automático!"
 
 #: /app/templates/index.php:6603
 msgid ""
 "Auto-pay has been disabled. Please check the bill details and re-enable if "
 "needed."
 msgstr ""
+"O pagamento automático foi desativado. Verifique os detalhes da conta e "
+"reative-o, se necessário."
 
 #: /app/templates/index.php:6614 /app/templates/index.php:7380
 msgid "Add Split"
-msgstr ""
+msgstr "Adicionar divisão"
 
 #: /app/templates/index.php:6621
 msgid "Save bill"
-msgstr ""
+msgstr "Salvar conta a pagar"
 
 #: /app/templates/index.php:6631
 msgid "Add/Edit Rule"
-msgstr ""
+msgstr "Adicionar/Editar regra"
 
 #: /app/templates/index.php:6636
 msgid "Rule editor view"
-msgstr ""
+msgstr "Visualização do editor de regras"
 
 #: /app/templates/index.php:6637
 msgid "Builder"
-msgstr ""
+msgstr "Construtor"
 
 #: /app/templates/index.php:6646
 msgid "Rule Name"
-msgstr ""
+msgstr "Nome da regra"
 
 #: /app/templates/index.php:6647
 msgid "e.g., Amazon Purchases, Grocery Stores"
-msgstr ""
+msgstr "ex.: Compras na Amazon, Supermercados"
 
 #: /app/templates/index.php:6648
 msgid "A descriptive name for this rule"
-msgstr ""
+msgstr "Um nome descritivo para esta regra"
 
 #: /app/templates/index.php:6652
 msgid "Group"
-msgstr ""
+msgstr "Grupo"
 
 #: /app/templates/index.php:6655
 msgid "Optional"
-msgstr ""
+msgstr "Opcional"
 
 #: /app/templates/index.php:6659
 msgid "Priority"
-msgstr ""
+msgstr "Prioridade"
 
 #: /app/templates/index.php:6668
 msgid "Matching Criteria"
-msgstr ""
+msgstr "Critérios de correspondência"
 
 #: /app/templates/index.php:6669
 msgid "Define when this rule should apply to a transaction"
-msgstr ""
+msgstr "Defina quando esta regra deve ser aplicada a uma transação"
 
 #: /app/templates/index.php:6674
 msgid "Match Field"
-msgstr ""
+msgstr "Campo de correspondência"
 
 #: /app/templates/index.php:6682
 msgid "Which transaction field to match against"
-msgstr ""
+msgstr "Qual campo da transação usar para a correspondência"
 
 #: /app/templates/index.php:6688
 msgid "Contains"
-msgstr ""
+msgstr "Contém"
 
 #: /app/templates/index.php:6689
 msgid "Exact Match"
-msgstr ""
+msgstr "Correspondência exata"
 
 #: /app/templates/index.php:6690
 msgid "Starts With"
-msgstr ""
+msgstr "Começa com"
 
 #: /app/templates/index.php:6691
 msgid "Ends With"
-msgstr ""
+msgstr "Termina com"
 
 #: /app/templates/index.php:6692
 msgid "Regex"
-msgstr ""
+msgstr "Regex"
 
 #: /app/templates/index.php:6694
 msgid "How to match the pattern"
-msgstr ""
+msgstr "Como comparar com o padrão"
 
 #: /app/templates/index.php:6699
 msgid "e.g., AMAZON, grocery|supermarket"
-msgstr ""
+msgstr "ex.: AMAZON, mercado|supermercado"
 
 #: /app/templates/index.php:6700
 msgid "Text or pattern to match (case-insensitive)"
-msgstr ""
+msgstr "Texto ou padrão a comparar (sem diferenciar maiúsculas de minúsculas)"
 
 #: /app/templates/index.php:6713
 msgid "What to do when a transaction matches these criteria"
-msgstr ""
+msgstr "O que fazer quando uma transação corresponder a estes critérios"
 
 #: /app/templates/index.php:6725
 msgid "Only active rules are applied"
-msgstr ""
+msgstr "Somente regras ativas são aplicadas"
 
 #: /app/templates/index.php:6731
 msgid "Apply during import"
-msgstr ""
+msgstr "Aplicar durante a importação"
 
 #: /app/templates/index.php:6733
 msgid "Auto-apply when importing transactions"
-msgstr ""
+msgstr "Aplicar automaticamente ao importar transações"
 
 #: /app/templates/index.php:6742
 msgid "Rule JSON"
-msgstr ""
+msgstr "JSON da regra"
 
 #: /app/templates/index.php:6744
 msgid ""
@@ -20197,56 +20252,61 @@ msgid ""
 "save. Copy it to move a rule between instances (category and account IDs are "
 "instance-specific and may need adjusting)."
 msgstr ""
+"A estrutura bruta da regra. Edite ou cole o JSON aqui: ele é verificado ao "
+"salvar. Copie-o para mover uma regra entre instâncias (os IDs de categoria e "
+"de conta são específicos de cada instância e podem precisar de ajuste)."
 
 #: /app/templates/index.php:6748
 msgid "Copy JSON"
-msgstr ""
+msgstr "Copiar JSON"
 
 #: /app/templates/index.php:6754
 msgid "matching transactions"
-msgstr ""
+msgstr "transações correspondentes"
 
 #: /app/templates/index.php:6754
 msgid "showing first 50"
-msgstr ""
+msgstr "exibindo as primeiras 50"
 
 #: /app/templates/index.php:6775 /app/templates/index.php:6844
 msgid "Updated"
-msgstr ""
+msgstr "Atualizado"
 
 #: /app/templates/index.php:6779 /app/templates/index.php:6848
 msgid "Skipped"
-msgstr ""
+msgstr "Ignorado"
 
 #: /app/templates/index.php:6783 /app/templates/index.php:6852
 msgid "Failed"
-msgstr ""
+msgstr "Falhou"
 
 #: /app/templates/index.php:6789
 msgid "Preview matching transactions"
-msgstr ""
+msgstr "Pré-visualizar transações correspondentes"
 
 #: /app/templates/index.php:6790
 msgid "Apply rule to uncategorized transactions now"
-msgstr ""
+msgstr "Aplicar a regra agora às transações sem categoria"
 
 #: /app/templates/index.php:6791
 msgid "Save rule"
-msgstr ""
+msgstr "Salvar regra"
 
 #: /app/templates/index.php:6801
 msgid "Apply Rules to Transactions"
-msgstr ""
+msgstr "Aplicar regras às transações"
 
 #: /app/templates/index.php:6830 /app/templates/index.php:6874
 msgid "Only apply to uncategorized transactions"
-msgstr ""
+msgstr "Aplicar somente a transações sem categoria"
 
 #: /app/templates/index.php:6832
 msgid ""
 "When enabled, rules will only be applied to transactions that don't have a "
 "category assigned"
 msgstr ""
+"Quando ativado, as regras serão aplicadas somente a transações que não têm "
+"categoria atribuída"
 
 #: /app/templates/index.php:6867
 #, fuzzy
@@ -20256,59 +20316,59 @@ msgstr "Executar Regra Agora"
 
 #: /app/templates/index.php:6888
 msgid "Add/Edit Recurring Income"
-msgstr ""
+msgstr "Adicionar/Editar renda recorrente"
 
 #: /app/templates/index.php:6893
 msgid "Income Name"
-msgstr ""
+msgstr "Nome da renda"
 
 #: /app/templates/index.php:6894
 msgid "e.g., Salary, Dividends, Rental Income"
-msgstr ""
+msgstr "ex.: Salário, Dividendos, Renda de aluguel"
 
 #: /app/templates/index.php:6895
 msgid "Name of the recurring income"
-msgstr ""
+msgstr "Nome da renda recorrente"
 
 #: /app/templates/index.php:6905
 msgid "Expected Amount"
-msgstr ""
+msgstr "Valor esperado"
 
 #: /app/templates/index.php:6907
 msgid "Expected amount each period"
-msgstr ""
+msgstr "Valor esperado em cada período"
 
 #: /app/templates/index.php:6912
 msgid "e.g., Employer Name, Company"
-msgstr ""
+msgstr "ex.: Nome do empregador, Empresa"
 
 #: /app/templates/index.php:6913
 msgid "Who pays this income (optional)"
-msgstr ""
+msgstr "Quem paga esta renda (opcional)"
 
 #: /app/templates/index.php:6928
 msgid "How often you receive this income"
-msgstr ""
+msgstr "Com que frequência você recebe esta renda"
 
 #: /app/templates/index.php:6944
 msgid "Expected Month"
-msgstr ""
+msgstr "Mês esperado"
 
 #: /app/templates/index.php:6960
 msgid "Month when yearly income is expected"
-msgstr ""
+msgstr "Mês em que a renda anual é esperada"
 
 #: /app/templates/index.php:6968
 msgid "Categorize this income (optional)"
-msgstr ""
+msgstr "Categorize esta renda (opcional)"
 
 #: /app/templates/index.php:6972
 msgid "Receive To Account"
-msgstr ""
+msgstr "Receber na conta"
 
 #: /app/templates/index.php:6976
 msgid "Account where income is received (optional)"
-msgstr ""
+msgstr "Conta que recebe a renda (opcional)"
 
 #: /app/templates/index.php:6982
 #, fuzzy
@@ -20321,23 +20381,26 @@ msgid ""
 "Automatically create a transaction when the expected date arrives (requires "
 "account)"
 msgstr ""
+"Criar uma transação automaticamente quando a data esperada chegar (requer "
+"conta)"
 
 #: /app/templates/index.php:6989
 msgid "e.g., PAYROLL, DIVIDEND"
-msgstr ""
+msgstr "ex.: SALÁRIO, DIVIDENDO"
 
 #: /app/templates/index.php:6990
 msgid "Pattern to match in transaction descriptions for auto-linking"
 msgstr ""
+"Padrão a buscar nas descrições das transações para vincular automaticamente"
 
 #: /app/templates/index.php:7004
 msgid ""
 "Transactions generated by this income are left out of forecast averages."
-msgstr ""
+msgstr "As transações geradas por esta renda ficam fora das médias de previsão."
 
 #: /app/templates/index.php:7008
 msgid "Save income"
-msgstr ""
+msgstr "Salvar renda"
 
 #: /app/templates/index.php:7019
 #, fuzzy
@@ -20350,48 +20413,52 @@ msgid ""
 "Categories that already exist are left unchanged; anything missing is "
 "created underneath them."
 msgstr ""
+"As categorias que já existem não são alteradas; as que faltam são criadas "
+"abaixo delas."
 
 #: /app/templates/index.php:7035
 msgid "Add/Edit Category"
-msgstr ""
+msgstr "Adicionar/editar categoria"
 
 #: /app/templates/index.php:7046
 msgid "Category Name"
-msgstr ""
+msgstr "Nome da categoria"
 
 #: /app/templates/index.php:7059
 msgid "Parent Category"
-msgstr ""
+msgstr "Categoria principal"
 
 #: /app/templates/index.php:7063
 msgid "Make this a subcategory (optional)"
-msgstr ""
+msgstr "Tornar esta uma subcategoria (opcional)"
 
 #: /app/templates/index.php:7069
 msgid "Color for charts and display"
-msgstr ""
+msgstr "Cor para gráficos e exibição"
 
 #: /app/templates/index.php:7073
 msgid "Icon"
-msgstr ""
+msgstr "Ícone"
 
 #: /app/templates/index.php:7083
 msgid "Options"
-msgstr ""
+msgstr "Opções"
 
 #: /app/templates/index.php:7087
 msgid "Exclude from reports"
-msgstr ""
+msgstr "Excluir dos relatórios"
 
 #: /app/templates/index.php:7089
 msgid ""
 "Transactions in this category will not count toward budgets, spending "
 "reports, or dashboard totals."
 msgstr ""
+"As transações desta categoria não contarão nos orçamentos, nos relatórios de "
+"gastos nem nos totais do painel."
 
 #: /app/templates/index.php:7095
 msgid "Exclude from budgeting"
-msgstr ""
+msgstr "Excluir do orçamento"
 
 #: /app/templates/index.php:7097
 msgid ""
@@ -20399,56 +20466,62 @@ msgid ""
 "in reports, the dashboard and every total — it just drops out of the Budget "
 "page, budget alerts and the budget report, along with its subcategories."
 msgstr ""
+"Para gastos que você acompanha, mas nunca orça. A categoria continua "
+"contando nos relatórios, no painel e em todos os totais, mas sai da página "
+"de Orçamento, dos alertas de orçamento e do relatório de orçamento, junto "
+"com suas subcategorias."
 
 #: /app/templates/index.php:7109
 msgid "Save category"
-msgstr ""
+msgstr "Salvar categoria"
 
 #: /app/templates/index.php:7127 /app/templates/index.php:7228
 msgid "Tag Set Name"
-msgstr ""
+msgstr "Nome do conjunto de etiquetas"
 
 #: /app/templates/index.php:7128 /app/templates/index.php:7229
 msgid "e.g., Activity, Equipment, Location"
-msgstr ""
+msgstr "ex.: Atividade, Equipamento, Local"
 
 #: /app/templates/index.php:7132 /app/templates/index.php:7233
 msgid "Optional description"
-msgstr ""
+msgstr "Descrição opcional"
 
 #: /app/templates/index.php:7159 /app/templates/index.php:7191
 msgid "e.g., Fishing, Rods, Online"
-msgstr ""
+msgstr "ex.: Pesca, Varas, Online"
 
 #: /app/templates/index.php:7209 /app/templates/index.php:7240
 msgid "Save Changes"
-msgstr ""
+msgstr "Salvar alterações"
 
 #: /app/templates/index.php:7250
 msgid "Find Transfer Matches"
-msgstr ""
+msgstr "Encontrar correspondências de transferência"
 
 #: /app/templates/index.php:7252
 msgid "Source Transaction"
-msgstr ""
+msgstr "Transação de origem"
 
 #: /app/templates/index.php:7263
 msgid "Searching for matches..."
-msgstr ""
+msgstr "Procurando correspondências..."
 
 #: /app/templates/index.php:7266
 msgid "No matching transactions found within the date range."
-msgstr ""
+msgstr "Nenhuma transação correspondente encontrada no período."
 
 #: /app/templates/index.php:7267
 msgid ""
 "Matches must have the same amount, opposite type (income/expense), and be "
 "within 3 days."
 msgstr ""
+"As correspondências devem ter o mesmo valor, tipo oposto (receita/despesa) e "
+"estar a até 3 dias de distância."
 
 #: /app/templates/index.php:7272
 msgid "No match? Create the other side"
-msgstr ""
+msgstr "Sem correspondência? Crie o outro lado"
 
 #: /app/templates/index.php:7273
 msgid ""
@@ -20456,6 +20529,9 @@ msgid ""
 "as a transfer. Useful when the other account has nothing to import (e.g. a "
 "loan account)."
 msgstr ""
+"Cria a transação oposta na conta escolhida e vincula o par como uma "
+"transferência. Útil quando a outra conta não tem nada para importar (ex.: "
+"uma conta de empréstimo)."
 
 #: /app/templates/index.php:7275
 #, fuzzy
@@ -20471,104 +20547,114 @@ msgstr "Falha ao criar a conta"
 
 #: /app/templates/index.php:7280 /app/templates/index.php:7337
 msgid "Close dialog"
-msgstr ""
+msgstr "Fechar diálogo"
 
 #: /app/templates/index.php:7288
 msgid "Match Transfers"
-msgstr ""
+msgstr "Conciliar transferências"
 
 #: /app/templates/index.php:7305
 msgid "Matched Pairs"
-msgstr ""
+msgstr "Pares correspondentes"
 
 #: /app/templates/index.php:7309
 msgid "Need Review"
-msgstr ""
+msgstr "Precisa de revisão"
 
 #: /app/templates/index.php:7315
 msgid "Auto-Matched Pairs"
-msgstr ""
+msgstr "Pares correspondentes automaticamente"
 
 #: /app/templates/index.php:7316
 msgid ""
 "These transactions were automatically linked. Click Undo to unlink a pair."
 msgstr ""
+"Estas transações foram vinculadas automaticamente. Clique em Desfazer para "
+"desvincular um par."
 
 #: /app/templates/index.php:7322
 msgid "Needs Manual Review"
-msgstr ""
+msgstr "Precisa de revisão manual"
 
 #: /app/templates/index.php:7323
 msgid ""
 "These transactions have multiple potential matches. Select the correct match "
 "for each."
 msgstr ""
+"Estas transações têm várias correspondências possíveis. Selecione a correta "
+"para cada uma."
 
 #: /app/templates/index.php:7330
 msgid ""
 "Matches require: same amount, same currency, opposite type (income/expense), "
 "different accounts, within your configured date window."
 msgstr ""
+"As correspondências exigem: mesmo valor, mesma moeda, tipo oposto (receita/"
+"despesa), contas diferentes e dentro do período configurado."
 
 #: /app/templates/index.php:7335
 msgid "Scan for Matches"
-msgstr ""
+msgstr "Buscar correspondências"
 
 #: /app/templates/index.php:7354
 msgid "Amount:"
-msgstr ""
+msgstr "Valor:"
 
 #: /app/templates/index.php:7385
 msgid "Remaining to allocate:"
-msgstr ""
+msgstr "Restante a alocar:"
 
 #: /app/templates/index.php:7390
 msgid "Unsplit Transaction"
-msgstr ""
+msgstr "Desfazer divisão da transação"
 
 #: /app/templates/index.php:7392
 msgid "Save Splits"
-msgstr ""
+msgstr "Salvar divisões"
 
 #: /app/templates/index.php:7402
 msgid "Bulk Edit Transactions"
-msgstr ""
+msgstr "Editar transações em massa"
 
 #: /app/templates/index.php:7403
 msgid "Edit fields for"
-msgstr ""
+msgstr "Editar campos de"
 
 #: /app/templates/index.php:7403
 msgid "selected transactions. Leave fields empty to keep existing values."
 msgstr ""
+"transações selecionadas. Deixe os campos vazios para manter os valores "
+"existentes."
 
 #: /app/templates/index.php:7404
 msgid "Bulk edit form"
-msgstr ""
+msgstr "Formulário de edição em massa"
 
 #: /app/templates/index.php:7410
 msgid "Update category for all selected transactions (optional)"
-msgstr ""
+msgstr "Atualizar a categoria de todas as transações selecionadas (opcional)"
 
 #: /app/templates/index.php:7416
 msgid "Update vendor name for all selected transactions (optional)"
-msgstr ""
+msgstr "Atualizar o fornecedor de todas as transações selecionadas (opcional)"
 
 #: /app/templates/index.php:7422
 msgid "Update reference number for all selected transactions (optional)"
 msgstr ""
+"Atualizar o número de referência de todas as transações selecionadas "
+"(opcional)"
 
 #: /app/templates/index.php:7428
 msgid "Update notes for all selected transactions (optional)"
-msgstr ""
+msgstr "Atualizar as notas de todas as transações selecionadas (opcional)"
 
 #: /app/templates/index.php:7441
 msgid "Update selected transactions"
-msgstr ""
+msgstr "Atualizar transações selecionadas"
 
 #: /app/templates/index.php:7441
 msgid "Update Transactions"
-msgstr ""
+msgstr "Atualizar transações"
 
 #: /app/templates/index.php:7451
 #, fuzzy
@@ -20578,15 +20664,15 @@ msgstr "Editar Coleção de Etiquetas"
 
 #: /app/templates/index.php:7453
 msgid "Bulk tag form"
-msgstr ""
+msgstr "Formulário de etiquetas em massa"
 
 #: /app/templates/index.php:7455
 msgid "Add these tags"
-msgstr ""
+msgstr "Adicionar estas etiquetas"
 
 #: /app/templates/index.php:7460
 msgid "Remove these tags"
-msgstr ""
+msgstr "Remover estas etiquetas"
 
 #: /app/templates/index.php:7467
 #, fuzzy
@@ -20602,29 +20688,31 @@ msgstr "Aplicar Regras"
 
 #: /app/templates/index.php:7478
 msgid "Contact form"
-msgstr ""
+msgstr "Formulário de contato"
 
 #: /app/templates/index.php:7486
 msgid "Nextcloud User"
-msgstr ""
+msgstr "Usuário do Nextcloud"
 
 #: /app/templates/index.php:7488
 msgid ""
 "Type a name, user ID or email to link a Nextcloud user, or leave it empty "
 "for someone without an account"
 msgstr ""
+"Digite um nome, ID de usuário ou e-mail para vincular um usuário do "
+"Nextcloud, ou deixe vazio para alguém sem conta"
 
 #: /app/templates/index.php:7493
 msgid "e.g., John, Roommate, Partner"
-msgstr ""
+msgstr "ex.: João, Colega de quarto, Parceiro(a)"
 
 #: /app/templates/index.php:7497
 msgid "Email"
-msgstr ""
+msgstr "E-mail"
 
 #: /app/templates/index.php:7498
 msgid "Optional email address"
-msgstr ""
+msgstr "Endereço de e-mail opcional"
 
 #: /app/templates/index.php:7515
 msgid "Share Expense"
@@ -20636,7 +20724,7 @@ msgstr "Formulário de compartilhamento de despesa"
 
 #: /app/templates/index.php:7526
 msgid "Split Method"
-msgstr ""
+msgstr "Método de divisão"
 
 #: /app/templates/index.php:7528
 #, fuzzy
@@ -20646,7 +20734,7 @@ msgstr "é igual a"
 
 #: /app/templates/index.php:7529
 msgid "By percentage"
-msgstr ""
+msgstr "Por porcentagem"
 
 #: /app/templates/index.php:7530
 #, fuzzy
@@ -20662,7 +20750,7 @@ msgstr "entre"
 
 #: /app/templates/index.php:7543
 msgid "Optional notes about this split"
-msgstr ""
+msgstr "Notas opcionais sobre esta divisão"
 
 #: /app/templates/index.php:7547
 #, fuzzy
@@ -20688,7 +20776,7 @@ msgstr "Todas as despesas quitadas"
 
 #: /app/templates/index.php:7589 /app/templates/quick-add.php:83
 msgid "Optional notes"
-msgstr ""
+msgstr "Notas opcionais"
 
 #: /app/templates/index.php:7593
 #, fuzzy
@@ -20698,11 +20786,11 @@ msgstr "Quitar Tudo"
 
 #: /app/templates/index.php:7603
 msgid "Contact Details"
-msgstr ""
+msgstr "Dados de contato"
 
 #: /app/templates/index.php:7610
 msgid "Balance:"
-msgstr ""
+msgstr "Saldo:"
 
 #: /app/templates/index.php:7616
 msgid "Settle All"
@@ -20710,7 +20798,7 @@ msgstr "Quitar Tudo"
 
 #: /app/templates/index.php:7617
 msgid "Record Payment"
-msgstr ""
+msgstr "Registrar pagamento"
 
 #: /app/templates/index.php:7622
 msgid "Settlement History"
@@ -20718,39 +20806,41 @@ msgstr "Histórico de Quitação"
 
 #: /app/templates/index.php:7648
 msgid "Confirm Factory Reset"
-msgstr ""
+msgstr "Confirmar redefinição de fábrica"
 
 #: /app/templates/index.php:7652
 msgid "WARNING: This action cannot be undone!"
-msgstr ""
+msgstr "AVISO: esta ação não pode ser desfeita!"
 
 #: /app/templates/index.php:7653
 msgid "A factory reset will permanently delete ALL of your data including:"
 msgstr ""
+"Uma redefinição de fábrica excluirá permanentemente TODOS os seus dados, "
+"incluindo:"
 
 #: /app/templates/index.php:7655
 msgid "All accounts and their balances"
-msgstr ""
+msgstr "Todas as contas e seus saldos"
 
 #: /app/templates/index.php:7656
 msgid "All transactions and transaction history"
-msgstr ""
+msgstr "Todas as transações e o histórico de transações"
 
 #: /app/templates/index.php:7657
 msgid "All bills and recurring income"
-msgstr ""
+msgstr "Todas as contas a pagar e rendas recorrentes"
 
 #: /app/templates/index.php:7658
 msgid "All categories and budget settings"
-msgstr ""
+msgstr "Todas as categorias e configurações de orçamento"
 
 #: /app/templates/index.php:7659
 msgid "All savings goals and pension accounts"
-msgstr ""
+msgstr "Todas as metas de economia e contas de previdência"
 
 #: /app/templates/index.php:7660
 msgid "All import rules and settings"
-msgstr ""
+msgstr "Todas as regras e configurações de importação"
 
 #: /app/templates/index.php:7661
 msgid "All shared expenses and contacts"
@@ -20759,18 +20849,19 @@ msgstr "Todos os contatos e despesas compartilhadas"
 #: /app/templates/index.php:7663
 msgid "Only audit logs will be preserved for compliance purposes."
 msgstr ""
+"Somente os logs de auditoria serão preservados para fins de conformidade."
 
 #: /app/templates/index.php:7664
 msgid "You will need to set up everything from scratch after this operation."
-msgstr ""
+msgstr "Será preciso configurar tudo do zero após esta operação."
 
 #: /app/templates/index.php:7669
 msgid "Type DELETE to confirm:"
-msgstr ""
+msgstr "Digite DELETE para confirmar:"
 
 #: /app/templates/index.php:7674
 msgid "Type DELETE to confirm"
-msgstr ""
+msgstr "Digite DELETE para confirmar"
 
 #: /app/templates/index.php:7677
 msgid "You must type DELETE (all caps) exactly to proceed"
@@ -20778,67 +20869,67 @@ msgstr "Digite DELETE (em maiúsculas) exatamente para prosseguir"
 
 #: /app/templates/index.php:7706 /app/templates/index.php:7710
 msgid "Add Bank Connection"
-msgstr ""
+msgstr "Adicionar conexão bancária"
 
 #: /app/templates/index.php:7715
 msgid "Select a provider..."
-msgstr ""
+msgstr "Selecione um provedor..."
 
 #: /app/templates/index.php:7716
 msgid "GoCardless (UK/Europe)"
-msgstr ""
+msgstr "GoCardless (Reino Unido/Europa)"
 
 #: /app/templates/index.php:7717
 msgid "Enable Banking (Europe)"
-msgstr ""
+msgstr "Enable Banking (Europa)"
 
 #: /app/templates/index.php:7718
 msgid "SimpleFIN Bridge (US)"
-msgstr ""
+msgstr "SimpleFIN Bridge (EUA)"
 
 #: /app/templates/index.php:7723
 msgid "Connection Name"
-msgstr ""
+msgstr "Nome da conexão"
 
 #: /app/templates/index.php:7724
 msgid "e.g. My Bank"
-msgstr ""
+msgstr "ex.: Meu banco"
 
 #: /app/templates/index.php:7730
 msgid "Setup Token"
-msgstr ""
+msgstr "Token de configuração"
 
 #: /app/templates/index.php:7731
 msgid "Paste your SimpleFIN setup token"
-msgstr ""
+msgstr "Cole seu token de configuração do SimpleFIN"
 
 #: /app/templates/index.php:7732
 msgid "Get a token from beta-bridge.simplefin.org"
-msgstr ""
+msgstr "Obtenha um token em beta-bridge.simplefin.org"
 
 #: /app/templates/index.php:7739
 msgid "Secret ID"
-msgstr ""
+msgstr "ID secreto"
 
 #: /app/templates/index.php:7740
 msgid "Your GoCardless Secret ID"
-msgstr ""
+msgstr "Seu ID secreto do GoCardless"
 
 #: /app/templates/index.php:7743
 msgid "Secret Key"
-msgstr ""
+msgstr "Chave secreta"
 
 #: /app/templates/index.php:7744
 msgid "Your GoCardless Secret Key"
-msgstr ""
+msgstr "Sua chave secreta do GoCardless"
 
 #: /app/templates/index.php:7746
 msgid "Get API keys from bankaccountdata.gocardless.com"
-msgstr ""
+msgstr "Obtenha as chaves de API em bankaccountdata.gocardless.com"
 
 #: /app/templates/index.php:7752
 msgid "Your Enable Banking keys are stored."
-msgstr ""
+msgstr "Suas chaves do Enable Banking estão armazenadas."
 
 #: /app/templates/index.php:7753
 #, fuzzy
@@ -20848,35 +20939,35 @@ msgstr "Falha ao carregar os saldos"
 
 #: /app/templates/index.php:7757
 msgid "Application ID"
-msgstr ""
+msgstr "ID do aplicativo"
 
 #: /app/templates/index.php:7758
 msgid "Your Enable Banking application ID"
-msgstr ""
+msgstr "O ID do seu aplicativo do Enable Banking"
 
 #: /app/templates/index.php:7761
 msgid "Private Key (PEM)"
-msgstr ""
+msgstr "Chave privada (PEM)"
 
 #: /app/templates/index.php:7763
 msgid "Load private key from file"
-msgstr ""
+msgstr "Carregar chave privada de um arquivo"
 
 #: /app/templates/index.php:7767
 msgid "Redirect URL to register in Enable Banking"
-msgstr ""
+msgstr "URL de redirecionamento a registrar no Enable Banking"
 
 #: /app/templates/index.php:7769
 msgid "Copy"
-msgstr ""
+msgstr "Copiar"
 
 #: /app/templates/index.php:7771
 msgid "Register an application and create its keys at"
-msgstr ""
+msgstr "Registre um aplicativo e crie suas chaves em"
 
 #: /app/templates/index.php:7784
 msgid "Select Your Bank"
-msgstr ""
+msgstr "Selecione seu banco"
 
 #: /app/templates/index.php:7787
 #, fuzzy
@@ -20886,11 +20977,11 @@ msgstr "Quantidade"
 
 #: /app/templates/index.php:7792
 msgid "Search banks..."
-msgstr ""
+msgstr "Buscar bancos..."
 
 #: /app/templates/index.php:7792
 msgid "Search banks"
-msgstr ""
+msgstr "Buscar bancos"
 
 #: /app/templates/index.php:7796
 #, fuzzy
@@ -20900,33 +20991,35 @@ msgstr "Carregando..."
 
 #: /app/templates/index.php:7805
 msgid "Back"
-msgstr ""
+msgstr "Voltar"
 
 #: /app/templates/index.php:7811
 msgid "Authorize with Your Bank"
-msgstr ""
+msgstr "Autorize com seu banco"
 
 #: /app/templates/index.php:7814
 msgid ""
 "Confirm in your bank's app. When the new tab says 'Connected', come back "
 "here."
 msgstr ""
+"Confirme no aplicativo do seu banco. Quando a nova aba mostrar 'Conectado', "
+"volte aqui."
 
 #: /app/templates/index.php:7815
 msgid "A new window has been opened for you to authorize access at your bank."
-msgstr ""
+msgstr "Uma nova janela foi aberta para você autorizar o acesso no seu banco."
 
 #: /app/templates/index.php:7816
 msgid "Once you have completed the authorization, click the button below."
-msgstr ""
+msgstr "Depois de concluir a autorização, clique no botão abaixo."
 
 #: /app/templates/index.php:7818
 msgid "If the window did not open, "
-msgstr ""
+msgstr "Se a janela não abriu, "
 
 #: /app/templates/index.php:7819
 msgid "click here to authorize"
-msgstr ""
+msgstr "clique aqui para autorizar"
 
 #: /app/templates/quick-add.php:27
 #, fuzzy
@@ -20936,11 +21029,11 @@ msgstr "Falha ao enviar o comprovante"
 
 #: /app/templates/quick-add.php:63
 msgid "What was this for?"
-msgstr ""
+msgstr "Para que era isto?"
 
 #: /app/templates/quick-add.php:68
 msgid "Shop or person (optional)"
-msgstr ""
+msgstr "Loja ou pessoa (opcional)"
 
 #: /app/templates/quick-add.php:87 /app/templates/quick-add.php:102
 #, fuzzy
@@ -20957,10 +21050,12 @@ msgid ""
 "Read receipt fills in the form from it for you to check, using the receipt "
 "scanning set up in Budget's Admin Settings."
 msgstr ""
+"Ler recibo preenche o formulário para você conferir, usando a leitura de "
+"recibos configurada nas Configurações de administrador do Budget."
 
 #: /app/templates/quick-add.php:110
 msgid "Receipts can only be attached to transactions in your own accounts."
-msgstr ""
+msgstr "Recibos só podem ser anexados a transações das suas próprias contas."
 
 #: /app/templates/quick-add.php:111
 msgid ""
