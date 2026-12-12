@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Category lists follow the transaction's type.** Choosing **Expense** lists only your expense categories and **Income** only your income ones, so two categories with the same name, such as Donations given and Donations received, can't be mixed up. The list changes as soon as the type does, in the transaction form, the category editor in the transactions list and Quick Add, both the dashboard tile and the standalone page, and a category of the other type is cleared. **No category** is there for both, a transfer still lists every category, and a transaction already filed under a category of the other type keeps it when you open it. Requested by @EtienneLavanant ([#497](https://github.com/otherworld-dev/Budget/issues/497))
+- **Nano (XNO).** XNO is in the currency list for accounts, with its rate updated daily from CoinGecko like the other cryptocurrencies, so XNO balances convert to your base currency without a manual rate. Amounts are kept to 8 decimal places.
 
 ## [3.5.0] - 2026-12-05
 
