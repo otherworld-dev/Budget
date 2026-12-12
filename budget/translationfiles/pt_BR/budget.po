@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud Budget\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-05 17:22+0000\n"
-"PO-Revision-Date: 2026-12-11 19:59+0000\n"
+"PO-Revision-Date: 2026-12-12 00:14+0000\n"
 "Last-Translator: Bernardo <bernacbs@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Portuguese (Brazil) <https://hosted.weblate.org/projects/"
 "nextcloud-budget/budget/pt_BR/>\n"
@@ -2685,7 +2685,7 @@ msgstr "Falha ao criar o compartilhamento"
 #: /app/lib/Controller/ShareController.php:207
 #: /app/lib/Controller/ShareController.php:244
 msgid "Share"
-msgstr "Compartilhamento"
+msgstr "Compartilhar"
 
 #: /app/lib/Controller/ShareController.php:126
 #: /app/src/modules/sharing/SharingModule.js:419
@@ -3331,7 +3331,7 @@ msgstr "Nenhuma conta a vencer"
 
 #: /app/lib/Dashboard/UpcomingBillsWidget.php:89
 msgid "All bills"
-msgstr "Todas as contas"
+msgstr "Todas as contas a pagar"
 
 #: /app/lib/Dashboard/UpcomingBillsWidget.php:120
 msgid "overdue"
@@ -6282,7 +6282,7 @@ msgstr "Falha ao recalcular os saldos: {error}"
 
 #: /app/src/main.js:1742
 msgid "Scanning..."
-msgstr "Verificando..."
+msgstr "Analisando..."
 
 #: /app/src/main.js:1752
 msgid "Failed to scan for issues: {error}"
@@ -7995,7 +7995,7 @@ msgstr "Falha ao dispensar as sugestões"
 #: /app/src/modules/transfers/TransfersModule.js:1257
 #: /app/templates/index.php:6429 /app/templates/index.php:6920
 msgid "Bi-Weekly"
-msgstr "Quinzenal"
+msgstr "A cada duas semanas"
 
 #: /app/src/modules/bills/BillsModule.js:417
 #: /app/src/modules/income/IncomeModule.js:104
@@ -11631,10 +11631,8 @@ msgid "manual"
 msgstr "manual"
 
 #: /app/src/modules/pensions/PensionsModule.js:1114
-#, fuzzy
-#| msgid "accounts"
 msgid "from {account}"
-msgstr "contas financeiras"
+msgstr "de {account}"
 
 #: /app/src/modules/pensions/PensionsModule.js:1119
 #: /app/src/modules/pensions/PensionsModule.js:1225
@@ -11642,10 +11640,8 @@ msgid "Post now"
 msgstr "Lançar agora"
 
 #: /app/src/modules/pensions/PensionsModule.js:1125
-#, fuzzy
-#| msgid "Target date"
 msgid "Next: {date}"
-msgstr "Data alvo"
+msgstr "Próxima: {date}"
 
 #: /app/src/modules/pensions/PensionsModule.js:1170
 msgid "Failed to save recurring contribution"
@@ -11676,16 +11672,12 @@ msgstr ""
 "hoje."
 
 #: /app/src/modules/pensions/PensionsModule.js:1235
-#, fuzzy
-#| msgid "Contribution deleted successfully"
 msgid "Contribution posted"
-msgstr "Contribuição excluída com sucesso"
+msgstr "Aporte lançado"
 
 #: /app/src/modules/pensions/PensionsModule.js:1251
-#, fuzzy
-#| msgid "Contribution deleted successfully"
 msgid "Contribution undone"
-msgstr "Contribuição excluída com sucesso"
+msgstr "Aporte desfeito"
 
 #: /app/src/modules/projects/ProjectsModule.js:87
 #: /app/src/utils/billDates.js:51 /app/src/utils/incomeStatus.js:69
@@ -11697,42 +11689,32 @@ msgid "Finished"
 msgstr "Concluído"
 
 #: /app/src/modules/projects/ProjectsModule.js:97
-#, fuzzy
-#| msgid "accounts"
 msgid "From {start}"
-msgstr "contas financeiras"
+msgstr "De {start}"
 
 #: /app/src/modules/projects/ProjectsModule.js:103
 msgid "{time} of the time gone, {spent} spent"
 msgstr "{time} do tempo decorrido, {spent} gasto"
 
 #: /app/src/modules/projects/ProjectsModule.js:112
-#, fuzzy
-#| msgid "{count} updated"
 msgid "{amount} left"
-msgstr "{count} atualizado(s)"
+msgstr "{amount} restantes"
 
 #: /app/src/modules/projects/ProjectsModule.js:157
-#, fuzzy
-#| msgid "No session token provided"
 msgid "Not counted in this project"
-msgstr "Nenhum token de sessão fornecido"
+msgstr "Não contabilizado neste projeto"
 
 #: /app/src/modules/projects/ProjectsModule.js:172
-#, fuzzy
-#| msgid "Failed to delete category"
 msgid "Directly in {category}"
-msgstr "Falha ao excluir a categoria"
+msgstr "Diretamente em {category}"
 
 #: /app/src/modules/projects/ProjectsModule.js:175
 msgid "Unallocated"
 msgstr "Não alocado"
 
 #: /app/src/modules/projects/ProjectsModule.js:180
-#, fuzzy
-#| msgid "categories"
 msgid "No subcategories or amounts yet"
-msgstr "categorias"
+msgstr "Ainda sem subcategorias ou valores"
 
 #: /app/src/modules/projects/ProjectsModule.js:198
 msgid ""
@@ -11742,16 +11724,12 @@ msgstr ""
 "Excluir o projeto \"{name}\"? Suas categorias e transações não são alteradas."
 
 #: /app/src/modules/projects/ProjectsModule.js:206
-#, fuzzy
-#| msgid "Tag set deleted"
 msgid "Project deleted"
-msgstr "Coleção de etiquetas deletada"
+msgstr "Projeto excluído"
 
 #: /app/src/modules/projects/ProjectsModule.js:259
-#, fuzzy
-#| msgid "Edit rule"
 msgid "Edit Project"
-msgstr "Editar regra"
+msgstr "Editar projeto"
 
 #: /app/src/modules/projects/ProjectsModule.js:259
 #: /app/templates/index.php:3100 /app/templates/index.php:3107
@@ -11764,48 +11742,36 @@ msgid "Choose a category…"
 msgstr "Escolha uma categoria…"
 
 #: /app/src/modules/projects/ProjectsModule.js:301
-#, fuzzy
-#| msgid "Amount"
 msgid "No amount"
-msgstr "Quantidade"
+msgstr "Sem valor"
 
 #: /app/src/modules/projects/ProjectsModule.js:313
 msgid "The subcategory amounts are {amount} over the total"
 msgstr "Os valores das subcategorias excedem o total em {amount}"
 
 #: /app/src/modules/projects/ProjectsModule.js:314
-#, fuzzy
-#| msgid "accounts"
 msgid "Unallocated: {amount}"
-msgstr "contas financeiras"
+msgstr "Não alocado: {amount}"
 
 #: /app/src/modules/projects/ProjectsModule.js:339
 msgid "Choose a category for the project"
 msgstr "Escolha uma categoria para o projeto"
 
 #: /app/src/modules/projects/ProjectsModule.js:362
-#, fuzzy
-#| msgid "Balance"
 msgid "Project saved"
-msgstr "Saldo"
+msgstr "Projeto salvo"
 
 #: /app/src/modules/projects/ProjectsModule.js:362
-#, fuzzy
-#| msgid "Balance"
 msgid "Project created"
-msgstr "Saldo"
+msgstr "Projeto criado"
 
 #: /app/src/modules/reports/ReportsModule.js:268
-#, fuzzy
-#| msgid "accounts"
 msgid "1 account"
-msgstr "contas financeiras"
+msgstr "1 conta"
 
 #: /app/src/modules/reports/ReportsModule.js:270
-#, fuzzy
-#| msgid "accounts"
 msgid "{count} accounts"
-msgstr "contas financeiras"
+msgstr "{count} contas"
 
 #: /app/src/modules/reports/ReportsModule.js:346 /app/templates/index.php:3258
 msgid "Saved reports…"
@@ -11824,10 +11790,8 @@ msgid "Delete saved report \"{name}\"?"
 msgstr "Excluir o relatório salvo \"{name}\"?"
 
 #: /app/src/modules/reports/ReportsModule.js:463
-#, fuzzy
-#| msgid "Snapshot deleted"
 msgid "Saved report deleted"
-msgstr "Snapshot excluído"
+msgstr "Relatório salvo excluído"
 
 #: /app/src/modules/reports/ReportsModule.js:737
 msgid "Failed to generate report"
@@ -11953,17 +11917,15 @@ msgid "Lowest: {balance} in {month}."
 msgstr "Menor: {balance} em {month}."
 
 #: /app/src/modules/reports/ReportsModule.js:2136
-#, fuzzy
-#| msgid "{count} updated"
 msgid "{amount} budgeted"
-msgstr "{count} atualizado(s)"
+msgstr "{amount} orçado"
 
 #: /app/src/modules/reports/ReportsModule.js:2142
 #: /app/src/modules/reports/ReportsModule.js:2144
 msgid "%n bill"
 msgid_plural "%n bills"
-msgstr[0] "%n conta"
-msgstr[1] "%n contas"
+msgstr[0] "%n conta a pagar"
+msgstr[1] "%n contas a pagar"
 
 #: /app/src/modules/reports/moneyFlow.js:168
 msgid "Surplus"
@@ -12016,10 +11978,8 @@ msgid "Click to enable"
 msgstr "Clique para ativar"
 
 #: /app/src/modules/rules/RulesModule.js:161
-#, fuzzy
-#| msgid "Run Rule Now"
 msgid "Run rule"
-msgstr "Executar Regra Agora"
+msgstr "Executar regra"
 
 #: /app/src/modules/rules/RulesModule.js:162
 msgid "Edit rule"
@@ -12080,10 +12040,8 @@ msgid "Vendor:"
 msgstr "Fornecedor:"
 
 #: /app/src/modules/rules/RulesModule.js:262
-#, fuzzy
-#| msgid "Description"
 msgid "Set description"
-msgstr "Descrição"
+msgstr "Definir descrição"
 
 #: /app/src/modules/rules/RulesModule.js:265
 #: /app/src/modules/rules/RulesModule.js:308
@@ -12091,20 +12049,16 @@ msgid "Set notes"
 msgstr "Definir notas"
 
 #: /app/src/modules/rules/RulesModule.js:268
-#, fuzzy
-#| msgid "Set notes"
 msgid "Set tags"
-msgstr "Definir notas"
+msgstr "Definir etiquetas"
 
 #: /app/src/modules/rules/RulesModule.js:271
 msgid "Type:"
 msgstr "Tipo:"
 
 #: /app/src/modules/rules/RulesModule.js:274
-#, fuzzy
-#| msgid "accounts"
 msgid "Move account"
-msgstr "contas financeiras"
+msgstr "Mover conta"
 
 #: /app/src/modules/rules/RulesModule.js:277
 msgid "Set reference"
@@ -12115,10 +12069,8 @@ msgid "Regular expression: {source} → {target}"
 msgstr "Expressão regular: {source} → {target}"
 
 #: /app/src/modules/rules/RulesModule.js:286
-#, fuzzy
-#| msgid "Recurring income deleted"
 msgid "Case change on {field}"
-msgstr "Renda recorrente excluída"
+msgstr "Alteração de maiúsculas/minúsculas em {field}"
 
 #: /app/src/modules/rules/RulesModule.js:289
 msgid "Replace in {field}"
@@ -12130,17 +12082,13 @@ msgstr "Nenhuma ação"
 
 #: /app/src/modules/rules/RulesModule.js:440
 #: /app/src/modules/rules/RulesModule.js:459
-#, fuzzy
-#| msgid "Edit rule"
 msgid "rule"
-msgstr "Editar regra"
+msgstr "regra"
 
 #: /app/src/modules/rules/RulesModule.js:440
 #: /app/src/modules/rules/RulesModule.js:459
-#, fuzzy
-#| msgid "Rules"
 msgid "rules"
-msgstr "Regras"
+msgstr "regras"
 
 #: /app/src/modules/rules/RulesModule.js:440
 msgid "active"
@@ -12308,10 +12256,8 @@ msgstr[0] "%n regra importada"
 msgstr[1] "%n regras importadas"
 
 #: /app/src/modules/rules/RulesModule.js:1500
-#, fuzzy
-#| msgid "Invalid actions: {errors}"
 msgid "Invalid JSON: {error}"
-msgstr "Ações inválidas: {errors}"
+msgstr "JSON inválido: {error}"
 
 #: /app/src/modules/rules/RulesModule.js:1504
 msgid "Rule JSON must be a single object."
@@ -12326,10 +12272,8 @@ msgstr ""
 "salve diretamente a partir do JSON."
 
 #: /app/src/modules/rules/RulesModule.js:1629
-#, fuzzy
-#| msgid "Failed to import data"
 msgid "Rule JSON copied to clipboard"
-msgstr "Falha na importação de dados"
+msgstr "JSON da regra copiado para a área de transferência"
 
 #: /app/src/modules/rules/RulesModule.js:1634
 msgid "Could not copy automatically — the text is selected, press Ctrl+C"
@@ -12370,10 +12314,8 @@ msgid "Run rule \"{name}\" on matching transactions?"
 msgstr "Executar a regra \"{name}\" nas transações correspondentes?"
 
 #: /app/src/modules/rules/RulesModule.js:1749 /app/templates/index.php:6879
-#, fuzzy
-#| msgid "Jun"
 msgid "Run"
-msgstr "Jun"
+msgstr "Executar"
 
 #: /app/src/modules/rules/RulesModule.js:1756
 msgid "No active rules in this group"
@@ -12384,19 +12326,14 @@ msgid "Run {count} active rules in group \"{name}\"?"
 msgstr "Executar {count} regras ativas no grupo \"{name}\"?"
 
 #: /app/src/modules/rules/RulesModule.js:1776
-#, fuzzy
-#| msgid "Rule applied: %n transaction updated"
-#| msgid_plural "Rule applied: %n transactions updated"
 msgid "Group applied: %n transaction updated"
 msgid_plural "Group applied: %n transactions updated"
-msgstr[0] "Regra aplicada: %n transação atualizada"
-msgstr[1] "Regra aplicada: %n transações atualizadas"
+msgstr[0] "Grupo aplicado: %n transação atualizada"
+msgstr[1] "Grupo aplicado: %n transações atualizadas"
 
 #: /app/src/modules/rules/RulesModule.js:1785
-#, fuzzy
-#| msgid "Failed to run rule: {error}"
 msgid "Failed to run group rules: {error}"
-msgstr "Não foi possível executar a regra: {error}"
+msgstr "Falha ao executar as regras do grupo: {error}"
 
 #: /app/src/modules/rules/RulesModule.js:1847
 msgid ""
@@ -12442,10 +12379,8 @@ msgstr "Definir fornecedor"
 
 #: /app/src/modules/rules/components/ActionBuilder.js:93
 #: /app/src/modules/rules/components/ActionBuilder.js:129
-#, fuzzy
-#| msgid "Description"
 msgid "Set Description"
-msgstr "Descrição"
+msgstr "Definir descrição"
 
 #: /app/src/modules/rules/components/ActionBuilder.js:94
 #: /app/src/modules/rules/components/ActionBuilder.js:130
@@ -12554,10 +12489,8 @@ msgid "Pattern: /\\d+/"
 msgstr "Padrão: /\\d+/"
 
 #: /app/src/modules/rules/components/ActionBuilder.js:220
-#, fuzzy
-#| msgid "Failed to get balances"
 msgid "Replacement"
-msgstr "Falha ao carregar os saldos"
+msgstr "Substituição"
 
 #: /app/src/modules/rules/components/ActionBuilder.js:221
 msgid "Replacement: e.g., X or $1"
@@ -12856,10 +12789,8 @@ msgid "Account Type"
 msgstr "Tipo de conta"
 
 #: /app/src/modules/rules/components/CriteriaBuilder.js:197
-#, fuzzy
-#| msgid "Import rule"
 msgid "Import Source"
-msgstr "Regra de importação"
+msgstr "Origem da importação"
 
 #: /app/src/modules/rules/components/CriteriaBuilder.js:199
 #: /app/templates/index.php:6686
@@ -12872,10 +12803,8 @@ msgstr "Remover esta condição"
 
 #: /app/src/modules/rules/components/CriteriaBuilder.js:224
 #: /app/src/modules/rules/components/CriteriaBuilder.js:236
-#, fuzzy
-#| msgid "No tag sets available"
 msgid "No accounts available"
-msgstr "Nenhuma coleção de etiquetas disponível"
+msgstr "Nenhuma conta disponível"
 
 #: /app/src/modules/rules/components/CriteriaBuilder.js:256
 msgid "equals (exact match)"
@@ -13090,10 +13019,8 @@ msgstr ""
 "arquivos adicionados a partir de agora serão importados."
 
 #: /app/src/modules/settings/ImportFolders.js:95 /app/templates/index.php:4846
-#, fuzzy
-#| msgid "Import rule"
 msgid "Import automatically"
-msgstr "Regra de importação"
+msgstr "Importar automaticamente"
 
 #: /app/src/modules/settings/ImportFolders.js:96 /app/templates/index.php:4847
 msgid "Hold for review"
@@ -13104,16 +13031,12 @@ msgid "None (OFX, QIF and camt files only)"
 msgstr "Nenhum (somente arquivos OFX, QIF e camt)"
 
 #: /app/src/modules/settings/ImportFolders.js:137
-#, fuzzy
-#| msgid "Account holder name"
 msgid "Account for {folder}"
-msgstr "Nome do titular da conta"
+msgstr "Conta para {folder}"
 
 #: /app/src/modules/settings/ImportFolders.js:142
-#, fuzzy
-#| msgid "Import rule"
 msgid "Import template for {folder}"
-msgstr "Modelo de importação"
+msgstr "Modelo de importação para {folder}"
 
 #: /app/src/modules/settings/ImportFolders.js:147
 msgid "When a file arrives in {folder}"
@@ -13142,10 +13065,8 @@ msgstr ""
 
 #: /app/src/modules/settings/ImportFolders.js:263
 #: /app/src/modules/settings/ImportFolders.js:267
-#, fuzzy
-#| msgid "Failed to create import rule"
 msgid "Failed to remove the import folder"
-msgstr "Falha ao criar as regras de importação"
+msgstr "Falha ao remover a pasta de importação"
 
 #: /app/src/modules/settings/ImportFolders.js:275
 msgid "Checking…"
@@ -13186,10 +13107,8 @@ msgstr "Configurações de administração salvas"
 #: /app/src/modules/settings/SettingsModule.js:90
 #: /app/src/modules/settings/SettingsModule.js:257
 #: /app/src/modules/settings/SettingsModule.js:274
-#, fuzzy
-#| msgid "Failed to reset settings"
 msgid "Failed to save admin settings"
-msgstr "Falha ao restaurar as configurações padrão"
+msgstr "Falha ao salvar as configurações de administrador"
 
 #: /app/src/modules/settings/SettingsModule.js:143
 msgid ""
@@ -13263,16 +13182,12 @@ msgid "Receipt scanning settings saved"
 msgstr "Configurações de leitura de recibos salvas"
 
 #: /app/src/modules/settings/SettingsModule.js:329
-#, fuzzy
-#| msgid "Invalid sort code: %1$s"
 msgid "Select receipts folder"
-msgstr "Código de classificação inválido: %1$s"
+msgstr "Selecionar pasta de recibos"
 
 #: /app/src/modules/settings/SettingsModule.js:333
-#, fuzzy
-#| msgid "Invalid sort code: %1$s"
 msgid "Select import folder"
-msgstr "Código de classificação inválido: %1$s"
+msgstr "Selecionar pasta de importação"
 
 #: /app/src/modules/settings/SettingsModule.js:452
 #: /app/src/modules/settings/SettingsModule.js:468
@@ -13281,10 +13196,8 @@ msgid "Failed to save settings"
 msgstr "Falha ao salvar as configurações"
 
 #: /app/src/modules/settings/SettingsModule.js:505
-#, fuzzy
-#| msgid "Split"
 msgid "Saved"
-msgstr "Dividir"
+msgstr "Salvo"
 
 #: /app/src/modules/settings/SettingsModule.js:516
 msgid "Settings saved successfully"
@@ -13408,28 +13321,20 @@ msgid "Paid"
 msgstr "Pago"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:524
-#, fuzzy
-#| msgid "No shared expenses"
 msgid "No unsettled expenses"
-msgstr "Nenhuma despesa compartilhada"
+msgstr "Nenhuma despesa em aberto"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:564
-#, fuzzy
-#| msgid "Failed to settle expenses"
 msgid "Failed to load expenses"
-msgstr "Não foi possível quitar as despesas"
+msgstr "Falha ao carregar as despesas"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:601
-#, fuzzy
-#| msgid "Name is required"
 msgid "Date is required"
-msgstr "O preenchimento do nome é obrigatório"
+msgstr "A data é obrigatória"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:612
-#, fuzzy
-#| msgid "All expenses settled"
 msgid "Expenses settled"
-msgstr "Todas as despesas quitadas"
+msgstr "Despesas quitadas"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:623
 msgid ""
@@ -13447,10 +13352,8 @@ msgid "Please add contacts first in Shared Expenses"
 msgstr "Por favor, adicione contatos primeiro em Despesas Compartilhadas"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:671
-#, fuzzy
-#| msgid "Failed to load tag sets"
 msgid "Failed to load the split"
-msgstr "Não foi possível carregar as coleções de etiquetas"
+msgstr "Falha ao carregar a divisão"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:708
 msgid ""
@@ -13462,10 +13365,8 @@ msgid "Percentage for {name}"
 msgstr "Porcentagem de {name}"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:759
-#, fuzzy
-#| msgid "Account holder name"
 msgid "Amount for {name}"
-msgstr "Nome do titular da conta"
+msgstr "Valor de {name}"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:778
 msgid "You"
@@ -13512,22 +13413,16 @@ msgid "Remove this split? Nobody will owe anything for this transaction."
 msgstr "Remover esta divisão? Ninguém deverá nada por esta transação."
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:924
-#, fuzzy
-#| msgid "Split"
 msgid "Split removed"
-msgstr "Dividir"
+msgstr "Divisão removida"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:924
-#, fuzzy
-#| msgid "Split"
 msgid "Split saved"
-msgstr "Dividir"
+msgstr "Divisão salva"
 
 #: /app/src/modules/sharing/SharingModule.js:43
-#, fuzzy
-#| msgid "Failed to load data"
 msgid "Failed to load sharing data"
-msgstr "Falha no carregamento de dados"
+msgstr "Falha ao carregar os dados de compartilhamento"
 
 #: /app/src/modules/sharing/SharingModule.js:67
 msgid ""
@@ -13584,10 +13479,8 @@ msgstr ""
 "orçamento ele pode acessar."
 
 #: /app/src/modules/sharing/SharingModule.js:95
-#, fuzzy
-#| msgid "starts with"
 msgid "User to share with"
-msgstr "começa com"
+msgstr "Usuário com quem compartilhar"
 
 #: /app/src/modules/sharing/SharingModule.js:96
 msgid "Invite"
@@ -13624,10 +13517,8 @@ msgid "Leave"
 msgstr "Sair"
 
 #: /app/src/modules/sharing/SharingModule.js:261
-#, fuzzy
-#| msgid "Failed to load transactions"
 msgid "Failed to load configuration"
-msgstr "Falha no carregamento de transações"
+msgstr "Falha ao carregar a configuração"
 
 #: /app/src/modules/sharing/SharingModule.js:270
 msgid "Read & Write, plus deleting them."
@@ -13687,10 +13578,8 @@ msgid "Deselect All"
 msgstr "Desmarcar tudo"
 
 #: /app/src/modules/sharing/SharingModule.js:393
-#, fuzzy
-#| msgid "Failed to set transaction tags"
 msgid "Failed to save some sections: {types}"
-msgstr "Falha ao definir as etiquetas da transação"
+msgstr "Falha ao salvar algumas seções: {types}"
 
 #: /app/src/modules/sharing/SharingModule.js:395
 msgid "Share configuration saved"
@@ -13701,42 +13590,32 @@ msgid "Please enter a username"
 msgstr "Informe um nome de usuário"
 
 #: /app/src/modules/sharing/SharingModule.js:408
-#, fuzzy
-#| msgid "Invalid actions: {errors}"
 msgid "Invitation sent to {user}"
-msgstr "Ações inválidas: {errors}"
+msgstr "Convite enviado para {user}"
 
 #: /app/src/modules/sharing/SharingModule.js:410
-#, fuzzy
-#| msgid "Failed to save rule"
 msgid "Failed to share budget"
-msgstr "Não foi possível salvar a regra"
+msgstr "Falha ao compartilhar o orçamento"
 
 #: /app/src/modules/sharing/SharingModule.js:416
 msgid "Share accepted — reloading budget data"
 msgstr "Compartilhamento aceito, recarregando dados do orçamento"
 
 #: /app/src/modules/sharing/SharingModule.js:425
-#, fuzzy
-#| msgid "Share expense"
 msgid "Share declined"
-msgstr "Compartilhar despesa"
+msgstr "Compartilhamento recusado"
 
 #: /app/src/modules/sharing/SharingModule.js:431
 msgid "Are you sure? The user will lose access to your budget."
 msgstr "Tem certeza? O usuário perderá o acesso ao seu orçamento."
 
 #: /app/src/modules/sharing/SharingModule.js:434
-#, fuzzy
-#| msgid "Share expense"
 msgid "Share revoked"
-msgstr "Compartilhar despesa"
+msgstr "Compartilhamento revogado"
 
 #: /app/src/modules/sharing/SharingModule.js:441
-#, fuzzy
-#| msgid "Are you sure you want to delete this rule?"
 msgid "Are you sure you want to leave this shared budget?"
-msgstr "Tem certeza que deseja excluir esta regra?"
+msgstr "Tem certeza de que deseja sair deste orçamento compartilhado?"
 
 #: /app/src/modules/sharing/SharingModule.js:444
 msgid "Left shared budget — reloading your data"
@@ -13814,10 +13693,8 @@ msgstr "Etiqueta excluída"
 #: /app/src/modules/transactions/TransactionsModule.js:1505
 #: /app/src/modules/transactions/TransactionsModule.js:5484
 #: /app/src/modules/transactions/TransactionsModule.js:5497
-#, fuzzy
-#| msgid "Failed to update tag"
 msgid "Failed to update tags"
-msgstr "Falha ao atualizar a etiqueta"
+msgstr "Falha ao atualizar as etiquetas"
 
 #: /app/src/modules/tagsets/TagSetsModule.js:354
 msgid "Save category first to manage tag sets"
@@ -13957,10 +13834,8 @@ msgstr[0] "{category} + {count} subcategoria"
 msgstr[1] "{category} + {count} subcategorias"
 
 #: /app/src/modules/transactions/TransactionsModule.js:994
-#, fuzzy
-#| msgid "Failed to find matching transactions"
 msgid "Failed to select all matching transactions"
-msgstr "Falha ao localizar transações correspondentes"
+msgstr "Falha ao selecionar todas as transações correspondentes"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1041
 msgid "All {total} transactions matching the current filter are selected."
@@ -13979,10 +13854,8 @@ msgstr[0] "A %n transação desta página está selecionada."
 msgstr[1] "Todas as %n transações desta página estão selecionadas."
 
 #: /app/src/modules/transactions/TransactionsModule.js:1058
-#, fuzzy
-#| msgid "Failed to find matching transactions"
 msgid "Select all {total} matching transactions"
-msgstr "Falha ao localizar transações correspondentes"
+msgstr "Selecionar todas as {total} transações correspondentes"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1118
 msgid ""
@@ -14171,10 +14044,8 @@ msgstr "Conciliação iniciada: marque as transações que constam no seu extrat
 
 #: /app/src/modules/transactions/TransactionsModule.js:1676
 #: /app/src/modules/transfers/TransfersModule.js:480
-#, fuzzy
-#| msgid "Failed to get balances"
 msgid "Statement balance"
-msgstr "Falha ao carregar os saldos"
+msgstr "Saldo do extrato"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1680
 msgid "Starting balance"
@@ -14204,13 +14075,10 @@ msgid "Finish"
 msgstr "Concluir"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1694
-#, fuzzy
-#| msgid "Rule applied: %n transaction updated"
-#| msgid_plural "Rule applied: %n transactions updated"
 msgid "Tick %n transaction up to {date}"
 msgid_plural "Tick all %n transactions up to {date}"
-msgstr[0] "Regra aplicada: %n transação atualizada"
-msgstr[1] "Regra aplicada: %n transações atualizadas"
+msgstr[0] "Marcar %n transação até {date}"
+msgstr[1] "Marcar todas as %n transações até {date}"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1695
 msgid "Create {amount} adjustment"
@@ -14221,28 +14089,20 @@ msgid "Keep the session and come back later"
 msgstr "Manter a sessão e voltar mais tarde"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1697
-#, fuzzy
-#| msgid "Invalid session"
 msgid "Cancel session"
-msgstr "Sessão inválida"
+msgstr "Cancelar sessão"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1726
-#, fuzzy
-#| msgid "Failed to unlink transaction"
 msgid "Failed to tick transactions"
-msgstr "Falha ao desvincular a transação"
+msgstr "Falha ao marcar as transações"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1736
-#, fuzzy
-#| msgid "Failed to set transaction tags"
 msgid "Failed to tick transactions: {message}"
-msgstr "Falha ao definir as etiquetas da transação"
+msgstr "Falha ao marcar as transações: {message}"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1798
-#, fuzzy
-#| msgid "Failed to update reconcile status"
 msgid "Failed to update reconciliation: {message}"
-msgstr "Falha ao atualizar o status de conciliação"
+msgstr "Falha ao atualizar a conciliação: {message}"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1848
 msgid "A reconciliation is in progress for this account (statement of {date})"
@@ -14261,20 +14121,16 @@ msgstr ""
 "marcado como conciliado)."
 
 #: /app/src/modules/transactions/TransactionsModule.js:1903
-#, fuzzy
-#| msgid "Failed to create bill"
 msgid "Failed to cancel"
-msgstr "Falha ao criar a conta"
+msgstr "Falha ao cancelar"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1906
 msgid "Reconciliation cancelled"
 msgstr "Conciliação cancelada"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1908
-#, fuzzy
-#| msgid "Failed to update reconcile status"
 msgid "Failed to cancel reconciliation: {message}"
-msgstr "Falha ao atualizar o status de conciliação"
+msgstr "Falha ao cancelar a conciliação: {message}"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1930
 msgid "Reconciliation completed — {count} transactions marked as reconciled"
@@ -14291,10 +14147,8 @@ msgstr[1] ""
 "conciliadas"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1938
-#, fuzzy
-#| msgid "Failed to update rule: {error}"
 msgid "Failed to complete reconciliation: {error}"
-msgstr "Não foi possível atualizar a regra: {error}"
+msgstr "Falha ao concluir a conciliação: {error}"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1957
 msgid "Reconciliation Adjustment"
@@ -14305,10 +14159,8 @@ msgid "Adjustment to match statement balance of {amount}"
 msgstr "Ajuste para igualar o saldo do extrato de {amount}"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1960
-#, fuzzy
-#| msgid "Failed to create asset"
 msgid "Failed to create adjustment"
-msgstr "Falha na criação do ativo"
+msgstr "Falha ao criar o ajuste"
 
 #: /app/src/modules/transactions/TransactionsModule.js:1973
 msgid "Adjustment transaction created"
@@ -14339,10 +14191,8 @@ msgstr "Editar transação"
 
 #: /app/src/modules/transactions/TransactionsModule.js:2065
 #: /app/templates/index.php:6023
-#, fuzzy
-#| msgid "transactions"
 msgid "New transaction"
-msgstr "transações"
+msgstr "Nova transação"
 
 #: /app/src/modules/transactions/TransactionsModule.js:2395
 #: /app/src/modules/transactions/TransactionsModule.js:2417
@@ -14357,24 +14207,18 @@ msgstr "Não foi possível ler o recibo"
 
 #: /app/src/modules/transactions/TransactionsModule.js:2562
 #: /app/templates/quick-add.php:112
-#, fuzzy
-#| msgid "End date"
 msgid "date"
-msgstr "Data final"
+msgstr "data"
 
 #: /app/src/modules/transactions/TransactionsModule.js:2566
 #: /app/templates/quick-add.php:113
-#, fuzzy
-#| msgid "Amount"
 msgid "amount"
-msgstr "Quantidade"
+msgstr "valor"
 
 #: /app/src/modules/transactions/TransactionsModule.js:2569
 #: /app/templates/quick-add.php:114
-#, fuzzy
-#| msgid "Description"
 msgid "description"
-msgstr "Descrição"
+msgstr "descrição"
 
 #: /app/src/modules/transactions/TransactionsModule.js:2570
 #: /app/templates/quick-add.php:115
@@ -14383,10 +14227,8 @@ msgstr "fornecedor"
 
 #: /app/src/modules/transactions/TransactionsModule.js:2576
 #: /app/templates/quick-add.php:116
-#, fuzzy
-#| msgid "Category"
 msgid "category"
-msgstr "Categoria"
+msgstr "categoria"
 
 #: /app/src/modules/transactions/TransactionsModule.js:2676
 msgid "Savings / discount"
@@ -14412,10 +14254,8 @@ msgstr ""
 
 #: /app/src/modules/transactions/TransactionsModule.js:2769
 #: /app/src/modules/transactions/TransactionsModule.js:2778
-#, fuzzy
-#| msgid "December"
 msgid "Remember"
-msgstr "Dezembro"
+msgstr "Lembrar"
 
 #: /app/src/modules/transactions/TransactionsModule.js:2770
 msgid "Use this category for \"{item}\" on future receipts"
@@ -14427,16 +14267,12 @@ msgstr "Itens do recibo"
 
 #: /app/src/modules/transactions/TransactionsModule.js:2792
 #: /app/src/modules/transactions/TransactionsModule.js:2798
-#, fuzzy
-#| msgid "Failed to save rule"
 msgid "Could not save the rule"
 msgstr "Não foi possível salvar a regra"
 
 #: /app/src/modules/transactions/TransactionsModule.js:2795
-#, fuzzy
-#| msgid "December"
 msgid "Remembered"
-msgstr "Dezembro"
+msgstr "Lembrado"
 
 #: /app/src/modules/transactions/TransactionsModule.js:2810
 #: /app/templates/quick-add.php:108
@@ -14672,10 +14508,8 @@ msgid "Destination Amount ({currency})"
 msgstr "Valor de destino ({currency})"
 
 #: /app/src/modules/transactions/TransactionsModule.js:4078
-#, fuzzy
-#| msgid "Transaction date"
 msgid "Transaction linked to {bill}"
-msgstr "Data da transação"
+msgstr "Transação vinculada à conta {bill}"
 
 #: /app/src/modules/transactions/TransactionsModule.js:4102
 msgid ""
@@ -14686,10 +14520,8 @@ msgstr ""
 "mas a conta a pagar deixa de contá-la como pagamento."
 
 #: /app/src/modules/transactions/TransactionsModule.js:4121
-#, fuzzy
-#| msgid "This transaction is already shared with this contact"
 msgid "Transaction unlinked from its bill"
-msgstr "Essa transação já está compartilhada com este contato"
+msgstr "Transação desvinculada da conta"
 
 #: /app/src/modules/transactions/TransactionsModule.js:4154
 #: /app/templates/index.php:7358
@@ -15012,16 +14844,12 @@ msgid "Linked transfer"
 msgstr "Transferência vinculada"
 
 #: /app/src/modules/transactions/transactionRow.js:110
-#, fuzzy
-#| msgid "All expenses settled"
 msgid "Shared expense - unsettled"
-msgstr "Todas as despesas quitadas"
+msgstr "Despesa compartilhada - não quitada"
 
 #: /app/src/modules/transactions/transactionRow.js:112
-#, fuzzy
-#| msgid "All expenses settled"
 msgid "Shared expense - settled"
-msgstr "Todas as despesas quitadas"
+msgstr "Despesa compartilhada - quitada"
 
 #: /app/src/modules/transactions/transactionRow.js:115
 msgid "Funds a pension contribution — excluded from spending"
@@ -15033,20 +14861,16 @@ msgstr "Sem descrição"
 
 #: /app/src/modules/transactions/transactionRow.js:295
 #: /app/src/modules/transactions/transactionRow.js:371
-#, fuzzy
-#| msgid "Total"
 msgid "of {total}"
-msgstr "Total"
+msgstr "de {total}"
 
 #: /app/src/modules/transactions/transactionRow.js:305
 msgid "Delete transaction"
 msgstr "Excluir transação"
 
 #: /app/src/modules/transactions/transactionRow.js:322
-#, fuzzy
-#| msgid "Description"
 msgid "Select {description}"
-msgstr "Descrição"
+msgstr "Selecionar {description}"
 
 #: /app/src/modules/transactions/transactionRow.js:369
 msgid ""
@@ -15071,10 +14895,8 @@ msgid "Recurring Transfers"
 msgstr "Transferências recorrentes"
 
 #: /app/src/modules/transfers/TransfersModule.js:94
-#, fuzzy
-#| msgid "Failed to detect recurring income"
 msgid "Detect recurring transfers"
-msgstr "Falha ao detectar a renda recorrente"
+msgstr "Detectar transferências recorrentes"
 
 #: /app/src/modules/transfers/TransfersModule.js:96
 #: /app/src/modules/transfers/TransfersModule.js:1397
@@ -15173,28 +14995,20 @@ msgid "e.g., Monthly Savings"
 msgstr "ex.: Economia mensal"
 
 #: /app/src/modules/transfers/TransfersModule.js:477
-#, fuzzy
-#| msgid "Account"
 msgid "Amount type"
-msgstr "Conta"
+msgstr "Tipo de valor"
 
 #: /app/src/modules/transfers/TransfersModule.js:479
-#, fuzzy
-#| msgid "accounts"
 msgid "Fixed amount"
-msgstr "contas financeiras"
+msgstr "Valor fixo"
 
 #: /app/src/modules/transfers/TransfersModule.js:481
-#, fuzzy
-#| msgid "Failed to get balances"
 msgid "Current balance"
-msgstr "Falha ao carregar os saldos"
+msgstr "Saldo atual"
 
 #: /app/src/modules/transfers/TransfersModule.js:482
-#, fuzzy
-#| msgid "Monthly"
 msgid "Minimum payment"
-msgstr "Mensal"
+msgstr "Pagamento mínimo"
 
 #: /app/src/modules/transfers/TransfersModule.js:499
 #: /app/templates/index.php:4674 /app/templates/index.php:6436
@@ -15298,10 +15112,8 @@ msgid "Pays the card's minimum payment, never more than is owed"
 msgstr "Paga o pagamento mínimo do cartão, nunca mais do que o devido"
 
 #: /app/src/modules/transfers/TransfersModule.js:700
-#, fuzzy
-#| msgid "Failed to record settlement"
 msgid "Resolved from the card at each payment"
-msgstr "Falha ao registrar a quitação"
+msgstr "Determinado pelo cartão a cada pagamento"
 
 #: /app/src/modules/transfers/TransfersModule.js:791
 msgid "The date this transfer is due. It can be in the past."
@@ -15389,33 +15201,25 @@ msgstr "Transferência marcada como paga"
 
 #: /app/src/modules/transfers/TransfersModule.js:1130
 #: /app/src/modules/transfers/TransfersModule.js:1155
-#, fuzzy
-#| msgid "Failed to delete transactions"
 msgid "Failed to skip transfer"
-msgstr "Falha ao excluir as transações"
+msgstr "Falha ao ignorar a transferência"
 
 #: /app/src/modules/transfers/TransfersModule.js:1228
 #: /app/src/modules/transfers/TransfersModule.js:1238
-#, fuzzy
-#| msgid "Failed to mark bill as paid"
 msgid "Failed to mark transfer as unpaid"
-msgstr "Falha ao marcar a conta como paga"
+msgstr "Falha ao marcar a transferência como não paga"
 
 #: /app/src/modules/transfers/TransfersModule.js:1235
 msgid "Payment reverted — the transfer is marked as unpaid."
 msgstr "Pagamento revertido: a transferência foi marcada como não paga."
 
 #: /app/src/modules/transfers/TransfersModule.js:1246
-#, fuzzy
-#| msgid "Failed to get balances"
 msgid "Statement"
-msgstr "Falha ao carregar os saldos"
+msgstr "Extrato"
 
 #: /app/src/modules/transfers/TransfersModule.js:1247
-#, fuzzy
-#| msgid "balance"
 msgid "Full balance"
-msgstr "saldo"
+msgstr "Saldo total"
 
 #: /app/src/modules/transfers/TransfersModule.js:1248
 msgid "Minimum"
@@ -15426,16 +15230,12 @@ msgid "Amount is resolved from the card at each payment"
 msgstr "O valor é obtido do cartão a cada pagamento"
 
 #: /app/src/modules/transfers/TransfersModule.js:1394
-#, fuzzy
-#| msgid "Failed to detect recurring income"
 msgid "Failed to detect recurring transfers"
-msgstr "Falha ao detectar a renda recorrente"
+msgstr "Falha ao detectar transferências recorrentes"
 
 #: /app/src/modules/transfers/TransfersModule.js:1427
-#, fuzzy
-#| msgid "accounts"
 msgid "From: {account}"
-msgstr "contas financeiras"
+msgstr "De: {account}"
 
 #: /app/src/modules/transfers/TransfersModule.js:1430
 #: /app/src/modules/transfers/TransfersModule.js:1431
@@ -15466,10 +15266,8 @@ msgstr[0] "%n transferência adicionada com sucesso"
 msgstr[1] "%n transferências adicionadas com sucesso"
 
 #: /app/src/modules/transfers/TransfersModule.js:1500
-#, fuzzy
-#| msgid "Failed to delete transactions"
 msgid "Failed to add selected transfers"
-msgstr "Falha ao excluir as transações"
+msgstr "Falha ao adicionar as transferências selecionadas"
 
 #: /app/src/utils/accounts.js:229
 msgid "{name} (closed)"
@@ -15480,10 +15278,8 @@ msgid "Paid {paidDate}, next due {dueDate}"
 msgstr "Paga em {paidDate}, próximo vencimento em {dueDate}"
 
 #: /app/src/utils/billDates.js:129 /app/src/utils/billLinkDialog.js:96
-#, fuzzy
-#| msgid "End date"
 msgid "Paid {date}"
-msgstr "Data final"
+msgstr "Pago em {date}"
 
 #: /app/src/utils/billLinkDialog.js:97 /app/src/utils/incomeStatus.js:55
 #: /app/templates/index.php:2879
@@ -15491,10 +15287,8 @@ msgid "Inactive"
 msgstr "Inativa"
 
 #: /app/src/utils/billLinkDialog.js:109 /app/src/utils/matchingDialog.js:34
-#, fuzzy
-#| msgid "accounts"
 msgid "Exact amount"
-msgstr "contas financeiras"
+msgstr "Valor exato"
 
 #: /app/src/utils/billLinkDialog.js:116
 msgid ""
@@ -15514,11 +15308,8 @@ msgstr ""
 "depois vincule este pagamento a ela."
 
 #: /app/src/utils/billLinkDialog.js:126
-#, fuzzy
-#| msgid "%n bill"
-#| msgid_plural "%n bills"
 msgid "Link to bill"
-msgstr "%n conta"
+msgstr "Vincular à conta"
 
 #: /app/src/utils/billLinkDialog.js:134
 msgid "Link"
@@ -15551,33 +15342,25 @@ msgid "Paid {amount} on {date} for {due}"
 msgstr "Pago {amount} em {date} referente a {due}"
 
 #: /app/src/utils/billsCalendarCell.js:66
-#, fuzzy
-#| msgid "End date"
 msgid "Paid {amount} on {date}"
-msgstr "Data final"
+msgstr "{amount} pagos em {date}"
 
 #: /app/src/utils/billsCalendarCell.js:83
 #: /app/src/utils/billsCalendarCell.js:97
-#, fuzzy
-#| msgid "Dec"
 msgid "Due"
-msgstr "Dez"
+msgstr "Vencimento"
 
 #: /app/src/utils/billsCalendarCell.js:86
-#, fuzzy
-#| msgid "{count} updated"
 msgid "{amount} still due"
-msgstr "{count} atualizado(s)"
+msgstr "{amount} ainda em aberto"
 
 #: /app/src/utils/billsCalendarCell.js:95
 msgid "No payment recorded - the bill has moved on from this date"
 msgstr "Nenhum pagamento registrado - a conta já avançou desde esta data"
 
 #: /app/src/utils/categoryIcons.js:32
-#, fuzzy
-#| msgid "Tags"
 msgid "Tag"
-msgstr "Etiquetas"
+msgstr "Etiqueta"
 
 #: /app/src/utils/categoryIcons.js:33
 msgid "Home"
@@ -15592,10 +15375,8 @@ msgid "Water"
 msgstr "Água"
 
 #: /app/src/utils/categoryIcons.js:36
-#, fuzzy
-#| msgid "settings"
 msgid "Heating"
-msgstr "configurações"
+msgstr "Aquecimento"
 
 #: /app/src/utils/categoryIcons.js:37
 msgid "Internet"
@@ -15610,10 +15391,8 @@ msgid "TV"
 msgstr "TV"
 
 #: /app/src/utils/categoryIcons.js:40
-#, fuzzy
-#| msgid "categories"
 msgid "Groceries"
-msgstr "categorias"
+msgstr "Supermercado"
 
 #: /app/src/utils/categoryIcons.js:41
 msgid "Food"
@@ -15644,10 +15423,8 @@ msgid "Haircut"
 msgstr "Corte de cabelo"
 
 #: /app/src/utils/categoryIcons.js:48
-#, fuzzy
-#| msgid "Mar"
 msgid "Car"
-msgstr "Mar"
+msgstr "Carro"
 
 #: /app/src/utils/categoryIcons.js:49
 msgid "Fuel"
@@ -15698,10 +15475,8 @@ msgid "Pets"
 msgstr "Animais de estimação"
 
 #: /app/src/utils/categoryIcons.js:61
-#, fuzzy
-#| msgid "Description"
 msgid "Education"
-msgstr "Descrição"
+msgstr "Educação"
 
 #: /app/src/utils/categoryIcons.js:62
 msgid "Books"
@@ -15760,26 +15535,20 @@ msgid "Services"
 msgstr "Serviços"
 
 #: /app/src/utils/categoryIcons.js:76
-#, fuzzy
-#| msgid "Description"
 msgid "Subscriptions"
-msgstr "Descrição"
+msgstr "Assinaturas"
 
 #: /app/src/utils/categoryIcons.js:77
 msgid "Insurance"
 msgstr "Seguro"
 
 #: /app/src/utils/categoryIcons.js:78
-#, fuzzy
-#| msgid "Description"
 msgid "Protection"
-msgstr "Descrição"
+msgstr "Proteção"
 
 #: /app/src/utils/categoryIcons.js:80
-#, fuzzy
-#| msgid "Total Bills"
 msgid "Interest"
-msgstr "Total de Contas"
+msgstr "Juros"
 
 #: /app/src/utils/categoryIcons.js:81
 msgid "Card"
@@ -15798,10 +15567,8 @@ msgid "Person"
 msgstr "Pessoa"
 
 #: /app/src/utils/categoryIcons.js:88
-#, fuzzy
-#| msgid "One-Time"
 msgid "Time"
-msgstr "Único"
+msgstr "Hora"
 
 #: /app/src/utils/dialogs.js:263
 msgid "Please confirm"
@@ -15832,20 +15599,16 @@ msgid "Got it"
 msgstr "Entendi"
 
 #: /app/src/utils/formSelects.js:20
-#, fuzzy
-#| msgid "starts with"
 msgid "{category} (not shared with you)"
-msgstr "começa com"
+msgstr "{category} (não compartilhada com você)"
 
 #: /app/src/utils/formatters.js:274 /app/templates/index.php:6213
 msgid "Mortgage"
 msgstr "Hipoteca"
 
 #: /app/src/utils/formatters.js:438
-#, fuzzy
-#| msgid "Target date"
 msgid "Week of {date}"
-msgstr "Data alvo"
+msgstr "Semana de {date}"
 
 #: /app/src/utils/formatters.js:583
 msgid "Months are budget periods starting on day {day}, as chosen in Settings."
@@ -15854,10 +15617,8 @@ msgstr ""
 "definido em Configurações."
 
 #: /app/src/utils/incomeStatus.js:47 /app/src/utils/repairFindings.js:190
-#, fuzzy
-#| msgid "End date"
 msgid "Received {date}"
-msgstr "Data final"
+msgstr "Recebido em {date}"
 
 #: /app/src/utils/incomeStatus.js:51
 msgid "No date set"
@@ -15884,20 +15645,16 @@ msgid "Approximate amount (±20%)"
 msgstr "Valor aproximado (±20%)"
 
 #: /app/src/utils/matchingDialog.js:37
-#, fuzzy
-#| msgid "matches"
 msgid "Vendor matches"
-msgstr "corresponde a"
+msgstr "Fornecedor corresponde a"
 
 #: /app/src/utils/matchingDialog.js:38
 msgid "Vendor partially matches"
 msgstr "Fornecedor corresponde parcialmente"
 
 #: /app/src/utils/matchingDialog.js:39
-#, fuzzy
-#| msgid "Description"
 msgid "Description matches"
-msgstr "Descrição"
+msgstr "Descrição corresponde a"
 
 #: /app/src/utils/matchingDialog.js:40
 msgid "Description partially matches"
@@ -15936,10 +15693,8 @@ msgstr ""
 "próximo vencimento."
 
 #: /app/src/utils/matchingDialog.js:79
-#, fuzzy
-#| msgid "No matching transactions found"
 msgid "Existing Transaction Found"
-msgstr "Nenhuma transação correspondente encontrada"
+msgstr "Transação existente encontrada"
 
 #: /app/src/utils/matchingDialog.js:83
 msgid ""
@@ -15952,10 +15707,8 @@ msgstr ""
 "nova transação?"
 
 #: /app/src/utils/matchingDialog.js:91
-#, fuzzy
-#| msgid "Failed to set transaction tags"
 msgid "Create a new transaction instead"
-msgstr "Falha ao definir as etiquetas da transação"
+msgstr "Criar uma nova transação em vez disso"
 
 #: /app/src/utils/matchingDialog.js:97
 msgid "Don't create any transaction (just mark as paid)"
@@ -15970,10 +15723,8 @@ msgid "Select column(s)..."
 msgstr "Selecione a(s) coluna(s)..."
 
 #: /app/src/utils/multiselect.js:206
-#, fuzzy
-#| msgid "No tag sets available"
 msgid "No options available"
-msgstr "Nenhuma coleção de etiquetas disponível"
+msgstr "Nenhuma opção disponível"
 
 #: /app/src/utils/paymentRecordedDialog.js:45
 msgid "This income already has a payment on {date} ({amount})."
@@ -15988,16 +15739,12 @@ msgid "Payment already recorded"
 msgstr "Pagamento já registrado"
 
 #: /app/src/utils/paymentRecordedDialog.js:62
-#, fuzzy
-#| msgid "Failed to record settlement"
 msgid "Record another payment"
-msgstr "Falha ao registrar a quitação"
+msgstr "Registrar outro pagamento"
 
 #: /app/src/utils/paymentRecordedDialog.js:63
-#, fuzzy
-#| msgid "Failed to record settlement"
 msgid "Use that payment"
-msgstr "Falha ao registrar a quitação"
+msgstr "Usar esse pagamento"
 
 #: /app/src/utils/repairFindings.js:55
 msgid "Ignore"
@@ -16067,22 +15814,16 @@ msgid "The other side of the transfer is removed with it."
 msgstr "O outro lado da transferência é removido junto com ela."
 
 #: /app/src/utils/repairFindings.js:191
-#, fuzzy
-#| msgid "Target date"
 msgid "Moves on to {date}"
-msgstr "Data alvo"
+msgstr "Passa para {date}"
 
 #: /app/src/utils/repairFindings.js:207
-#, fuzzy
-#| msgid "%1$s duplicate categories removed"
 msgid "{count} duplicate transactions removed"
-msgstr "%1$s categorias duplicadas removidas"
+msgstr "{count} transações duplicadas removidas"
 
 #: /app/src/utils/repairFindings.js:210
-#, fuzzy
-#| msgid "{count} updated"
 msgid "{count} bill due dates fixed"
-msgstr "{count} atualizado(s)"
+msgstr "{count} vencimentos de contas corrigidos"
 
 #: /app/src/utils/repairFindings.js:213
 msgid "{count} one-time bills deactivated"
@@ -16099,10 +15840,8 @@ msgid "{count} future transactions set to scheduled"
 msgstr "{count} transações futuras definidas como agendadas"
 
 #: /app/src/utils/repairFindings.js:222
-#, fuzzy
-#| msgid "%1$s duplicate categories removed"
 msgid "{count} split transactions had a stray category removed"
-msgstr "%1$s categorias duplicadas removidas"
+msgstr "{count} transações divididas tiveram uma categoria indevida removida"
 
 #: /app/src/utils/repairFindings.js:225
 msgid "{count} debts re-recorded as owed"
@@ -16125,10 +15864,8 @@ msgid "More than 10 years"
 msgstr "Mais de 10 anos"
 
 #: /app/src/utils/runway.js:29
-#, fuzzy
-#| msgid "{count} updated"
 msgid "Less than a month"
-msgstr "{count} atualizado(s)"
+msgstr "Menos de um mês"
 
 #: /app/src/utils/runway.js:30
 msgid "About {count} month"
@@ -16149,16 +15886,12 @@ msgid "Not enough history yet"
 msgstr "Ainda não há histórico suficiente"
 
 #: /app/src/utils/runway.js:39
-#, fuzzy
-#| msgid "Select a category to manage tag sets"
 msgid "Set category budgets to see this"
-msgstr "Selecione uma categoria para gerenciar as coleções de etiquetas"
+msgstr "Defina orçamentos por categoria para ver isto"
 
 #: /app/src/utils/runway.js:56
-#, fuzzy
-#| msgid "{count} updated"
 msgid "until around {month}"
-msgstr "{count} atualizado(s)"
+msgstr "até cerca de {month}"
 
 #: /app/src/utils/runway.js:69
 msgid "About the same"
@@ -16177,16 +15910,12 @@ msgstr[0] "Cerca de {count} mês a menos dentro do orçamento"
 msgstr[1] "Cerca de {count} meses a menos dentro do orçamento"
 
 #: /app/templates/bank-sync-callback.php:11
-#, fuzzy
-#| msgid "Goal deleted successfully"
 msgid "Bank connected"
-msgstr "Meta apagada com sucesso"
+msgstr "Banco conectado"
 
 #: /app/templates/bank-sync-callback.php:11
-#, fuzzy
-#| msgid "Validation failed"
 msgid "Bank connection failed"
-msgstr "Falha na validação"
+msgstr "Falha na conexão com o banco"
 
 #: /app/templates/bank-sync-callback.php:14
 msgid "Back to bank sync"
@@ -16308,10 +16037,8 @@ msgid "Year-over-Year Comparison"
 msgstr "Comparação ano a ano"
 
 #: /app/templates/index.php:1032
-#, fuzzy
-#| msgid "Failed to compare year data"
 msgid "No yearly data to compare yet"
-msgstr "Falha na comparação de dados do ano"
+msgstr "Ainda não há dados anuais para comparar"
 
 #: /app/templates/index.php:1076
 msgid "Open standalone page (for mobile bookmarks)"
@@ -16356,22 +16083,16 @@ msgid "Drag to reorder the columns of the list view."
 msgstr "Arraste para reordenar as colunas da exibição em lista."
 
 #: /app/templates/index.php:1152
-#, fuzzy
-#| msgid "accounts"
 msgid "Order accounts by"
-msgstr "contas financeiras"
+msgstr "Ordenar contas por"
 
 #: /app/templates/index.php:1159
-#, fuzzy
-#| msgid "No file uploaded"
 msgid "Date added"
-msgstr "Nenhum arquivo carregado"
+msgstr "Data de adição"
 
 #: /app/templates/index.php:1161
-#, fuzzy
-#| msgid "Description"
 msgid "Sort direction"
-msgstr "Descrição"
+msgstr "Direção da ordenação"
 
 #: /app/templates/index.php:1162
 msgid "Ascending"
@@ -16382,10 +16103,8 @@ msgid "Descending"
 msgstr "Decrescente"
 
 #: /app/templates/index.php:1166
-#, fuzzy
-#| msgid "Setting reset to default"
 msgid "Reset to defaults"
-msgstr "Configuração redefinida para o padrão"
+msgstr "Restaurar padrões"
 
 #: /app/templates/index.php:1170
 msgid "Add new account"
@@ -16400,10 +16119,8 @@ msgid "Total Liabilities"
 msgstr "Total de passivos"
 
 #: /app/templates/index.php:1253
-#, fuzzy
-#| msgid "accounts"
 msgid "Closed accounts"
-msgstr "contas financeiras"
+msgstr "Contas encerradas"
 
 #: /app/templates/index.php:1268
 msgid "Account Details"
@@ -16442,16 +16159,12 @@ msgid "Promotional rate"
 msgstr "Taxa promocional"
 
 #: /app/templates/index.php:1334 /app/templates/index.php:6351
-#, fuzzy
-#| msgid "Failed to get balances"
 msgid "Statement due day"
-msgstr "Falha ao carregar os saldos"
+msgstr "Dia de vencimento do extrato"
 
 #: /app/templates/index.php:1338
-#, fuzzy
-#| msgid "Monthly"
 msgid "Payment due"
-msgstr "Mensal"
+msgstr "Pagamento devido"
 
 #: /app/templates/index.php:1342
 msgid "Accrued Interest"
@@ -16462,10 +16175,8 @@ msgid "Total (incl. Interest)"
 msgstr "Total (com juros)"
 
 #: /app/templates/index.php:1350
-#, fuzzy
-#| msgid "Investment"
 msgid "Net Invested"
-msgstr "Investimento"
+msgstr "Investido líquido"
 
 #: /app/templates/index.php:1358
 msgid "Unrealised P&L"
@@ -16520,10 +16231,8 @@ msgid "Last Reconciled"
 msgstr "Última conciliação"
 
 #: /app/templates/index.php:1448
-#, fuzzy
-#| msgid "Settlement History"
 msgid "Interest Rate History"
-msgstr "Histórico de Quitação"
+msgstr "Histórico de taxas de juros"
 
 #: /app/templates/index.php:1451
 msgid "Add Rate Change"
@@ -16581,7 +16290,7 @@ msgstr "Todos os tipos"
 
 #: /app/templates/index.php:1538 /app/templates/index.php:1704
 msgid "Cleared"
-msgstr "Conciliada"
+msgstr "Compensada"
 
 #: /app/templates/index.php:1545 /app/templates/index.php:1720
 #: /app/templates/index.php:6816
@@ -16825,10 +16534,8 @@ msgid "Group by"
 msgstr "Agrupar por"
 
 #: /app/templates/index.php:2101 /app/templates/index.php:4565
-#, fuzzy
-#| msgid "Budget"
 msgid "Budget periods"
-msgstr "Orçamento"
+msgstr "Períodos do orçamento"
 
 #: /app/templates/index.php:2102 /app/templates/index.php:4564
 msgid "Calendar months"
@@ -16882,10 +16589,8 @@ msgid "Previous month"
 msgstr "Mês anterior"
 
 #: /app/templates/index.php:2216
-#, fuzzy
-#| msgid "Budget this month"
 msgid "Budget month"
-msgstr "Orçamento deste mês"
+msgstr "Mês do orçamento"
 
 #: /app/templates/index.php:2219
 msgid "Next month"
@@ -17222,10 +16927,8 @@ msgid "View and manage previous imports"
 msgstr "Ver e gerenciar importações anteriores"
 
 #: /app/templates/index.php:2690
-#, fuzzy
-#| msgid "Failed to export bills calendar"
 msgid "Subscribe to your bills as a calendar"
-msgstr "Falha ao exportar o calendário de contas"
+msgstr "Assine suas contas como um calendário"
 
 #: /app/templates/index.php:2692
 msgid "Calendar"
@@ -17254,10 +16957,8 @@ msgstr ""
 "um pagamento automático pode ter saído com valor diferente."
 
 #: /app/templates/index.php:2717
-#, fuzzy
-#| msgid "Failed to retrieve transactions"
 msgid "Payments without a recorded transaction"
-msgstr "Falha ao buscar as transações"
+msgstr "Pagamentos sem transação registrada"
 
 #: /app/templates/index.php:2719
 msgid ""
@@ -17268,10 +16969,8 @@ msgstr ""
 "registrada: o saldo da sua conta não reflete esses pagamentos."
 
 #: /app/templates/index.php:2725
-#, fuzzy
-#| msgid "Failed to detect recurring bills"
 msgid "Suggested recurring bills"
-msgstr "Falha ao detectar contas recorrentes"
+msgstr "Contas recorrentes sugeridas"
 
 #: /app/templates/index.php:2726
 msgid "Dismiss all"
@@ -17548,10 +17247,9 @@ msgstr ""
 "alteraria. Nada é salvo."
 
 #: /app/templates/index.php:3180
-#, fuzzy, php-format
-#| msgid "Expense shared"
+#, php-format
 msgid "Income change (%%)"
-msgstr "Despesa compartilhada"
+msgstr "Variação da renda (%%)"
 
 #: /app/templates/index.php:3182
 #, php-format
@@ -17559,10 +17257,9 @@ msgid "-10 for a 10%% pay cut"
 msgstr "-10 para um corte salarial de 10%%"
 
 #: /app/templates/index.php:3185
-#, fuzzy, php-format
-#| msgid "Expense shared"
+#, php-format
 msgid "Spending change (%%)"
-msgstr "Despesa compartilhada"
+msgstr "Variação dos gastos (%%)"
 
 #: /app/templates/index.php:3187
 #, php-format
@@ -17570,20 +17267,16 @@ msgid "-5 to spend 5%% less"
 msgstr "-5 para gastar 5%% menos"
 
 #: /app/templates/index.php:3190
-#, fuzzy
-#| msgid "Budget this month"
 msgid "Every month"
-msgstr "Orçamento deste mês"
+msgstr "Todo mês"
 
 #: /app/templates/index.php:3192
 msgid "-200 for a new bill, 200 for extra income"
 msgstr "-200 para uma nova conta, 200 para renda extra"
 
 #: /app/templates/index.php:3195
-#, fuzzy
-#| msgid "Amount"
 msgid "One-off amount"
-msgstr "Quantidade"
+msgstr "Valor pontual"
 
 #: /app/templates/index.php:3197
 msgid "-1500 for a big purchase"
@@ -17626,16 +17319,12 @@ msgid "Saved Reports"
 msgstr "Relatórios salvos"
 
 #: /app/templates/index.php:3260
-#, fuzzy
-#| msgid "Failed to retrieve settings"
 msgid "Save the current report settings"
-msgstr "Falha ao buscar as configurações"
+msgstr "Salvar as configurações atuais do relatório"
 
 #: /app/templates/index.php:3261
-#, fuzzy
-#| msgid "Failed to generate spending report"
 msgid "Delete the selected saved report"
-msgstr "Falha ao gerar o relatório de gastos"
+msgstr "Excluir o relatório salvo selecionado"
 
 #: /app/templates/index.php:3266
 msgid "Report Type"
@@ -17646,10 +17335,8 @@ msgid "Summary Dashboard"
 msgstr "Painel de resumo"
 
 #: /app/templates/index.php:3270
-#, fuzzy
-#| msgid "Shared Expenses"
 msgid "Income & Expenses"
-msgstr "Despesas Compartilhadas"
+msgstr "Renda e despesas"
 
 #: /app/templates/index.php:3273
 msgid "Year over Year"
@@ -17660,10 +17347,8 @@ msgid "Bills Calendar"
 msgstr "Calendário de contas a pagar"
 
 #: /app/templates/index.php:3275
-#, fuzzy
-#| msgid "Category"
 msgid "Category by Month"
-msgstr "Categoria"
+msgstr "Categoria por mês"
 
 #: /app/templates/index.php:3284
 msgid "Year to Date"
@@ -17786,10 +17471,8 @@ msgstr ""
 "gasto estimado em cada mês"
 
 #: /app/templates/index.php:3704
-#, fuzzy
-#| msgid "Invalid regex pattern"
 msgid "Include budgeted spending"
-msgstr "Padrão regex inválido"
+msgstr "Incluir gastos orçados"
 
 #: /app/templates/index.php:3714
 msgid "View"
@@ -17837,10 +17520,8 @@ msgid "Alphabetical"
 msgstr "Alfabética"
 
 #: /app/templates/index.php:3786
-#, fuzzy
-#| msgid "Total"
 msgid "By total"
-msgstr "Total"
+msgstr "Por total"
 
 #: /app/templates/index.php:3790
 msgid ""
@@ -17954,10 +17635,8 @@ msgid "Today's money"
 msgstr "Valores de hoje"
 
 #: /app/templates/index.php:3980
-#, fuzzy
-#| msgid "Failed to delete contribution"
 msgid "Scheduled Contributions"
-msgstr "Falha ao excluir a contribuição"
+msgstr "Aportes agendados"
 
 #: /app/templates/index.php:3983
 msgid "Set up recurring"
@@ -18062,10 +17741,8 @@ msgid "Debt Payoff Planner"
 msgstr "Planejador de quitação de dívidas"
 
 #: /app/templates/index.php:4228
-#, fuzzy
-#| msgid "Monthly"
 msgid "Monthly Payment"
-msgstr "Mensal"
+msgstr "Pagamento mensal"
 
 #: /app/templates/index.php:4232
 msgid "Debt Free By"
@@ -18116,10 +17793,8 @@ msgid "You owe"
 msgstr "Você deve"
 
 #: /app/templates/index.php:4334
-#, fuzzy
-#| msgid "ends with"
 msgid "Shared with me"
-msgstr "termina com"
+msgstr "Compartilhado comigo"
 
 #: /app/templates/index.php:4335
 msgid ""
@@ -18178,10 +17853,8 @@ msgid "No Rate"
 msgstr "Sem taxa"
 
 #: /app/templates/index.php:4425
-#, fuzzy
-#| msgid "Budget"
 msgid "Budget Sharing"
-msgstr "Orçamento"
+msgstr "Compartilhamento do orçamento"
 
 #: /app/templates/index.php:4441
 msgid "Bank Sync is disabled"
@@ -18213,16 +17886,12 @@ msgid "Sync All"
 msgstr "Sincronizar tudo"
 
 #: /app/templates/index.php:4463
-#, fuzzy
-#| msgid "+ Add Action"
 msgid "Add Connection"
-msgstr "+ Adicionar Ação"
+msgstr "Adicionar conexão"
 
 #: /app/templates/index.php:4475
-#, fuzzy
-#| msgid "Accounts"
 msgid "Account Mappings"
-msgstr "Contas Financeiras"
+msgstr "Mapeamento de contas"
 
 #: /app/templates/index.php:4476
 msgid "Refresh account list from bank"
@@ -18241,10 +17910,8 @@ msgid "Changes are saved as you make them."
 msgstr "As alterações são salvas conforme você as faz."
 
 #: /app/templates/index.php:4494
-#, fuzzy
-#| msgid "Setting not found"
 msgid "Settings sections"
-msgstr "Configuração não encontrada"
+msgstr "Seções de configurações"
 
 #: /app/templates/index.php:4495 /app/templates/index.php:4513
 msgid "General Settings"
@@ -18267,10 +17934,8 @@ msgid "Notifications"
 msgstr "Notificações"
 
 #: /app/templates/index.php:4502 /app/templates/index.php:4859
-#, fuzzy
-#| msgid "Scheduled"
 msgid "Scheduled Reports"
-msgstr "Agendado"
+msgstr "Relatórios agendados"
 
 #: /app/templates/index.php:4503 /app/templates/index.php:4886
 msgid "Import & Export"
@@ -18285,10 +17950,8 @@ msgid "Maintenance"
 msgstr "Manutenção"
 
 #: /app/templates/index.php:4506 /app/templates/index.php:5057
-#, fuzzy
-#| msgid "settings"
 msgid "Admin Settings"
-msgstr "configurações"
+msgstr "Configurações de administrador"
 
 #: /app/templates/index.php:4507 /app/templates/index.php:5150
 msgid "Danger Zone"
@@ -18324,10 +17987,8 @@ msgstr ""
 "pagamento."
 
 #: /app/templates/index.php:4552
-#, fuzzy
-#| msgid "categories"
 msgid "Budget categories from their bills"
-msgstr "categorias"
+msgstr "Categorias do orçamento a partir das contas"
 
 #: /app/templates/index.php:4553
 msgid ""
@@ -18397,9 +18058,8 @@ msgid "DD.MM.YYYY (12.10.2025)"
 msgstr "DD.MM.AAAA (12.10.2025)"
 
 #: /app/templates/index.php:4595
-#, fuzzy
 msgid "Mon D, YYYY (Oct 12, 2025)"
-msgstr "Seg D, AAAA (12 de out, 2025)"
+msgstr "Mês D, AAAA (out 12, 2025)"
 
 #: /app/templates/index.php:4601
 msgid "First Day of Week"
@@ -18518,10 +18178,8 @@ msgstr ""
 "meses (no máximo um alerta por categoria por mês)"
 
 #: /app/templates/index.php:4762
-#, fuzzy
-#| msgid "Budget"
 msgid "Budget Digest"
-msgstr "Orçamento"
+msgstr "Resumo do orçamento"
 
 #: /app/templates/index.php:4763
 msgid "Periodic summary of spending, budgets, upcoming bills and goals"
@@ -18616,28 +18274,20 @@ msgid "No subfolders yet. Add the first one below."
 msgstr "Ainda não há subpastas. Adicione a primeira abaixo."
 
 #: /app/templates/index.php:4842
-#, fuzzy
-#| msgid "Account holder name"
 msgid "Subfolder name"
-msgstr "Nome do titular da conta"
+msgstr "Nome da subpasta"
 
 #: /app/templates/index.php:4849
-#, fuzzy
-#| msgid "Add Rule"
 msgid "Add subfolder"
-msgstr "Adicionar Regra"
+msgstr "Adicionar subpasta"
 
 #: /app/templates/index.php:4852
-#, fuzzy
-#| msgid "Next date"
 msgid "Check now"
-msgstr "Próxima data"
+msgstr "Verificar agora"
 
 #: /app/templates/index.php:4866
-#, fuzzy
-#| msgid "Monthly Totals"
 msgid "Monthly Report to Files"
-msgstr "Totais Mensais"
+msgstr "Relatório mensal para Arquivos"
 
 #: /app/templates/index.php:4867
 msgid ""
@@ -18645,10 +18295,8 @@ msgid ""
 msgstr "Salvar um resumo em PDF do mês anterior em Budget/Reports em Arquivos"
 
 #: /app/templates/index.php:4876
-#, fuzzy
-#| msgid "Monthly Totals"
 msgid "Monthly Report by Email"
-msgstr "Totais Mensais"
+msgstr "Relatório mensal por e-mail"
 
 #: /app/templates/index.php:4877
 msgid "Email the monthly PDF report (requires a working mail server)"
@@ -18942,10 +18590,8 @@ msgid "Remove key"
 msgstr "Remover chave"
 
 #: /app/templates/index.php:5115
-#, fuzzy
-#| msgid "Description"
 msgid "Subscription"
-msgstr "Descrição"
+msgstr "Assinatura"
 
 #: /app/templates/index.php:5119
 #, php-format
@@ -18980,10 +18626,8 @@ msgstr ""
 "o pagamento e enviada por e-mail. Cole-a no campo acima."
 
 #: /app/templates/index.php:5127
-#, fuzzy
-#| msgid "Description"
 msgid "Manage subscription"
-msgstr "Descrição"
+msgstr "Gerenciar assinatura"
 
 #: /app/templates/index.php:5128
 msgid "Change plan, update the card, or cancel — opens Stripe in a new tab."
@@ -18999,10 +18643,8 @@ msgid "Receipt scanning documentation"
 msgstr "Documentação da leitura de recibos"
 
 #: /app/templates/index.php:5143
-#, fuzzy
-#| msgid "Failed to retrieve settings"
 msgid "Save receipt scanning settings"
-msgstr "Falha ao buscar as configurações"
+msgstr "Salvar as configurações de leitura de recibos"
 
 #: /app/templates/index.php:5153
 msgid "Actions in this section are destructive and cannot be undone."
@@ -19153,10 +18795,8 @@ msgstr ""
 "que já a têm a mantêm."
 
 #: /app/templates/index.php:5320
-#, fuzzy
-#| msgid "Failed to retrieve import templates"
 msgid "Save Import Template"
-msgstr "Falha ao buscar os modelos de importação"
+msgstr "Salvar modelo de importação"
 
 #: /app/templates/index.php:5325
 msgid "Template Name"
@@ -19189,16 +18829,12 @@ msgstr ""
 "apenas as das contas que você pode ver."
 
 #: /app/templates/index.php:5361
-#, fuzzy
-#| msgid "Category"
 msgid "Subcategory"
-msgstr "Categoria"
+msgstr "Subcategoria"
 
 #: /app/templates/index.php:5369
-#, fuzzy
-#| msgid "transactions"
 msgid "View transactions"
-msgstr "transações"
+msgstr "Ver transações"
 
 #: /app/templates/index.php:5381
 msgid "Project form"
@@ -19217,10 +18853,8 @@ msgstr ""
 "para o projeto."
 
 #: /app/templates/index.php:5392
-#, fuzzy
-#| msgid "Total Bills"
 msgid "Total budget"
-msgstr "Total de Contas"
+msgstr "Orçamento total"
 
 #: /app/templates/index.php:5401
 msgid "End date (optional)"
@@ -19442,10 +19076,8 @@ msgid "Log"
 msgstr "Registrar"
 
 #: /app/templates/index.php:5724
-#, fuzzy
-#| msgid "Failed to create account"
 msgid "Paid into account"
-msgstr "Falha ao tentar criar a conta financeira"
+msgstr "Pago na conta"
 
 #: /app/templates/index.php:5728
 msgid "Optional: records a matching deposit in that account"
@@ -19460,22 +19092,16 @@ msgid "Record"
 msgstr "Registrar"
 
 #: /app/templates/index.php:5747
-#, fuzzy
-#| msgid "Failed to delete contribution"
 msgid "Scheduled Contribution"
-msgstr "Falha ao excluir a contribuição"
+msgstr "Aporte agendado"
 
 #: /app/templates/index.php:5764
-#, fuzzy
-#| msgid "Date"
 msgid "Next Date"
-msgstr "Data"
+msgstr "Próxima data"
 
 #: /app/templates/index.php:5768
-#, fuzzy
-#| msgid "accounts"
 msgid "From account"
-msgstr "contas financeiras"
+msgstr "Da conta"
 
 #: /app/templates/index.php:5774
 msgid "Auto-post when due"
@@ -19547,10 +19173,8 @@ msgstr ""
 "histórico de valores."
 
 #: /app/templates/index.php:5924
-#, fuzzy
-#| msgid "Setting not found"
 msgid "Scenario"
-msgstr "Configuração não encontrada"
+msgstr "Cenário"
 
 #: /app/templates/index.php:5926
 msgid "Scenario Name"
@@ -19565,10 +19189,8 @@ msgid "A descriptive name for this scenario"
 msgstr "Um nome descritivo para este cenário"
 
 #: /app/templates/index.php:5932
-#, fuzzy
-#| msgid "Category"
 msgid "Strategy"
-msgstr "Categoria"
+msgstr "Estratégia"
 
 #: /app/templates/index.php:5934
 msgid "Avalanche (highest rate first)"
@@ -19599,10 +19221,8 @@ msgid "Additional amount paid each month beyond minimums"
 msgstr "Valor adicional pago a cada mês além dos mínimos"
 
 #: /app/templates/index.php:5951
-#, fuzzy
-#| msgid "One-Time"
 msgid "One-Time Lump Sum"
-msgstr "Único"
+msgstr "Valor único à vista"
 
 #: /app/templates/index.php:5953
 msgid "A single extra payment applied once"
@@ -19665,10 +19285,8 @@ msgid "Merchant or person"
 msgstr "Estabelecimento ou pessoa"
 
 #: /app/templates/index.php:6116
-#, fuzzy
-#| msgid "No actions"
 msgid "More options"
-msgstr "Nenhuma ação"
+msgstr "Mais opções"
 
 #: /app/templates/index.php:6122
 msgid "Scan a receipt"
@@ -19725,10 +19343,8 @@ msgid "Split Details"
 msgstr "Detalhes da divisão"
 
 #: /app/templates/index.php:6174
-#, fuzzy
-#| msgid "Add Rule"
 msgid "Add Row"
-msgstr "Adicionar Regra"
+msgstr "Adicionar linha"
 
 #: /app/templates/index.php:6179
 msgid "Save transaction"
@@ -19763,10 +19379,8 @@ msgid "Loan Account"
 msgstr "Conta de empréstimo"
 
 #: /app/templates/index.php:6214
-#, fuzzy
-#| msgid "Credit"
 msgid "Line of Credit"
-msgstr "Crédito"
+msgstr "Linha de crédito"
 
 #: /app/templates/index.php:6229
 msgid "This account is in credit — you have overpaid it"
@@ -19839,10 +19453,8 @@ msgid "Promotional rate (%%)"
 msgstr "Taxa promocional (%%)"
 
 #: /app/templates/index.php:6326
-#, fuzzy
-#| msgid "Start date"
 msgid "Starts on"
-msgstr "Data de início"
+msgstr "Começa em"
 
 #: /app/templates/index.php:6328
 msgid "Ends on"
@@ -19883,10 +19495,8 @@ msgstr ""
 "Acompanhe os juros acumulados ao longo do tempo, com suporte a taxa variável"
 
 #: /app/templates/index.php:6365
-#, fuzzy
-#| msgid "Balance"
 msgid "Advanced"
-msgstr "Saldo"
+msgstr "Avançado"
 
 #: /app/templates/index.php:6369
 msgid "Exclude from reports, dashboard & forecast"
@@ -19905,10 +19515,8 @@ msgstr ""
 "contas e na página própria."
 
 #: /app/templates/index.php:6376
-#, fuzzy
-#| msgid "accounts"
 msgid "This account is closed"
-msgstr "contas financeiras"
+msgstr "Esta conta está encerrada"
 
 #: /app/templates/index.php:6378
 msgid ""
@@ -19975,10 +19583,8 @@ msgid "Month when yearly bill is due"
 msgstr "Mês em que a conta anual vence"
 
 #: /app/templates/index.php:6491
-#, fuzzy
-#| msgid "Monthly"
 msgid "Payment"
-msgstr "Mensal"
+msgstr "Pagamento"
 
 #: /app/templates/index.php:6497
 msgid "Categorize this bill (optional)"
@@ -20022,10 +19628,8 @@ msgid "Any additional notes (optional)"
 msgstr "Quaisquer anotações adicionais (opcional)"
 
 #: /app/templates/index.php:6536
-#, fuzzy
-#| msgid "Scheduled"
 msgid "Schedule"
-msgstr "Agendado"
+msgstr "Agenda"
 
 #: /app/templates/index.php:6545
 msgid "End Date"
@@ -20309,10 +19913,8 @@ msgstr ""
 "categoria atribuída"
 
 #: /app/templates/index.php:6867
-#, fuzzy
-#| msgid "Run Rule Now"
 msgid "Run Rule"
-msgstr "Executar Regra Agora"
+msgstr "Executar regra"
 
 #: /app/templates/index.php:6888
 msgid "Add/Edit Recurring Income"
@@ -20371,10 +19973,8 @@ msgid "Account where income is received (optional)"
 msgstr "Conta que recebe a renda (opcional)"
 
 #: /app/templates/index.php:6982
-#, fuzzy
-#| msgid "Failed to create transaction"
 msgid "Auto-create transaction when due"
-msgstr "Falha na criação da transação"
+msgstr "Criar transação automaticamente no vencimento"
 
 #: /app/templates/index.php:6984
 msgid ""
@@ -20403,10 +20003,8 @@ msgid "Save income"
 msgstr "Salvar renda"
 
 #: /app/templates/index.php:7019
-#, fuzzy
-#| msgid "Categories"
 msgid "Import Categories"
-msgstr "Categorias"
+msgstr "Importar categorias"
 
 #: /app/templates/index.php:7024
 msgid ""
@@ -20534,16 +20132,12 @@ msgstr ""
 "uma conta de empréstimo)."
 
 #: /app/templates/index.php:7275
-#, fuzzy
-#| msgid "accounts"
 msgid "Counterpart account"
-msgstr "contas financeiras"
+msgstr "Conta de contrapartida"
 
 #: /app/templates/index.php:7276
-#, fuzzy
-#| msgid "Failed to create bill"
 msgid "Create and link"
-msgstr "Falha ao criar a conta"
+msgstr "Criar e vincular"
 
 #: /app/templates/index.php:7280 /app/templates/index.php:7337
 msgid "Close dialog"
@@ -20657,10 +20251,8 @@ msgid "Update Transactions"
 msgstr "Atualizar transações"
 
 #: /app/templates/index.php:7451
-#, fuzzy
-#| msgid "Edit Tag Set"
 msgid "Bulk Edit Tags"
-msgstr "Editar Coleção de Etiquetas"
+msgstr "Editar etiquetas em massa"
 
 #: /app/templates/index.php:7453
 msgid "Bulk tag form"
@@ -20675,16 +20267,12 @@ msgid "Remove these tags"
 msgstr "Remover estas etiquetas"
 
 #: /app/templates/index.php:7467
-#, fuzzy
-#| msgid "Failed to apply rules to transactions"
 msgid "Apply tag changes to selected transactions"
-msgstr "Falha na aplicação de regras às transações"
+msgstr "Aplicar alterações de etiquetas às transações selecionadas"
 
 #: /app/templates/index.php:7467
-#, fuzzy
-#| msgid "Apply Rules"
 msgid "Apply Tags"
-msgstr "Aplicar Regras"
+msgstr "Aplicar etiquetas"
 
 #: /app/templates/index.php:7478
 msgid "Contact form"
@@ -20727,62 +20315,48 @@ msgid "Split Method"
 msgstr "Método de divisão"
 
 #: /app/templates/index.php:7528
-#, fuzzy
-#| msgid "equals"
 msgid "Equally"
-msgstr "é igual a"
+msgstr "Igualmente"
 
 #: /app/templates/index.php:7529
 msgid "By percentage"
 msgstr "Por porcentagem"
 
 #: /app/templates/index.php:7530
-#, fuzzy
-#| msgid "Amount"
 msgid "By amount"
-msgstr "Quantidade"
+msgstr "Por valor"
 
 #: /app/templates/index.php:7535
-#, fuzzy
-#| msgid "between"
 msgid "Split between"
-msgstr "entre"
+msgstr "Dividir entre"
 
 #: /app/templates/index.php:7543
 msgid "Optional notes about this split"
 msgstr "Notas opcionais sobre esta divisão"
 
 #: /app/templates/index.php:7547
-#, fuzzy
-#| msgid "Split"
 msgid "Save Split"
-msgstr "Dividir"
+msgstr "Salvar divisão"
 
 #: /app/templates/index.php:7557
-#, fuzzy
-#| msgid "Shared Expenses"
 msgid "Settle Expenses"
-msgstr "Despesas Compartilhadas"
+msgstr "Quitar despesas"
 
 #: /app/templates/index.php:7558
 msgid "Settlement form"
 msgstr "Formulário de quitação"
 
 #: /app/templates/index.php:7567
-#, fuzzy
-#| msgid "All expenses settled"
 msgid "Select expenses to settle"
-msgstr "Todas as despesas quitadas"
+msgstr "Selecione as despesas a quitar"
 
 #: /app/templates/index.php:7589 /app/templates/quick-add.php:83
 msgid "Optional notes"
 msgstr "Notas opcionais"
 
 #: /app/templates/index.php:7593
-#, fuzzy
-#| msgid "Settle All"
 msgid "Settle Selected"
-msgstr "Quitar Tudo"
+msgstr "Quitar selecionadas"
 
 #: /app/templates/index.php:7603
 msgid "Contact Details"
@@ -20932,10 +20506,8 @@ msgid "Your Enable Banking keys are stored."
 msgstr "Suas chaves do Enable Banking estão armazenadas."
 
 #: /app/templates/index.php:7753
-#, fuzzy
-#| msgid "Failed to get balances"
 msgid "Replace keys"
-msgstr "Falha ao carregar os saldos"
+msgstr "Substituir chaves"
 
 #: /app/templates/index.php:7757
 msgid "Application ID"
@@ -20970,10 +20542,8 @@ msgid "Select Your Bank"
 msgstr "Selecione seu banco"
 
 #: /app/templates/index.php:7787
-#, fuzzy
-#| msgid "Amount"
 msgid "Country"
-msgstr "Quantidade"
+msgstr "País"
 
 #: /app/templates/index.php:7792
 msgid "Search banks..."
@@ -20984,10 +20554,8 @@ msgid "Search banks"
 msgstr "Buscar bancos"
 
 #: /app/templates/index.php:7796
-#, fuzzy
-#| msgid "Loading..."
 msgid "Loading banks..."
-msgstr "Carregando..."
+msgstr "Carregando bancos..."
 
 #: /app/templates/index.php:7805
 msgid "Back"
@@ -21022,10 +20590,8 @@ msgid "click here to authorize"
 msgstr "clique aqui para autorizar"
 
 #: /app/templates/quick-add.php:27
-#, fuzzy
-#| msgid "Failed to upload receipt"
 msgid "Read receipt"
-msgstr "Falha ao enviar o comprovante"
+msgstr "Ler recibo"
 
 #: /app/templates/quick-add.php:63
 msgid "What was this for?"
@@ -21036,10 +20602,8 @@ msgid "Shop or person (optional)"
 msgstr "Loja ou pessoa (opcional)"
 
 #: /app/templates/quick-add.php:87 /app/templates/quick-add.php:102
-#, fuzzy
-#| msgid "Transaction"
 msgid "Save Transaction"
-msgstr "Transação"
+msgstr "Salvar transação"
 
 #: /app/templates/quick-add.php:103
 msgid "Transaction saved!"
