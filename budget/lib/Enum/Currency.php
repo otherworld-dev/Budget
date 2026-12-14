@@ -104,6 +104,7 @@ enum Currency: string {
 	case MATIC = 'MATIC'; // Polygon
 	case SHIB = 'SHIB';  // Shiba Inu
 	case XMR = 'XMR';    // Monero
+	case XNO = 'XNO';    // Nano
 
 	/**
 	 * Get the currency symbol.
@@ -202,6 +203,7 @@ enum Currency: string {
 			self::MATIC => 'MATIC',
 			self::SHIB => 'SHIB',
 			self::XMR => 'XMR',
+			self::XNO => 'XNO',
 		};
 	}
 
@@ -217,7 +219,7 @@ enum Currency: string {
 			self::BTC, self::ETH, self::SOL, self::DOGE, self::DOT, self::LTC,
 			self::LINK, self::AVAX, self::UNI, self::NEAR, self::FIL, self::APT,
 			self::ARB, self::OP, self::DAI, self::BNB, self::MATIC, self::SHIB,
-			self::XMR => 8,
+			self::XMR, self::XNO => 8,
 			default => 2,
 		};
 	}
@@ -330,6 +332,7 @@ enum Currency: string {
 			self::MATIC => 'Polygon',
 			self::SHIB => 'Shiba Inu',
 			self::XMR => 'Monero',
+			self::XNO => 'Nano',
 		};
 	}
 
@@ -342,7 +345,7 @@ enum Currency: string {
 			self::DOT, self::LTC, self::LINK, self::AVAX, self::UNI, self::ATOM,
 			self::XLM, self::ALGO, self::NEAR, self::FIL, self::APT, self::ARB,
 			self::OP, self::USDT, self::USDC, self::DAI, self::BNB, self::MATIC,
-			self::SHIB, self::XMR => true,
+			self::SHIB, self::XMR, self::XNO => true,
 			default => false,
 		};
 	}

@@ -55,6 +55,7 @@ class ExchangeRateService {
 		'MATIC' => 'matic-network',
 		'SHIB' => 'shiba-inu',
 		'XMR' => 'monero',
+		'XNO' => 'nano',
 	];
 
 	private ExchangeRateMapper $mapper;

@@ -152,6 +152,7 @@ const CURRENCY_CONFIG = {
     'MATIC': { symbol: 'MATIC', position: 'suffix', decimals: 8 },
     'SHIB': { symbol: 'SHIB', position: 'suffix', decimals: 8 },
     'XMR': { symbol: 'XMR', position: 'suffix', decimals: 8 },
+    'XNO': { symbol: 'XNO', position: 'suffix', decimals: 8 },
 };
 
 /**
