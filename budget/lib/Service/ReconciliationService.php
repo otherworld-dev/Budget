@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace OCA\Budget\Service;
 
+use OCA\Budget\Db\Account;
 use OCA\Budget\Db\AccountMapper;
 use OCA\Budget\Db\ReconciliationSession;
 use OCA\Budget\Db\ReconciliationSessionMapper;
 use OCA\Budget\Db\TransactionReconciliationQueries;
+use OCA\Budget\Enum\Currency;
 use OCP\IL10N;
 
 /**
@@ -23,13 +25,12 @@ use OCP\IL10N;
  *   difference = statement balance − (starting + Σ ticked signed amounts)
  *
  * Ticking a transaction moves the difference; completing requires it to be
- * zero (±0.005). Sessions persist (leave the page, resume later) and
+ * zero, within half a unit of the account currency's last decimal (±0.005
+ * for fiat, ±0.000000005 for BTC: #511). Sessions persist (leave the page, resume later) and
  * completed sessions form the account's reconciliation history with
  * snapshotted balances.
  */
 class ReconciliationService {
-
-	private const TOLERANCE = '0.005';
 
 	public function __construct(
 		private ReconciliationSessionMapper $sessionMapper,
@@ -44,14 +45,14 @@ class ReconciliationService {
 	 * The active session for an account with live sums, or null.
 	 */
 	public function getActiveSession(int $accountId, string $userId): ?array {
-		$this->accountMapper->find($accountId, $userId); // ownership or 404
+		$account = $this->accountMapper->find($accountId, $userId); // ownership or 404
 
 		$session = $this->sessionMapper->findInProgress($accountId, $userId);
 		if ($session === null) {
 			return null;
 		}
 
-		return $this->sessionState($session);
+		return $this->sessionState($session, $account);
 	}
 
 	/**
@@ -60,23 +61,24 @@ class ReconciliationService {
 	 */
 	public function startSession(int $accountId, string $userId, float $statementBalance, string $statementDate): array {
 		$account = $this->accountMapper->find($accountId, $userId);
+		$scale = self::scaleFor($account);
 
 		$existing = $this->sessionMapper->findInProgress($accountId, $userId);
 		if ($existing !== null) {
-			throw new ReconciliationConflictException($this->sessionState($existing));
+			throw new ReconciliationConflictException($this->sessionState($existing, $account));
 		}
 
 		if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $statementDate)) {
 			throw new \InvalidArgumentException($this->l->t('Invalid statement date'));
 		}
 
-		$startingBalance = $this->computeStartingBalance($accountId, $userId, $account->getOpeningBalance(), $statementDate);
+		$startingBalance = $this->computeStartingBalance($accountId, $userId, $account->getOpeningBalance(), $statementDate, $scale);
 
 		$session = new ReconciliationSession();
 		$session->setAccountId($accountId);
 		$session->setUserId($userId);
 		$session->setStatementDate($statementDate);
-		$session->setStatementBalance(number_format($statementBalance, 2, '.', ''));
+		$session->setStatementBalance(number_format($statementBalance, $scale, '.', ''));
 		$session->setStartingBalance($startingBalance);
 		$session->setStatus(ReconciliationSession::STATUS_IN_PROGRESS);
 		$session->setReconciledCount(0);
@@ -84,17 +86,18 @@ class ReconciliationService {
 
 		$session = $this->sessionMapper->insert($session);
 
-		return $this->sessionState($session);
+		return $this->sessionState($session, $account);
 	}
 
 	/**
 	 * Edit the statement balance/date of the active session.
 	 */
 	public function updateSession(int $accountId, string $userId, ?float $statementBalance, ?string $statementDate): array {
-		$session = $this->requireActiveSession($accountId, $userId);
+		[$session, $account] = $this->requireActiveSession($accountId, $userId);
+		$scale = self::scaleFor($account);
 
 		if ($statementBalance !== null) {
-			$session->setStatementBalance(number_format($statementBalance, 2, '.', ''));
+			$session->setStatementBalance(number_format($statementBalance, $scale, '.', ''));
 		}
 		if ($statementDate !== null) {
 			if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $statementDate)) {
@@ -102,14 +105,13 @@ class ReconciliationService {
 			}
 			$session->setStatementDate($statementDate);
 			// What the statement starts from depends on its date
-			$account = $this->accountMapper->find($accountId, $userId);
 			$session->setStartingBalance(
-				$this->computeStartingBalance($accountId, $userId, $account->getOpeningBalance(), $statementDate)
+				$this->computeStartingBalance($accountId, $userId, $account->getOpeningBalance(), $statementDate, $scale)
 			);
 		}
 		$session = $this->sessionMapper->update($session);
 
-		return $this->sessionState($session);
+		return $this->sessionState($session, $account);
 	}
 
 	/**
@@ -118,7 +120,7 @@ class ReconciliationService {
 	 * @param int[] $transactionIds
 	 */
 	public function tick(int $accountId, string $userId, array $transactionIds, bool $ticked): array {
-		$session = $this->requireActiveSession($accountId, $userId);
+		[$session, $account] = $this->requireActiveSession($accountId, $userId);
 
 		$transactionIds = array_values(array_unique(array_map('intval', $transactionIds)));
 		if (count($transactionIds) > 500) {
@@ -131,7 +133,7 @@ class ReconciliationService {
 			$this->reconciliationQueries->untickFromSession($accountId, $transactionIds, $session->getId());
 		}
 
-		return $this->sessionState($session);
+		return $this->sessionState($session, $account);
 	}
 
 	/**
@@ -144,11 +146,11 @@ class ReconciliationService {
 	 * this is a starting point to correct from, not a commitment.
 	 */
 	public function tickAllUpToStatementDate(int $accountId, string $userId): array {
-		$session = $this->requireActiveSession($accountId, $userId);
+		[$session, $account] = $this->requireActiveSession($accountId, $userId);
 
 		$this->reconciliationQueries->tickAllUpTo($accountId, $session->getStatementDate(), $session->getId());
 
-		return $this->sessionState($session);
+		return $this->sessionState($session, $account);
 	}
 
 	/**
@@ -156,13 +158,14 @@ class ReconciliationService {
 	 * marks ticked transactions reconciled and stamps the account.
 	 */
 	public function complete(int $accountId, string $userId): array {
-		$session = $this->requireActiveSession($accountId, $userId);
+		[$session, $account] = $this->requireActiveSession($accountId, $userId);
+		$scale = self::scaleFor($account);
 
-		$state = $this->sessionState($session);
+		$state = $this->sessionState($session, $account);
 		if (!$state['isBalanced']) {
 			throw new \InvalidArgumentException(
 				$this->l->t('The difference must be zero before finishing — %1$s left to resolve', [
-					number_format(abs($state['difference']), 2),
+					number_format(abs($state['difference']), $scale),
 				])
 			);
 		}
@@ -177,7 +180,6 @@ class ReconciliationService {
 		$session->setCompletedAt($now);
 		$this->sessionMapper->update($session);
 
-		$account = $this->accountMapper->find($accountId, $userId);
 		$account->setLastReconciled($now);
 		$this->accountMapper->update($account);
 
@@ -199,7 +201,7 @@ class ReconciliationService {
 	 * Cancel the active session: release ticked transactions, drop the row.
 	 */
 	public function cancel(int $accountId, string $userId): void {
-		$session = $this->requireActiveSession($accountId, $userId);
+		[$session] = $this->requireActiveSession($accountId, $userId);
 
 		$this->reconciliationQueries->clearSession($session->getId());
 		$this->sessionMapper->delete($session);
@@ -216,14 +218,34 @@ class ReconciliationService {
 	}
 
 	/**
+	 * The decimals a session is worked at: the account currency's own, never
+	 * fewer than 2. Fiat stays at 2dp; BTC works at 8 (#511), the scale #331
+	 * gave the account's balance and transactions.
+	 */
+	public static function scaleFor(Account $account): int {
+		return max(2, Currency::decimalsFor($account->getCurrency()));
+	}
+
+	/**
+	 * Half a unit of the last decimal: '0.005' at 2dp, '0.000000005' at 8dp.
+	 * Within it the difference counts as zero.
+	 */
+	public static function tolerance(int $scale): string {
+		return '0.' . str_repeat('0', $scale) . '5';
+	}
+
+	/**
 	 * Session payload with live sums: ticked ids, ticked total, difference.
 	 */
-	private function sessionState(ReconciliationSession $session): array {
+	private function sessionState(ReconciliationSession $session, Account $account): array {
+		$scale = self::scaleFor($account);
 		$tickedSum = $this->reconciliationQueries->getSessionTickedSum($session->getId());
 		$tickedIds = $this->reconciliationQueries->getSessionTransactionIds($session->getId());
 
-		$cleared = MoneyCalculator::add($session->getStartingBalance(), (string)$tickedSum);
-		$difference = MoneyCalculator::subtract($session->getStatementBalance(), $cleared);
+		// DECIMAL columns hydrate as float on some drivers (SQLite)
+		$cleared = MoneyCalculator::add((string)$session->getStartingBalance(), (string)$tickedSum, $scale);
+		$difference = MoneyCalculator::subtract((string)$session->getStatementBalance(), $cleared, $scale);
+		$isBalanced = MoneyCalculator::compare(MoneyCalculator::abs($difference, $scale), self::tolerance($scale), $scale + 1) <= 0;
 
 		return [
 			'session' => $session->jsonSerialize(),
@@ -236,10 +258,13 @@ class ReconciliationService {
 				$session->getAccountId(),
 				$session->getStatementDate()
 			),
-			'tickedSum' => MoneyCalculator::toFloat(MoneyCalculator::add('0', (string)$tickedSum)),
+			'tickedSum' => MoneyCalculator::toFloat(MoneyCalculator::add('0', (string)$tickedSum, $scale)),
 			'clearedBalance' => MoneyCalculator::toFloat($cleared),
 			'difference' => MoneyCalculator::toFloat($difference),
-			'isBalanced' => MoneyCalculator::equals($difference, '0', self::TOLERANCE),
+			'isBalanced' => $isBalanced,
+			// The bar shows the amounts in the account's currency and checks
+			// its optimistic difference against the same tolerance
+			'currency' => $account->getCurrency(),
 		];
 	}
 
@@ -256,7 +281,7 @@ class ReconciliationService {
 	 * statement covers has to be in here, or the difference can never reach
 	 * zero and Finish stays disabled (#473).
 	 */
-	private function computeStartingBalance(int $accountId, string $userId, ?float $openingBalance, string $statementDate): string {
+	private function computeStartingBalance(int $accountId, string $userId, ?float $openingBalance, string $statementDate, int $scale): string {
 		$last = $this->sessionMapper->findLastCompleted($accountId, $userId);
 		if ($last !== null) {
 			// DECIMAL columns hydrate as float on some drivers (SQLite)
@@ -266,24 +291,29 @@ class ReconciliationService {
 					$accountId,
 					$last->getStatementDate(),
 					$statementDate
-				)
+				),
+				$scale
 			);
 		}
 
 		return MoneyCalculator::add(
 			(string)($openingBalance ?? 0),
-			(string)$this->reconciliationQueries->getReconciledNetChange($accountId, $statementDate)
+			(string)$this->reconciliationQueries->getReconciledNetChange($accountId, $statementDate),
+			$scale
 		);
 	}
 
-	private function requireActiveSession(int $accountId, string $userId): ReconciliationSession {
-		$this->accountMapper->find($accountId, $userId); // ownership or 404
+	/**
+	 * @return array{0: ReconciliationSession, 1: Account}
+	 */
+	private function requireActiveSession(int $accountId, string $userId): array {
+		$account = $this->accountMapper->find($accountId, $userId); // ownership or 404
 
 		$session = $this->sessionMapper->findInProgress($accountId, $userId);
 		if ($session === null) {
 			throw new \InvalidArgumentException($this->l->t('No reconciliation in progress for this account'));
 		}
-		return $session;
+		return [$session, $account];
 	}
 }
 

@@ -1293,10 +1293,12 @@ export default class AccountsModule {
                 return;
             }
 
+            // In the account's own currency, at its own decimals (#511)
+            const currency = this.currentAccount?.currency || null;
             body.innerHTML = history.map(session => `
                 <tr>
                     <td>${this.formatDate(session.statementDate)}</td>
-                    <td>${this.formatCurrency(session.statementBalance)}</td>
+                    <td>${this.formatCurrency(session.statementBalance, currency)}</td>
                     <td>${session.reconciledCount}</td>
                     <td>${session.completedAt ? this.formatDate(session.completedAt) : '-'}</td>
                 </tr>

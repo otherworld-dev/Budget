@@ -190,6 +190,22 @@ export function currencyStep(currency, settings = {}) {
     return dp > 0 ? '0.' + '0'.repeat(dp - 1) + '1' : '1';
 }
 
+/**
+ * Whether a reconciliation difference counts as zero, the way the server
+ * decides it: within half a unit of the last decimal of the account
+ * currency, worked at no fewer than 2 places. So ±0.005 for fiat and for
+ * yen, ±0.000000005 for BTC - where 0.004 is real money (#511).
+ * @param {number} difference
+ * @param {string|null} currency - the account's currency code
+ * @returns {boolean}
+ */
+export function isReconcileBalanced(difference, currency) {
+    const scale = Math.max(2, CURRENCY_CONFIG[currency]?.decimals ?? 2);
+    // In tenths of the last decimal, floating-point dust cleared first
+    const tenths = Math.round(Number((Math.abs(Number(difference) || 0) * 10 ** (scale + 1)).toPrecision(14)));
+    return tenths <= 5;
+}
+
 export function formatCurrency(amount, currency, settings) {
     const currencyCode = currency || getPrimaryCurrency([], settings);
     const config = CURRENCY_CONFIG[currencyCode] || { symbol: currencyCode, position: 'prefix' };

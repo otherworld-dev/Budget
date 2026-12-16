@@ -1661,6 +1661,9 @@ export default class TransactionsModule {
         bar.className = 'reconcile-session-bar';
         const diff = state.difference || 0;
         const balanced = state.isBalanced;
+        // In the account's currency: a BTC statement is 0.07500000 BTC, not
+        // £0.08 (#511)
+        const money = (amount) => this.formatCurrency(amount, state.currency);
         const adjustmentType = diff > 0 ? 'credit' : 'debit';
         // Before anything is ticked the "difference" is the whole account
         // history, so an adjustment for it would be nonsense - the button is
@@ -1674,25 +1677,25 @@ export default class TransactionsModule {
             <div class="reconcile-bar-stats">
                 <div class="stat">
                     <label>${t('budget', 'Statement balance')}</label>
-                    <span>${this.formatCurrency(state.session.statementBalance)}</span>
+                    <span>${money(state.session.statementBalance)}</span>
                 </div>
                 <div class="stat">
                     <label>${t('budget', 'Starting balance')}</label>
-                    <span title="${t('budget', 'Where the account stood before this statement: the balance at your last reconciliation, or — the first time — the account\u2019s opening balance plus anything already marked reconciled. Check it against your statement\u2019s opening balance.')}">${this.formatCurrency(state.session.startingBalance)}</span>
+                    <span title="${t('budget', 'Where the account stood before this statement: the balance at your last reconciliation, or — the first time — the account\u2019s opening balance plus anything already marked reconciled. Check it against your statement\u2019s opening balance.')}">${money(state.session.startingBalance)}</span>
                 </div>
                 <div class="stat">
                     <label>${t('budget', 'Ticked ({count})', { count: state.tickedCount || 0 })}</label>
-                    <span>${this.formatCurrency(state.tickedSum || 0)}</span>
+                    <span>${money(state.tickedSum || 0)}</span>
                 </div>
                 <div class="stat ${balanced ? 'balanced' : 'unbalanced'}">
                     <label>${t('budget', 'Difference')}</label>
-                    <span class="reconcile-difference">${this.formatCurrency(diff)}</span>
+                    <span class="reconcile-difference">${money(diff)}</span>
                 </div>
             </div>
             <div class="reconcile-bar-actions">
                 <button id="finish-reconcile-btn" class="primary" ${!balanced ? 'disabled' : ''}>${t('budget', 'Finish')}</button>
                 ${untickedCount > 0 ? `<button id="tick-all-reconcile-btn" class="secondary">${n('budget', 'Tick %n transaction up to {date}', 'Tick all %n transactions up to {date}', untickedCount, { date: this.formatDate(state.session.statementDate) })}</button>` : ''}
-                ${offerAdjustment ? `<button id="adjust-reconcile-btn" class="secondary">${t('budget', 'Create {amount} adjustment', { amount: this.formatCurrency(Math.abs(diff)) })}</button>` : ''}
+                ${offerAdjustment ? `<button id="adjust-reconcile-btn" class="secondary">${t('budget', 'Create {amount} adjustment', { amount: money(Math.abs(diff)) })}</button>` : ''}
                 <button id="leave-reconcile-btn" class="secondary" title="${t('budget', 'Keep the session and come back later')}">${t('budget', 'Leave')}</button>
                 <button id="cancel-reconcile-session-btn" class="secondary">${t('budget', 'Cancel session')}</button>
             </div>
@@ -1760,7 +1763,7 @@ export default class TransactionsModule {
             this.reconcileSession.tickedCount = (this.reconcileSession.tickedCount || 0) + (ticked ? 1 : -1);
             this.reconcileSession.difference = this.reconcileSession.session.statementBalance
                 - (this.reconcileSession.session.startingBalance + this.reconcileSession.tickedSum);
-            this.reconcileSession.isBalanced = Math.abs(this.reconcileSession.difference) < 0.005;
+            this.reconcileSession.isBalanced = formatters.isReconcileBalanced(this.reconcileSession.difference, this.reconcileSession.currency);
             this.renderReconcileBar();
         }
 
@@ -1955,7 +1958,7 @@ export default class TransactionsModule {
                     type: type,
                     amount: amount,
                     description: t('budget', 'Reconciliation Adjustment'),
-                    notes: t('budget', 'Adjustment to match statement balance of {amount}', { amount: this.formatCurrency(this.reconcileSession.session.statementBalance) })
+                    notes: t('budget', 'Adjustment to match statement balance of {amount}', { amount: this.formatCurrency(this.reconcileSession.session.statementBalance, this.reconcileSession.currency) })
                 },
                 errorMessage: t('budget', 'Failed to create adjustment'),
             });
