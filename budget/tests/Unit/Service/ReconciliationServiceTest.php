@@ -21,6 +21,7 @@ class ReconciliationServiceTest extends TestCase {
 	private TransactionReconciliationQueries $reconciliationQueries;
 	private AccountMapper $accountMapper;
 	private AuditService $auditService;
+	private Account $account;
 
 	private const USER = 'alice';
 	private const ACCOUNT = 7;
@@ -36,6 +37,7 @@ class ReconciliationServiceTest extends TestCase {
 		$account = new Account();
 		$account->setId(self::ACCOUNT);
 		$account->setOpeningBalance(1000.0);
+		$this->account = $account;
 		$this->accountMapper->method('find')->with(self::ACCOUNT, self::USER)->willReturn($account);
 		$this->accountMapper->method('update')->willReturnArgument(0);
 
@@ -269,5 +271,103 @@ class ReconciliationServiceTest extends TestCase {
 
 		$this->expectException(\InvalidArgumentException::class);
 		$this->service->startSession(self::ACCOUNT, self::USER, 1500.0, 'not-a-date');
+	}
+
+	// ── the account currency's precision (#511) ────────────────────
+
+	private function startBtcSession(float $statementBalance, float $tickedSum): array {
+		$this->account->setCurrency('BTC');
+		$this->account->setOpeningBalance(0.0);
+		$this->sessionMapper->method('findInProgress')->willReturn(null);
+		$this->sessionMapper->method('findLastCompleted')->willReturn(null);
+		$this->reconciliationQueries->method('getReconciledNetChange')->willReturn(0.0);
+		$this->sessionMapper->method('insert')->willReturnCallback(function (ReconciliationSession $s) {
+			$s->setId(11);
+			return $s;
+		});
+		$this->reconciliationQueries->method('getSessionTickedSum')->willReturn($tickedSum);
+		$this->reconciliationQueries->method('getSessionTransactionIds')->willReturn([1]);
+
+		return $this->service->startSession(self::ACCOUNT, self::USER, $statementBalance, '2026-12-01');
+	}
+
+	// 0.07500000 BTC was stored as 0.08 and could never balance
+	public function testABtcStatementBalanceKeepsItsEightDecimals(): void {
+		$state = $this->startBtcSession(0.075, 0.075);
+
+		$this->assertSame(0.075, $state['session']['statementBalance']);
+		$this->assertSame(0.0, $state['difference']);
+		$this->assertTrue($state['isBalanced']);
+		$this->assertSame('BTC', $state['currency']);
+	}
+
+	// ±0.005 is half a penny, but 0.004 BTC is a real amount of money
+	public function testABtcSessionOutBy0004IsNotBalanced(): void {
+		$state = $this->startBtcSession(0.075, 0.071);
+
+		$this->assertSame(0.004, $state['difference']);
+		$this->assertFalse($state['isBalanced']);
+	}
+
+	public function testABtcSessionOutByOneSatoshiIsNotBalanced(): void {
+		$state = $this->startBtcSession(0.075, 0.07499999);
+
+		$this->assertSame(0.00000001, $state['difference']);
+		$this->assertFalse($state['isBalanced']);
+	}
+
+	public function testCompletingAnUnbalancedBtcSessionNamesTheDifferenceInFull(): void {
+		$this->account->setCurrency('BTC');
+		$this->sessionMapper->method('findInProgress')->willReturn(
+			$this->makeSession(['statementBalance' => '0.07500000', 'startingBalance' => '0.00000000'])
+		);
+		$this->reconciliationQueries->method('getSessionTickedSum')->willReturn(0.0745);
+		$this->reconciliationQueries->method('getSessionTransactionIds')->willReturn([1]);
+
+		$this->expectException(\InvalidArgumentException::class);
+		$this->expectExceptionMessage('0.00050000 left to resolve');
+		$this->service->complete(self::ACCOUNT, self::USER);
+	}
+
+	// Fiat is worked at 2dp exactly as before
+	public function testAGbpStatementBalanceIsStillRoundedToPence(): void {
+		$this->account->setCurrency('GBP');
+		$this->sessionMapper->method('findInProgress')->willReturn(null);
+		$this->sessionMapper->method('findLastCompleted')->willReturn(null);
+		$this->reconciliationQueries->method('getReconciledNetChange')->willReturn(0.0);
+		$this->sessionMapper->expects($this->once())->method('insert')->willReturnCallback(function (ReconciliationSession $s) {
+			$this->assertSame('1500.13', $s->getStatementBalance());
+			$this->assertSame('1000.00', $s->getStartingBalance());
+			$s->setId(11);
+			return $s;
+		});
+		$this->reconciliationQueries->method('getSessionTickedSum')->willReturn(500.13);
+		$this->reconciliationQueries->method('getSessionTransactionIds')->willReturn([1]);
+
+		$state = $this->service->startSession(self::ACCOUNT, self::USER, 1500.126, '2026-06-30');
+
+		$this->assertSame(0.0, $state['difference']);
+		$this->assertTrue($state['isBalanced']);
+		$this->assertSame('GBP', $state['currency']);
+	}
+
+	public function testAGbpSessionOutByOnePennyIsNotBalanced(): void {
+		$this->account->setCurrency('GBP');
+		$this->sessionMapper->method('findInProgress')->willReturn($this->makeSession());
+		$this->reconciliationQueries->method('getSessionTickedSum')->willReturn(499.99);
+		$this->reconciliationQueries->method('getSessionTransactionIds')->willReturn([1]);
+
+		$state = $this->service->getActiveSession(self::ACCOUNT, self::USER);
+
+		$this->assertSame(0.01, $state['difference']);
+		$this->assertFalse($state['isBalanced']);
+	}
+
+	public function testAZeroDecimalCurrencyIsStillWorkedAtTwoPlaces(): void {
+		$this->account->setCurrency('JPY');
+
+		$this->assertSame(2, ReconciliationService::scaleFor($this->account));
+		$this->assertSame('0.005', ReconciliationService::tolerance(2));
+		$this->assertSame('0.000000005', ReconciliationService::tolerance(8));
 	}
 }

@@ -11,6 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Category lists follow the transaction's type.** Choosing **Expense** lists only your expense categories and **Income** only your income ones, so two categories with the same name, such as Donations given and Donations received, can't be mixed up. The list changes as soon as the type does, in the transaction form, the category editor in the transactions list and Quick Add, both the dashboard tile and the standalone page, and a category of the other type is cleared. **No category** is there for both, a transfer still lists every category, and a transaction already filed under a category of the other type keeps it when you open it. Requested by @EtienneLavanant ([#497](https://github.com/otherworld-dev/Budget/issues/497))
 - **Nano (XNO).** XNO is in the currency list for accounts, with its rate updated daily from CoinGecko like the other cryptocurrencies, so XNO balances convert to your base currency without a manual rate. Amounts are kept to 8 decimal places.
 
+### Fixed
+- **Bitcoin and other crypto amounts keep their decimals in Assets and reconciliation.** An asset's current value, purchase price and value history were saved to two decimal places, so 0.07500000 BTC came back as 0.08, and so was the statement balance of a reconciliation. Both now keep up to eight decimal places. Reconciling a crypto account also works at its currency's decimals: the amounts on the reconciliation bar and in the account's reconciliation history are shown in the account's currency, and Finish waits for the difference to be zero to the last decimal, where before anything under 0.005 counted as balanced. Accounts in ordinary currencies reconcile to the penny as before. Reported by @OrionOrb ([#511](https://github.com/otherworld-dev/Budget/issues/511))
+
 ## [3.5.0] - 2026-12-05
 
 ### Added

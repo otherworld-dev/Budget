@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud Budget\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-05 17:22+0000\n"
-"PO-Revision-Date: 2026-11-24 19:51+0000\n"
+"PO-Revision-Date: 2026-12-07 08:51+0000\n"
 "Last-Translator: Christophe <capersys@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/nextcloud-budget/"
 "budget/fr/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: /app/lib/Controller/AccountController.php:80
 #: /app/lib/Controller/ApiV1AccountController.php:57
@@ -5452,6 +5452,8 @@ msgid ""
 "The owner of the other account cannot use this category, so the other side "
 "of the transfer was left uncategorised"
 msgstr ""
+"Le titulaire de l'autre compte ne pouvant pas utiliser cette catégorie, "
+"l'autre partie du virement n'a pas été classée dans une catégorie"
 
 #: /app/lib/Service/TransactionTagService.php:335
 #: /app/lib/Service/TransactionTagService.php:633
@@ -9084,22 +9086,16 @@ msgid "{percent}% savings rate"
 msgstr "{percent}% de taux d'épargne"
 
 #: /app/src/modules/dashboard/DashboardModule.js:538
-#, fuzzy
-#| msgid "Lowest point: {amount} in {month}."
 msgid "Lowest: {account} at {balance}"
-msgstr "Montant le plus bas : {amount} en {month}."
+msgstr "Le plus bas : {account} avec un montant de {balance}"
 
 #: /app/src/modules/dashboard/DashboardModule.js:543
-#, fuzzy
-#| msgid "No account IDs provided"
 msgid "No accounts overdrawn"
-msgstr "Aucun identifiant de compte fourni"
+msgstr "Aucun compte n'est à découvert"
 
 #: /app/src/modules/dashboard/DashboardModule.js:545
-#, fuzzy
-#| msgid "No accounts are counted"
 msgid "No accounts below {amount}"
-msgstr "Aucun compte n'est pris en compte"
+msgstr "Aucun compte inférieur à {amount}"
 
 #: /app/src/modules/dashboard/DashboardModule.js:566
 msgid "Great"
@@ -9749,16 +9745,17 @@ msgid "Rows to show"
 msgstr "Lignes à afficher"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5649
-#, fuzzy
-#| msgid "Converted balance"
 msgid "Alert below balance"
-msgstr "Solde converti"
+msgstr "Alerte de solde insuffisant"
 
 #: /app/src/modules/dashboard/DashboardModule.js:5652
 msgid ""
 "Counts open accounts whose balance is below this amount, in each account's "
 "own currency. Leave it at 0 to count overdrawn accounts."
 msgstr ""
+"Dénombre les comptes ouverts dont le solde est inférieur à ce montant, dans "
+"la devise de chaque compte. Laissez cette valeur à 0 pour compter les "
+"comptes à découvert."
 
 #: /app/src/modules/dashboard/DashboardModule.js:5666
 #: /app/src/modules/dashboard/DashboardModule.js:5667

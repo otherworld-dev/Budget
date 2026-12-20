@@ -137,6 +137,43 @@ class AssetServiceTest extends TestCase {
 		$this->service->create('user1', 'Art', 'other');
 	}
 
+	// A BTC holding came back as 0.08: nothing between the request and the
+	// mapper may round it (the column itself is widened to 8dp, #511)
+	public function testCreateKeepsEightDecimalsOfABtcAsset(): void {
+		$this->assetMapper->expects($this->once())->method('insert')
+			->willReturnCallback(function (Asset $a) {
+				$this->assertSame('BTC', $a->getCurrency());
+				$this->assertSame(0.075, $a->getCurrentValue());
+				$this->assertSame(0.075, $a->getPurchasePrice());
+				$a->setId(10);
+				return $a;
+			});
+		$this->snapshotMapper->expects($this->once())->method('insert')
+			->willReturnCallback(function (AssetSnapshot $s) {
+				$this->assertSame(0.075, $s->getValue());
+				return $s;
+			});
+		$this->assetMapper->method('find')->willReturnCallback(
+			fn () => $this->makeAsset(['id' => 10, 'currency' => 'BTC', 'currentValue' => 0.075])
+		);
+		$this->assetMapper->method('update')->willReturnCallback(fn ($a) => $a);
+
+		$result = $this->service->create('user1', 'Cold wallet', 'other', null, 'BTC', 0.07500000, 0.07500000);
+
+		$this->assertSame(0.075, $result->getCurrentValue());
+		$this->assertSame(0.075, $result->getPurchasePrice());
+	}
+
+	public function testUpdateKeepsEightDecimalsOfABtcAsset(): void {
+		$this->assetMapper->method('find')->willReturn($this->makeAsset(['currency' => 'BTC', 'currentValue' => 0.075]));
+		$this->assetMapper->expects($this->once())->method('update')->willReturnCallback(fn ($a) => $a);
+
+		$result = $this->service->update(1, 'user1', null, null, null, null, 0.07850000, 0.07230000);
+
+		$this->assertSame(0.0785, $result->getCurrentValue());
+		$this->assertSame(0.0723, $result->getPurchasePrice());
+	}
+
 	// ===== update =====
 
 	public function testUpdateAppliesOnlyNonNullFields(): void {
