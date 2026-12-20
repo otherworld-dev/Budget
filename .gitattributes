@@ -7,6 +7,16 @@ budget/.l10nignore text eol=lf
 # Windows would make cs:check report every PHP file.
 *.php text eol=lf
 
+# The source maps in js/ and css/ hold a copy of every source file, line ends
+# included, so a build from a CRLF (Windows) checkout writes different maps
+# from an LF one. Keep the sources LF everywhere, so every machine builds the
+# same committed maps.
+budget/src/** text eol=lf
+# webpack writes the built files LF, so check them out LF too, or a Windows
+# copy shows every bundle as changed after a build that changed nothing.
+budget/js/** text eol=lf
+budget/css/** text eol=lf
+
 # Spreadsheet fixtures are byte-exact test inputs, some of them text
 # (HTML or tab-separated files named .xls): never convert their line ends.
 budget/tests/fixtures/spreadsheets/*.xls binary
