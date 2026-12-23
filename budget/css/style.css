@@ -15298,6 +15298,262 @@ button.secondary.compact {
     }
 }
 
+/* ==========================================
+   Investments page (#500)
+   Cards, sections and dialogs are the Assets page's
+   ========================================== */
+
+.investment-icon {
+    background: var(--color-primary-element-light, rgba(0, 130, 201, 0.1));
+    color: var(--color-primary-element, #0082c9);
+}
+
+.invest-min0 {
+    min-width: 0;
+}
+
+.invest-gain {
+    font-variant-numeric: tabular-nums;
+}
+
+.invest-gain.positive {
+    color: var(--budget-color-positive);
+}
+
+.invest-gain.negative {
+    color: var(--budget-color-negative);
+}
+
+.invest-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+    margin: 0;
+}
+
+.invest-facts-wide {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.invest-facts dt {
+    font-size: 12px;
+    color: var(--color-text-maxcontrast);
+}
+
+.invest-facts dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.invest-overview-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    margin-bottom: 20px;
+}
+
+.invest-overview-value {
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.invest-note {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--color-text-maxcontrast);
+    line-height: 1.5;
+}
+
+.form-block > .invest-note {
+    margin: 0 0 14px;
+}
+
+.form-block > .invest-note strong {
+    color: var(--color-main-text);
+    font-size: 15px;
+}
+
+.invest-empty {
+    margin: 0;
+    color: var(--color-text-maxcontrast);
+}
+
+.invest-table td {
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+}
+
+.invest-table small {
+    display: block;
+    font-size: 12px;
+    color: var(--color-text-maxcontrast);
+}
+
+.invest-table .invest-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.invest-table .invest-actions button {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0;
+}
+
+.invest-table .invest-unfold {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: var(--color-main-text);
+    font-weight: normal;
+    text-align: left;
+}
+
+.invest-unpriced {
+    font-size: 12px;
+    color: var(--color-warning-text, var(--color-main-text));
+}
+
+.data-table .invest-unfolded,
+.data-table tbody .invest-unfolded:hover {
+    background: var(--color-background-dark);
+}
+
+.invest-unfolded h5 {
+    margin: 18px 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.invest-subtable tr.invest-sale td {
+    font-weight: 600;
+}
+
+.invest-subtable tr.invest-sale-lot td:first-child {
+    padding-left: 28px;
+}
+
+.invest-prices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.invest-prices li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-element, 8px);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.invest-prices .icon-button {
+    margin: 0;
+}
+
+.invest-new-security {
+    margin-bottom: 14px;
+    padding-left: 14px;
+    border-left: 3px solid var(--color-border-dark, var(--color-border));
+}
+
+.invest-ratio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.invest-ratio input {
+    width: 90px;
+}
+
+.invest-total {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* A phone has no room for seven columns: each row becomes a card, every
+   figure beside the name of its column. */
+@media (max-width: 640px) {
+    .invest-table,
+    .invest-table tbody,
+    .invest-table tr,
+    .invest-table td {
+        display: block;
+    }
+
+    .invest-table thead {
+        display: none;
+    }
+
+    .invest-table tr {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .invest-table tr.invest-unfolded {
+        padding: 10px;
+    }
+
+    .invest-table td,
+    .invest-table td.text-right {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        padding: 4px 0;
+        border-bottom: none;
+        text-align: right;
+        font-weight: normal;
+    }
+
+    .invest-table td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 auto;
+        max-width: 50%;
+        font-size: 12px;
+        color: var(--color-text-maxcontrast);
+        text-align: left;
+    }
+
+    .invest-table td:has(.invest-unfold)::before {
+        content: none;
+    }
+
+    .invest-table tr.invest-unfolded > td {
+        display: block;
+        text-align: left;
+    }
+
+    .invest-table td.invest-actions {
+        justify-content: flex-end;
+    }
+
+    .invest-subtable tr.invest-sale-lot {
+        padding-left: 14px;
+    }
+
+    .invest-subtable tr.invest-sale-lot td:first-child {
+        padding-left: 0;
+    }
+}
+
 /* ========================================
    Split Transaction Modal Styles
    ======================================== */

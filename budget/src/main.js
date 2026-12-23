@@ -124,6 +124,7 @@ const LAZY_MODULES = {
     forecastModule: () => import(/* webpackChunkName: "forecast" */ './modules/forecast/ForecastModule.js'),
     pensionsModule: () => import(/* webpackChunkName: "pensions" */ './modules/pensions/PensionsModule.js'),
     assetsModule: () => import(/* webpackChunkName: "assets" */ './modules/assets/AssetsModule.js'),
+    investmentsModule: () => import(/* webpackChunkName: "investments" */ './modules/investments/InvestmentsModule.js'),
     importModule: () => import(/* webpackChunkName: "import" */ './modules/import/ImportModule.js'),
     bankSyncModule: () => import(/* webpackChunkName: "bank-sync" */ './modules/bank-sync/BankSyncModule.js'),
     rulesModule: () => import(/* webpackChunkName: "rules" */ './modules/rules/RulesModule.js'),
@@ -3932,6 +3933,10 @@ class BudgetApp {
             'pension-contribution-modal',
             'asset-modal',
             'asset-value-modal',
+            'investment-portfolio-modal',
+            'investment-security-modal',
+            'investment-price-modal',
+            'investment-tx-modal',
             'manual-rate-modal',
             'global-tag-modal',
             'duplicates-modal',
@@ -3960,7 +3965,7 @@ class BudgetApp {
     }
 
     // =====================
-    // Pensions and Assets (their modules load with the view)
+    // Pensions, Assets and Investments (their modules load with the view)
     // =====================
 
     async loadPensionsView() {
@@ -3969,6 +3974,10 @@ class BudgetApp {
 
     async loadAssetsView() {
         return (await this.lazyModule('assetsModule')).loadAssetsView();
+    }
+
+    async loadInvestmentsView() {
+        return (await this.lazyModule('investmentsModule')).loadInvestmentsView();
     }
 
     parseColumnVisibility(settingValue) {
@@ -4183,7 +4192,7 @@ class BudgetApp {
             return;
         }
 
-        const currencySelects = document.querySelectorAll('#account-currency, #setting-default-currency, #pension-currency, #asset-currency');
+        const currencySelects = document.querySelectorAll('#account-currency, #setting-default-currency, #pension-currency, #asset-currency, #investment-portfolio-currency');
         currencySelects.forEach(select => {
             // Store current value to preserve it
             const currentValue = select.value;

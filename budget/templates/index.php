@@ -173,6 +173,16 @@ style('budget', 'budget-app');
                 <?php p($l->t('Assets')); ?>
             </a>
         </li>
+        <li class="app-navigation-entry" data-id="investments">
+            <a href="#investments" class="nav-icon-investments svg">
+                <span class="app-navigation-entry-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+                    </svg>
+                </span>
+                <?php p($l->t('Investments')); ?>
+            </a>
+        </li>
         <li class="app-navigation-entry" data-id="shared-expenses">
             <a href="#shared-expenses" class="nav-icon-split svg">
                 <span class="app-navigation-entry-icon">
@@ -903,6 +913,15 @@ style('budget', 'budget-app');
                             <h3><?php p($l->t('Pension Projection')); ?></h3>
                         </div>
                         <div id="pension-projection-widget-content" class="widget-content">
+                            <div class="empty-state-small"><?php p($l->t('Loading...')); ?></div>
+                        </div>
+                    </div>
+
+                    <div id="investments-card" class="dashboard-card dashboard-tile-s" data-widget-id="investments" data-widget-category="widget" style="display: none;">
+                        <div class="card-header">
+                            <h3><?php p($l->t('Investments')); ?></h3>
+                        </div>
+                        <div id="investments-widget-content" class="widget-content">
                             <div class="empty-state-small"><?php p($l->t('Loading...')); ?></div>
                         </div>
                     </div>
@@ -4206,6 +4225,99 @@ style('budget', 'budget-app');
             </div>
         </div>
 
+        <!-- Investments View (#500) -->
+        <div id="investments-view" class="view">
+            <div class="view-header">
+                <h2><?php p($l->t('Investments')); ?></h2>
+                <button id="add-investment-btn" class="primary">
+                    <span class="icon-add" aria-hidden="true"></span>
+                    <?php p($l->t('Add Portfolio')); ?>
+                </button>
+            </div>
+
+            <div id="investments-totals">
+                <div class="assets-summary">
+                <div class="summary-card">
+                    <div class="summary-content">
+                        <div class="summary-value" id="investments-total-value">--</div>
+                        <div class="summary-label"><?php p($l->t('Total value')); ?></div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-content">
+                        <div class="summary-value" id="investments-total-gain">--</div>
+                        <div class="summary-label"><?php p($l->t('Unrealised gain')); ?></div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-content">
+                        <div class="summary-value" id="investments-total-return">--</div>
+                        <div class="summary-label"><?php p($l->t('Total return')); ?></div>
+                    </div>
+                </div>
+                </div>
+                <div id="investments-warning" class="conversion-warning" style="display: none;"></div>
+            </div>
+
+            <div id="investments-list" class="assets-list"></div>
+
+            <div class="empty-investments" id="empty-investments" style="display: none;">
+                <div class="empty-content">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" style="opacity: 0.5;" aria-hidden="true">
+                        <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+                    </svg>
+                    <h3><?php p($l->t('No investments yet')); ?></h3>
+                    <p><?php p($l->t('Keep track of shares, funds and ETFs. Make a portfolio for each account you hold them in, enter what you buy and sell, and type in a price now and then. You will see what each holding cost, what it is worth, and what every sale gained. Prices are not downloaded.')); ?></p>
+                    <button class="primary" id="empty-investments-add-btn">
+                        <span class="icon-add" aria-hidden="true"></span>
+                        <?php p($l->t('Add Your First Portfolio')); ?>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Investment Details View (separate full-page view, like asset-details-view) -->
+        <div id="investment-details-view" class="view" style="display: none;">
+            <div class="view-header">
+                <div class="breadcrumb">
+                    <button id="back-to-investments-btn" class="breadcrumb-back">
+                        <span aria-hidden="true">←</span>
+                        <?php p($l->t('Investments')); ?>
+                    </button>
+                    <span class="breadcrumb-separator">/</span>
+                    <h2 id="investment-detail-name"></h2>
+                </div>
+                <div class="view-controls">
+                    <button id="investment-edit-btn" class="secondary">
+                        <span class="icon-rename" aria-hidden="true"></span>
+                        <?php p($l->t('Edit')); ?>
+                    </button>
+                    <button id="investment-add-transaction-btn" class="primary">
+                        <span class="icon-add" aria-hidden="true"></span>
+                        <?php p($l->t('Add Transaction')); ?>
+                    </button>
+                </div>
+            </div>
+
+            <div class="asset-details-container">
+                <div id="investment-overview" class="asset-overview-card"></div>
+                <div id="investment-chart-section" class="asset-chart-section" style="display: none;">
+                    <h4><?php p($l->t('Value over time')); ?></h4>
+                    <div class="chart-container">
+                        <canvas id="investment-value-chart"></canvas>
+                    </div>
+                </div>
+                <div class="asset-chart-section">
+                    <h4><?php p($l->t('Holdings')); ?></h4>
+                    <div id="investment-holdings" class="table-responsive"></div>
+                </div>
+                <div class="asset-chart-section">
+                    <h4><?php p($l->t('Transactions')); ?></h4>
+                    <div id="investment-transactions" class="table-responsive"></div>
+                </div>
+            </div>
+        </div>
+
         <!-- Asset Modal (Add/Edit) -->
 
         <!-- Asset Value Update Modal -->
@@ -5873,6 +5985,274 @@ style('budget', 'budget-app');
             </div>
             <div class="modal-buttons">
                 <button type="submit" class="primary" id="save-asset-btn"><?php p($l->t('Save Asset')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Investment modals (#500) -->
+<div id="investment-portfolio-modal" class="modal modal-columns modal-columns-2" style="display: none;" role="dialog" aria-labelledby="investment-portfolio-title" aria-hidden="true">
+    <div class="modal-content">
+        <div class="asset-modal-header modal-head">
+            <div class="asset-modal-title-row">
+            <div class="asset-modal-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+            </svg>
+            </div>
+            <h3 id="investment-portfolio-title"><?php p($l->t('Add Portfolio')); ?></h3>
+            </div>
+            <button type="button" class="modal-close cancel-btn" aria-label="<?php p($l->t('Close')); ?>">&times;</button>
+        </div>
+        <form id="investment-portfolio-form" class="wide-form">
+            <div class="modal-scroll">
+              <div class="form-columns form-columns-2">
+                <div class="form-col">
+                  <div class="form-block">
+                    <h4><?php p($l->t('Portfolio')); ?></h4>
+                    <div class="form-group">
+                    <label for="investment-portfolio-name"><?php p($l->t('Name')); ?> <span class="required">*</span></label>
+                    <input type="text" id="investment-portfolio-name" maxlength="255" placeholder="<?php p($l->t('e.g., Retirement shares')); ?>" required>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-portfolio-currency"><?php p($l->t('Currency')); ?> <span class="required">*</span></label>
+                    <select id="investment-portfolio-currency" required>
+                    <!-- Populated dynamically from /api/settings/options -->
+                    </select>
+                    <small class="form-text"><?php p($l->t('Every price and amount in the portfolio is in this currency. It is converted at today\'s rate only for totals over all your portfolios and for net worth. It cannot change once there are transactions or prices.')); ?></small>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-portfolio-notes"><?php p($l->t('Notes')); ?></label>
+                    <textarea id="investment-portfolio-notes" rows="2" maxlength="2000"></textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-col">
+                  <div class="form-block">
+                    <h4><?php p($l->t('Cash')); ?></h4>
+                    <div class="form-group">
+                    <label for="investment-portfolio-account"><?php p($l->t('Cash account')); ?></label>
+                    <select id="investment-portfolio-account"></select>
+                    <small class="form-text"><?php p($l->t('Optional. The account you pay for shares from, in the same currency. Each transaction can then add its cash there, or link the one your bank import brought in.')); ?></small>
+                    </div>
+                  </div>
+                  <div class="form-block">
+                    <h4><?php p($l->t('Net worth')); ?></h4>
+                    <div class="form-group">
+                    <label class="form-check"><input type="checkbox" id="investment-portfolio-networth" checked> <span><?php p($l->t('Count in net worth')); ?></span></label>
+                    <small class="form-text"><?php p($l->t('If you already have an account of the type Investment for these same holdings, only one of the two may count: untick this, or exclude or delete that account.')); ?></small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Save Portfolio')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="investment-security-modal" class="modal modal-columns modal-columns-1" style="display: none;" role="dialog" aria-labelledby="investment-security-title" aria-hidden="true">
+    <div class="modal-content">
+        <div class="asset-modal-header modal-head">
+            <div class="asset-modal-title-row">
+            <div class="asset-modal-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+            </svg>
+            </div>
+            <h3 id="investment-security-title"><?php p($l->t('Edit Security')); ?></h3>
+            </div>
+            <button type="button" class="modal-close cancel-btn" aria-label="<?php p($l->t('Close')); ?>">&times;</button>
+        </div>
+        <form id="investment-security-form" class="wide-form">
+            <div class="modal-scroll">
+              <div class="form-columns form-columns-1">
+                <div class="form-col">
+                  <div class="form-block">
+                    <div class="form-group">
+                    <label for="investment-security-name"><?php p($l->t('Name')); ?> <span class="required">*</span></label>
+                    <input type="text" id="investment-security-name" maxlength="255" placeholder="<?php p($l->t('e.g., MSCI World ETF')); ?>" required>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-security-isin"><?php p($l->t('ISIN')); ?></label>
+                    <input type="text" id="investment-security-isin" maxlength="20" autocomplete="off" spellcheck="false">
+                    <small class="form-text"><?php p($l->t('Optional. The 12 characters on your statement; checked for typing mistakes.')); ?></small>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-security-ticker"><?php p($l->t('Ticker')); ?></label>
+                    <input type="text" id="investment-security-ticker" maxlength="32" autocomplete="off" spellcheck="false">
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-security-exchange"><?php p($l->t('Exchange')); ?></label>
+                    <input type="text" id="investment-security-exchange" maxlength="64" placeholder="<?php p($l->t('e.g., Xetra')); ?>">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Save Security')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+                <button type="button" class="secondary" id="investment-security-delete-btn"><?php p($l->t('Delete')); ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="investment-price-modal" class="modal modal-columns modal-columns-1" style="display: none;" role="dialog" aria-labelledby="investment-price-title" aria-hidden="true">
+    <div class="modal-content">
+        <div class="asset-modal-header modal-head">
+            <div class="asset-modal-title-row">
+            <div class="asset-modal-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+            </svg>
+            </div>
+            <h3 id="investment-price-title"><?php p($l->t('Add Price')); ?></h3>
+            </div>
+            <button type="button" class="modal-close cancel-btn" aria-label="<?php p($l->t('Close')); ?>">&times;</button>
+        </div>
+        <form id="investment-price-form" class="wide-form">
+            <div class="modal-scroll">
+              <div class="form-columns form-columns-1">
+                <div class="form-col">
+                  <div class="form-block">
+                    <p class="invest-note"><strong id="investment-price-security"></strong></p>
+                    <div class="form-group">
+                    <label for="investment-price-date"><?php p($l->t('Date')); ?> <span class="required">*</span></label>
+                    <input type="date" id="investment-price-date" required>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-price-value"><span id="investment-price-label"><?php p($l->t('Price')); ?></span> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="investment-price-value" min="0.00000001" placeholder="0.00" autocomplete="off" required>
+                    <small class="form-text"><?php p($l->t('A second price for the same day replaces the first. After a stock split, enter the price of one new share.')); ?></small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Save Price')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="investment-tx-modal" class="modal modal-columns modal-columns-2" style="display: none;" role="dialog" aria-labelledby="investment-tx-title" aria-hidden="true">
+    <div class="modal-content">
+        <div class="asset-modal-header modal-head">
+            <div class="asset-modal-title-row">
+            <div class="asset-modal-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+            </svg>
+            </div>
+            <h3 id="investment-tx-title"><?php p($l->t('Add Transaction')); ?></h3>
+            </div>
+            <button type="button" class="modal-close cancel-btn" aria-label="<?php p($l->t('Close')); ?>">&times;</button>
+        </div>
+        <form id="investment-tx-form" class="wide-form">
+            <div class="modal-scroll">
+              <div class="form-columns form-columns-2">
+                <div class="form-col">
+                  <div class="form-block">
+                    <h4><?php p($l->t('Transaction')); ?></h4>
+                    <div class="form-group">
+                    <label for="investment-tx-type"><?php p($l->t('Type')); ?></label>
+                    <select id="investment-tx-type"><option value="buy"><?php p($l->t('Buy')); ?></option><option value="sell"><?php p($l->t('Sell')); ?></option><option value="dividend"><?php p($l->t('Dividend')); ?></option><option value="fee"><?php p($l->t('Fee')); ?></option><option value="split"><?php p($l->t('Stock split')); ?></option></select>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-tx-date"><?php p($l->t('Date')); ?> <span class="required">*</span></label>
+                    <input type="date" id="investment-tx-date" required>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-tx-security"><?php p($l->t('Security')); ?></label>
+                    <select id="investment-tx-security"></select>
+                    </div>
+                    <div id="investment-tx-new-security" class="invest-new-security">
+                    <div class="form-group">
+                    <label for="investment-tx-new-name"><?php p($l->t('Name')); ?> <span class="required">*</span></label>
+                    <input type="text" id="investment-tx-new-name" maxlength="255" placeholder="<?php p($l->t('e.g., MSCI World ETF')); ?>" data-required>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-tx-new-isin"><?php p($l->t('ISIN')); ?></label>
+                    <input type="text" id="investment-tx-new-isin" maxlength="20" autocomplete="off" spellcheck="false">
+                    <small class="form-text"><?php p($l->t('Optional. The 12 characters on your statement; checked for typing mistakes.')); ?></small>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-tx-new-ticker"><?php p($l->t('Ticker')); ?></label>
+                    <input type="text" id="investment-tx-new-ticker" maxlength="32" autocomplete="off" spellcheck="false">
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-tx-new-exchange"><?php p($l->t('Exchange')); ?></label>
+                    <input type="text" id="investment-tx-new-exchange" maxlength="64" placeholder="<?php p($l->t('e.g., Xetra')); ?>">
+                    </div>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-tx-notes"><?php p($l->t('Notes')); ?></label>
+                    <textarea id="investment-tx-notes" rows="2" maxlength="2000"></textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-col">
+                  <div class="form-block">
+                    <h4><?php p($l->t('Amounts')); ?></h4>
+                    <p class="invest-note" id="investment-tx-currency-hint"></p>
+                    <div class="form-group" id="investment-tx-quantity-group">
+                    <label for="investment-tx-quantity"><?php p($l->t('Quantity')); ?> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-quantity" min="0.00000001" placeholder="0" autocomplete="off" data-required>
+                    <small class="form-text"><?php p($l->t('Parts of a share are fine, up to 8 decimals.')); ?></small>
+                    </div>
+                    <div class="form-group" id="investment-tx-price-group">
+                    <label for="investment-tx-price"><?php p($l->t('Price of one share')); ?> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-price" min="0" placeholder="0.00" autocomplete="off" data-required>
+                    </div>
+                    <div class="form-group" id="investment-tx-amount-group">
+                    <label for="investment-tx-amount"><span id="investment-tx-amount-label"><?php p($l->t('Amount')); ?></span> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-amount" min="0.00000001" placeholder="0.00" autocomplete="off" data-required>
+                    </div>
+                    <div class="form-group" id="investment-tx-fees-group">
+                    <label for="investment-tx-fees"><?php p($l->t('Fees')); ?></label>
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-fees" min="0" placeholder="0.00" autocomplete="off">
+                    </div>
+                    <div class="form-group" id="investment-tx-tax-group">
+                    <label for="investment-tx-tax"><?php p($l->t('Tax')); ?></label>
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-tax" min="0" placeholder="0.00" autocomplete="off">
+                    </div>
+                    <div class="form-group" id="investment-tx-ratio-group">
+                    <label for="investment-tx-ratio-new"><?php p($l->t('New shares for old shares')); ?> <span class="required">*</span></label>
+                    <div class="invest-ratio">
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-ratio-new" min="0.00000001" placeholder="4" autocomplete="off" data-required>
+                    <span aria-hidden="true">:</span>
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-ratio-old" min="0.00000001" placeholder="1" autocomplete="off" data-required aria-label="<?php p($l->t('Old shares')); ?>">
+                    </div>
+                    <small class="form-text"><?php p($l->t('4 : 1 turns every share into four. The split applies before anything else on that day.')); ?></small>
+                    </div>
+                    <p class="invest-total" id="investment-tx-total" role="status"></p>
+                  </div>
+                  <div class="form-block" id="investment-tx-cash-block">
+                    <h4><?php p($l->t('Cash account')); ?></h4>
+                    <div class="form-group">
+                    <label for="investment-tx-cash"><?php p($l->t('Cash transaction')); ?></label>
+                    <select id="investment-tx-cash"></select>
+                    <small class="form-text" id="investment-tx-cash-hint"></small>
+                    </div>
+                    <div class="form-group" id="investment-tx-cash-row-group">
+                    <label for="investment-tx-cash-row"><?php p($l->t('Transaction to link')); ?> <span class="required">*</span></label>
+                    <select id="investment-tx-cash-row" data-required></select>
+                    </div>
+                    <p class="conversion-warning" id="investment-tx-reconciled" style="display: none;"><?php p($l->t('The cash transaction was reconciled against a bank statement. Changing the date or the amount here will make past reconciliations no longer match.')); ?></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Save Transaction')); ?></button>
                 <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
             </div>
         </form>
@@ -7659,6 +8039,7 @@ style('budget', 'budget-app');
                 <li><?php p($l->t('All bills and recurring income')); ?></li>
                 <li><?php p($l->t('All categories and budget settings')); ?></li>
                 <li><?php p($l->t('All savings goals and pension accounts')); ?></li>
+                <li><?php p($l->t('All investments, their prices and transactions')); ?></li>
                 <li><?php p($l->t('All import rules and settings')); ?></li>
                 <li><?php p($l->t('All shared expenses and contacts')); ?></li>
             </ul>

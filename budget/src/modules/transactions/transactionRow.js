@@ -115,7 +115,13 @@ export function transactionBadges(tx, ctx) {
         ? `<span class="pension-indicator" title="${t('budget', 'Funds a pension contribution — excluded from spending')}">${t('budget', 'Pension')}</span>`
         : '';
 
-    const all = scheduled + pending + forecastExcluded + attachment + linked + split + shared + pension;
+    const investment = tx.investTxId || tx.investMove
+        ? `<span class="pension-indicator" title="${tx.investMove
+            ? t('budget', 'Buys or sells an investment, so it is not counted as spending or income')
+            : t('budget', 'Belongs to an investment')}">${t('budget', 'Investment')}</span>`
+        : '';
+
+    const all = scheduled + pending + forecastExcluded + attachment + linked + split + shared + pension + investment;
     return all ? `<div class="transaction-badges">${all}</div>` : '';
 }
 
