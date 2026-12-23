@@ -104,3 +104,13 @@ describe('recording a payment', () => {
         expect(document.querySelector('.settlement-amount').textContent.trim()).toBe('Cancelled out, nothing paid');
     });
 });
+
+describe('balances in both directions', () => {
+    it('colours each currency by its own direction', () => {
+        const module = new SharedExpensesModule({ settings: {}, contacts: [] });
+        const box = document.createElement('div');
+        box.innerHTML = module._balanceLinesHtml([['EUR', 50], ['GBP', -90]]);
+        expect(box.querySelector('.owed').textContent).toContain('50');
+        expect(box.querySelector('.owing').textContent).toContain('90');
+    });
+});

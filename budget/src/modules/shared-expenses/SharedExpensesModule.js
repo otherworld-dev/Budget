@@ -178,11 +178,7 @@ export default class SharedExpensesModule {
             const hasBalance = balanceLines.length > 0;
             const balanceClass = !hasBalance ? 'settled' : item.direction;
             const balanceText = !hasBalance ? t('budget', 'Settled') :
-                balanceLines.map(b =>
-                    b.amount > 0
-                        ? t('budget', 'Owes you {amount}', { amount: this.formatCurrency(b.amount, b.currency) })
-                        : t('budget', 'You owe {amount}', { amount: this.formatCurrency(Math.abs(b.amount), b.currency) })
-                ).join('<br>');
+                this._balanceLinesHtml(balanceLines.map(b => [b.currency, b.amount]));
 
             return `
                 <div class="contact-card" data-contact-id="${item.contact.id}" tabindex="0">
@@ -396,11 +392,7 @@ export default class SharedExpensesModule {
                 balanceEl.textContent = t('budget', 'Settled');
                 balanceEl.className = 'balance-value settled';
             } else {
-                balanceEl.innerHTML = balanceEntries.map(([cur, amt]) =>
-                    amt > 0
-                        ? t('budget', 'Owes you {amount}', { amount: this.formatCurrency(amt, cur) })
-                        : t('budget', 'You owe {amount}', { amount: this.formatCurrency(Math.abs(amt), cur) })
-                ).join('<br>');
+                balanceEl.innerHTML = this._balanceLinesHtml(balanceEntries);
                 const overallDirection = data.direction || 'settled';
                 balanceEl.className = 'balance-value ' + overallDirection;
             }
@@ -546,11 +538,7 @@ export default class SharedExpensesModule {
         if (balEntries.length === 0) {
             settlementBalanceEl.textContent = t('budget', 'Settled');
         } else {
-            settlementBalanceEl.innerHTML = balEntries.map(([cur, amt]) =>
-                amt > 0
-                    ? t('budget', 'Owes you {amount}', { amount: this.formatCurrency(amt, cur) })
-                    : t('budget', 'You owe {amount}', { amount: this.formatCurrency(Math.abs(amt), cur) })
-            ).join('<br>');
+            settlementBalanceEl.innerHTML = this._balanceLinesHtml(balEntries);
         }
 
         setDateValue('settlement-date', formatters.getTodayDateString());
@@ -1415,6 +1403,19 @@ export default class SharedExpensesModule {
         }
 
         this._shareFormListenersAttached = true;
+    }
+
+    /**
+     * One line per currency, each coloured by its own direction: a contact can
+     * owe you in one currency while you owe them in another.
+     */
+    _balanceLinesHtml(entries) {
+        return entries.map(([currency, amount]) => {
+            const money = this.formatCurrency(Math.abs(amount), currency);
+            return amount > 0
+                ? `<span class="owed">${t('budget', 'Owes you {amount}', { amount: money })}</span>`
+                : `<span class="owing">${t('budget', 'You owe {amount}', { amount: money })}</span>`;
+        }).join('<br>');
     }
 
     /**

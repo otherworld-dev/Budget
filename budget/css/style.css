@@ -16603,11 +16603,13 @@ button.secondary.compact {
     text-align: right;
 }
 
-.contact-card .contact-balance.owed {
+.contact-card .contact-balance.owed,
+.contact-card .contact-balance .owed {
     color: var(--color-success);
 }
 
-.contact-card .contact-balance.owing {
+.contact-card .contact-balance.owing,
+.contact-card .contact-balance .owing {
     color: var(--color-error);
 }
 
@@ -16659,11 +16661,13 @@ button.secondary.compact {
     font-weight: 600;
 }
 
-.contact-details-header .balance-value.owed {
+.contact-details-header .balance-value.owed,
+.contact-details-header .balance-value .owed {
     color: var(--color-success);
 }
 
-.contact-details-header .balance-value.owing {
+.contact-details-header .balance-value.owing,
+.contact-details-header .balance-value .owing {
     color: var(--color-error);
 }
 

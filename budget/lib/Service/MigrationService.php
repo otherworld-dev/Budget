@@ -616,15 +616,10 @@ class MigrationService {
 			// in, and never throwing, as there is no rolling back from here
 			$leftAlone = $this->importFolders !== null ? $this->importFolders->leaveRestoredAlone($userId) : 0;
 
-			$invalidRows = $this->invalidRows;
-			$warnings = $this->restoreWarnings($links['sharesDropped'], $this->billsDetached, $links['othersDetached'], $this->userLinksRemoved, $bankLinksRemoved);
-			if ($invalidRows > 0) {
-				$warnings[] = $this->n(
-					'%n shared expense record in this backup had a date, currency or amount that is not valid, so it was left out.',
-					'%n shared expense records in this backup had a date, currency or amount that is not valid, so they were left out.',
-					$invalidRows
-				);
-			}
+			$warnings = [
+				...$this->restoreWarnings($links['sharesDropped'], $this->billsDetached, $links['othersDetached'], $this->userLinksRemoved, $bankLinksRemoved),
+				...$this->invalidRowWarnings($this->invalidRows),
+			];
 			if ($leftAlone === null) {
 				$warnings[] = $this->t('Your import folders could not be read after the restore, so they were switched off. When you switch one back on, the files already in it will be imported.');
 			} elseif ($leftAlone > 0) {
@@ -772,6 +767,20 @@ class MigrationService {
 				->where($qb->expr()->eq('id', $qb->createNamedParameter($mappingId, IQueryBuilder::PARAM_INT)));
 			$qb->executeStatement();
 		}
+	}
+
+	/**
+	 * @return string[]
+	 */
+	private function invalidRowWarnings(int $invalidRows): array {
+		if ($invalidRows === 0) {
+			return [];
+		}
+		return [$this->n(
+			'%n shared expense record in this backup had a date, currency or amount that is not valid, so it was left out.',
+			'%n shared expense records in this backup had a date, currency or amount that is not valid, so they were left out.',
+			$invalidRows
+		)];
 	}
 
 	/**
