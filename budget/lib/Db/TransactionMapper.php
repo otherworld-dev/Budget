@@ -1448,6 +1448,8 @@ class TransactionMapper extends QBMapper {
 			'status' => $row['status'] ?? 'cleared',
 			'excludedFromForecast' => (bool)($row['excluded_from_forecast'] ?? false),
 			'pensionContribId' => ($row['pension_contrib_id'] ?? null) ? (int)$row['pension_contrib_id'] : null,
+			'investTxId' => ($row['invest_tx_id'] ?? null) ? (int)$row['invest_tx_id'] : null,
+			'investMove' => (bool)($row['invest_move'] ?? false),
 			'accountName' => $row['account_name'],
 			'accountCurrency' => $row['account_currency'] ?? 'USD',
 			'categoryName' => $row['category_name'],
@@ -2784,7 +2786,7 @@ class TransactionMapper extends QBMapper {
 	 * currency; the stored column is unsigned with a separate `type`.
 	 *
 	 * @param int[] $accountIds
-	 * @return array<int, array{id: int, account_id: int, date: string, amount: string, description: string, category_id: ?int, status: ?string, excluded_from_forecast: bool, pension_contrib_id: ?int, linked_transaction_id: ?int, linked_account_id: ?int, bill_id: ?int, is_split: bool}>
+	 * @return array<int, array{id: int, account_id: int, date: string, amount: string, description: string, category_id: ?int, status: ?string, excluded_from_forecast: bool, pension_contrib_id: ?int, invest_move: bool, linked_transaction_id: ?int, linked_account_id: ?int, bill_id: ?int, is_split: bool}>
 	 */
 	public function findRunwayRows(array $accountIds, ?string $from, ?string $to): array {
 		if (empty($accountIds)) {
@@ -2798,7 +2800,7 @@ class TransactionMapper extends QBMapper {
 
 			$qb->select(
 				't.id', 't.account_id', 't.date', 't.description', 't.category_id', 't.status',
-				't.excluded_from_forecast', 't.pension_contrib_id', 't.linked_transaction_id',
+				't.excluded_from_forecast', 't.pension_contrib_id', 't.invest_move', 't.linked_transaction_id',
 				't.bill_id', 't.is_split'
 			)
 				->selectAlias(
@@ -2833,6 +2835,7 @@ class TransactionMapper extends QBMapper {
 					// Boolean columns are NULL on rows older than the column.
 					'excluded_from_forecast' => !empty($row['excluded_from_forecast']),
 					'pension_contrib_id' => $row['pension_contrib_id'] !== null ? (int)$row['pension_contrib_id'] : null,
+					'invest_move' => !empty($row['invest_move']),
 					'linked_transaction_id' => $row['linked_transaction_id'] !== null ? (int)$row['linked_transaction_id'] : null,
 					'linked_account_id' => $row['linked_account_id'] !== null ? (int)$row['linked_account_id'] : null,
 					'bill_id' => $row['bill_id'] !== null ? (int)$row['bill_id'] : null,
@@ -3095,9 +3098,10 @@ class TransactionMapper extends QBMapper {
 			// Within date window
 			->andWhere($qb->expr()->gte('t.date', $qb->createNamedParameter($startDate)))
 			->andWhere($qb->expr()->lte('t.date', $qb->createNamedParameter($endDate)))
-			// Not already linked (incl. pension-funding legs, #304)
+			// Not already linked (incl. pension-funding legs, #304, and investments, #500)
 			->andWhere($qb->expr()->isNull('t.linked_transaction_id'))
 			->andWhere($qb->expr()->isNull('t.pension_contrib_id'))
+			->andWhere($qb->expr()->isNull('t.invest_tx_id'))
 			// Not the same transaction
 			->andWhere($qb->expr()->neq('t.id', $qb->createNamedParameter($transactionId, IQueryBuilder::PARAM_INT)))
 			->orderBy('t.date', 'ASC');
@@ -3223,7 +3227,8 @@ class TransactionMapper extends QBMapper {
 			->innerJoin('t', 'budget_accounts', 'a', $countQb->expr()->eq('t.account_id', 'a.id'))
 			->where($this->matchScope($countQb, $userId, $accountIds))
 			->andWhere($countQb->expr()->isNull('t.linked_transaction_id'))
-			->andWhere($countQb->expr()->isNull('t.pension_contrib_id'));
+			->andWhere($countQb->expr()->isNull('t.pension_contrib_id'))
+			->andWhere($countQb->expr()->isNull('t.invest_tx_id'));
 		$sources($countQb);
 
 		$countResult = $countQb->executeQuery();
@@ -3242,6 +3247,7 @@ class TransactionMapper extends QBMapper {
 			->where($this->matchScope($qb, $userId, $accountIds))
 			->andWhere($qb->expr()->isNull('t.linked_transaction_id'))
 			->andWhere($qb->expr()->isNull('t.pension_contrib_id'))
+			->andWhere($qb->expr()->isNull('t.invest_tx_id'))
 			->orderBy('t.date', 'DESC')
 			->setFirstResult($offset)
 			->setMaxResults($limit);

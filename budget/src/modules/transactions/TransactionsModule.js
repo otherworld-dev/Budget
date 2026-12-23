@@ -3930,6 +3930,10 @@ export default class TransactionsModule {
             message += '\n\n' + t('budget', 'This transaction funds a pension contribution. Deleting it will unlink it from that contribution (the contribution itself is kept).');
         }
 
+        if (transaction?.investTxId) {
+            message += '\n\n' + t('budget', 'This transaction belongs to an investment. Deleting it leaves the investment as it is, without its cash side.');
+        }
+
         if (!await confirmDialog(message, { destructive: true })) {
             return;
         }

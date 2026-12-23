@@ -220,7 +220,9 @@ final class ReportScope {
 	 *    occurrence the bill hasn't settled, and an overdue unpaid bill isn't
 	 *    spending (the payment that settles it is); and
 	 *  - bank legs that fund a pension contribution / withdrawal (#304) — the money
-	 *    moved to/from a pension, so it is a transfer, never spending or income.
+	 *    moved to/from a pension, so it is a transfer, never spending or income; and
+	 *  - the cash of a security bought or sold (#500), for the same reason.
+	 *    Dividends and investment fees stay: they are income and spending.
 	 *
 	 * Called by every spending/income/category/tag/trend/cash-flow aggregate (and
 	 * never by balance or list queries, where the pension leg must still appear),
@@ -242,6 +244,18 @@ final class ReportScope {
 			)
 		);
 		$qb->andWhere($qb->expr()->isNull("{$alias}.pension_contrib_id"));
+		self::excludeInvestmentMoves($qb, $alias);
+	}
+
+	/**
+	 * Drop the cash of securities bought and sold (#500). NULL on every row
+	 * from before the column, and on every other row.
+	 */
+	public static function excludeInvestmentMoves(IQueryBuilder $qb, string $alias = 't'): void {
+		$qb->andWhere($qb->expr()->orX(
+			$qb->expr()->isNull("{$alias}.invest_move"),
+			$qb->expr()->eq("{$alias}.invest_move", $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL))
+		));
 	}
 
 	// ==================== Filters and sums shared by the aggregates ====================

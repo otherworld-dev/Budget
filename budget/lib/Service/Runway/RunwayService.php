@@ -342,7 +342,9 @@ class RunwayService {
 			// Rows older than the status column hold NULL: they were never scheduled
 			(string)($row['status'] ?? 'cleared'),
 			(bool)$row['excluded_from_forecast'],
-			$row['pension_contrib_id'] !== null,
+			// The cash of a security bought or sold is moved, not spent,
+			// as a pension contribution is
+			$row['pension_contrib_id'] !== null || !empty($row['invest_move']),
 			$row['linked_account_id'] !== null ? (int)$row['linked_account_id'] : null,
 			$row['bill_id'] !== null ? (int)$row['bill_id'] : null,
 			$splits,

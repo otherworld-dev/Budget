@@ -318,6 +318,23 @@ return [
 		['name' => 'asset#projection', 'url' => '/api/assets/{id}/projection', 'verb' => 'GET'],
 		['name' => 'asset#destroySnapshot', 'url' => '/api/assets/snapshots/{snapshotId}', 'verb' => 'DELETE'],
 
+		// Investment routes (#500) - specific paths before {id} wildcard
+		['name' => 'investment#index', 'url' => '/api/investments', 'verb' => 'GET'],
+		['name' => 'investment#create', 'url' => '/api/investments', 'verb' => 'POST'],
+		['name' => 'investment#summary', 'url' => '/api/investments/summary', 'verb' => 'GET'],
+		['name' => 'investment#updateSecurity', 'url' => '/api/investments/securities/{securityId}', 'verb' => 'PUT'],
+		['name' => 'investment#destroySecurity', 'url' => '/api/investments/securities/{securityId}', 'verb' => 'DELETE'],
+		['name' => 'investment#savePrice', 'url' => '/api/investments/securities/{securityId}/prices', 'verb' => 'POST'],
+		['name' => 'investment#destroyPrice', 'url' => '/api/investments/prices/{priceId}', 'verb' => 'DELETE'],
+		['name' => 'investment#destroyTransaction', 'url' => '/api/investments/transactions/{entryId}', 'verb' => 'DELETE'],
+		['name' => 'investment#show', 'url' => '/api/investments/{id}', 'verb' => 'GET'],
+		['name' => 'investment#update', 'url' => '/api/investments/{id}', 'verb' => 'PUT'],
+		['name' => 'investment#destroy', 'url' => '/api/investments/{id}', 'verb' => 'DELETE'],
+		['name' => 'investment#createSecurity', 'url' => '/api/investments/{id}/securities', 'verb' => 'POST'],
+		['name' => 'investment#createTransaction', 'url' => '/api/investments/{id}/transactions', 'verb' => 'POST'],
+		['name' => 'investment#updateTransaction', 'url' => '/api/investments/{id}/transactions/{entryId}', 'verb' => 'PUT'],
+		['name' => 'investment#cashCandidates', 'url' => '/api/investments/{id}/cash-candidates', 'verb' => 'POST'],
+
 		// Budget Alert routes
 		['name' => 'alert#index', 'url' => '/api/alerts', 'verb' => 'GET'],
 		['name' => 'alert#status', 'url' => '/api/alerts/status', 'verb' => 'GET'],

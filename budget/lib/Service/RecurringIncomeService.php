@@ -1102,7 +1102,7 @@ class RecurringIncomeService extends AbstractCrudService {
 				// transfer's arrival since it was imported
 				$current = $this->transactionService->findTransaction($transaction->getId());
 				if ($current === null || $current->getBillId() !== null || $current->getLinkedTransactionId() !== null
-					|| $current->getPensionContribId() !== null) {
+					|| $current->isBookedLeg()) {
 					break;
 				}
 				try {

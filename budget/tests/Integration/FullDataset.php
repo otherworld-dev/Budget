@@ -127,6 +127,29 @@ trait FullDataset {
 		$this->insertRow('budget_pen_snaps', [
 			'user_id' => $userId, 'pension_id' => $ids['pension'], 'balance' => '5000.00', 'date' => '2026-03-01', 'created_at' => $now,
 		]);
+		$ids['inv_port'] = $this->insertRow('budget_inv_ports', [
+			'user_id' => $userId, 'name' => 'ISA', 'account_id' => $ids['current'], 'currency' => 'GBP',
+			'in_net_worth' => true, 'created_at' => $now,
+		]);
+		$ids['inv_sec'] = $this->insertRow('budget_inv_secs', [
+			'user_id' => $userId, 'portfolio_id' => $ids['inv_port'], 'name' => 'World ETF', 'isin' => 'IE00B4L5Y983',
+			'created_at' => $now,
+		]);
+		$ids['inv_tx'] = $this->insertRow('budget_inv_txs', [
+			'user_id' => $userId, 'portfolio_id' => $ids['inv_port'], 'security_id' => $ids['inv_sec'], 'type' => 'buy',
+			'date' => '2026-03-22', 'quantity' => '1.12345678', 'price' => '80.50', 'fees' => '1.00', 'tax' => '0',
+			'cash_created' => true, 'created_at' => $now,
+		]);
+		$ids['tx_invest'] = $this->makeTransaction($ids['current'], [
+			'amount' => '91.44', 'description' => 'Buy: World ETF', 'invest_tx_id' => $ids['inv_tx'], 'invest_move' => true,
+		]);
+		$this->db()->executeStatement(
+			'UPDATE *PREFIX*budget_inv_txs SET transaction_id = ? WHERE id = ?',
+			[$ids['tx_invest'], $ids['inv_tx']]
+		);
+		$this->insertRow('budget_inv_prices', [
+			'user_id' => $userId, 'security_id' => $ids['inv_sec'], 'date' => '2026-03-31', 'price' => '82.12345678', 'created_at' => $now,
+		]);
 		$this->insertRow('budget_interest_rates', [
 			'account_id' => $ids['current'], 'user_id' => $userId, 'rate' => '1.5000', 'compounding_frequency' => 'monthly',
 			'effective_date' => '2026-01-01', 'created_at' => $now,

@@ -63,11 +63,14 @@ class BulkTransferServiceTest extends TestCase {
 		if (isset($set['pension'])) {
 			$row->setPensionContribId($set['pension']);
 		}
+		if (isset($set['investment'])) {
+			$row->setInvestTxId($set['investment']);
+		}
 		return $row;
 	}
 
 	private function run_(array $ids, bool $create = true): array {
-		return $this->service->transferTo('adam', $ids, self::BROKER, $create, 3, [self::CURRENT, self::BROKER, self::EUROS]);
+		return $this->service->transferTo('user1', $ids, self::BROKER, $create, 3, [self::CURRENT, self::BROKER, self::EUROS]);
 	}
 
 	/** Two equal savings-plan payments each take their own side, the nearest date first, and the third gets one created. */
@@ -87,7 +90,7 @@ class BulkTransferServiceTest extends TestCase {
 			}
 			return [];
 		});
-		$this->transactions->expects($this->once())->method('convertToTransfer')->with(13, self::BROKER, 'adam');
+		$this->transactions->expects($this->once())->method('convertToTransfer')->with(13, self::BROKER, 'user1');
 
 		$result = $this->run_([12, 13, 11, 11]);
 
@@ -114,15 +117,16 @@ class BulkTransferServiceTest extends TestCase {
 			4 => $this->row(4, '2026-01-04', ['status' => 'scheduled']),
 			5 => $this->row(5, '2026-01-05', ['accountId' => self::EUROS]),
 			6 => $this->row(6, '2026-01-06'),
+			7 => $this->row(7, '2026-01-07', ['investment' => 3]),
 		];
 		$this->transactions->expects($this->once())->method('convertToTransfer')->with(6);
 		$this->transactions->expects($this->never())->method('linkTransactions');
 
-		$result = $this->run_([1, 2, 3, 4, 5, 6, 404]);
+		$result = $this->run_([1, 2, 3, 4, 5, 6, 7, 404]);
 
 		$this->assertSame(1, $result['created']);
-		$this->assertSame([404, 1, 2, 3, 4, 5], array_column($result['skipped'], 'id'));
-		$this->assertCount(6, array_unique(array_column($result['skipped'], 'reason')));
+		$this->assertSame([404, 1, 2, 3, 4, 5, 7], array_column($result['skipped'], 'id'));
+		$this->assertCount(7, array_unique(array_column($result['skipped'], 'reason')));
 	}
 
 	/** One row failing doesn't stop the ones after it. */
@@ -150,6 +154,6 @@ class BulkTransferServiceTest extends TestCase {
 		$this->transactions->expects($this->never())->method('findAccountById');
 		$this->expectException(\InvalidArgumentException::class);
 
-		$this->service->transferTo('adam', [1], self::BROKER, true, 3, [self::CURRENT]);
+		$this->service->transferTo('user1', [1], self::BROKER, true, 3, [self::CURRENT]);
 	}
 }

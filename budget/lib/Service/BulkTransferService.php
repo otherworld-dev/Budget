@@ -107,6 +107,9 @@ class BulkTransferService {
 		if ($row->getPensionContribId() !== null) {
 			return $this->l->t('Already a pension contribution');
 		}
+		if ($row->isBookedLeg()) {
+			return $this->l->t('Belongs to an investment');
+		}
 		if (($row->getStatus() ?? 'cleared') === 'scheduled') {
 			return $this->l->t('Not paid yet');
 		}
@@ -129,7 +132,7 @@ class BulkTransferService {
 		$bestDays = null;
 		$date = new \DateTimeImmutable((string)$row->getDate());
 		foreach ($this->transactionService->findPotentialMatches((int)$row->getId(), $userId, $window, false, $accountIds, true) as $candidate) {
-			if ((int)$candidate->getAccountId() !== $targetAccountId) {
+			if ((int)$candidate->getAccountId() !== $targetAccountId || $candidate->isBookedLeg()) {
 				continue;
 			}
 			$days = (int)$date->diff(new \DateTimeImmutable((string)$candidate->getDate()))->days;
