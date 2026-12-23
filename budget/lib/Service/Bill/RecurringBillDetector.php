@@ -189,12 +189,13 @@ class RecurringBillDetector {
 	 * already tracked and fed detection the user's own bills back to them:
 	 *  - a bill or transfer's payments and placeholders (bill_id)
 	 *  - anything still scheduled (a pre-booked row dated today isn't paid)
-	 *  - a pension contribution's bank leg, which its schedule books
+	 *  - a pension contribution's bank leg, which its schedule books, or the
+	 *    cash of an investment transaction
 	 */
 	private function isAppBooked(Transaction $transaction): bool {
 		return $transaction->getBillId() !== null
 			|| $transaction->getStatus() === 'scheduled'
-			|| $transaction->getPensionContribId() !== null;
+			|| $transaction->isBookedLeg();
 	}
 
 	/** The row's description, or its payee when the description is blank */

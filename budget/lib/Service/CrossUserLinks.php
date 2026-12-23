@@ -58,6 +58,7 @@ class CrossUserLinks {
 			['budget_savings_goals', 'account_id', true],
 			['budget_pen_contribs', 'source_account_id', true],
 			['budget_pen_recur', 'source_account_id', true],
+			['budget_inv_ports', 'account_id', true],
 		],
 		ShareItem::TYPE_CATEGORY => [
 			['budget_bills', 'category_id', true],
@@ -550,8 +551,8 @@ class CrossUserLinks {
 	 *
 	 * Rows in the recipient's accounts, split parts on them, and her bills,
 	 * income and rules filed under a lost category go to No category, as do
-	 * her bills' split template parts. Her bills, income, goals and recurring
-	 * pension payments on a lost account let go of it, and a bill that does
+	 * her bills' split template parts. Her bills, income, goals, recurring
+	 * pension payments and investment portfolios on a lost account let go of it, and a bill that does
 	 * stops auto-paying and loses its pending rows. A pension payment already
 	 * made keeps the account it came from: that is history. So do her splits
 	 * of the owner's transactions with contacts, her own record of what they

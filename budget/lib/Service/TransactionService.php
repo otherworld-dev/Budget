@@ -55,6 +55,8 @@ class TransactionService {
 		// Whether the other side of a transfer may carry its category
 		// (#494); without it that side is left uncategorised
 		private ?GranularShareService $granularShareService = null,
+		// Investment transactions let go of a deleted cash row (#500)
+		private ?\OCA\Budget\Db\InvestmentTransactionMapper $investmentTransactionMapper = null,
 	) {
 		$this->mapper = $mapper;
 		$this->accountMapper = $accountMapper;
@@ -458,6 +460,9 @@ class TransactionService {
 		$billNameLower = mb_strtolower(trim($billName));
 
 		foreach ($candidates as $tx) {
+			if ($tx->getInvestTxId() !== null) {
+				continue;
+			}
 			$score = 0;
 			$reasons = [];
 
@@ -1310,6 +1315,7 @@ class TransactionService {
 		if (($transaction->getBillId() ?? 0) === $billId) {
 			return $transaction;
 		}
+		$this->refuseInvestmentCash($transaction);
 		if (($transaction->getStatus() ?? 'cleared') === 'scheduled') {
 			throw new \InvalidArgumentException($this->l !== null
 				? $this->l->t('This transaction is still scheduled, so it can\'t be a bill\'s payment yet')
@@ -1711,6 +1717,10 @@ class TransactionService {
 		if ($transaction->getPensionContribId() !== null) {
 			$this->pensionContributionMapper->unlinkByTransaction($id);
 		}
+		// Likewise the investment transaction it was the cash side of (#500)
+		if ($transaction->getInvestTxId() !== null) {
+			$this->investmentTransactionMapper?->unlinkByTransaction($id);
+		}
 
 		// Record dismissed import ID for bank-synced transactions so they
 		// don't get re-imported on the next sync. Only applies to provider-
@@ -1757,6 +1767,37 @@ class TransactionService {
 		$tx->setPensionContribId($contribId);
 		$tx->setUpdatedAt(date('Y-m-d H:i:s'));
 		$this->mapper->update($tx);
+	}
+
+	/**
+	 * Mark a row as the cash side of an investment transaction (#500), or
+	 * with null make it an ordinary transaction again. The cash of a buy or a
+	 * sale ($move) stays out of spending and income; a dividend or a fee
+	 * counts. Neither changes the account's balance.
+	 *
+	 * @throws DoesNotExistException
+	 */
+	public function markInvestmentCash(int $txId, string $userId, ?int $investTxId, bool $move): void {
+		$tx = $this->mapper->find($txId, $userId);
+		$tx->setInvestTxId($investTxId);
+		$tx->setInvestMove($move);
+		$tx->setUpdatedAt(date('Y-m-d H:i:s'));
+		$this->mapper->update($tx);
+	}
+
+	/**
+	 * The cash side of an investment transaction is accounted for: made one
+	 * side of a transfer or a bill's payment, a dividend would drop out of
+	 * income and a buy would be counted twice.
+	 *
+	 * @throws \InvalidArgumentException
+	 */
+	private function refuseInvestmentCash(Transaction $transaction): void {
+		if ($transaction->getInvestTxId() !== null) {
+			throw new \InvalidArgumentException($this->l !== null
+				? $this->l->t('This transaction belongs to an investment. Remove the link on the Investments page first')
+				: 'This transaction belongs to an investment. Remove the link on the Investments page first');
+		}
 	}
 
 	/**
@@ -2328,6 +2369,9 @@ class TransactionService {
 		$transaction = $this->findScoped($transactionId, $userId, $visibleAccountIds);
 		$target = $this->findScoped($targetId, $userId, $visibleAccountIds);
 
+		$this->refuseInvestmentCash($transaction);
+		$this->refuseInvestmentCash($target);
+
 		// Validation: must be different accounts
 		if ($transaction->getAccountId() === $target->getAccountId()) {
 			throw new \Exception('Cannot link transactions from the same account');
@@ -2388,6 +2432,8 @@ class TransactionService {
 	 */
 	public function convertToTransfer(int $transactionId, int $targetAccountId, string $userId, ?array $visibleAccountIds = null, ?int $counterpartCategoryId = null): array {
 		$transaction = $this->findScoped($transactionId, $userId, $visibleAccountIds);
+
+		$this->refuseInvestmentCash($transaction);
 
 		// Validate before creating the counterpart so a failed conversion
 		// never leaves an orphaned transaction behind

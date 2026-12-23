@@ -214,6 +214,35 @@ class MigrationService {
 			'scope' => 'user',
 			'fk' => ['pension_id' => ['map' => 'pensions', 'onMissing' => 'drop']],
 		],
+		// Investments (#500): lots and values are worked out from these rows,
+		// so there is nothing else to carry
+		'inv_ports' => [
+			'table' => 'budget_inv_ports',
+			'scope' => 'user',
+			'idMap' => 'inv_ports',
+			'fk' => ['account_id' => ['map' => 'accounts', 'onMissing' => 'null', 'shared' => true]],
+		],
+		'inv_secs' => [
+			'table' => 'budget_inv_secs',
+			'scope' => 'user',
+			'idMap' => 'inv_secs',
+			'fk' => ['portfolio_id' => ['map' => 'inv_ports', 'onMissing' => 'drop']],
+		],
+		'inv_txs' => [
+			'table' => 'budget_inv_txs',
+			'scope' => 'user',
+			'idMap' => 'inv_txs',
+			'fk' => [
+				'portfolio_id' => ['map' => 'inv_ports', 'onMissing' => 'drop'],
+				'security_id' => ['map' => 'inv_secs', 'onMissing' => 'drop'],
+				'transaction_id' => ['map' => 'transactions', 'onMissing' => 'null'],
+			],
+		],
+		'inv_prices' => [
+			'table' => 'budget_inv_prices',
+			'scope' => 'user',
+			'fk' => ['security_id' => ['map' => 'inv_secs', 'onMissing' => 'drop']],
+		],
 		'interest_rates' => [
 			'table' => 'budget_interest_rates',
 			'scope' => 'user',
@@ -1059,7 +1088,7 @@ class MigrationService {
 	private const SCALAR_KEYS = [
 		'categories' => ['id', 'parentId', 'name', 'type'],
 		'accounts' => ['id', 'name', 'type', 'currency', 'balance', 'openingBalance'],
-		'transactions' => ['id', 'accountId', 'categoryId', 'billId', 'linkedTransactionId', 'reconSessionId', 'pensionContribId', 'amount', 'date', 'type'],
+		'transactions' => ['id', 'accountId', 'categoryId', 'billId', 'linkedTransactionId', 'reconSessionId', 'pensionContribId', 'investTxId', 'amount', 'date', 'type'],
 		'bills' => ['id', 'accountId', 'destinationAccountId', 'categoryId', 'name'],
 		'import_rules' => ['id', 'categoryId', 'name'],
 	];
@@ -1261,6 +1290,7 @@ class MigrationService {
 		$this->fixupTransactionColumn('bill_id', $txResult['billRefs'], $idMaps['bills']);
 		$this->fixupTransactionColumn('recon_session_id', $txResult['reconRefs'], $idMaps['recon_sessions'] ?? []);
 		$this->fixupTransactionColumn('pension_contrib_id', $txResult['pensionRefs'], $idMaps['pen_contribs'] ?? []);
+		$this->fixupTransactionColumn('invest_tx_id', $txResult['investRefs'], $idMaps['inv_txs'] ?? []);
 
 		return $idMaps;
 	}
@@ -1550,6 +1580,7 @@ class MigrationService {
 		$billRefs = [];
 		$reconRefs = [];
 		$pensionRefs = [];
+		$investRefs = [];
 		$ownBills = $archivedBillIds === null ? null : array_flip($archivedBillIds);
 		$archivedIds = [];
 		foreach ($transactions as $txnData) {
@@ -1602,6 +1633,8 @@ class MigrationService {
 			// Without this the imported splits exist but the transaction
 			// doesn't show as split (#351)
 			$transaction->setIsSplit(!empty($txnData['isSplit']));
+			// The cash of a security bought or sold stays out of spending
+			$transaction->setInvestMove(self::flag($txnData, 'investMove', false));
 			$transaction->setCreatedAt($txnData['createdAt'] ?? date('Y-m-d H:i:s'));
 			$transaction->setUpdatedAt($txnData['updatedAt'] ?? date('Y-m-d H:i:s'));
 
@@ -1634,6 +1667,9 @@ class MigrationService {
 			if (!empty($txnData['pensionContribId'])) {
 				$pensionRefs[$inserted->getId()] = (int)$txnData['pensionContribId'];
 			}
+			if (!empty($txnData['investTxId'])) {
+				$investRefs[$inserted->getId()] = (int)$txnData['investTxId'];
+			}
 		}
 
 		return [
@@ -1642,6 +1678,7 @@ class MigrationService {
 			'billRefs' => $billRefs,
 			'reconRefs' => $reconRefs,
 			'pensionRefs' => $pensionRefs,
+			'investRefs' => $investRefs,
 		];
 	}
 

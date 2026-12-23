@@ -250,7 +250,8 @@ class RecurringIncomeDetector {
 	 * Credits that aren't income, or that an income already books:
 	 *  - a transfer's deposit leg, whether a scheduled transfer booked it
 	 *    (bill_id) or two imported rows were linked as one
-	 *  - a pension withdrawal's bank leg
+	 *  - a pension withdrawal's bank leg, or the cash of an investment
+	 *    transaction
 	 *  - the rows an income's auto-create or Mark received books (there's no
 	 *    income id on a transaction, only the note it is written with)
 	 *  - anything still scheduled, which hasn't arrived
@@ -258,7 +259,7 @@ class RecurringIncomeDetector {
 	private function isNotIncome(Transaction $transaction): bool {
 		return $transaction->getBillId() !== null
 			|| $transaction->getLinkedTransactionId() !== null
-			|| $transaction->getPensionContribId() !== null
+			|| $transaction->isBookedLeg()
 			|| $transaction->getStatus() === 'scheduled'
 			|| str_starts_with((string)$transaction->getNotes(), self::INCOME_NOTE_PREFIX);
 	}

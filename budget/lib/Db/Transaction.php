@@ -50,6 +50,10 @@ use OCP\AppFramework\Db\Entity;
  * @method void setReconSessionId(?int $reconSessionId)
  * @method int|null getPensionContribId()
  * @method void setPensionContribId(?int $pensionContribId)
+ * @method int|null getInvestTxId()
+ * @method void setInvestTxId(?int $investTxId)
+ * @method bool|null getInvestMove()
+ * @method void setInvestMove(?bool $investMove)
  * @method string|null getImportVendor()
  * @method void setImportVendor(?string $importVendor)
  */
@@ -74,6 +78,8 @@ class Transaction extends Entity implements JsonSerializable {
 	protected $excludedFromForecast;
 	protected $reconSessionId;   // reconciliation session this row was ticked into
 	protected $pensionContribId; // pension contribution this bank leg funds (#304); excluded from spending
+	protected $investTxId;       // investment transaction this is the cash side of (#500)
+	protected $investMove;       // cash of a buy or a sale: money that changed form, excluded from spending and income
 	// The payee as the file import stored it, '' for none, NULL when not
 	// known (typed in, bank sync; migration 126 filled in the rows imported
 	// before #399 from their payee then). Never changed by
@@ -93,6 +99,17 @@ class Transaction extends Entity implements JsonSerializable {
 		$this->addType('excludedFromForecast', 'boolean');
 		$this->addType('reconSessionId', 'integer');
 		$this->addType('pensionContribId', 'integer');
+		$this->addType('investTxId', 'integer');
+		$this->addType('investMove', 'boolean');
+	}
+
+	/**
+	 * Whether a pension or an investment accounts for this money. Such a row
+	 * is spoken for: it is never offered or taken as a bill's payment, a
+	 * transfer's other side, an income's arrival or another entry's cash.
+	 */
+	public function isBookedLeg(): bool {
+		return $this->getPensionContribId() !== null || $this->getInvestTxId() !== null || $this->getInvestMove() === true;
 	}
 
 	/**
@@ -122,6 +139,8 @@ class Transaction extends Entity implements JsonSerializable {
 			'excludedFromForecast' => $this->getExcludedFromForecast() ?? false,
 			'reconSessionId' => $this->getReconSessionId(),
 			'pensionContribId' => $this->getPensionContribId(),
+			'investTxId' => $this->getInvestTxId(),
+			'investMove' => $this->getInvestMove() ?? false,
 		];
 	}
 }

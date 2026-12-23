@@ -3427,7 +3427,7 @@ class BillService {
 	private function couldBeArrival(\OCA\Budget\Db\Transaction $credit, array $incomePatterns): bool {
 		if ($credit->getType() !== 'credit' || in_array($credit->getStatus() ?? 'cleared', ['scheduled', 'pending'], true)
 			|| (int)($credit->getBillId() ?? 0) !== 0 || $credit->getLinkedTransactionId() !== null
-			|| $credit->getPensionContribId() !== null) {
+			|| $credit->isBookedLeg()) {
 			return false;
 		}
 		foreach (\OCA\Budget\Db\TransactionMapper::GENERATED_NOTE_PREFIXES as $prefix) {
@@ -3644,7 +3644,7 @@ class BillService {
 		$rank = null;
 		foreach ($this->transactionService->findUnclaimedDebits($bill->getAccountId(), $due, $this->matchWindow($bill)) as $row) {
 			// A deleted bill's row is offered too, but linking it would fail
-			if ((int)($row->getBillId() ?? 0) !== 0 || $row->getPensionContribId() !== null
+			if ((int)($row->getBillId() ?? 0) !== 0 || $row->isBookedLeg()
 				|| !$this->importedTransactionLooksLikeBill($bill, $row) || !$this->withinDueWindow($bill, $row->getDate(), $due)) {
 				continue;
 			}
