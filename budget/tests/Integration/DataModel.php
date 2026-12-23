@@ -60,6 +60,7 @@ final class DataModel {
 		'budget_settings' => 'user_id',
 		'budget_settlements' => 'user_id',
 		'budget_share_auto' => [['budget_shares', 'share_id', 'owner_user_id']],
+		'budget_shared_expenses' => 'user_id',
 		'budget_share_items' => [['budget_shares', 'share_id', 'owner_user_id']],
 		'budget_shares' => 'owner_user_id',
 		'budget_tag_sets' => [['budget_categories', 'category_id']],
@@ -80,7 +81,7 @@ final class DataModel {
 		'budget_tx_splits' => ['transaction_id' => 'budget_transactions', 'category_id' => 'budget_categories'],
 		'budget_transaction_tags' => ['transaction_id' => 'budget_transactions', 'tag_id' => 'budget_tags'],
 		'budget_attachments' => ['transaction_id' => 'budget_transactions'],
-		'budget_expense_shares' => ['transaction_id' => 'budget_transactions', 'contact_id' => 'budget_contacts'],
+		'budget_expense_shares' => ['transaction_id' => 'budget_transactions', 'expense_id' => 'budget_shared_expenses', 'contact_id' => 'budget_contacts'],
 		'budget_transactions' => [
 			'account_id' => 'budget_accounts',
 			'category_id' => 'budget_categories',

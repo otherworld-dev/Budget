@@ -108,6 +108,7 @@ class SchemaVersionService {
 		'budget_savings_goals' => \OCA\Budget\Db\SavingsGoal::class,
 		'budget_settings' => \OCA\Budget\Db\Setting::class,
 		'budget_settlements' => \OCA\Budget\Db\Settlement::class,
+		'budget_shared_expenses' => \OCA\Budget\Db\SharedExpense::class,
 		'budget_share_auto' => \OCA\Budget\Db\ShareAutoConfig::class,
 		'budget_share_items' => \OCA\Budget\Db\ShareItem::class,
 		'budget_shares' => \OCA\Budget\Db\Share::class,

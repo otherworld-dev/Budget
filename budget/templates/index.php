@@ -4294,6 +4294,7 @@ style('budget', 'budget-app');
             <div class="view-header">
                 <h2><?php p($l->t('Shared Expenses')); ?></h2>
                 <div class="view-controls">
+                    <button id="add-paid-expense-btn" class="secondary"><?php p($l->t('Add expense paid by someone else')); ?></button>
                     <button id="add-contact-btn" class="primary">
                         <span class="icon-add" aria-hidden="true"></span>
                         <?php p($l->t('Add Contact')); ?>
@@ -7518,10 +7519,36 @@ style('budget', 'budget-app');
         <form id="share-expense-form" aria-label="<?php p($l->t('Share expense form')); ?>">
             <input type="hidden" id="share-transaction-id" name="transactionId">
 
-            <div class="share-transaction-info">
+            <div id="share-transaction-info" class="share-transaction-info">
                 <span id="share-transaction-date" class="share-date"></span>
                 <span id="share-transaction-desc" class="share-desc"></span>
                 <span id="share-transaction-amount" class="share-amount"></span>
+            </div>
+
+            <!-- An expense a contact paid that has no transaction here (#477) -->
+            <div id="share-expense-fields" style="display: none;">
+                <div class="form-group">
+                    <label for="share-expense-description"><?php p($l->t('Description')); ?> <span class="required">*</span></label>
+                    <input type="text" id="share-expense-description" maxlength="255">
+                </div>
+                <div class="form-group">
+                    <label for="share-expense-date"><?php p($l->t('Date')); ?> <span class="required">*</span></label>
+                    <input type="date" id="share-expense-date">
+                </div>
+                <div class="form-group">
+                    <label for="share-expense-amount"><?php p($l->t('Amount')); ?> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="share-expense-amount" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="share-expense-currency"><?php p($l->t('Currency')); ?></label>
+                    <select id="share-expense-currency"></select>
+                </div>
+            </div>
+
+            <div id="share-paid-by-group" class="form-group">
+                <label for="share-paid-by"><?php p($l->t('Paid by')); ?></label>
+                <select id="share-paid-by" aria-describedby="share-paid-by-hint"></select>
+                <small id="share-paid-by-hint" class="form-text" style="display: none;"></small>
             </div>
 
             <div class="form-group">
@@ -7547,6 +7574,7 @@ style('budget', 'budget-app');
 
             <div class="modal-buttons">
                 <button type="submit" class="primary"><?php p($l->t('Save Split')); ?></button>
+                <button type="button" id="share-remove-btn" class="danger" style="display: none;"></button>
                 <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
             </div>
         </form>
@@ -7565,6 +7593,11 @@ style('budget', 'budget-app');
                 <span id="settlement-balance" class="balance-amount"></span>
             </div>
 
+            <div id="settlement-direction-group" class="form-group" style="display: none;">
+                <label for="settlement-direction"><?php p($l->t('What this payment covers')); ?></label>
+                <select id="settlement-direction"></select>
+            </div>
+
             <div class="form-group">
                 <label><?php p($l->t('Select expenses to settle')); ?></label>
                 <div class="settlement-select-all">
@@ -7577,7 +7610,7 @@ style('budget', 'budget-app');
                 </div>
                 <div class="settlement-total">
                     <span><?php p($l->t('Total')); ?></span>
-                    <span id="settlement-total-amount">0.00</span>
+                    <div id="settlement-total-amount" aria-live="polite"></div>
                 </div>
             </div>
 

@@ -7,11 +7,21 @@
  * @returns {number} whole pennies, or NaN when it is not a number
  */
 export function toCents(value) {
+    return toUnits(value, 2);
+}
+
+/**
+ * @param {number|string|null} value an amount in currency units
+ * @param {number} decimals the currency's decimal places
+ * @returns {number} the amount in whole smallest units (pennies, satoshi),
+ *          or NaN when it is not a number
+ */
+export function toUnits(value, decimals = 2) {
     if (value === null || value === undefined || String(value).trim() === '') {
         return NaN;
     }
     const n = Number(value);
-    return Number.isFinite(n) ? Math.round(n * 100) : NaN;
+    return Number.isFinite(n) ? Math.round(n * 10 ** decimals) : NaN;
 }
 
 /**

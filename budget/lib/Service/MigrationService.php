@@ -294,11 +294,19 @@ class MigrationService {
 			// A linked contact's shared expenses reach that user
 			'userLink' => 'nextcloud_user_id',
 		],
+		// Expenses a contact paid that have no transaction (#477). Before
+		// expense_shares, which point at them.
+		'shared_expenses' => [
+			'table' => 'budget_shared_expenses',
+			'scope' => 'user',
+			'idMap' => 'shared_expenses',
+		],
 		'expense_shares' => [
 			'table' => 'budget_expense_shares',
 			'scope' => 'user',
 			'fk' => [
 				'transaction_id' => ['map' => 'transactions', 'onMissing' => 'drop'],
+				'expense_id' => ['map' => 'shared_expenses', 'onMissing' => 'drop'],
 				'contact_id' => ['map' => 'contacts', 'onMissing' => 'drop'],
 			],
 		],

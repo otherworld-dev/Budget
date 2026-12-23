@@ -11,6 +11,8 @@ use OCA\Budget\Db\ExpenseShare;
 use OCA\Budget\Db\ExpenseShareMapper;
 use OCA\Budget\Db\Settlement;
 use OCA\Budget\Db\SettlementMapper;
+use OCA\Budget\Db\SharedExpense;
+use OCA\Budget\Db\SharedExpenseMapper;
 use OCA\Budget\Db\Transaction;
 use OCA\Budget\Db\TransactionMapper;
 use OCA\Budget\Service\SharedExpenseService;
@@ -29,6 +31,7 @@ class SharedExpenseServiceTest extends TestCase {
 	private TransactionMapper $transactionMapper;
 	private IUserManager $userManager;
 	private IDBConnection $db;
+	private SharedExpenseMapper $sharedExpenseMapper;
 
 	/** Shares findByTransaction() returns; seed it per test (a re-stub can't beat setUp's) */
 	private array $existingShares = [];
@@ -41,6 +44,7 @@ class SharedExpenseServiceTest extends TestCase {
 		$accountMapper = $this->createMock(AccountMapper::class);
 		$this->userManager = $this->createMock(IUserManager::class);
 		$this->db = $this->createMock(IDBConnection::class);
+		$this->sharedExpenseMapper = $this->createMock(SharedExpenseMapper::class);
 
 		// Default: accountMapper->find returns an account with USD currency
 		$account = new \OCA\Budget\Db\Account();
@@ -59,7 +63,8 @@ class SharedExpenseServiceTest extends TestCase {
 			$this->transactionMapper,
 			$accountMapper,
 			$this->userManager,
-			$this->db
+			$this->db,
+			$this->sharedExpenseMapper
 		);
 	}
 
