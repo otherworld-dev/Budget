@@ -251,7 +251,7 @@ class RecurringBudgetService {
 	 * What falls due per category in each budget month, in full.
 	 *
 	 * @param string[] $months
-	 * @param callable(string, string): list<array{date: string, parts: list<array{0: int, 1: float}>}> $between
+	 * @param callable(string, string): list<array{date: string, parts: list<array{0: int, 1: float}>, ...}> $between
 	 * @return array<string, array<int, float>>
 	 */
 	private function dueIn(string $userId, array $months, callable $between): array {
@@ -435,8 +435,11 @@ class RecurringBudgetService {
 	 * What a recurring income is expected to pay on one of its dates. The
 	 * one place the budgets and the year plan read it, so an income whose
 	 * amount changes from month to month only needs to be answered here.
+	 *
+	 * @param string|null $date null for a usual payment, which the monthly
+	 *                          average is made of
 	 */
-	public static function incomeAmount(RecurringIncome $income, string $date): float {
+	public static function incomeAmount(RecurringIncome $income, ?string $date = null): float {
 		return (float)$income->getAmount();
 	}
 
@@ -507,7 +510,7 @@ class RecurringBudgetService {
 				continue;
 			}
 			$catId = (int)$income->getCategoryId();
-			$totals[$catId] = ($totals[$catId] ?? 0.0) + self::incomeAmount($income, $from) * $factor;
+			$totals[$catId] = ($totals[$catId] ?? 0.0) + self::incomeAmount($income) * $factor;
 		}
 		return $totals;
 	}
