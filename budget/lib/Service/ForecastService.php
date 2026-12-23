@@ -313,7 +313,6 @@ class ForecastService {
 		}
 		$isBill = $item instanceof \OCA\Budget\Db\Bill;
 		$accountId = $item instanceof \OCA\Budget\Db\Bill && $type === 'credit' ? $item->getDestinationAccountId() : $item->getAccountId();
-		$expected = abs((float)$item->getAmount());
 		$name = mb_strtolower(trim((string)$item->getName()));
 		$pattern = trim((string)($item->getAutoDetectPattern() ?? ''));
 		// Before a bill was added, a row is its payment by amount alone only
@@ -336,6 +335,7 @@ class ForecastService {
 			$vendor = trim((string)($row->getVendor() ?? ''));
 			$recognised = ($name !== '' && strcmp(mb_strtolower($vendor), $name) === 0)
 				|| ($pattern !== '' && self::mentions(($row->getDescription() ?? '') . ' ' . $vendor, $pattern));
+			$expected = abs(self::amountOn($item, substr((string)$row->getDate(), 0, 10)));
 			$amountOff = abs((float)$row->getAmount() - $expected);
 			$near = $amountOff <= $expected * 0.2;
 			// Linked first, then recognised near the amount, then near the
@@ -392,6 +392,11 @@ class ForecastService {
 		return true;
 	}
 
+	/** An income can pay different amounts in different months (#508); a bill's is one amount. */
+	private static function amountOn(\OCA\Budget\Db\Bill|\OCA\Budget\Db\RecurringIncome $item, string $date): float {
+		return $item instanceof \OCA\Budget\Db\RecurringIncome ? $item->amountOn($date) : (float)$item->getAmount();
+	}
+
 	/**
 	 * What scheduled bills or income come to between two dates, in the
 	 * forecast's currency. A date before the next one due has been paid or
@@ -406,7 +411,7 @@ class ForecastService {
 			if ($dates === []) {
 				continue;
 			}
-			$amount = MoneyCalculator::multiply((string)$item->getAmount(), (string)count($dates), 10);
+			$amount = MoneyCalculator::sum(array_map(static fn (string $date) => (string)self::amountOn($item, $date), $dates), 10);
 			$total = MoneyCalculator::add($total, $rate === '1' ? $amount : MoneyCalculator::multiply($amount, $rate, 10), 10);
 		}
 		return $total;

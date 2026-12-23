@@ -192,6 +192,7 @@ class RecurringIncomeController extends Controller {
 		?string $description = null,
 		bool $excludedFromForecast = false,
 		?string $startDate = null,
+		?array $monthAmounts = null,
 	): DataResponse {
 		try {
 			// Validate name (required)
@@ -284,7 +285,8 @@ class RecurringIncomeController extends Controller {
 				$autoCreateEnabled,
 				$description,
 				$excludedFromForecast,
-				$startDate
+				$startDate,
+				$monthAmounts
 			);
 
 			return new DataResponse($income, Http::STATUS_CREATED);
@@ -314,7 +316,7 @@ class RecurringIncomeController extends Controller {
 				'name', 'description', 'amount', 'frequency', 'expectedDay',
 				'expectedMonth', 'categoryId', 'accountId', 'source',
 				'autoDetectPattern', 'notes', 'autoCreateEnabled', 'isActive',
-				'lastReceivedDate', 'excludedFromForecast', 'startDate',
+				'lastReceivedDate', 'excludedFromForecast', 'startDate', 'monthAmounts',
 			];
 			$data = array_intersect_key($data, array_flip($allowed));
 

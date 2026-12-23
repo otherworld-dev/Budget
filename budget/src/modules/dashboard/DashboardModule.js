@@ -2855,7 +2855,7 @@ export default class DashboardModule {
                         <div class="widget-item-name">${dom.escapeHtml(income.name)}</div>
                         <div class="widget-item-meta">${income.nextExpectedDate ? dom.escapeHtml(formatters.formatDate(income.nextExpectedDate, this.settings)) : ''}</div>
                     </div>
-                    <div class="widget-item-amount positive">${this.formatCurrency(income.amount, income.currency || null)}</div>
+                    <div class="widget-item-amount positive">${this.formatCurrency(income.nextAmount ?? income.amount, income.currency || null)}</div>
                 </div>
             `).join('')}
         `;

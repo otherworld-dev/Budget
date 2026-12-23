@@ -6915,6 +6915,12 @@ style('budget', 'budget-app');
                 <small id="income-amount-help" class="form-text"><?php p($l->t('Expected amount each period')); ?></small>
             </div>
 
+            <details class="form-group income-month-amounts" id="income-month-amounts">
+                <summary><?php p($l->t('Different amounts by month')); ?></summary>
+                <small class="form-text"><?php p($l->t('For income that isn\'t the same all year, such as interest, dividends or a bonus. A month left blank uses the expected amount.')); ?></small>
+                <div class="income-month-grid" id="income-month-grid"></div>
+            </details>
+
             <div class="form-group">
                 <label for="income-source"><?php p($l->t('Source')); ?></label>
                 <input type="text" id="income-source" aria-describedby="income-source-help" maxlength="255" placeholder="<?php p($l->t('e.g., Employer Name, Company')); ?>">

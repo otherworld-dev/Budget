@@ -1511,6 +1511,25 @@ class TransactionServiceTest extends TestCase {
 		$this->service->createFromIncome('user1', $income);
 	}
 
+	/** Received late, it is still the amount of the month it was due in (#508) */
+	public function testCreateFromIncomeBooksTheAmountOfTheMonthDue(): void {
+		$income = $this->makeIncome(['nextExpectedDate' => '2026-03-25']);
+		$income->setMonthAmounts('{"3":111.5,"4":222}');
+		$this->accountMapper->method('find')->willReturn($this->makeAccount());
+		$this->accountMapper->method('updateBalance')->willReturn($this->makeAccount());
+		$booked = [];
+		$this->mapper->method('insert')->willReturnCallback(function (Transaction $tx) use (&$booked) {
+			$booked[] = $tx->getAmount();
+			$tx->setId(count($booked));
+			return $tx;
+		});
+
+		$this->service->createFromIncome('user1', $income, '2026-04-01', null, '2026-03-25');
+		$this->service->createFromIncome('user1', $income, '2026-04-01');
+
+		$this->assertSame([111.5, 222.0], $booked);
+	}
+
 	public function testCreateFromIncomeUsesOverrideDate(): void {
 		$income = $this->makeIncome(['nextExpectedDate' => '2026-03-25']);
 		$account = $this->makeAccount();

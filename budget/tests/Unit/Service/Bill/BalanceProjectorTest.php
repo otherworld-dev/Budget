@@ -40,6 +40,7 @@ class BalanceProjectorTest extends TestCase {
 		$income->setNextExpectedDate($overrides['nextExpectedDate'] ?? '2099-03-25');
 		$income->setStartDate($overrides['startDate'] ?? null);
 		$income->setIsActive($overrides['isActive'] ?? true);
+		$income->setMonthAmounts($overrides['monthAmounts'] ?? null);
 		return $income;
 	}
 
@@ -154,5 +155,15 @@ class BalanceProjectorTest extends TestCase {
 		], 5, '2099-03-01', 2);
 
 		$this->assertSame([], $due);
+	}
+
+	/** A month's own amount counts in that month only (#508). */
+	public function testIncomeThatDiffersByMonth(): void {
+		$income = $this->income(['nextExpectedDate' => '2099-10-25', 'monthAmounts' => '{"12":5000}']);
+
+		$this->assertSame(
+			[10 => '2000.00', 11 => '2000.00', 12 => '5000.00'],
+			$this->projector->incomeByMonth([$income], 5, '2099-10-01', 2)
+		);
 	}
 }

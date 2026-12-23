@@ -50,7 +50,7 @@ class BalanceProjector {
 			for ($i = 0; $date !== null && $date !== '' && $date <= $yearEnd && $i < $maxOccurrences; $i++) {
 				if ($date >= $from) {
 					$month = (int)substr($date, 5, 2);
-					$due[$month] = MoneyCalculator::add($due[$month] ?? '0', (string)$income->getAmount(), $scale);
+					$due[$month] = MoneyCalculator::add($due[$month] ?? '0', (string)$income->amountOn($date), $scale);
 				}
 				$next = $this->frequencyCalculator->calculateNextDueDate(
 					$income->getFrequency(),
