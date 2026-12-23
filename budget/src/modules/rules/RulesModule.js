@@ -1001,7 +1001,7 @@ export default class RulesModule {
             const row = document.createElement('tr');
             row.innerHTML = `
                 <td>${dom.escapeHtml(this.formatDate(match.date))}</td>
-                <td>${dom.escapeHtml(match.description || '')}</td>
+                <td>${this._ruleRowDescription(match)}</td>
                 <td class="${match.amount >= 0 ? 'amount-positive' : 'amount-negative'}">${this.formatCurrency(match.amount)}</td>
                 <td>${categoryName}</td>
             `;
@@ -1026,6 +1026,37 @@ export default class RulesModule {
         return category
             ? dom.escapeHtml(category.name)
             : `<em>${dom.escapeHtml(t('budget', 'Uncategorized'))}</em>`;
+    }
+
+    /**
+     * The Description cell for a row in those tables. A row for one part of
+     * a split transaction (#506) is marked as one and shows the part's own
+     * description, with the transaction it belongs to underneath.
+     */
+    _ruleRowDescription(row) {
+        const transaction = dom.escapeHtml(row.description || '');
+        if (row.splitId == null) return transaction;
+        return `${row.partDescription ? dom.escapeHtml(row.partDescription) : `<em>${t('budget', 'No description')}</em>`}
+            <span class="split-indicator">${t('budget', 'Split part')}</span>
+            <small class="rule-part-of">${transaction}</small>`;
+    }
+
+    /**
+     * Tell how a run went. A transaction counts once, whether the rules
+     * changed it or parts of it, so changed parts are named as well.
+     *
+     * @param {object} result - The run's answer
+     * @param {string} message - What to say about the updated transactions
+     */
+    _showRunMessage(result, message) {
+        const parts = this._splitPartsText(result);
+        showSuccess(parts ? `${message} (${parts})` : message);
+    }
+
+    _splitPartsText(result) {
+        return result.splitParts > 0
+            ? n('budget', '%n split part changed', '%n split parts changed', result.splitParts)
+            : '';
     }
 
     async runRuleNow() {
@@ -1062,7 +1093,7 @@ export default class RulesModule {
             this.displayRunResults(result);
 
             if (result.success > 0) {
-                showSuccess(n('budget', 'Rule applied: %n transaction updated', 'Rule applied: %n transactions updated', result.success));
+                this._showRunMessage(result, n('budget', 'Rule applied: %n transaction updated', 'Rule applied: %n transactions updated', result.success));
                 // Reload transactions if we're on the transactions view
                 if (this.currentView === 'transactions') {
                     await this.loadTransactions();
@@ -1164,6 +1195,7 @@ export default class RulesModule {
             successCount.textContent = result.success || 0;
             skippedCount.textContent = result.skipped || 0;
             failedCount.textContent = result.failed || 0;
+            document.getElementById('rule-run-split-parts').textContent = this._splitPartsText(result);
             resultsSection.style.display = 'block';
         }
 
@@ -1199,7 +1231,7 @@ export default class RulesModule {
             const row = document.createElement('tr');
             row.innerHTML = `
                 <td>${dom.escapeHtml(this.formatDate(item.date))}</td>
-                <td>${dom.escapeHtml(item.description || '')}</td>
+                <td>${this._ruleRowDescription(item)}</td>
                 <td class="${item.amount >= 0 ? 'amount-positive' : 'amount-negative'}">${this.formatCurrency(item.amount)}</td>
                 <td>${categoryName}</td>
             `;
@@ -1734,7 +1766,7 @@ export default class RulesModule {
             this.hideModals();
 
             if (result.success > 0) {
-                showSuccess(n('budget', 'Rule applied: %n transaction updated', 'Rule applied: %n transactions updated', result.success));
+                this._showRunMessage(result, n('budget', 'Rule applied: %n transaction updated', 'Rule applied: %n transactions updated', result.success));
                 if (this.currentView === 'transactions') {
                     await this.loadTransactions();
                 }
@@ -1773,7 +1805,7 @@ export default class RulesModule {
             });
 
             if (result.success > 0) {
-                showSuccess(n('budget', 'Group applied: %n transaction updated', 'Group applied: %n transactions updated', result.success));
+                this._showRunMessage(result, n('budget', 'Group applied: %n transaction updated', 'Group applied: %n transactions updated', result.success));
                 if (this.currentView === 'transactions') {
                     await this.loadTransactions();
                 }
@@ -1868,10 +1900,11 @@ export default class RulesModule {
             document.getElementById('result-success-count').textContent = result.success;
             document.getElementById('result-skipped-count').textContent = result.skipped;
             document.getElementById('result-failed-count').textContent = result.failed;
+            document.getElementById('result-split-parts').textContent = this._splitPartsText(result);
 
             if (resultsDiv) resultsDiv.style.display = 'block';
 
-            showSuccess(t('budget', 'Rules applied: {success} updated, {skipped} skipped, {failed} failed', { success: result.success, skipped: result.skipped, failed: result.failed }));
+            this._showRunMessage(result, t('budget', 'Rules applied: {success} updated, {skipped} skipped, {failed} failed', { success: result.success, skipped: result.skipped, failed: result.failed }));
 
             // Refresh transactions if we're on that view
             if (this.currentView === 'transactions') {

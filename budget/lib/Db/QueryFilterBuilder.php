@@ -296,19 +296,30 @@ class QueryFilterBuilder {
 			));
 		}
 
-		// Tag filter - filter transactions by tags
-		// UI enforces single-selection-per-tag-set, so duplicates cannot occur
+		// Tag filter: any of the tags, on the whole transaction or on one of
+		// its parts (#496). With a category chosen as well, the part carrying
+		// the tag has to be one filed under it. EXISTS, never a join, for the
+		// reason the category filter gives. The public API asks for tags on
+		// the whole transaction only ('tagsOnParts' false): it lists no
+		// part's tags, so a row matched through one would come without reason.
 		if (!empty($filters['tagIds']) && is_array($filters['tagIds'])) {
-			$qb->innerJoin(
-				$alias,
-				'budget_transaction_tags',
-				'tt',
-				$qb->expr()->eq("{$alias}.id", 'tt.transaction_id')
-			);
-			$qb->andWhere($qb->expr()->in(
-				'tt.tag_id',
-				$qb->createNamedParameter($filters['tagIds'], IQueryBuilder::PARAM_INT_ARRAY)
-			));
+			$tagIds = $qb->createNamedParameter(array_map('intval', array_values($filters['tagIds'])), IQueryBuilder::PARAM_INT_ARRAY);
+			$onWhole = 'EXISTS (SELECT 1 FROM ' . $qb->getTableName('budget_transaction_tags') . ' btt'
+				. ' WHERE btt.transaction_id = ' . $alias . '.id AND btt.tag_id IN (' . $tagIds . '))';
+			if (($filters['tagsOnParts'] ?? true) === false) {
+				$qb->andWhere($onWhole);
+			} else {
+				$categoryIds = self::parseCategoryIds($filters['category'] ?? null);
+				$onPart = 'EXISTS (SELECT 1 FROM ' . $qb->getTableName('budget_tx_splits') . ' bsp'
+					. ' INNER JOIN ' . $qb->getTableName('budget_split_tags') . ' bst ON bst.split_id = bsp.id'
+					. ' WHERE bsp.transaction_id = ' . $alias . '.id AND bst.tag_id IN (' . $tagIds . ')'
+					. ($categoryIds === [] ? '' : ' AND bsp.category_id IN (' . implode(', ', $categoryIds) . ')')
+					. ')';
+				$qb->andWhere($qb->expr()->orX(
+					$onWhole,
+					$qb->expr()->andX($onPart, ReportScope::splitParentPredicate($qb, $alias))
+				));
+			}
 		}
 	}
 

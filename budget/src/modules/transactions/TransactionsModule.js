@@ -22,6 +22,7 @@ import { once } from '../../utils/submitGuard.js';
 import { selectPossiblyUnavailable, unavailableCategoryLabel, categoryTypeFor } from '../../utils/formSelects.js';
 import { openAccounts, pickableAccounts, accountOptionLabel, selectAccountValue, usableCategories, categoryTreeOf, sharedAccountOwner, isReadOnlyShare } from '../../utils/accounts.js';
 import { offerableTags } from '../../utils/tags.js';
+import SplitTagField from './splitTagField.js';
 import { chooseBill, linkableBills } from '../../utils/billLinkDialog.js';
 import { floatCellPopup } from '../../utils/cellPopup.js';
 import { rememberedRulePayload, findRememberedRule } from '../../utils/receiptItemRules.js';
@@ -2431,6 +2432,7 @@ export default class TransactionsModule {
                 + this.app.getCategoryOptions(value ? parseInt(value, 10) : null, type, account, name);
             splitSelect.value = value;
         });
+        this._refreshSplitTags();
     }
 
     /**
@@ -2873,6 +2875,7 @@ export default class TransactionsModule {
             }
             this.offerRememberItemCategory(el, select, plan.rows[index]);
         });
+        this._refreshSplitTags();
 
         this.refreshInlineSplitRows();
         this.recomputeRemainderRow();
@@ -3496,6 +3499,7 @@ export default class TransactionsModule {
 
         // Reset state
         toggle.checked = false;
+        this._splitTagLists = null;
         this.hideInlineSplits();
 
         if (splitToggleGroup) {
@@ -3660,9 +3664,52 @@ export default class TransactionsModule {
         });
 
         container.appendChild(row);
+        this._addSplitTagField(row, existingSplit);
         if (!defer) {
             this.refreshInlineSplitRows();
         }
+    }
+
+    /**
+     * The part's own tags, under its row (#515).
+     *
+     * @param {HTMLElement} row
+     * @param {object|null} part - The stored part, if the row shows one
+     */
+    _addSplitTagField(row, part) {
+        // Every row offers much the same tags: asked for once per form
+        const lists = this._splitTagLists ??= new Map();
+        const load = (url) => {
+            if (!lists.has(url)) {
+                lists.set(url, apiFetch(url).then(list => (Array.isArray(list) ? list : null)).catch((error) => {
+                    console.error('Failed to load tags:', error);
+                    lists.delete(url);
+                    return null;
+                }));
+            }
+            return lists.get(url);
+        };
+        const select = row.querySelector('.inline-split-category');
+
+        row.dataset.splitId = part?.id ?? '';
+        row.splitTags = new SplitTagField(row, {
+            part,
+            context: () => ({
+                categoryId: parseInt(select.value, 10) || null,
+                shared: !!this._formAccount()?._shared,
+            }),
+            globalTags: () => load('/apps/budget/api/tags/global'),
+            // The tag sets of a category its owner didn't share are refused
+            tagSets: (categoryId) => (!this.categories?.length || this.categories.some(c => c.id === categoryId)
+                ? load(`/apps/budget/api/tag-sets?categoryId=${categoryId}`)
+                : Promise.resolve([])),
+        });
+        select.addEventListener('change', () => row.splitTags.refresh());
+    }
+
+    /** Offer every split row the tags its category and account take now. */
+    _refreshSplitTags() {
+        document.querySelectorAll('#inline-splits-container .split-row').forEach(row => row.splitTags?.refresh());
     }
 
     updateInlineSplitRemaining() {
@@ -3810,11 +3857,16 @@ export default class TransactionsModule {
     }
 
     async saveInlineSplits(transactionId) {
-        const rows = document.querySelectorAll('#inline-splits-container .split-row');
-        const splits = Array.from(rows).map(row => ({
+        const rows = Array.from(document.querySelectorAll('#inline-splits-container .split-row'));
+        // A category picked just before saving may still drop tags
+        await Promise.all(rows.map(row => row.splitTags?.ready));
+        const splits = rows.map(row => ({
+            // Which stored part this is, so the server can tell what changed
+            ...(row.dataset.splitId ? { id: parseInt(row.dataset.splitId, 10) } : {}),
             amount: parseFloat(row.querySelector('.inline-split-amount')?.value),
             categoryId: parseInt(row.querySelector('.inline-split-category')?.value) || null,
             description: row.querySelector('.inline-split-description')?.value?.trim() || null,
+            tagIds: row.splitTags?.tagIds ?? [],
         }))
             // Negative parts count: a receipt's savings line is one. Dropping
             // it left the rest summing higher than the total, so the server

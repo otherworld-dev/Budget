@@ -34,6 +34,9 @@ class TransactionSplit extends Entity implements JsonSerializable {
 	// Non-persisted fields for convenience
 	protected ?string $categoryName = null;
 
+	/** @var Tag[]|null the part's own tags, once something has looked them up */
+	private ?array $tags = null;
+
 	public function __construct() {
 		$this->addType('transactionId', 'integer');
 		$this->addType('categoryId', 'integer');
@@ -50,8 +53,13 @@ class TransactionSplit extends Entity implements JsonSerializable {
 		$this->categoryName = $categoryName;
 	}
 
+	/** @param Tag[] $tags */
+	public function setTags(array $tags): void {
+		$this->tags = $tags;
+	}
+
 	public function jsonSerialize(): array {
-		return [
+		$data = [
 			'id' => $this->getId(),
 			'transactionId' => $this->getTransactionId(),
 			'categoryId' => $this->getCategoryId(),
@@ -60,5 +68,9 @@ class TransactionSplit extends Entity implements JsonSerializable {
 			'description' => $this->getDescription(),
 			'createdAt' => $this->getCreatedAt(),
 		];
+		if ($this->tags !== null) {
+			$data['tags'] = $this->tags;
+		}
+		return $data;
 	}
 }

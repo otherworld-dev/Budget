@@ -161,9 +161,18 @@ class TransactionSplitMapper extends QBMapper {
 	}
 
 	/**
-	 * Delete all splits for a transaction.
+	 * Delete all splits for a transaction, with the tags on them. Every path
+	 * that removes parts comes through here (unsplit, re-split, and
+	 * TransactionService::deleteWithChildren()), and a tag link left behind
+	 * could only be found through its part.
 	 */
 	public function deleteByTransaction(int $transactionId): void {
+		$this->db->executeStatement(
+			'DELETE FROM *PREFIX*budget_split_tags WHERE split_id IN'
+			. ' (SELECT id FROM *PREFIX*budget_tx_splits WHERE transaction_id = ?)',
+			[$transactionId]
+		);
+
 		$qb = $this->db->getQueryBuilder();
 		$qb->delete($this->getTableName())
 			->where($qb->expr()->eq('transaction_id', $qb->createNamedParameter($transactionId)));
@@ -298,6 +307,13 @@ class TransactionSplitMapper extends QBMapper {
 
 		if (empty($ids)) {
 			return 0;
+		}
+
+		foreach (array_chunk($ids, 500) as $chunk) {
+			$tags = $this->db->getQueryBuilder();
+			$tags->delete('budget_split_tags')
+				->where($tags->expr()->in('split_id', $tags->createNamedParameter($chunk, IQueryBuilder::PARAM_INT_ARRAY)));
+			$tags->executeStatement();
 		}
 
 		$qb = $this->db->getQueryBuilder();

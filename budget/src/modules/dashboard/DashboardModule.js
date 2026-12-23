@@ -23,6 +23,7 @@ import { apiFetch, ApiError } from '../../utils/api.js';
 import { isClosedAccount } from '../../utils/accounts.js';
 import { isLiabilityType } from '../../utils/helpers.js';
 import { semanticColour } from '../../utils/amountColours.js';
+import { splitPartText } from '../../utils/tags.js';
 import { hiddenCategoryBranch, withoutHiddenCategories, categoryPickerRows } from '../../utils/categoryVisibility.js';
 import { rowCategoryName } from '../transactions/transactionRow.js';
 import { loadRunway, resetRunway, renderRunwayTile, openRunwaySetup, setRunwayContext, RUNWAY_TILE_KEYS } from './runway/RunwayTiles.js';
@@ -1410,7 +1411,7 @@ export default class DashboardModule {
                 distinct.slice(0, MAX_SPLIT_CATEGORY_DOTS).map(part => dot(colorFor(part.categoryId))).join(''),
                 distinct.map(part => dom.escapeHtml(part.categoryName || uncategorized)).join(' / '),
                 parts.map(part => dom.escapeHtml(
-                    (part.categoryName || uncategorized) + ': ' + this.formatCurrency(part.amount)
+                    splitPartText(part, this.formatCurrency(part.amount), uncategorized)
                 )).join('&#10;')
             );
         }

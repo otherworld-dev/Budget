@@ -242,6 +242,7 @@ class ApiV1TransactionController extends OCSController {
 				return $this->badRequest($this->l->t('%s must be a whole number above zero', ['tagId']));
 			}
 			$filters['tagIds'] = [$tagId];
+			$filters['tagsOnParts'] = false;
 		}
 
 		foreach (['amountMin', 'amountMax'] as $name) {

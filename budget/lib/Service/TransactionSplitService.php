@@ -22,6 +22,9 @@ class TransactionSplitService {
 		GranularShareService $granularShareService,
 		private ?IDBConnection $db = null,
 		private ?IL10N $l = null,
+		// The parts' own tags (#496, #515); last, as the tests build this
+		// service by position
+		private ?SplitTagService $splitTagService = null,
 	) {
 		$this->splitMapper = $splitMapper;
 		$this->transactionMapper = $transactionMapper;
@@ -42,11 +45,14 @@ class TransactionSplitService {
 	/**
 	 * Split a transaction into multiple category allocations.
 	 *
-	 * @param array $splits Array of ['categoryId' => int|null, 'amount' => float, 'description' => string|null]
+	 * @param array $splits Array of ['categoryId' => int|null, 'amount' => float, 'description' => string|null],
+	 *                      each with an optional 'tagIds' (the part's own tags) and 'id' (the part it
+	 *                      replaces): see SplitTagService::planTags() for what happens without them
+	 * @param string|null $actingUserId who is saving, when that isn't the owner $userId
 	 * @return TransactionSplit[]
 	 * @throws \InvalidArgumentException If splits don't sum to transaction amount
 	 */
-	public function splitTransaction(int $transactionId, string $userId, array $splits): array {
+	public function splitTransaction(int $transactionId, string $userId, array $splits, ?string $actingUserId = null): array {
 		// Get the transaction and verify ownership
 		$transaction = $this->transactionMapper->find($transactionId, $userId);
 
@@ -92,6 +98,8 @@ class TransactionSplitService {
 			$this->granularShareService->requireUsableCategory($userId, self::categoryIdOf($splitData['categoryId'] ?? null));
 		}
 
+		$tagPlan = $this->planTags($transactionId, $userId, $splits, $amounts, $actingUserId ?? $userId);
+
 		// The old parts go and the new ones arrive together, or not at all
 		$now = date('Y-m-d H:i:s');
 		$this->db?->beginTransaction();
@@ -108,7 +116,10 @@ class TransactionSplitService {
 				$split->setDescription($splitData['description'] ?? null);
 				$split->setCreatedAt($now);
 
-				$this->splitMapper->insert($split);
+				$inserted = $this->splitMapper->insert($split);
+				if (($tagPlan[$i] ?? []) !== []) {
+					$this->splitTagService?->replaceTags((int)$inserted->getId(), $tagPlan[$i], true);
+				}
 			}
 
 			// Mark transaction as split and clear its category
@@ -128,7 +139,33 @@ class TransactionSplitService {
 	}
 
 	/**
-	 * Remove splits from a transaction (unsplit).
+	 * Which tags each part is saved with, decided while the old parts still exist.
+	 *
+	 * @param array $splits
+	 * @param array<int|string, string> $amounts
+	 * @return array<int|string, int[]>
+	 */
+	private function planTags(int $transactionId, string $ownerId, array $splits, array $amounts, string $actingUserId): array {
+		if ($this->splitTagService === null) {
+			return [];
+		}
+		$parts = [];
+		foreach ($splits as $i => $splitData) {
+			$tagIds = $splitData['tagIds'] ?? null;
+			$parts[$i] = [
+				'id' => $splitData['id'] ?? null,
+				'categoryId' => self::categoryIdOf($splitData['categoryId'] ?? null),
+				'amount' => $amounts[$i],
+				'description' => isset($splitData['description']) ? (string)$splitData['description'] : null,
+				'tagIds' => is_array($tagIds) ? $tagIds : null,
+			];
+		}
+		return $this->splitTagService->planTags($this->splitMapper->findByTransaction($transactionId), $parts, $actingUserId, $ownerId);
+	}
+
+	/**
+	 * Remove splits from a transaction (unsplit), and with them the parts'
+	 * own tags. The tags on the whole transaction stay.
 	 *
 	 * @param int|null $categoryId Category to assign to the unsplit transaction
 	 */
@@ -153,10 +190,12 @@ class TransactionSplitService {
 	}
 
 	/**
-	 * Update a single split.
+	 * Update a single split. 'tagIds' replaces the part's own tags; without
+	 * it they stay, but for those its new category doesn't allow.
 	 */
-	public function updateSplit(int $splitId, string $userId, array $data): TransactionSplit {
+	public function updateSplit(int $splitId, string $userId, array $data, ?string $actingUserId = null): TransactionSplit {
 		$split = $this->splitMapper->find($splitId);
+		$before = clone $split;
 
 		// Verify the transaction belongs to the user
 		$transaction = $this->transactionMapper->find($split->getTransactionId(), $userId);
@@ -189,7 +228,22 @@ class TransactionSplitService {
 			$split->setDescription($data['description']);
 		}
 
-		return $this->splitMapper->update($split);
+		$tagIds = is_array($data['tagIds'] ?? null) ? $data['tagIds'] : null;
+		if ($this->splitTagService === null || ($tagIds === null && $before->getCategoryId() === $split->getCategoryId())) {
+			return $this->splitMapper->update($split);
+		}
+
+		$tags = $this->splitTagService->planTagsForPart($before, $split->getCategoryId(), $tagIds, $actingUserId ?? $userId, $userId);
+		$this->db?->beginTransaction();
+		try {
+			$updated = $this->splitMapper->update($split);
+			$this->splitTagService->replaceTags($splitId, $tags);
+			$this->db?->commit();
+		} catch (\Throwable $e) {
+			$this->db?->rollBack();
+			throw $e;
+		}
+		return $updated;
 	}
 
 	/** Translated when a translator was injected; tests build the service without one. */

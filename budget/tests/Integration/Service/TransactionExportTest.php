@@ -58,7 +58,7 @@ class TransactionExportTest extends IntegrationTestCase {
 			'category' => ['sort' => 'category'],
 			'a category with a split' => ['category' => (string)$food],
 			'uncategorized' => ['category' => 'uncategorized'],
-			'tags (the join repeats a row)' => ['tagIds' => [$tagA, $tagB]],
+			'tags, two on one row' => ['tagIds' => [$tagA, $tagB]],
 			'search' => ['search' => 'shop'],
 			'one account' => ['accountId' => $current, 'sort' => 'amount'],
 			'date range' => ['dateFrom' => '2026-01-01', 'dateTo' => '2026-03-31', 'sort' => 'date', 'direction' => 'asc'],
@@ -82,7 +82,7 @@ class TransactionExportTest extends IntegrationTestCase {
 		}
 
 		$tagged = array_merge([], ...iterator_to_array($service->findAllForExport($this->userId, ['tagIds' => [$tagA, $tagB]], null, 2), false));
-		$this->assertSame(2, count(array_keys(array_column($tagged, 'id'), $both)), 'the tag join lists the twice-tagged row twice, as the list does');
+		$this->assertCount(1, array_keys(array_column($tagged, 'id'), $both), 'a row carrying both tags is listed once');
 	}
 
 	public function testAShareRecipientExportsOnlyWhatTheyCanSee(): void {
