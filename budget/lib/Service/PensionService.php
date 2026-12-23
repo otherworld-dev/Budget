@@ -646,7 +646,7 @@ class PensionService {
 					}
 					// A bill or transfer may have claimed it since it was imported
 					$fresh = $this->transactionMapper->findById($tx->getId());
-					if ($fresh === null || $fresh->getPensionContribId() !== null || $fresh->getLinkedTransactionId() !== null
+					if ($fresh === null || $fresh->isBookedLeg() || $fresh->getLinkedTransactionId() !== null
 						|| ($fresh->getBillId() !== null && $fresh->getBillId() !== 0)) {
 						continue;
 					}

@@ -281,7 +281,7 @@ export default class InvestmentsModule {
         const open = this.unfolded.has(id);
         const codes = [holding.isin, holding.ticker, holding.exchange].filter(Boolean).join(' · ');
         const price = holding.priced
-            ? `${esc(this.price(holding.price, currency))}<small>${this.date(holding.priceDate)}</small>`
+            ? `<span>${esc(this.price(holding.price, currency))}<small>${this.date(holding.priceDate)}</small></span>`
             : (held ? `<span class="invest-unpriced" title="${t('budget', 'Add a price to see what it is worth')}">${t('budget', 'No price, valued at cost')}</span>` : '--');
         const cells = [
             esc(this.units(holding.quantity)),
@@ -433,7 +433,8 @@ export default class InvestmentsModule {
         const time = date => formatters.parseLocalDate(date).getTime();
         const label = ms => formatters.formatDate(formatters.formatDateForAPI(new Date(ms)), this.settings);
         const points = key => history.map(point => ({ x: time(point.date), y: Number(point[key]) }));
-        const line = { tension: 0, pointRadius: history.length > 40 ? 0 : 3, pointHitRadius: 8 };
+        // Straight lines: a curve shows values between two prices that never were
+        const line = { tension: 0, cubicInterpolationMode: 'default', pointRadius: history.length > 40 ? 0 : 3, pointHitRadius: 8 };
         this.charts.investmentValue = new Chart(byId('investment-value-chart').getContext('2d'), {
             type: 'line',
             data: {

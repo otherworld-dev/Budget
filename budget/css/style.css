@@ -15337,6 +15337,15 @@ button.secondary.compact {
     border-top: 1px solid var(--color-border);
 }
 
+.invest-facts dt,
+.invest-facts dd {
+    /* Nextcloud lays dt and dd out side by side */
+    display: block;
+    width: auto;
+    padding: 0;
+    text-align: start;
+}
+
 .invest-facts dt {
     font-size: 12px;
     color: var(--color-text-maxcontrast);
@@ -15382,6 +15391,16 @@ button.secondary.compact {
     color: var(--color-text-maxcontrast);
 }
 
+.invest-table th,
+.invest-table td {
+    padding: 10px 8px;
+    white-space: normal;
+}
+
+.invest-table td.text-right {
+    white-space: nowrap;
+}
+
 .invest-table td {
     vertical-align: middle;
     font-variant-numeric: tabular-nums;
@@ -15398,6 +15417,10 @@ button.secondary.compact {
     white-space: nowrap;
 }
 
+.invest-table .invest-actions .secondary {
+    padding: 6px 10px;
+}
+
 .invest-table .invest-actions button {
     display: inline-flex;
     align-items: center;
@@ -15405,7 +15428,8 @@ button.secondary.compact {
     margin: 0;
 }
 
-.invest-table .invest-unfold {
+/* The id outranks Nextcloud's own button style */
+#investment-holdings .invest-unfold {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -15488,6 +15512,11 @@ button.secondary.compact {
     font-weight: 600;
 }
 
+/* Room for a table inside the holdings table */
+.data-table .invest-unfolded > td {
+    padding: 4px 16px 16px;
+}
+
 /* A phone has no room for seven columns: each row becomes a card, every
    figure beside the name of its column. */
 @media (max-width: 640px) {
@@ -15514,9 +15543,10 @@ button.secondary.compact {
     .invest-table td,
     .invest-table td.text-right {
         display: flex;
-        justify-content: space-between;
+        flex-wrap: wrap;
+        justify-content: flex-end;
         align-items: baseline;
-        gap: 12px;
+        gap: 0 12px;
         padding: 4px 0;
         border-bottom: none;
         text-align: right;
@@ -15527,9 +15557,14 @@ button.secondary.compact {
         content: attr(data-label);
         flex: 0 0 auto;
         max-width: 50%;
+        margin-inline-end: auto;
         font-size: 12px;
         color: var(--color-text-maxcontrast);
         text-align: left;
+    }
+
+    .invest-table td:has(.invest-unfold) {
+        justify-content: flex-start;
     }
 
     .invest-table td:has(.invest-unfold)::before {
