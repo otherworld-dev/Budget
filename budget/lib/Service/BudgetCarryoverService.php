@@ -255,7 +255,10 @@ class BudgetCarryoverService {
 		$oneMonth = $this->budgetSnapshotMapper->findOneMonthBudgets($userId);
 
 		// Recurring fallback applies to current/future chain months only
+		// — unless the bills come on top of what is typed in (#507), which is
+		// every month's limit
 		$recurring = []; // by month, lazily — most chains are entirely in the past
+		$billsOnTop = $this->recurringBudgetService->isOnTop($userId);
 
 		// Month-major, because which envelope owns a branch member can change
 		// from month to month — a subcategory that switches its own envelope on
@@ -274,10 +277,10 @@ class BudgetCarryoverService {
 
 				$base = $oneMonth[$month][$catId]
 					?? $this->resolveBase($category, $snapshotsByCategory[$catId] ?? [], $month);
-				if ($base <= 0 && $month >= $currentMonth) {
+				if ($billsOnTop || ($base <= 0 && $month >= $currentMonth)) {
 					// The bills running in that month, not today's
 					$recurring[$month] ??= $this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $month);
-					$base = (float)($recurring[$month][$catId] ?? 0);
+					$base = RecurringBudgetService::withBills($base, (float)($recurring[$month][$catId] ?? 0), $billsOnTop);
 				}
 
 				$branchBase[$ownerId] = ($branchBase[$ownerId] ?? 0.0) + $base;

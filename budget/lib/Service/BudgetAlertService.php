@@ -70,7 +70,7 @@ class BudgetAlertService {
 	 *
 	 * @return array{amount: float, period: string, base: float, carried: float, source: string}
 	 */
-	private function resolveEffectiveBudget($category, array $snapshotOverrides, array $recurringBudgets, array $carryovers = []): array {
+	private function resolveEffectiveBudget($category, array $snapshotOverrides, array $recurringBudgets, array $carryovers = [], bool $billsOnTop = false): array {
 		$catId = $category->getId();
 		$period = isset($snapshotOverrides[$catId])
 			? ($snapshotOverrides[$catId]['period'] ?? 'monthly')
@@ -82,12 +82,12 @@ class BudgetAlertService {
 			? (isset($snapshotOverrides[$catId]) ? 'snapshot' : 'manual')
 			: 'none';
 
-		if ($amount <= 0 && isset($recurringBudgets[$catId])) {
-			$amount = $this->recurringBudgetService->convertMonthlyToPeriod(
+		if (($billsOnTop || $amount <= 0) && isset($recurringBudgets[$catId])) {
+			$amount = RecurringBudgetService::withBills($amount, $this->recurringBudgetService->convertMonthlyToPeriod(
 				(float)$recurringBudgets[$catId],
 				$period
-			);
-			if ($amount > 0) {
+			), $billsOnTop);
+			if ($amount > 0 && $source === 'none') {
 				$source = 'recurring';
 			}
 		}
@@ -313,6 +313,7 @@ class BudgetAlertService {
 		$currentMonth = $this->currentBudgetMonth($userId);
 		$snapshotOverrides = $this->budgetSnapshotMapper->findEffectiveBatch($userId, $currentMonth);
 		$recurringBudgets = $this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $currentMonth);
+		$billsOnTop = $this->recurringBudgetService->isOnTop($userId);
 		$carryovers = $this->carryoverService->getCarryovers($userId, $currentMonth, $categories, $visibleAccountIds);
 		$notBudgeted = BudgetScope::excludedCategoryIds($categories);
 		// A whole branch kept out of reports, as the Budget page drops it
@@ -331,7 +332,7 @@ class BudgetAlertService {
 				|| isset($outOfReports[$category->getId()])) {
 				continue;
 			}
-			$resolved = $this->resolveEffectiveBudget($category, $snapshotOverrides, $recurringBudgets, $carryovers);
+			$resolved = $this->resolveEffectiveBudget($category, $snapshotOverrides, $recurringBudgets, $carryovers, $billsOnTop);
 			if (!($resolved['base'] > 0 || abs($resolved['carried']) >= 0.005)) {
 				continue;
 			}
@@ -512,6 +513,7 @@ class BudgetAlertService {
 		$currentMonth = $this->currentBudgetMonth($userId);
 		$snapshotOverrides = $this->budgetSnapshotMapper->findEffectiveBatch($userId, $currentMonth);
 		$recurringBudgets = $this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $currentMonth);
+		$billsOnTop = $this->recurringBudgetService->isOnTop($userId);
 		$carryovers = $this->carryoverService->getCarryovers($userId, $currentMonth, $categories, $visibleAccountIds);
 		$notBudgeted = BudgetScope::excludedCategoryIds($categories);
 		$outOfReports = BudgetScope::reportExcludedIds($categories);
@@ -525,7 +527,7 @@ class BudgetAlertService {
 				|| isset($outOfReports[$category->getId()])) {
 				continue;
 			}
-			$resolved = $this->resolveEffectiveBudget($category, $snapshotOverrides, $recurringBudgets, $carryovers);
+			$resolved = $this->resolveEffectiveBudget($category, $snapshotOverrides, $recurringBudgets, $carryovers, $billsOnTop);
 			if ($resolved['base'] > 0 || abs($resolved['carried']) >= 0.005) {
 				$categoriesWithBudgets[] = $category;
 				$resolvedBudgets[$category->getId()] = $resolved;

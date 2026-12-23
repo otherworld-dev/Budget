@@ -473,7 +473,10 @@ class ReportAggregator {
 		// Auto-derived recurring budgets (#269) apply to current/future months
 		// only — they reflect today's bills and must not rewrite history.
 		// Mirrors the Budget view's rule so both surfaces agree.
-		$recurringBudgets = $reportMonth >= $this->carryoverService->currentBudgetMonth($userId)
+		// Bills on top (#507) are part of every month's limit, so they are
+		// added over the whole range instead, further down.
+		$billsOnTop = $this->recurringBudgetService->isOnTop($userId);
+		$recurringBudgets = !$billsOnTop && $reportMonth >= $this->carryoverService->currentBudgetMonth($userId)
 			? $this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $reportMonth)
 			: [];
 
@@ -502,6 +505,8 @@ class ReportAggregator {
 		// for the part of the range that is its month.
 		$snapshotOverrides = $this->budgetSnapshotMapper->findEffectiveBatch($userId, $reportMonth, $isSingleMonth);
 		$oneMonth = $isSingleMonth ? [] : $this->oneMonthBudgets($userId, $startDate, $endDate);
+
+		$billsInRange = $billsOnTop ? $this->billsInRange($userId, $startDate, $endDate, $isSingleMonth ? $reportMonth : null) : [];
 
 		// Collect category IDs that have budgets (considering snapshots and
 		// envelope carryover, skipping categories excluded from reports and
@@ -547,10 +552,12 @@ class ReportAggregator {
 				$normalMonths = MoneyCalculator::subtract($normalMonths, $part, 10);
 				$oneMonthTotal = MoneyCalculator::add($oneMonthTotal, MoneyCalculator::multiply($amount, $part, 10), 10);
 			}
-			if ($budgeted > 0 || (float)$oneMonthTotal > 0 || abs($carried) >= 0.005) {
-				if ($budgeted > 0 || (float)$oneMonthTotal > 0) {
+			// What comes on top of the normal budget's share of the range
+			$added = MoneyCalculator::add($oneMonthTotal, $billsInRange[$catId] ?? '0', 10);
+			if ($budgeted > 0 || (float)$added > 0 || abs($carried) >= 0.005) {
+				if ($budgeted > 0 || (float)$added > 0) {
 					$budgeted = round((float)MoneyCalculator::add(
-						BudgetPeriod::shareOf(max($budgeted, 0.0), $period, $normalMonths), $oneMonthTotal, 10
+						BudgetPeriod::shareOf(max($budgeted, 0.0), $period, $normalMonths), $added, 10
 					), 2);
 				}
 				$categoryIds[] = $catId;
@@ -654,6 +661,26 @@ class ReportAggregator {
 				$totals['budgeted'] > 0 ? ($totals['spent'] / $totals['budgeted']) * 100 : 0
 			)
 		];
+	}
+
+	/**
+	 * What the bills add to each category's budget over a range (#507): each
+	 * budget month's, by how much of the month the range covers.
+	 *
+	 * @param string|null $month the one month the range is, null for any other range
+	 * @return array<int, string> categoryId => amount
+	 */
+	private function billsInRange(string $userId, string $startDate, string $endDate, ?string $month): array {
+		$startDay = $this->carryoverService->budgetStartDay($userId);
+		$totals = [];
+		foreach ($month !== null ? [$month] : BudgetPeriod::monthsBetween($startDate, $endDate, $startDay) as $m) {
+			[$from, $to] = BudgetPeriod::range($m, $startDay);
+			$part = $month !== null ? '1' : BudgetPeriod::monthsIn(max($from, $startDate), min($to, $endDate), $startDay);
+			foreach ($this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $m) as $catId => $amount) {
+				$totals[$catId] = MoneyCalculator::add($totals[$catId] ?? '0', MoneyCalculator::multiply($amount, $part, 10), 10);
+			}
+		}
+		return $totals;
 	}
 
 	/**

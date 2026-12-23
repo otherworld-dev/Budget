@@ -142,9 +142,11 @@ class BudgetStatusService {
 		$periods = [];
 		$own = [];
 		$recurring = null;
+		$averages = null;
 		foreach ($rows as $row) {
 			$id = (int)$row['id'];
 			$entry = $budgets[$id] ?? null;
+			$billsOnTop = isset($entry['bills']);
 			if (!$withCarry && isset($entry['normal'])) {
 				$entry = $entry['normal'];
 			}
@@ -157,6 +159,14 @@ class BudgetStatusService {
 				continue;
 			}
 			$manual = (float)($entry !== null ? ($entry['amount'] ?? 0) : ($row['budgetAmount'] ?? 0));
+			if ($billsOnTop) {
+				// A month like any other, so the bills by their average
+				$averages ??= $this->recurringBudgetService->getMonthlyBudgetsForViewer($userId, $month, true);
+				$own[$id] = MoneyCalculator::add(RecurringBudgetService::withBills(
+					$manual, $this->recurringBudgetService->convertMonthlyToPeriod((float)($averages[$id] ?? 0), $periods[$id]), true
+				), '0', self::SCALE);
+				continue;
+			}
 			if ($manual > 0 || $pastMonth) {
 				$own[$id] = MoneyCalculator::add(max($manual, 0.0), '0', self::SCALE);
 				continue;

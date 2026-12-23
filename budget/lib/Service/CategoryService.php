@@ -981,6 +981,8 @@ class CategoryService extends AbstractCrudService {
 	 *   moved     — the moved part of carried
 	 *   envelope  — an envelope runs here this month, so money can be moved
 	 *   available — effective budget incl. recurring fallback + carryover
+	 *   bills     — only with bills on top (#507): the category's recurring
+	 *               amount this month, added to amount in available
 	 *   oneMonth  — only when the amount is for this month only (#507), with
 	 *   normal    — the amount and period that apply again after it
 	 *
@@ -995,8 +997,11 @@ class CategoryService extends AbstractCrudService {
 		// Categories the user doesn't budget against get no entry at all
 		$notBudgeted = BudgetScope::excludedCategoryIds($categories);
 
-		// Recurring fallback only applies to current/future months (#269)
-		$recurring = $month >= $this->carryoverService->currentBudgetMonth($userId)
+		// Recurring fallback only applies to current/future months (#269).
+		// Bills on top (#507) are part of every month's limit: without them
+		// a past month was measured against its variable costs alone.
+		$billsOnTop = $this->recurringBudgetService->isOnTop($userId);
+		$recurring = $billsOnTop || $month >= $this->carryoverService->currentBudgetMonth($userId)
 			? $this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $month)
 			: [];
 
@@ -1015,11 +1020,11 @@ class CategoryService extends AbstractCrudService {
 			}
 
 			$base = (float)($amount ?? 0);
-			if ($base <= 0 && isset($recurring[$catId])) {
-				$base = $this->recurringBudgetService->convertMonthlyToPeriod(
+			if (($billsOnTop || $base <= 0) && isset($recurring[$catId])) {
+				$base = RecurringBudgetService::withBills($base, $this->recurringBudgetService->convertMonthlyToPeriod(
 					(float)$recurring[$catId],
 					$period
-				);
+				), $billsOnTop);
 			}
 			$carried = $carryovers[$catId] ?? 0.0;
 
@@ -1034,6 +1039,9 @@ class CategoryService extends AbstractCrudService {
 				'moved' => isset($envelopes[$catId]) ? round($moved[$catId] ?? 0.0, 2) : 0.0,
 				'envelope' => isset($envelopes[$catId]),
 			];
+			if ($billsOnTop) {
+				$result[$catId]['bills'] = (float)($recurring[$catId] ?? 0);
+			}
 			if (!empty($snapshotOverrides[$catId]['oneMonth'])) {
 				$normal = $snapshotOverrides[$catId]['normal'];
 				$result[$catId]['oneMonth'] = true;
@@ -1045,6 +1053,13 @@ class CategoryService extends AbstractCrudService {
 		}
 
 		return $result;
+	}
+
+	/** The amount set, with the bills when they come on top of it (#507). */
+	private static function ownBudget(array $entry): float {
+		return isset($entry['bills'])
+			? round((float)$entry['available'] - (float)$entry['carried'], 2)
+			: (float)($entry['amount'] ?? 0);
 	}
 
 	public function getBudgetAnalysis(string $userId, ?string $month = null, ?array $visibleAccountIds = null): array {
@@ -1072,7 +1087,7 @@ class CategoryService extends AbstractCrudService {
 				continue;
 			}
 			$catId = $category->getId();
-			$budget = $effectiveBudgets[$catId]['amount'] ?? 0;
+			$budget = self::ownBudget($effectiveBudgets[$catId] ?? []);
 			if ($budget > 0) {
 				if ($category->getType() === 'income') {
 					$incomeCategoryIds[] = $catId;
@@ -1097,7 +1112,7 @@ class CategoryService extends AbstractCrudService {
 				continue;
 			}
 			$catId = $category->getId();
-			$budget = (float)($effectiveBudgets[$catId]['amount'] ?? 0);
+			$budget = self::ownBudget($effectiveBudgets[$catId] ?? []);
 			if ($budget > 0) {
 				$spent = $spendingMap[$catId] ?? 0.0;
 				$remaining = $budget - $spent;

@@ -7,6 +7,9 @@ namespace OCA\Budget\Service;
 use OCA\Budget\Db\Account;
 use OCA\Budget\Db\AccountMapper;
 use OCA\Budget\Db\Bill as BillEntity;
+use OCA\Budget\Db\BudgetSnapshotMapper;
+use OCA\Budget\Db\CategoryMapper;
+use OCA\Budget\Db\RecurringIncome;
 
 /**
  * Computes the predictable monthly amount each category is committed to through
@@ -29,10 +32,22 @@ use OCA\Budget\Db\Bill as BillEntity;
  * The user can switch the fallback off (#479), and then a category has a
  * budget only when they set one. Every surface gets its figures from
  * getMonthlyBudgetsByCategory(), so that is the one place the switch is read.
+ *
+ * Bills on top (#507) is the other way to count them: the amount typed in is
+ * for the variable costs and the bills are added to it, so a category's
+ * limit is the two together, in past months too. It takes the place of the
+ * fallback, whose switch then has no effect. withBills() is how the two
+ * amounts combine, for every surface.
  */
 class RecurringBudgetService {
 	/** 'false' turns the fallback off; anything else, or nothing, leaves it on */
 	public const ENABLED_SETTING = 'budget_from_bills';
+
+	/** 'true' adds the bills to the amount typed in (#507) */
+	public const ON_TOP_SETTING = 'budget_bills_on_top';
+
+	/** With bills on top: 'average' a month, or 'due' in full in the month they fall due */
+	public const COUNTING_SETTING = 'budget_bills_counting';
 
 	private BillService $billService;
 	private RecurringIncomeService $recurringIncomeService;
@@ -46,6 +61,8 @@ class RecurringBudgetService {
 		private ?GranularShareService $granularShareService = null,
 		private ?SettingService $settingService = null,
 		private ?UserClock $userClock = null,
+		private ?CategoryMapper $categoryMapper = null,
+		private ?BudgetSnapshotMapper $budgetSnapshotMapper = null,
 	) {
 		$this->billService = $billService;
 		$this->recurringIncomeService = $recurringIncomeService;
@@ -67,27 +84,178 @@ class RecurringBudgetService {
 	 *                           ending bill no longer counts for the months
 	 *                           after it, and its replacement counts from the
 	 *                           month it starts in.
+	 * @param bool $average the monthly average even when the user counts bills
+	 *                      in the month they fall due: for a figure that
+	 *                      stands for every month, like the runway's
 	 * @return array<int, float> categoryId => monthly amount; empty when the
 	 *                           user has switched the fallback off
 	 */
-	public function getMonthlyBudgetsByCategory(string $userId, ?string $month = null): array {
-		if (!$this->isEnabled($userId)) {
+	public function getMonthlyBudgetsByCategory(string $userId, ?string $month = null, bool $average = false): array {
+		$onTop = $this->isOnTop($userId);
+		if (!$onTop && !$this->isEnabled($userId)) {
 			return [];
 		}
-		$totals = [];
 		[$from, $to] = $this->monthRange($userId, $month);
+		$totals = $this->averages($userId, $from, $to, $onTop);
+		if ($onTop && !$average && $this->settingService?->get($userId, self::COUNTING_SETTING) === 'due') {
+			// A quarterly or yearly budget is a limit for its whole period,
+			// so it keeps the average: a yearly one would otherwise grow
+			// twelve times over in the month its yearly bill falls due
+			$long = $this->longPeriodCategories($userId, BudgetPeriod::monthOf($from, $to));
+			$totals = array_intersect_key($totals, $long)
+				+ array_diff_key($this->dueTotals($userId, $from, $to), $long);
+		}
+
+		foreach ($totals as $id => $amount) {
+			$totals[$id] = round($amount, 2);
+		}
+
+		return $totals;
+	}
+
+	/**
+	 * The budget typed in and the recurring total, both for the same period,
+	 * as the one amount a category is budgeted: the two together with bills
+	 * on top, otherwise the typed amount when there is one, else the
+	 * recurring total.
+	 */
+	public static function withBills(float $typed, float $recurring, bool $onTop): float {
+		if ($onTop) {
+			return max($typed, 0.0) + $recurring;
+		}
+		return $typed > 0 ? $typed : $recurring;
+	}
+
+	/**
+	 * Whether $userId's bills are added to the amounts they type in (#507).
+	 * Like isEnabled(), a shared category follows its owner's choice.
+	 */
+	public function isOnTop(string $userId): bool {
+		return $this->settingService?->get($userId, self::ON_TOP_SETTING) === 'true';
+	}
+
+	/**
+	 * What falls due per category between two dates, in full.
+	 *
+	 * @return array<int, float>
+	 */
+	private function dueTotals(string $userId, string $from, string $to): array {
+		$totals = [];
+		foreach ($this->occurrencesBetween($userId, $from, $to) as $occurrence) {
+			foreach ($occurrence['parts'] as [$catId, $amount]) {
+				if ($catId > 0) {
+					$totals[$catId] = ($totals[$catId] ?? 0.0) + $amount;
+				}
+			}
+		}
+		return $totals;
+	}
+
+	/**
+	 * Categories budgeted by the quarter or year in $month.
+	 *
+	 * @return array<int, true>
+	 */
+	private function longPeriodCategories(string $userId, string $month): array {
+		$overrides = $this->budgetSnapshotMapper?->findEffectiveBatch($userId, $month) ?? [];
+		$long = [];
+		foreach ($this->categoryMapper?->findAll($userId) ?? [] as $category) {
+			$period = $overrides[$category->getId()]['period'] ?? $category->getBudgetPeriod();
+			if ($period === 'quarterly' || $period === 'yearly') {
+				$long[$category->getId()] = true;
+			}
+		}
+		return $long;
+	}
+
+	/**
+	 * Every date a bill or recurring income falls on between two dates, with
+	 * its amount split over the categories it is filed under (0 for none).
+	 * Bills use the Bills Calendar's own schedule, so paid ones, one-time
+	 * ones and those that have ended are on the dates they had. Only what
+	 * counts towards budgets is here, by the rules the monthly totals use.
+	 *
+	 * @return list<array{item: BillEntity|RecurringIncome, date: string, parts: list<array{0: int, 1: float}>}>
+	 */
+	public function occurrencesBetween(string $userId, string $from, string $to): array {
+		$found = [];
+		$accounts = $this->visibleAccounts($userId);
+		$scope = $this->spendingScope($accounts);
+		foreach ($this->billOwners($userId) as [$owner, $allowed]) {
+			foreach ($this->billService->findByType($owner) as $bill) {
+				if (!$this->paymentsCountAsSpent($bill, $scope)
+					|| (!$bill->getIsActive() && !$bill->getNextDueDate() && !$bill->getLastPaidDate())) {
+					continue;
+				}
+				$parts = self::billParts($bill, $allowed);
+				if ($parts === []) {
+					continue;
+				}
+				foreach ($this->billService->occurrencesBetween($bill, $from, $to) as $date) {
+					$found[] = ['item' => $bill, 'date' => $date, 'parts' => $parts];
+				}
+			}
+		}
+		$leftOut = self::leftOutOfBudgets($accounts);
+		foreach ($this->recurringIncomeService->findAll($userId) as $income) {
+			if (!$income instanceof RecurringIncome || isset($leftOut[(int)$income->getAccountId()])) {
+				continue;
+			}
+			foreach ($this->incomeDates($income, $from, $to) as $date) {
+				$found[] = ['item' => $income, 'date' => $date, 'parts' => [[(int)$income->getCategoryId(), self::incomeAmount($income, $date)]]];
+			}
+		}
+		return $found;
+	}
+
+	/**
+	 * What a recurring income is expected to pay on one of its dates. The
+	 * one place the budgets and the year plan read it, so an income whose
+	 * amount changes from month to month only needs to be answered here.
+	 */
+	public static function incomeAmount(RecurringIncome $income, string $date): float {
+		return (float)$income->getAmount();
+	}
+
+	/** @return string[] the dates a recurring income falls on, received or not */
+	private function incomeDates(RecurringIncome $income, string $from, string $to): array {
+		$next = $income->getNextExpectedDate() ?: null;
+		$frequency = (string)$income->getFrequency();
+		$start = $income->getStartDate() ?: null;
+		if ($start === null && $income->getCreatedAt()) {
+			$from = max($from, substr((string)$income->getCreatedAt(), 0, 10));
+		}
+		if (!$income->getIsActive()) {
+			// It went through what was received, and nothing after
+			$to = min($to, (string)$income->getLastReceivedDate());
+		}
+		$month = $income->getExpectedMonth();
+		if ($month === null && $next !== null && in_array($frequency, ['quarterly', 'semi-annually', 'yearly'], true)) {
+			$month = (int)substr($next, 5, 2);
+		}
+		if ($from > $to) {
+			return [];
+		}
+		return $this->frequencyCalculator->occurrencesBetween(
+			$frequency, $income->getExpectedDay(), $month, $from, $to, null,
+			$start ?? ($frequency === 'one-time' ? $next : null)
+		);
+	}
+
+	/**
+	 * The monthly average per category of what runs in a month.
+	 *
+	 * @param bool $asItWas for a past month, bills that have ended or been
+	 *                      added since are counted as they ran then
+	 * @return array<int, float>
+	 */
+	private function averages(string $userId, string $from, string $to, bool $asItWas): array {
+		$totals = [];
 		$accounts = $this->visibleAccounts($userId);
 		$scope = $this->spendingScope($accounts);
 
-		// The user's own bills count in whatever category they file into;
-		// another user's only in the categories this user shared with them
-		$sources = [[$userId, null]];
-		foreach ($this->granularShareService?->getCategoryShareRecipients($userId) ?? [] as $recipient => $categoryIds) {
-			$sources[] = [(string)$recipient, array_flip($categoryIds)];
-		}
-
-		foreach ($sources as [$owner, $allowed]) {
-			foreach ($this->billsRunningIn($owner, $from, $to) as $bill) {
+		foreach ($this->billOwners($userId) as [$owner, $allowed]) {
+			foreach ($this->billsRunningIn($owner, $from, $to, $asItWas) as $bill) {
 				if (!$this->paymentsCountAsSpent($bill, $scope)) {
 					continue;
 				}
@@ -95,30 +263,17 @@ class RecurringBudgetService {
 				if ($factor == 0.0) {
 					continue; // e.g. one-time bills: not a recurring commitment
 				}
-				$splits = $bill->getSplitTemplateArray();
-				$parts = !empty($splits)
-					? array_map(static fn (array $split) => [
-						isset($split['categoryId']) ? (int)$split['categoryId'] : 0,
-						isset($split['amount']) ? (float)$split['amount'] : 0.0,
-					], $splits)
-					: [[(int)($bill->getCategoryId() ?? 0), (float)$bill->getAmount()]];
-				foreach ($parts as [$catId, $amount]) {
-					if ($catId <= 0 || $amount == 0.0 || ($allowed !== null && !isset($allowed[$catId]))) {
-						continue;
+				foreach (self::billParts($bill, $allowed) as [$catId, $amount]) {
+					if ($catId > 0) {
+						$totals[$catId] = ($totals[$catId] ?? 0.0) + $amount * $factor;
 					}
-					$totals[$catId] = ($totals[$catId] ?? 0.0) + $amount * $factor;
 				}
 			}
 		}
 
 		// Income into an account left out of budgets never counts towards the
 		// category's budget, so it doesn't raise it either (#503)
-		$leftOut = [];
-		foreach ($accounts ?? [] as $account) {
-			if ($account->getExcludedFromBudget()) {
-				$leftOut[(int)$account->getId()] = true;
-			}
-		}
+		$leftOut = self::leftOutOfBudgets($accounts);
 		foreach ($this->recurringIncomeService->findActive($userId) as $income) {
 			if (!$income->getCategoryId() || isset($leftOut[(int)$income->getAccountId()])) {
 				continue;
@@ -131,14 +286,58 @@ class RecurringBudgetService {
 				continue;
 			}
 			$catId = (int)$income->getCategoryId();
-			$totals[$catId] = ($totals[$catId] ?? 0.0) + (float)$income->getAmount() * $factor;
-		}
-
-		foreach ($totals as $id => $amount) {
-			$totals[$id] = round($amount, 2);
+			$totals[$catId] = ($totals[$catId] ?? 0.0) + self::incomeAmount($income, $from) * $factor;
 		}
 
 		return $totals;
+	}
+
+	/**
+	 * Whose bills count: the user's own in whatever category they file into,
+	 * another user's only in the categories this user shared with them.
+	 *
+	 * @return list<array{0: string, 1: array<int, int>|null}> [owner, category ids or null for all]
+	 */
+	private function billOwners(string $userId): array {
+		$owners = [[$userId, null]];
+		foreach ($this->granularShareService?->getCategoryShareRecipients($userId) ?? [] as $recipient => $categoryIds) {
+			$owners[] = [(string)$recipient, array_flip($categoryIds)];
+		}
+		return $owners;
+	}
+
+	/**
+	 * A bill's amount by category, from its split template when it has one.
+	 *
+	 * @param array<int, int>|null $allowed
+	 * @return list<array{0: int, 1: float}> [categoryId or 0, amount]
+	 */
+	private static function billParts(BillEntity $bill, ?array $allowed): array {
+		$splits = $bill->getSplitTemplateArray();
+		$parts = !empty($splits)
+			? array_map(static fn (array $split) => [
+				isset($split['categoryId']) ? (int)$split['categoryId'] : 0,
+				isset($split['amount']) ? (float)$split['amount'] : 0.0,
+			], $splits)
+			: [[(int)($bill->getCategoryId() ?? 0), (float)$bill->getAmount()]];
+		return array_values(array_filter(
+			$parts,
+			static fn (array $part): bool => $part[1] != 0.0 && ($allowed === null || isset($allowed[$part[0]]))
+		));
+	}
+
+	/**
+	 * @param Account[]|null $accounts
+	 * @return array<int, true>
+	 */
+	private static function leftOutOfBudgets(?array $accounts): array {
+		$leftOut = [];
+		foreach ($accounts ?? [] as $account) {
+			if ($account->getExcludedFromBudget()) {
+				$leftOut[(int)$account->getId()] = true;
+			}
+		}
+		return $leftOut;
 	}
 
 	/**
@@ -150,15 +349,15 @@ class RecurringBudgetService {
 	 *
 	 * @return array<int, float> categoryId => monthly amount
 	 */
-	public function getMonthlyBudgetsForViewer(string $userId, ?string $month = null): array {
-		$budgets = $this->getMonthlyBudgetsByCategory($userId, $month);
+	public function getMonthlyBudgetsForViewer(string $userId, ?string $month = null, bool $average = false): array {
+		$budgets = $this->getMonthlyBudgetsByCategory($userId, $month, $average);
 
 		$idsByOwner = [];
 		foreach ($this->granularShareService?->getSharedCategories($userId) ?? [] as $category) {
 			$idsByOwner[$category['userId']][] = (int)$category['id'];
 		}
 		foreach ($idsByOwner as $owner => $ids) {
-			$ownerBudgets = $this->getMonthlyBudgetsByCategory((string)$owner, $month);
+			$ownerBudgets = $this->getMonthlyBudgetsByCategory((string)$owner, $month, $average);
 			foreach ($ids as $id) {
 				unset($budgets[$id]);
 				if (isset($ownerBudgets[$id])) {
@@ -200,19 +399,26 @@ class RecurringBudgetService {
 	 * paying the last occurrence switches a bill off, which took its amount
 	 * out of the very month it was paid in.
 	 *
+	 * $asItWas is for bills on top, which past months count too: a bill
+	 * with no start date runs from when it was added, and one that has since
+	 * ended still counts in the months before its last payment.
+	 *
 	 * @return BillEntity[]
 	 */
-	private function billsRunningIn(string $owner, string $from, string $to): array {
+	private function billsRunningIn(string $owner, string $from, string $to, bool $asItWas): array {
+		$started = static fn (BillEntity $bill): string => (string)($bill->getStartDate()
+			?? ($asItWas ? substr((string)$bill->getCreatedAt(), 0, 10) : ''));
 		$running = array_filter(
 			$this->billService->findActive($owner),
-			static fn (BillEntity $bill) => ($bill->getStartDate() === null || $bill->getStartDate() <= $to)
+			static fn (BillEntity $bill) => $started($bill) <= $to
 				&& ($bill->getEndDate() === null || $bill->getEndDate() >= $from)
 		);
 		$finished = array_filter(
 			$this->billService->findByType($owner, null, false),
 			static fn (BillEntity $bill) => $bill->getEndDate() !== null
 				&& $bill->getLastPaidDate() !== null
-				&& $bill->getLastPaidDate() >= $from && $bill->getLastPaidDate() <= $to
+				&& $bill->getLastPaidDate() >= $from
+				&& ($bill->getLastPaidDate() <= $to || ($asItWas && $started($bill) <= $to))
 		);
 		return array_merge(array_values($running), array_values($finished));
 	}

@@ -2294,6 +2294,7 @@ style('budget', 'budget-app');
             <div class="budget-container">
                 <div class="budget-tree-header">
                     <div class="budget-col-name"><?php p($l->t('Category')); ?></div>
+                    <div class="budget-col-bills" id="budget-col-bills"></div>
                     <div class="budget-col-budget"><?php p($l->t('Budget')); ?></div>
                     <div class="budget-col-period"><?php p($l->t('Period')); ?></div>
                     <div class="budget-col-spent"><?php p($l->t('Spent')); ?></div>
@@ -4603,6 +4604,27 @@ style('budget', 'budget-app');
                                     <small><?php p($l->t('A category with no budget of its own uses the monthly total of its recurring bills and income as its budget, marked auto on the Budget page. Turn this off to budget only the amounts you set. Bills keep working the same either way.')); ?></small>
                                 </div>
                             </label>
+                        </div>
+
+                        <div class="setting-item checkbox-setting">
+                            <label>
+                                <input type="checkbox" id="setting-budget-bills-on-top" class="setting-input">
+                                <div>
+                                    <strong><?php p($l->t('Show bills in their own column on the Budget page')); ?></strong>
+                                    <small><?php p($l->t('Adds a Bills column (Recurring on the Income tab). The amount you type is then for the variable costs, and the budget is that amount plus the bills. Replaces the setting above while it is on.')); ?></small>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="setting-item" id="budget-bills-counting-item">
+                            <label for="setting-budget-bills-counting">
+                                <strong><?php p($l->t('Count bills in the Bills column')); ?></strong>
+                                <small><?php p($l->t('A yearly bill of 120 is 10 every month, or 120 in the month it falls due. Categories budgeted by the quarter or year always use the average.')); ?></small>
+                            </label>
+                            <select id="setting-budget-bills-counting" class="setting-input">
+                                <option value="average"><?php p($l->t('Averaged per month')); ?></option>
+                                <option value="due"><?php p($l->t('In full in the month due')); ?></option>
+                            </select>
                         </div>
 
                         <div class="setting-item">

@@ -2542,6 +2542,25 @@ export default class CategoriesModule {
         return fallback || 'monthly';
     }
 
+    /**
+     * The category's bills this month, when they come on top of what is
+     * typed in (#507); null when they don't. A shared category follows its
+     * owner's setting.
+     */
+    _billsOnTop(categoryId) {
+        const bills = this._effectiveBudgets?.[categoryId]?.bills;
+        return bills == null ? null : parseFloat(bills) || 0;
+    }
+
+    _billsColumnName() {
+        return this.budgetType === 'income' ? t('budget', 'Recurring') : t('budget', 'Bills');
+    }
+
+    /** Whether the Bills column is on, for this user or a shared category. */
+    _hasBillsColumn() {
+        return Object.values(this._effectiveBudgets || {}).some(entry => entry?.bills != null);
+    }
+
     renderBudgetTree() {
         const treeContainer = document.getElementById('budget-tree');
         const emptyState = document.getElementById('empty-budget');
@@ -2566,6 +2585,10 @@ export default class CategoriesModule {
         if (headerEl) headerEl.style.display = '';
         if (emptyState) emptyState.style.display = 'none';
 
+        treeContainer.parentElement?.classList.toggle('with-bills', this._hasBillsColumn());
+        const billsHeader = document.getElementById('budget-col-bills');
+        if (billsHeader) billsHeader.textContent = this._billsColumnName();
+
         treeContainer.innerHTML = this.renderBudgetCategoryNodes(filteredCategories, 0);
 
         // Setup inline editing listeners
@@ -2573,6 +2596,7 @@ export default class CategoriesModule {
     }
 
     renderBudgetCategoryNodes(categories, level = 0) {
+        const billsColumn = this._hasBillsColumn();
         return categories.map(category => {
             const hasChildren = category.children && category.children.length > 0;
 
@@ -2582,8 +2606,13 @@ export default class CategoriesModule {
 
             // Recurring-derived fallback used when no manual budget is set (#269)
             const recurringBudgetAmount = this._getRecurringBudgetAmount(category.id, effectivePeriod);
-            const isAutoBudget = manualBudgetAmount <= 0 && recurringBudgetAmount > 0;
-            const baseBudgetAmount = manualBudgetAmount > 0 ? manualBudgetAmount : recurringBudgetAmount;
+            // With bills on top (#507) they have a column of their own and
+            // are added to the amount typed in, never a stand-in for it
+            const bills = this._billsOnTop(category.id);
+            const isAutoBudget = bills === null && manualBudgetAmount <= 0 && recurringBudgetAmount > 0;
+            const baseBudgetAmount = bills !== null
+                ? Math.max(manualBudgetAmount, 0) + this._convertMonthlyToPeriod(bills, effectivePeriod)
+                : (manualBudgetAmount > 0 ? manualBudgetAmount : recurringBudgetAmount);
 
             // Envelope carryover (rollover budgets): available = base + carried
             const rolloverEnabled = this._getRolloverEnabled(category.id);
@@ -2647,6 +2676,8 @@ export default class CategoriesModule {
                 budgetHint = `<span class="budget-aggregate-hint">${t('budget', 'Total')}: ${effectivePeriod === 'monthly' ? this.formatCurrency(budget) : perMonth(budget)}</span>`;
             } else if (effectivePeriod !== 'monthly' && budget > 0) {
                 budgetHint = `<span class="budget-aggregate-hint budget-monthly-hint">${perMonth(budget)}</span>`;
+            } else if (bills > 0 && manualBudgetAmount > 0) {
+                budgetHint = `<span class="budget-aggregate-hint">${t('budget', 'Total')}: ${this.formatCurrency(baseBudgetAmount)}</span>`;
             }
 
             // A quarterly or yearly row also shows its whole period so far
@@ -2697,6 +2728,7 @@ export default class CategoriesModule {
                                 aria-pressed="${inCalendar ? 'true' : 'false'}"
                                 ${budgetLocked ? 'disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zM7 12h5v5H7z"/></svg></button>` : ''}
                     </div>
+                    ${billsColumn ? `<div class="budget-bills ${bills ? '' : 'zero'}" data-label="${dom.escapeHtml(this._billsColumnName())}">${bills ? this.formatCurrency(bills) : '\u2014'}</div>` : ''}
                     <div class="budget-input-wrapper" data-label="${t('budget', 'Budget')}">
                         <input type="text" inputmode="decimal" data-amount
                                class="budget-input ${isAutoBudget ? 'auto-budget' : ''}"
@@ -2906,7 +2938,9 @@ export default class CategoriesModule {
     /** The category's own budget as the month's share, without any carryover. */
     _monthsShare(category) {
         const period = this._getEffectiveBudgetPeriod(category.id, category.budgetPeriod);
-        const base = this._getEffectiveBudgetForCalc(category.id, category.budgetAmount, period) - this._getCarriedAmount(category.id);
+        const base = this._billsOnTop(category.id) !== null
+            ? this._getEffectiveBudgetAmount(category.id, category.budgetAmount)
+            : this._getEffectiveBudgetForCalc(category.id, category.budgetAmount, period) - this._getCarriedAmount(category.id);
         return Math.round(formatters.prorateBudget(base, period, 'monthly') * 100) / 100;
     }
 

@@ -11664,6 +11664,40 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     column-gap: 16px;
 }
 
+/* The Bills column (#507), only when it is on */
+.budget-tree-header > .budget-col-bills {
+    display: none;
+}
+
+.with-bills .budget-tree-header > .budget-col-bills {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.budget-bills {
+    text-align: right;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.budget-bills.zero {
+    color: var(--color-text-maxcontrast);
+}
+
+@media (min-width: 1025px) {
+    .with-bills .budget-tree-header,
+    .with-bills .budget-category-row {
+        grid-template-columns: 2fr 90px 120px 100px 100px 100px 130px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .with-bills .budget-tree-header,
+    .with-bills .budget-category-row {
+        grid-template-columns: 1.5fr 75px 90px 90px 75px 75px 90px;
+    }
+}
+
 .budget-tree-header > div {
     display: flex;
     align-items: center;
