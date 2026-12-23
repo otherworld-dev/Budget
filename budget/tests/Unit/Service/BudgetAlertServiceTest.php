@@ -390,8 +390,8 @@ class BudgetAlertServiceTest extends TestCase {
 
 		$this->assertCount(2, $calls);
 		[$monthly, $weekly] = $calls;
-		$this->assertSame([[1, 2, 3], '2026-03-01', '2026-03-31', 'debit', null, false, self::USER_ID, [7, 8], false], $monthly);
-		$this->assertSame([[4], '2026-03-16', '2026-03-22', 'debit', null, false, self::USER_ID, [7, 8], false], $weekly);
+		$this->assertSame([[1, 2, 3], '2026-03-01', '2026-03-31', 'debit', null, false, self::USER_ID, [7, 8], false, true], $monthly);
+		$this->assertSame([[4], '2026-03-16', '2026-03-22', 'debit', null, false, self::USER_ID, [7, 8], false, true], $weekly);
 
 		$spent = array_column($statuses, 'spent', 'categoryName');
 		$this->assertSame(30.5, $spent['Food']);   // its own 10 + Groceries 20.50

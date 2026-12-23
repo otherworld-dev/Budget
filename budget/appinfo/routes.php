@@ -126,6 +126,7 @@ return [
 		['name' => 'category#destroy', 'url' => '/api/categories/{id}', 'verb' => 'DELETE'],
 
 		// Budget snapshot routes
+		['name' => 'category#setMonthBudget', 'url' => '/api/categories/{id}/month-budget/{month}', 'verb' => 'PUT'],
 		['name' => 'category#snapshotMonths', 'url' => '/api/budget-snapshots', 'verb' => 'GET'],
 		['name' => 'category#effectiveBudgets', 'url' => '/api/budget-snapshots/{month}/budgets', 'verb' => 'GET'],
 		['name' => 'category#createSnapshot', 'url' => '/api/budget-snapshots/{month}', 'verb' => 'POST'],
@@ -249,6 +250,19 @@ return [
 		['name' => 'goals#destroy', 'url' => '/api/savings-goals/{id}', 'verb' => 'DELETE'],
 		['name' => 'goals#progress', 'url' => '/api/savings-goals/{id}/progress', 'verb' => 'GET'],
 		['name' => 'goals#forecast', 'url' => '/api/savings-goals/{id}/forecast', 'verb' => 'GET'],
+
+		// Money moved between envelope budgets (#495)
+		['name' => 'envelopeMove#index', 'url' => '/api/envelope-moves', 'verb' => 'GET'],
+		['name' => 'envelopeMove#create', 'url' => '/api/envelope-moves', 'verb' => 'POST'],
+		['name' => 'envelopeMove#destroy', 'url' => '/api/envelope-moves/{id}', 'verb' => 'DELETE'],
+
+		// Combined budgets (#503)
+		['name' => 'combinedBudget#index', 'url' => '/api/combined-budgets', 'verb' => 'GET'],
+		['name' => 'combinedBudget#create', 'url' => '/api/combined-budgets', 'verb' => 'POST'],
+		['name' => 'combinedBudget#update', 'url' => '/api/combined-budgets/{id}', 'verb' => 'PUT'],
+		['name' => 'combinedBudget#destroy', 'url' => '/api/combined-budgets/{id}', 'verb' => 'DELETE'],
+		// Year plan (#507)
+		['name' => 'yearPlan#show', 'url' => '/api/year-plan/{year}', 'verb' => 'GET'],
 
 		// Project budgets (#391)
 		['name' => 'project#index', 'url' => '/api/projects', 'verb' => 'GET'],

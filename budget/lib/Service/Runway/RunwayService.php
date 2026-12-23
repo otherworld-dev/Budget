@@ -102,8 +102,16 @@ class RunwayService {
 		$groups = $this->budgetGroups($userId, $budgets);
 
 		[$accounts, $total] = $this->balances($counted, $rates, $today);
-		[$rows, $historyRows, $futureRows] = $this->rows($countedIds, $rates, $today, $groups);
-		$bills = $this->bills($userId, $rates, $countedIds, $groups);
+		// Spending in an account left out of budgets is never what a budget
+		// covers, so sticking to the budgets doesn't change it (#503)
+		$offBudget = [];
+		foreach ($counted as $account) {
+			if ($account->getExcludedFromBudget()) {
+				$offBudget[(int)$account->getId()] = true;
+			}
+		}
+		[$rows, $historyRows, $futureRows] = $this->rows($countedIds, $rates, $today, $groups, $offBudget);
+		$bills = $this->bills($userId, $rates, $countedIds, $groups, $offBudget);
 		$futureRows = $this->withoutRecurringPreBookings($futureRows, $bills);
 		$oneOffs = $this->oneOffs($userId);
 
@@ -273,9 +281,10 @@ class RunwayService {
 	 * @param int[] $accountIds
 	 * @param array<int, string> $rates
 	 * @param array<int, int> $groups budgetGroups()
+	 * @param array<int, true> $offBudget accounts whose rows get no category
 	 * @return array{0: RunwayRow[], 1: RunwayRow[], 2: RunwayRow[]}
 	 */
-	private function rows(array $accountIds, array $rates, string $today, array $groups): array {
+	private function rows(array $accountIds, array $rates, string $today, array $groups, array $offBudget): array {
 		if ($accountIds === []) {
 			return [[], [], []];
 		}
@@ -296,7 +305,8 @@ class RunwayService {
 		$history = [];
 		$future = [];
 		foreach ($data as $row) {
-			$runwayRow = $this->runwayRow($row, $rates[(int)$row['account_id']] ?? '1', $splits[(int)$row['id']] ?? [], $groups);
+			$runwayRow = $this->runwayRow($row, $rates[(int)$row['account_id']] ?? '1', $splits[(int)$row['id']] ?? [],
+				isset($offBudget[(int)$row['account_id']]) ? null : $groups);
 			if ($runwayRow->date > $today) {
 				$future[] = $runwayRow;
 				continue;
@@ -317,9 +327,9 @@ class RunwayService {
 	 *
 	 * @param array<string, mixed> $row TransactionMapper::findRunwayRows()
 	 * @param list<array{categoryId: ?int, amount: float|string}> $parts
-	 * @param array<int, int> $groups
+	 * @param array<int, int>|null $groups null to leave every category off
 	 */
-	private function runwayRow(array $row, string $rate, array $parts, array $groups): RunwayRow {
+	private function runwayRow(array $row, string $rate, array $parts, ?array $groups): RunwayRow {
 		$amount = $this->inBase($row['amount'], $rate);
 		$isDebit = MoneyCalculator::compare(ReportScope::sqlMoney($row['amount']), '0', self::SCALE) < 0;
 
@@ -363,9 +373,10 @@ class RunwayService {
 	 * @param array<int, string> $rates
 	 * @param int[] $accountIds
 	 * @param array<int, int> $groups
+	 * @param array<int, true> $offBudget
 	 * @return array<int, RunwayBill> by bill id
 	 */
-	private function bills(string $userId, array $rates, array $accountIds, array $groups): array {
+	private function bills(string $userId, array $rates, array $accountIds, array $groups, array $offBudget): array {
 		if ($accountIds === []) {
 			return [];
 		}
@@ -388,7 +399,8 @@ class RunwayService {
 				(int)$bill->getId(),
 				$frequency->value,
 				$this->inBase($monthly, $rates[(int)$accountId]),
-				self::group($bill->getCategoryId() !== null ? (int)$bill->getCategoryId() : null, $groups),
+				self::group($bill->getCategoryId() !== null ? (int)$bill->getCategoryId() : null,
+					isset($offBudget[(int)$accountId]) ? null : $groups),
 			);
 		}
 		return $bills;
@@ -464,10 +476,10 @@ class RunwayService {
 	}
 
 	/**
-	 * @param array<int, int> $groups
+	 * @param array<int, int>|null $groups
 	 */
-	private static function group(?int $categoryId, array $groups): ?int {
-		return $categoryId === null ? null : ($groups[$categoryId] ?? $categoryId);
+	private static function group(?int $categoryId, ?array $groups): ?int {
+		return $categoryId === null || $groups === null ? null : ($groups[$categoryId] ?? $categoryId);
 	}
 
 	/**

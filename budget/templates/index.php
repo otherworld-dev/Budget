@@ -2308,12 +2308,29 @@ style('budget', 'budget-app');
                 <button class="tab-button" role="tab" aria-selected="false" data-budget-type="income">
                     <?php p($l->t('Income')); ?>
                 </button>
+                <button class="tab-button" role="tab" aria-selected="false" data-budget-type="year">
+                    <?php p($l->t('Year plan')); ?>
+                </button>
+            </div>
+
+            <!-- Year plan (#507): in place of the month's budgets on its tab -->
+            <div id="budget-year-plan" class="budget-year-plan" hidden>
+                <div class="year-plan-header">
+                    <div class="budget-period-selector">
+                        <button type="button" id="year-plan-prev" class="budget-month-nav" title="<?php p($l->t('Previous year')); ?>" aria-label="<?php p($l->t('Previous year')); ?>">&#x276E;</button>
+                        <select id="year-plan-year" aria-label="<?php p($l->t('Year')); ?>"></select>
+                        <button type="button" id="year-plan-next" class="budget-month-nav" title="<?php p($l->t('Next year')); ?>" aria-label="<?php p($l->t('Next year')); ?>">&#x276F;</button>
+                    </div>
+                    <p class="form-text"><?php p($l->t('Bills and recurring income in the month they fall due, plus what your budgets allow beside them. It is a plan: what you actually spent is on the other tabs.')); ?></p>
+                </div>
+                <div id="year-plan-content"></div>
             </div>
 
             <!-- Budget Tree Container -->
             <div class="budget-container">
                 <div class="budget-tree-header">
                     <div class="budget-col-name"><?php p($l->t('Category')); ?></div>
+                    <div class="budget-col-bills" id="budget-col-bills"></div>
                     <div class="budget-col-budget"><?php p($l->t('Budget')); ?></div>
                     <div class="budget-col-period"><?php p($l->t('Period')); ?></div>
                     <div class="budget-col-spent"><?php p($l->t('Spent')); ?></div>
@@ -2335,6 +2352,54 @@ style('budget', 'budget-app');
                     </div>
                 </div>
             </div>
+
+            <!-- Combined budgets (#503): one limit over several categories -->
+            <details class="budget-section" id="combined-budgets-section" hidden>
+                <summary>
+                    <span class="section-title"><?php p($l->t('Combined budgets')); ?></span>
+                    <span class="budget-section-count" id="combined-budgets-count"></span>
+                </summary>
+                <p class="budget-section-hint" id="combined-budgets-empty"><?php p($l->t('A combined budget is one limit over several categories, and only some accounts if you like. It comes on top of your category budgets and adds nothing to the totals above.')); ?></p>
+                <table class="budget-section-table" id="combined-budgets-table" hidden>
+                    <thead>
+                        <tr>
+                            <th><?php p($l->t('Name')); ?></th>
+                            <th class="amount"><?php p($l->t('Budget')); ?></th>
+                            <th><?php p($l->t('Period')); ?></th>
+                            <th class="amount"><?php p($l->t('Spent')); ?></th>
+                            <th class="amount"><?php p($l->t('Remaining')); ?></th>
+                            <th><?php p($l->t('Progress')); ?></th>
+                            <th><span class="visually-hidden"><?php p($l->t('Actions')); ?></span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="combined-budgets-list"></tbody>
+                </table>
+                <div class="budget-section-footer">
+                    <button type="button" class="secondary" id="combined-budget-add"><?php p($l->t('New combined budget')); ?></button>
+                </div>
+            </details>
+
+            <!-- Money moved between envelopes (#495); hidden until there is some -->
+            <details class="budget-section" id="envelope-moves-section" hidden>
+                <summary>
+                    <span class="section-title"><?php p($l->t('Envelope transfers')); ?></span>
+                    <span class="budget-section-count" id="envelope-moves-count"></span>
+                </summary>
+                <table class="budget-section-table">
+                    <thead>
+                        <tr>
+                            <th><?php p($l->t('Date')); ?></th>
+                            <th><?php p($l->t('Budget month')); ?></th>
+                            <th><?php p($l->t('From')); ?></th>
+                            <th><?php p($l->t('To')); ?></th>
+                            <th class="amount"><?php p($l->t('Amount')); ?></th>
+                            <th><?php p($l->t('Note')); ?></th>
+                            <th><span class="visually-hidden"><?php p($l->t('Actions')); ?></span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="envelope-moves-list"></tbody>
+                </table>
+            </details>
         </div>
 
         <!-- Import View -->
@@ -4671,6 +4736,27 @@ style('budget', 'budget-app');
                             </label>
                         </div>
 
+                        <div class="setting-item checkbox-setting">
+                            <label>
+                                <input type="checkbox" id="setting-budget-bills-on-top" class="setting-input">
+                                <div>
+                                    <strong><?php p($l->t('Show bills in their own column on the Budget page')); ?></strong>
+                                    <small><?php p($l->t('Adds a Bills column (Recurring on the Income tab). The amount you type is then for the variable costs, and the budget is that amount plus the bills. Past months use what the bills really took. Replaces the setting above while it is on.')); ?></small>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="setting-item" id="budget-bills-counting-item">
+                            <label for="setting-budget-bills-counting">
+                                <strong><?php p($l->t('Count bills in the Bills column')); ?></strong>
+                                <small><?php p($l->t('A yearly bill of 120 is 10 every month, or 120 in the month it falls due. Envelope budgets always count them in the month due, and categories budgeted by the quarter or year always use the average.')); ?></small>
+                            </label>
+                            <select id="setting-budget-bills-counting" class="setting-input">
+                                <option value="average"><?php p($l->t('Averaged per month')); ?></option>
+                                <option value="due"><?php p($l->t('In full in the month due')); ?></option>
+                            </select>
+                        </div>
+
                         <div class="setting-item">
                             <label for="setting-report-month-grouping">
                                 <strong><?php p($l->t('Months in dashboard charts and reports')); ?></strong>
@@ -5492,6 +5578,85 @@ style('budget', 'budget-app');
             <button type="button" id="project-delete-btn" class="danger"><?php p($l->t('Delete')); ?></button>
             <button type="button" class="secondary close-btn"><?php p($l->t('Close')); ?></button>
         </div>
+    </div>
+</div>
+
+<!-- Combined budget (#503) -->
+<div id="combined-budget-modal" class="modal" style="display: none;" role="dialog" aria-labelledby="combined-budget-title" aria-hidden="true">
+    <div class="modal-content">
+        <h3 id="combined-budget-title"><?php p($l->t('New combined budget')); ?></h3>
+        <form id="combined-budget-form">
+            <div class="form-group">
+                <label for="combined-budget-name"><?php p($l->t('Name')); ?> <span class="required">*</span></label>
+                <input type="text" id="combined-budget-name" maxlength="255" required placeholder="<?php p($l->t('e.g., Going out')); ?>">
+            </div>
+            <div class="project-dates">
+                <div class="form-group">
+                    <label for="combined-budget-amount"><?php p($l->t('Budget')); ?> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="combined-budget-amount" min="0" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label for="combined-budget-period"><?php p($l->t('Period')); ?></label>
+                    <select id="combined-budget-period">
+                        <option value="weekly"><?php p($l->t('Weekly')); ?></option>
+                        <option value="monthly"><?php p($l->t('Monthly')); ?></option>
+                        <option value="quarterly"><?php p($l->t('Quarterly')); ?></option>
+                        <option value="yearly"><?php p($l->t('Yearly')); ?></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group" role="group" aria-labelledby="combined-budget-categories-label">
+                <span class="project-allocations-label" id="combined-budget-categories-label"><?php p($l->t('Categories')); ?></span>
+                <div id="combined-budget-categories" class="combined-budget-options"></div>
+                <small class="form-text"><?php p($l->t('A category brings its subcategories with it. Each is counted once.')); ?></small>
+                <small class="form-text" id="combined-budget-kept" hidden></small>
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label" for="combined-budget-some-accounts">
+                    <input type="checkbox" id="combined-budget-some-accounts">
+                    <span><?php p($l->t('Count only some accounts')); ?></span>
+                </label>
+                <div id="combined-budget-accounts" class="combined-budget-options" role="group" aria-label="<?php p($l->t('Accounts')); ?>" hidden></div>
+                <small class="form-text"><?php p($l->t('Otherwise every account counts, except those left out of budgets.')); ?></small>
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Save')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Move money between envelopes (#495) -->
+<div id="envelope-move-modal" class="modal" style="display: none;" role="dialog" aria-labelledby="envelope-move-title" aria-hidden="true">
+    <div class="modal-content">
+        <h3 id="envelope-move-title"><?php p($l->t('Move money')); ?></h3>
+        <form id="envelope-move-form">
+            <div class="form-group">
+                <label for="envelope-move-from"><?php p($l->t('From')); ?></label>
+                <select id="envelope-move-from" required aria-describedby="envelope-move-from-available"></select>
+                <small class="form-text" id="envelope-move-from-available" aria-live="polite"></small>
+            </div>
+            <div class="form-group">
+                <label for="envelope-move-to"><?php p($l->t('To')); ?></label>
+                <select id="envelope-move-to" required aria-describedby="envelope-move-to-available"></select>
+                <small class="form-text" id="envelope-move-to-available" aria-live="polite"></small>
+            </div>
+            <div class="form-group">
+                <label for="envelope-move-amount"><?php p($l->t('Amount')); ?> <span class="required">*</span></label>
+                <input type="text" inputmode="decimal" data-amount id="envelope-move-amount" min="0" required placeholder="0.00">
+                <small class="form-text form-hint-warning" id="envelope-move-warning" role="status" hidden></small>
+            </div>
+            <div class="form-group">
+                <label for="envelope-move-note"><?php p($l->t('Note (optional)')); ?></label>
+                <input type="text" id="envelope-move-note" maxlength="255">
+            </div>
+            <p class="form-text" id="envelope-move-month"></p>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Move money')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
     </div>
 </div>
 
@@ -6758,6 +6923,13 @@ style('budget', 'budget-app');
                             <span><?php p($l->t('Exclude from reports, dashboard & forecast')); ?></span>
                         </label>
                         <small class="form-text"><?php p($l->t('Keep tracking this account, but leave its transactions and balance out of every "all accounts" total — reports, the dashboard, forecast, net worth and budgets. The account still appears in your accounts list and on its own page.')); ?></small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-check">
+                            <input type="checkbox" id="account-excluded-from-budget">
+                            <span><?php p($l->t('Leave out of budgets')); ?></span>
+                        </label>
+                        <small class="form-text"><?php p($l->t('What is spent or received in this account never counts towards your category budgets, and bills paid from it add nothing to them. Reports and the dashboard still show it. Money moved here from an account that is budgeted counts as spent when it is filed under a category.')); ?></small>
                     </div>
                     <div class="form-group" id="account-closed-group">
                         <label class="form-check">

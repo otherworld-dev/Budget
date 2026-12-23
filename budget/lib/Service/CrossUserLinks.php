@@ -351,6 +351,7 @@ class CrossUserLinks {
 		$sharesDropped = $this->reKeyShareItems();
 		$detached = $this->rePointReferences();
 		$detached += $this->rePointSplitTemplates();
+		$detached += $this->rePointCombinedBudgets();
 		$detached += $this->rePointBillRows();
 		$this->rePointTransferLegs();
 		$this->rePointSnapshots();
@@ -483,6 +484,41 @@ class CrossUserLinks {
 			}
 			if ($changed) {
 				$this->updateRow('budget_bills', (int)$row['id'], ['split_template' => json_encode(array_values($template))]);
+			}
+		}
+		return $detached;
+	}
+
+	/**
+	 * Categories and accounts chosen in other users' combined budgets (#503).
+	 * One that didn't come back is taken out; a budget left with no account
+	 * keeps its empty list, which counts nothing rather than every account.
+	 */
+	private function rePointCombinedBudgets(): int {
+		$detached = 0;
+		foreach ($this->partners === [] ? [] : $this->readCombinedBudgets($this->partners) as $row) {
+			$scope = json_decode((string)$row['scope'], true);
+			$changed = false;
+			foreach (['categoryIds' => ShareItem::TYPE_CATEGORY, 'accountIds' => ShareItem::TYPE_ACCOUNT] as $key => $type) {
+				if (!is_array($scope) || !is_array($scope[$key] ?? null)) {
+					continue;
+				}
+				$ids = [];
+				foreach ($scope[$key] as $id) {
+					if (is_numeric($id) && array_key_exists((int)$id, $this->owned[$type] ?? [])) {
+						$changed = true;
+						$id = $this->carried[$type][(int)$id] ?? null;
+						if ($id === null) {
+							$detached++;
+							continue;
+						}
+					}
+					$ids[] = $id;
+				}
+				$scope[$key] = $ids;
+			}
+			if ($changed) {
+				$this->updateRow('budget_cmb_budgets', (int)$row['id'], ['scope' => json_encode($scope)]);
 			}
 		}
 		return $detached;
@@ -1050,6 +1086,18 @@ class CrossUserLinks {
 			->from('budget_bills')
 			->where($qb->expr()->in('user_id', $qb->createNamedParameter($userIds, IQueryBuilder::PARAM_STR_ARRAY)))
 			->andWhere($qb->expr()->isNotNull('split_template'));
+		return $this->fetchAll($qb);
+	}
+
+	/**
+	 * @param string[] $userIds
+	 * @return array<int, array<string, mixed>> rows of id, scope
+	 */
+	protected function readCombinedBudgets(array $userIds): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id', 'scope')
+			->from('budget_cmb_budgets')
+			->where($qb->expr()->in('user_id', $qb->createNamedParameter($userIds, IQueryBuilder::PARAM_STR_ARRAY)));
 		return $this->fetchAll($qb);
 	}
 

@@ -189,6 +189,16 @@ class InMemoryCrossUserLinks extends CrossUserLinks {
 		return $rows;
 	}
 
+	protected function readCombinedBudgets(array $userIds): array {
+		$rows = [];
+		foreach ($this->table('budget_cmb_budgets') as $id => $row) {
+			if (in_array($row['user_id'], $userIds, true)) {
+				$rows[] = ['id' => $id, 'scope' => $row['scope']];
+			}
+		}
+		return $rows;
+	}
+
 	protected function readUsersReferencing(string $table, string $column, array $ids, string $userId, bool $hasUser): array {
 		$found = [];
 		foreach ($this->table($table) as $id => $row) {

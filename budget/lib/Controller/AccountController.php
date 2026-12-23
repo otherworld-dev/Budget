@@ -278,7 +278,8 @@ class AccountController extends Controller {
 				$liabilityInCredit,
 				$promoRate,
 				$promoStart,
-				$promoEnd
+				$promoEnd,
+				filter_var($data['excludedFromBudget'] ?? false, FILTER_VALIDATE_BOOLEAN)
 			);
 
 			// Audit log the account creation
@@ -492,6 +493,11 @@ class AccountController extends Controller {
 			// Exclude-from-reports flag (#286)
 			if (array_key_exists('excludedFromReports', $data)) {
 				$updates['excludedFromReports'] = filter_var($data['excludedFromReports'], FILTER_VALIDATE_BOOLEAN);
+			}
+
+			// Leave-out-of-budgets flag (#503)
+			if (array_key_exists('excludedFromBudget', $data)) {
+				$updates['excludedFromBudget'] = filter_var($data['excludedFromBudget'], FILTER_VALIDATE_BOOLEAN);
 			}
 
 			// Closed flag (#372). The service gates a close on the stored state

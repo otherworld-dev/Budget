@@ -321,6 +321,16 @@ export default class SettingsModule {
         });
 
         this.syncAmountColourControls();
+        this.syncBillsOnTopControls();
+    }
+
+    /** What bills on top (#507) puts out of use, and what it needs. */
+    syncBillsOnTopControls() {
+        const onTop = !!document.getElementById('setting-budget-bills-on-top')?.checked;
+        const fromBills = document.getElementById('setting-budget-from-bills');
+        if (fromBills) fromBills.disabled = onTop;
+        const counting = document.getElementById('budget-bills-counting-item');
+        if (counting) counting.style.display = onTop ? '' : 'none';
     }
 
     /**
@@ -386,6 +396,7 @@ export default class SettingsModule {
             // follows the change at once rather than waiting for the save.
             if (SettingsModule.PREVIEW_INPUTS.includes(el.id)) this.updateNumberFormatPreview();
             if (el.id === 'setting-amount-color-scheme') this.syncAmountColourControls();
+            if (el.id === 'setting-budget-bills-on-top') this.syncBillsOnTopControls();
             this.saveSetting(el);
         });
 

@@ -21,11 +21,13 @@ use OCA\Budget\Db\TransactionSplitMapper;
 use OCA\Budget\Db\TransactionTagMapper;
 use OCA\Budget\Exception\CategoryInUseException;
 use OCA\Budget\Service\CategoryService;
+use OCA\Budget\Service\EnvelopeMoveService;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\IL10N;
 use PHPUnit\Framework\TestCase;
 
 class CategoryServiceTest extends TestCase {
+	private EnvelopeMoveService $envelopeMoves;
 	private CategoryService $service;
 	private CategoryMapper $categoryMapper;
 	private TransactionMapper $transactionMapper;
@@ -91,7 +93,8 @@ class CategoryServiceTest extends TestCase {
 			$recurringBudgetService,
 			null,
 			null,
-			$this->splitMapper
+			$this->splitMapper,
+			envelopeMoves: $this->envelopeMoves = $this->createMock(EnvelopeMoveService::class)
 		);
 	}
 
@@ -344,6 +347,29 @@ class CategoryServiceTest extends TestCase {
 		$this->expectException(\InvalidArgumentException::class);
 		$this->expectExceptionMessage('has transactions');
 		$this->service->deleteAsCreator(42, 'owner1', 'user1');
+	}
+
+	public function testDeleteAsCreatorRefusesACategoryWithEnvelopeMoves(): void {
+		$this->categoryMapper->method('find')->willReturn($this->addedByUser1());
+		$this->categoryMapper->method('findChildren')->willReturn([]);
+		$this->transactionMapper->method('categoryInUseAnywhere')->willReturn(false);
+		$this->envelopeMoves->method('hasMoves')->with(42, 'owner1')->willReturn(true);
+		$this->envelopeMoves->expects($this->never())->method('releaseCategory');
+		$this->categoryMapper->expects($this->never())->method('delete');
+
+		$this->expectException(\InvalidArgumentException::class);
+		$this->expectExceptionMessage('only its owner can delete it');
+		$this->service->deleteAsCreator(42, 'owner1', 'user1');
+	}
+
+	public function testTheOwnerDeletingACategoryReleasesItsEnvelopeMoves(): void {
+		$this->categoryMapper->method('find')->willReturn($this->makeCategory(['id' => 42, 'userId' => 'owner1']));
+		$this->categoryMapper->method('findChildren')->willReturn([]);
+		$this->transactionMapper->method('findByCategory')->willReturn([]);
+		$this->tagSetMapper->method('findByCategory')->willReturn([]);
+		$this->envelopeMoves->expects($this->once())->method('releaseCategory')->with(42, 'owner1');
+
+		$this->service->delete(42, 'owner1');
 	}
 
 	public function testUpdateRefusesMovingACategoryUnderItsOwnSubcategory(): void {

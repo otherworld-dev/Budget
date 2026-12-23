@@ -231,14 +231,15 @@ class TransactionSplitMapper extends QBMapper {
 	 * The companion of TransactionMapper::getCategorySpendingByBucketBatch(),
 	 * scoped through the same ReportScope predicates so the two halves of the
 	 * partition agree: the accounts the user can see, minus those flagged out
-	 * of reports (#286, #341), split parents per splitParentPredicate()
+	 * of reports (#286, #341) or budgets (#503), split parents per splitParentPredicate()
 	 * (#360), and no future scheduled rows or pension-funding legs (#304).
 	 * Category exclusion is the budget's own business (BudgetScope), so it is
 	 * not applied here.
 	 *
+	 * @param bool $billsOnly only parts of what paid a bill
 	 * @return array<int, array<string, float>> categoryId => bucket => total
 	 */
-	public function getCategoryTotalsByBucket(string $userId, string $startDate, string $endDate, bool $byDay = false, ?array $visibleAccountIds = null): array {
+	public function getCategoryTotalsByBucket(string $userId, string $startDate, string $endDate, bool $byDay = false, ?array $visibleAccountIds = null, bool $billsOnly = false): array {
 		$qb = $this->db->getQueryBuilder();
 
 		$bucketExpr = $byDay ? 'CAST(t.date AS CHAR(10))' : ReportScope::monthExpr();
@@ -250,6 +251,7 @@ class TransactionSplitMapper extends QBMapper {
 			->innerJoin('s', 'budget_transactions', 't', $qb->expr()->eq('s.transaction_id', 't.id'))
 			->innerJoin('t', 'budget_accounts', 'a', $qb->expr()->eq('t.account_id', 'a.id'));
 		ReportScope::applyUserScope($qb, $userId, $visibleAccountIds);
+		ReportScope::excludeBudgetExcludedAccounts($qb);
 		$qb->andWhere($qb->expr()->isNotNull('s.category_id'))
 			->andWhere($qb->expr()->gte('t.date', $qb->createNamedParameter($startDate)))
 			->andWhere($qb->expr()->lte('t.date', $qb->createNamedParameter($endDate)))
@@ -258,6 +260,9 @@ class TransactionSplitMapper extends QBMapper {
 			->addGroupBy($qb->createFunction($bucketExpr));
 		// "Arrived" on the user's calendar, not the server's
 		ReportScope::excludeScheduledFuture($qb, 't', $this->userClock?->today($userId));
+		if ($billsOnly) {
+			$qb->andWhere($qb->expr()->gt('t.bill_id', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)));
+		}
 
 		$result = $qb->executeQuery();
 		$totals = [];

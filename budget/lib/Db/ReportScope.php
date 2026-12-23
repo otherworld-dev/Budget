@@ -166,6 +166,21 @@ final class ReportScope {
 	}
 
 	/**
+	 * Drop transactions in accounts left out of budgets (#503). Reports keep
+	 * counting them, so this belongs in the queries behind what a budget has
+	 * spent or received, and in all of them: the Budget page, alerts, the
+	 * budget report, budget status and the envelopes' carryover have to
+	 * agree. NULL counts as not left out. The alias must reference
+	 * budget_accounts.
+	 */
+	public static function excludeBudgetExcludedAccounts(IQueryBuilder $qb, string $alias = 'a'): void {
+		$qb->andWhere($qb->expr()->orX(
+			$qb->expr()->isNull($alias . '.excluded_from_budget'),
+			$qb->expr()->eq($alias . '.excluded_from_budget', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL))
+		));
+	}
+
+	/**
 	 * Add a condition that drops transactions whose CATEGORY is flagged
 	 * excluded_from_reports (#219). NULL/unflagged categories are kept. Use this
 	 * overload when budget_categories is already joined under $alias.

@@ -537,6 +537,7 @@ export default class AccountsModule {
                         <div class="account-meta">
                             ${account.closed ? `<span class="account-closed-badge" title="${t('budget', 'Closed: history kept, no new activity')}">${t('budget', 'Closed')}</span>` : ''}
                             ${account.excludedFromReports ? `<span class="account-excluded-badge" title="${t('budget', 'Excluded from reports, dashboard & forecast')}">${t('budget', 'Excluded')}</span>` : ''}
+                            ${account.excludedFromBudget ? `<span class="account-excluded-badge" title="${t('budget', 'Spending in this account does not count towards budgets')}">${t('budget', 'Not in budgets')}</span>` : ''}
                             ${order.filter(key => ACCOUNT_META_KEYS.includes(key) && attributes[key]).map(key => metaItems[key]()).join('')}
                         </div>
                     </div>
@@ -2622,7 +2623,8 @@ export default class AccountsModule {
                 statementDay: getFormValue('account-statement-day', null, true),
                 interestEnabled: document.getElementById('account-interest-enabled')?.checked || false,
                 compoundingFrequency: getFormValue('account-compounding-frequency', 'daily'),
-                excludedFromReports: document.getElementById('account-excluded-from-reports')?.checked || false
+                excludedFromReports: document.getElementById('account-excluded-from-reports')?.checked || false,
+                excludedFromBudget: document.getElementById('account-excluded-from-budget')?.checked || false
             };
 
             // The sign of a liability balance is decided by intent, not by what was
@@ -3018,6 +3020,8 @@ export default class AccountsModule {
             if (compoundingEl) compoundingEl.value = account.compoundingFrequency || 'daily';
             const excludedEl = document.getElementById('account-excluded-from-reports');
             if (excludedEl) excludedEl.checked = account.excludedFromReports || false;
+            const offBudgetEl = document.getElementById('account-excluded-from-budget');
+            if (offBudgetEl) offBudgetEl.checked = account.excludedFromBudget || false;
             this.syncClosedControl(account);
             return true;
         } catch (error) {

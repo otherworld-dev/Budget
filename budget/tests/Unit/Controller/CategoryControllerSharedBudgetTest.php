@@ -125,6 +125,16 @@ class CategoryControllerSharedBudgetTest extends TestCase {
 		$this->assertSame(Http::STATUS_NOT_FOUND, $response->getStatus());
 	}
 
+	public function testAOneMonthBudgetIsTheOwnersAndNeedsFullControl(): void {
+		$this->shares->method('resolveOwner')->willReturn('owner1');
+		$this->shares->method('canManage')->willReturnOnConsecutiveCalls(false, true);
+		$this->service->expects($this->once())->method('setOneMonthBudget')->with('owner1', 70, '2026-08', null);
+
+		$this->assertSame(Http::STATUS_FORBIDDEN, $this->controller->setMonthBudget(70, '2026-08', 50.0)->getStatus());
+		$this->assertSame(Http::STATUS_OK, $this->controller->setMonthBudget(70, '2026-08')->getStatus());
+		$this->assertSame(Http::STATUS_BAD_REQUEST, $this->controller->setMonthBudget(70, '2026-13', 50.0)->getStatus());
+	}
+
 	public function testABadMonthIsRefused(): void {
 		$response = $this->controller->updateSharedBudget(70, 'August', 50.0);
 

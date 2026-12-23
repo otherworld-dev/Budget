@@ -423,19 +423,9 @@ class CategoryController extends Controller {
 				return new DataResponse(['error' => $this->l->t('Invalid budget period')], Http::STATUS_BAD_REQUEST);
 			}
 
-			$owner = $this->granularShareService->resolveOwner($this->userId, 'category', $id);
-			if ($owner === null) {
-				return new DataResponse(
-					['error' => $this->l->t('%1$s not found', [$this->l->t('Category')])],
-					Http::STATUS_NOT_FOUND
-				);
-			}
-			if ($owner !== $this->userId
-				&& !$this->granularShareService->canManage($this->userId, 'category', $id)) {
-				return new DataResponse(
-					['error' => $this->l->t('Only the owner can change the budget of a shared category')],
-					Http::STATUS_FORBIDDEN
-				);
+			$owner = $this->budgetOwner($id);
+			if ($owner instanceof DataResponse) {
+				return $owner;
 			}
 
 			if ($this->service->hasSnapshot($owner, $month)) {
@@ -458,6 +448,49 @@ class CategoryController extends Controller {
 		} catch (\Exception $e) {
 			return $this->handleValidationError($e);
 		}
+	}
+
+	/**
+	 * Budget a category for one month only (#507), or with no amount go back
+	 * to its normal budget. For the user's own categories and those shared
+	 * with them at Full control, where it is the owner's budget that changes.
+	 *
+	 * @NoAdminRequired
+	 */
+	#[UserRateLimit(limit: 60, period: 60)]
+	public function setMonthBudget(int $id, string $month, ?float $amount = null): DataResponse {
+		try {
+			if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/D', $month)) {
+				return new DataResponse(['error' => $this->l->t('Invalid month format. Use YYYY-MM')], Http::STATUS_BAD_REQUEST);
+			}
+			$owner = $this->budgetOwner($id);
+			if ($owner instanceof DataResponse) {
+				return $owner;
+			}
+			$this->service->setOneMonthBudget($owner, $id, $month, $amount);
+			return new DataResponse(['status' => 'success']);
+		} catch (\Exception $e) {
+			return $this->handleValidationError($e);
+		}
+	}
+
+	/** Whose budget a category's is, or the refusal when this user can't change it. */
+	private function budgetOwner(int $categoryId): string|DataResponse {
+		$owner = $this->granularShareService->resolveOwner($this->userId, 'category', $categoryId);
+		if ($owner === null) {
+			return new DataResponse(
+				['error' => $this->l->t('%1$s not found', [$this->l->t('Category')])],
+				Http::STATUS_NOT_FOUND
+			);
+		}
+		if ($owner !== $this->userId
+			&& !$this->granularShareService->canManage($this->userId, 'category', $categoryId)) {
+			return new DataResponse(
+				['error' => $this->l->t('Only the owner can change the budget of a shared category')],
+				Http::STATUS_FORBIDDEN
+			);
+		}
+		return $owner;
 	}
 
 	/**
@@ -630,14 +663,14 @@ class CategoryController extends Controller {
 	/**
 	 * @NoAdminRequired
 	 */
-	public function allSpending(string $startDate, string $endDate, string $transactionType = 'debit', ?bool $excludeShared = null): DataResponse {
+	public function allSpending(string $startDate, string $endDate, string $transactionType = 'debit', ?bool $excludeShared = null, bool $forBudget = false): DataResponse {
 		try {
 			// Validate transaction type
 			if (!in_array($transactionType, ['debit', 'credit'], true)) {
 				$transactionType = 'debit';
 			}
 			$visibleAccountIds = $this->getEffectiveAccountIds((bool)$excludeShared);
-			$spending = $this->service->getAllCategorySpending($this->userId, $startDate, $endDate, $visibleAccountIds, $transactionType);
+			$spending = $this->service->getAllCategorySpending($this->userId, $startDate, $endDate, $visibleAccountIds, $transactionType, $forBudget);
 			return new DataResponse($spending);
 		} catch (\Exception $e) {
 			return $this->handleError($e, $this->l->t('Failed to retrieve category spending'));
