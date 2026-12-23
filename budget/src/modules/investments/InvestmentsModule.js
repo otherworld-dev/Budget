@@ -269,7 +269,7 @@ export default class InvestmentsModule {
         ];
         container.innerHTML = `
             <table class="data-table invest-table">
-                <thead><tr>${heads.map((head, i) => `<th${i > 0 ? ' class="text-right"' : ''}>${head}</th>`).join('')}<th></th></tr></thead>
+                <thead><tr>${heads.map((head, i) => `<th${i > 0 ? ' class="text-right"' : ''}>${esc(head)}</th>`).join('')}<th></th></tr></thead>
                 <tbody>${ordered.map(holding => this.renderHolding(holding, heads)).join('')}</tbody>
             </table>`;
     }
@@ -293,13 +293,13 @@ export default class InvestmentsModule {
         ];
         return `
             <tr data-security="${id}">
-                <td data-label="${heads[0]}">
+                <td data-label="${esc(heads[0])}">
                     <button class="invest-unfold" aria-expanded="${open}" data-action="unfold">
                         <span class="invest-arrow" aria-hidden="true">${open ? '▾' : '▸'}</span>
                         <span><strong>${esc(holding.name)}</strong>${codes ? `<small>${esc(codes)}</small>` : ''}</span>
                     </button>
                 </td>
-                ${cells.map((cell, i) => `<td class="text-right" data-label="${heads[i + 1]}">${cell}</td>`).join('')}
+                ${cells.map((cell, i) => `<td class="text-right" data-label="${esc(heads[i + 1])}">${cell}</td>`).join('')}
                 <td class="invest-actions">
                     <button class="secondary" data-action="price">${t('budget', 'Add price')}</button>
                     <button class="icon-button" data-action="edit-security" title="${t('budget', 'Edit security')}" aria-label="${t('budget', 'Edit security')}"><span class="icon-rename" aria-hidden="true"></span></button>
@@ -314,8 +314,8 @@ export default class InvestmentsModule {
         const right = ' class="text-right"';
         const table = (heads, rows) => `
             <table class="data-table invest-table invest-subtable">
-                <thead><tr>${heads.map((head, i) => `<th${i > 0 ? right : ''}>${head}</th>`).join('')}</tr></thead>
-                <tbody>${rows.map(({ cells, cls = '' }) => `<tr class="${cls}">${cells.map((cell, i) => `<td${i > 0 ? right : ''} data-label="${heads[i]}">${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+                <thead><tr>${heads.map((head, i) => `<th${i > 0 ? right : ''}>${esc(head)}</th>`).join('')}</tr></thead>
+                <tbody>${rows.map(({ cells, cls = '' }) => `<tr class="${cls}">${cells.map((cell, i) => `<td${i > 0 ? right : ''} data-label="${esc(heads[i])}">${cell}</td>`).join('')}</tr>`).join('')}</tbody>
             </table>`;
 
         const lots = holding.lots.length === 0 ? '' : `
@@ -378,11 +378,11 @@ export default class InvestmentsModule {
                 : '';
             return `
                 <tr data-entry="${Number(entry.id)}">
-                    <td data-label="${heads[0]}">${this.date(entry.date)}</td>
-                    <td data-label="${heads[1]}">${typeLabel(entry.type)} ${cash}</td>
-                    <td data-label="${heads[2]}">${entry.securityId ? esc(names.get(entry.securityId)) : t('budget', 'Whole portfolio')}</td>
-                    <td data-label="${heads[3]}">${esc(details)}${entry.notes ? `<small>${esc(entry.notes)}</small>` : ''}</td>
-                    <td class="text-right" data-label="${heads[4]}">${entry.type === 'split' ? '--' : esc(this.money(entry.cashEffect, currency))}</td>
+                    <td data-label="${esc(heads[0])}">${this.date(entry.date)}</td>
+                    <td data-label="${esc(heads[1])}">${esc(typeLabel(entry.type))} ${cash}</td>
+                    <td data-label="${esc(heads[2])}">${entry.securityId ? esc(names.get(entry.securityId)) : t('budget', 'Whole portfolio')}</td>
+                    <td data-label="${esc(heads[3])}">${esc(details)}${entry.notes ? `<small>${esc(entry.notes)}</small>` : ''}</td>
+                    <td class="text-right" data-label="${esc(heads[4])}">${entry.type === 'split' ? '--' : esc(this.money(entry.cashEffect, currency))}</td>
                     <td class="invest-actions">
                         <button class="icon-button" data-action="edit" title="${t('budget', 'Edit')}" aria-label="${t('budget', 'Edit')}"><span class="icon-rename" aria-hidden="true"></span></button>
                         <button class="icon-button" data-action="delete" title="${t('budget', 'Delete')}" aria-label="${t('budget', 'Delete')}"><span class="icon-delete" aria-hidden="true"></span></button>
@@ -391,7 +391,7 @@ export default class InvestmentsModule {
         });
         container.innerHTML = `
             <table class="data-table invest-table">
-                <thead><tr>${heads.map((head, i) => `<th${i === 4 ? ' class="text-right"' : ''}>${head}</th>`).join('')}<th></th></tr></thead>
+                <thead><tr>${heads.map((head, i) => `<th${i === 4 ? ' class="text-right"' : ''}>${esc(head)}</th>`).join('')}<th></th></tr></thead>
                 <tbody>${rows.join('')}</tbody>
             </table>`;
     }

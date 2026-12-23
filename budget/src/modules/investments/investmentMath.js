@@ -15,7 +15,7 @@ export function typeLabel(type) {
         dividend: t('budget', 'Dividend'),
         fee: t('budget', 'Fee'),
         split: t('budget', 'Stock split'),
-    }[type] || type;
+    }[type] || t('budget', 'Unknown');
 }
 
 /** Which boxes of the transaction dialog a type uses. */

@@ -2683,13 +2683,13 @@ export default class DashboardModule {
         const gain = data.totalUnrealisedGain || 0;
         container.innerHTML = `
             <div class="widget-stat">
-                <div class="widget-stat-value">${this.formatCurrency(data.totalValue || 0, data.baseCurrency)}</div>
-                <div class="widget-stat-label">${gain > 0 ? '+' : ''}${this.formatCurrency(gain, data.baseCurrency)} ${t('budget', 'unrealised gain')}</div>
+                <div class="widget-stat-value">${dom.escapeHtml(this.formatCurrency(data.totalValue || 0, data.baseCurrency))}</div>
+                <div class="widget-stat-label">${gain > 0 ? '+' : ''}${dom.escapeHtml(this.formatCurrency(gain, data.baseCurrency))} ${t('budget', 'unrealised gain')}</div>
             </div>
             ${data.portfolios.map(portfolio => `
                 <div class="widget-list-item">
                     <div class="widget-item-info"><div class="widget-item-name">${dom.escapeHtml(portfolio.name)}</div></div>
-                    <div class="widget-item-amount">${this.formatCurrency(Number(portfolio.value), portfolio.currency)}</div>
+                    <div class="widget-item-amount">${dom.escapeHtml(this.formatCurrency(Number(portfolio.value), portfolio.currency))}</div>
                 </div>`).join('')}
         `;
     }

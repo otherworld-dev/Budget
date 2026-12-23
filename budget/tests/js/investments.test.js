@@ -19,10 +19,11 @@ vi.mock('@nextcloud/l10n', () => ({
 vi.mock('../../src/utils/notifications.js', () => ({ showSuccess: vi.fn(), showError: vi.fn() }));
 vi.mock('../../src/utils/dialogs.js', () => ({ confirmDialog: vi.fn(() => Promise.resolve(true)) }));
 vi.mock('../../src/utils/chart.js', () => ({ default: class { destroy() {} } }));
-vi.mock('../../src/utils/api.js', () => ({ apiFetch: vi.fn() }));
+vi.mock('../../src/utils/api.js', () => ({ apiFetch: vi.fn(), ApiError: class extends Error {} }));
 
 import InvestmentsModule from '../../src/modules/investments/InvestmentsModule.js';
 import { cashChoices, cashPreview, fieldsFor, forInput, formatUnits, gainPercent } from '../../src/modules/investments/investmentMath.js';
+import DashboardModule from '../../src/modules/dashboard/DashboardModule.js';
 import { apiFetch } from '../../src/utils/api.js';
 import { showError } from '../../src/utils/notifications.js';
 import { confirmDialog } from '../../src/utils/dialogs.js';
@@ -135,6 +136,41 @@ describe('the portfolio page', () => {
         const module = make(current);
         module.renderDetails();
         expect(el('investment-holdings').textContent).toContain('No price, valued at cost');
+    });
+});
+
+describe('values a tampered backup could hold', () => {
+    const HOSTILE = '"><img src=x onerror=alert(1)>';
+
+    it('are never put on the page as markup', async () => {
+        const current = portfolio({
+            currency: HOSTILE,
+            transactions: [{ id: 1, type: HOSTILE, date: HOSTILE, securityId: 11, quantity: '1', price: '2', fees: '1', tax: '1', cashEffect: '-4', notes: HOSTILE, transactionId: 9, cashCreated: true }],
+        });
+        current.holdings[0].lots[0].date = HOSTILE;
+        current.holdings[0].priceDate = HOSTILE;
+        const module = make(current);
+        module.unfolded.add(11);
+        module.portfolios = [current];
+        module.renderList();
+        module.renderSummary({ baseCurrency: HOSTILE, totalValue: 1, totalCost: 1, totalUnrealisedGain: 1, totalReturn: 1, unpricedCount: 0, unconvertedCurrencies: [HOSTILE] });
+        module.renderDetails();
+        expect(document.querySelector('img')).toBeNull();
+        expect(document.querySelector('[onerror]')).toBeNull();
+        expect(el('investment-transactions').textContent).toContain('Unknown');
+    });
+
+    it('nor on the dashboard tile', () => {
+        document.body.innerHTML = '<div id="investments-widget-content"></div>';
+        const tile = Object.create(DashboardModule.prototype);
+        Object.defineProperty(tile, 'widgetData', { value: { investments: {
+            portfolioCount: 1, baseCurrency: HOSTILE, totalValue: 1, totalUnrealisedGain: 1,
+            portfolios: [{ name: HOSTILE, currency: HOSTILE, value: '1' }],
+        } } });
+        tile.formatCurrency = (amount, currency) => `${currency} ${amount}`;
+        tile.updateInvestmentsWidget();
+        expect(document.querySelector('img')).toBeNull();
+        expect(document.querySelector('.widget-item-name').textContent).toBe(HOSTILE);
     });
 });
 

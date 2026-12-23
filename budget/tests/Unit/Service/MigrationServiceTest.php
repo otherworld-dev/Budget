@@ -776,6 +776,39 @@ class MigrationServiceTest extends TestCase {
 		$this->assertNull($row);
 	}
 
+	/**
+	 * A backup is a file the user supplies: a row holding what the app would
+	 * never have written stays out, and what hangs off it goes with it (#500)
+	 */
+	public function testInvestmentRowsHoldingAnythingOddAreDropped(): void {
+		$method = new \ReflectionMethod($this->service, 'remapRow');
+		$method->setAccessible(true);
+		$tables = MigrationService::EXTRA_TABLES_POST;
+		$idMaps = ['inv_ports' => [1 => 5], 'inv_secs' => [2 => 6], 'accounts' => [], 'transactions' => []];
+		$good = [
+			'inv_ports' => ['id' => 1, 'name' => 'A', 'currency' => 'EUR', 'account_id' => null],
+			'inv_txs' => ['id' => 3, 'portfolio_id' => 1, 'security_id' => 2, 'type' => 'buy', 'date' => '2026-01-31',
+				'quantity' => '1.5', 'price' => 1.0E-8, 'fees' => 0, 'tax' => null, 'amount' => null],
+			'inv_prices' => ['id' => 4, 'security_id' => 2, 'date' => '2026-01-31', 'price' => '80.5'],
+		];
+		foreach ($good as $key => $row) {
+			$this->assertNotNull($method->invoke($this->service, $row, $tables[$key], $idMaps), $key);
+		}
+
+		$bad = [
+			['inv_ports', ['currency' => '<img src=x>']], ['inv_ports', ['currency' => 'eur']],
+			['inv_ports', ['currency' => null]], ['inv_ports', ['currency' => ['EUR']]],
+			['inv_txs', ['type' => '<b>']], ['inv_txs', ['type' => null]], ['inv_txs', ['type' => 0]],
+			['inv_txs', ['date' => '2026-02-30']], ['inv_txs', ['date' => '31/01/2026']], ['inv_txs', ['date' => null]],
+			['inv_txs', ['quantity' => '1; DROP']], ['inv_txs', ['quantity' => '-1']], ['inv_txs', ['price' => '1e400']],
+			['inv_txs', ['ratio_old' => []]], ['inv_txs', ['portfolio_id' => 99]],
+			['inv_prices', ['price' => null]], ['inv_prices', ['price' => 'x']], ['inv_prices', ['date' => '2026-1-3']],
+		];
+		foreach ($bad as [$key, $change]) {
+			$this->assertNull($method->invoke($this->service, $change + $good[$key], $tables[$key], $idMaps), $key . ' ' . json_encode($change));
+		}
+	}
+
 	public function testRemapRowHandlesJsonFks(): void {
 		$method = new \ReflectionMethod($this->service, 'remapRow');
 		$method->setAccessible(true);
