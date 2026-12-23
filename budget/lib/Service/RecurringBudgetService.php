@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\Budget\Service;
 
+use OCA\Budget\Db\Account;
 use OCA\Budget\Db\AccountMapper;
 use OCA\Budget\Db\Bill as BillEntity;
 
@@ -75,7 +76,8 @@ class RecurringBudgetService {
 		}
 		$totals = [];
 		[$from, $to] = $this->monthRange($userId, $month);
-		$scope = $this->spendingScope($userId);
+		$accounts = $this->visibleAccounts($userId);
+		$scope = $this->spendingScope($accounts);
 
 		// The user's own bills count in whatever category they file into;
 		// another user's only in the categories this user shared with them
@@ -109,8 +111,16 @@ class RecurringBudgetService {
 			}
 		}
 
+		// Income into an account left out of budgets never counts towards the
+		// category's budget, so it doesn't raise it either (#503)
+		$leftOut = [];
+		foreach ($accounts ?? [] as $account) {
+			if ($account->getExcludedFromBudget()) {
+				$leftOut[(int)$account->getId()] = true;
+			}
+		}
 		foreach ($this->recurringIncomeService->findActive($userId) as $income) {
-			if (!$income->getCategoryId()) {
+			if (!$income->getCategoryId() || isset($leftOut[(int)$income->getAccountId()])) {
 				continue;
 			}
 			if ($income->getStartDate() !== null && $income->getStartDate() > $to) {
@@ -210,25 +220,33 @@ class RecurringBudgetService {
 	/**
 	 * The accounts whose payments count as the user's spending: the ones
 	 * the Budget page and alerts measure (own and shared with them), less
-	 * any left out of reports. Null when that can't be known, which counts
+	 * any left out of reports or of budgets (#503). Null when that can't be known, which counts
 	 * every bill as before.
 	 *
+	 * @param Account[]|null $accounts visibleAccounts()
 	 * @return array<int, true>|null
 	 */
-	private function spendingScope(string $userId): ?array {
-		if ($this->accountMapper === null) {
+	private function spendingScope(?array $accounts): ?array {
+		if ($accounts === null) {
 			return null;
 		}
-		$accounts = $this->granularShareService !== null
-			? $this->accountMapper->findByIds($this->granularShareService->getVisibleAccountIds($userId))
-			: $this->accountMapper->findAll($userId);
 		$scope = [];
 		foreach ($accounts as $account) {
-			if (!$account->getExcludedFromReports()) {
+			if (!$account->getExcludedFromReports() && !$account->getExcludedFromBudget()) {
 				$scope[(int)$account->getId()] = true;
 			}
 		}
 		return $scope;
+	}
+
+	/** @return Account[]|null own accounts and those shared with the user; null when unknown */
+	private function visibleAccounts(string $userId): ?array {
+		if ($this->accountMapper === null) {
+			return null;
+		}
+		return $this->granularShareService !== null
+			? $this->accountMapper->findByIds($this->granularShareService->getVisibleAccountIds($userId))
+			: $this->accountMapper->findAll($userId);
 	}
 
 	/**

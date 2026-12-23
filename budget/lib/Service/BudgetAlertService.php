@@ -702,7 +702,8 @@ class BudgetAlertService {
 				null,
 				false,
 				$userId,
-				$accountIds
+				$accountIds,
+				forBudget: true
 			);
 			// In the base currency when the accounts hold more than one, as
 			// the Budget page's Spent is

@@ -2401,7 +2401,7 @@ export default class CategoriesModule {
             const key = `${range.start}|${range.end}|${txType}`;
             if (!(key in answers)) {
                 answers[key] = await apiFetch(
-                    `/apps/budget/api/categories/spending?startDate=${range.start}&endDate=${range.end}&transactionType=${txType}`
+                    `/apps/budget/api/categories/spending?startDate=${range.start}&endDate=${range.end}&transactionType=${txType}&forBudget=1`
                 ).catch(() => null);
             }
             return answers[key];
@@ -2905,7 +2905,6 @@ export default class CategoriesModule {
             await this.calculateCategorySpending();
             this._renderBudgetTreeKeepingInput();
             this.updateBudgetSummary();
-            this.envelopeMoves.load();
 
             // Refresh dashboard if currently viewing it
             if (window.location.hash === '' || window.location.hash === '#/dashboard') {

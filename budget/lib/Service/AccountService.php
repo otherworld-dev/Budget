@@ -91,6 +91,7 @@ class AccountService extends AbstractCrudService {
 		?float $promoRate = null,
 		?string $promoStart = null,
 		?string $promoEnd = null,
+		bool $excludedFromBudget = false,
 	): Account {
 		// '' is not a date: the mapper would bind it as one and Postgres would refuse
 		$promoStart = ($promoStart === '') ? null : $promoStart;
@@ -130,6 +131,7 @@ class AccountService extends AbstractCrudService {
 		$account->setMinimumPayment($minimumPayment);
 		$account->setStatementDay($statementDay);
 		$account->setExcludedFromReports($excludedFromReports);
+		$account->setExcludedFromBudget($excludedFromBudget);
 		$account->setPromoRate($promoRate);
 		$account->setPromoStart($promoStart);
 		$account->setPromoEnd($promoEnd);

@@ -1518,6 +1518,8 @@ class TransactionMapper extends QBMapper {
 	 *                                   split part with none included) comes back as one
 	 *                                   more row with a null id, flagged 'uncategorized',
 	 *                                   so a report's category rows add up to its total.
+	 * @param bool $forBudget when true, accounts left out of budgets don't
+	 *                        count (#503), unless $accountId selects one
 	 */
 	public function getSpendingSummary(
 		string $userId,
@@ -1531,6 +1533,7 @@ class TransactionMapper extends QBMapper {
 		string $transactionType = 'debit',
 		bool $netOpposite = false,
 		bool $includeUncategorized = false,
+		bool $forBudget = false,
 	): array {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('c.id', 'c.name', 'c.color', 'c.icon');
@@ -1553,6 +1556,9 @@ class TransactionMapper extends QBMapper {
 		}
 
 		ReportScope::applyUserScope($qb, $userId, $visibleAccountIds, $accountId !== null);
+		if ($forBudget && $accountId === null) {
+			ReportScope::excludeBudgetExcludedAccounts($qb);
+		}
 
 		$qb->andWhere($qb->expr()->gte('t.date', $qb->createNamedParameter($startDate)))
 			->andWhere($qb->expr()->lte('t.date', $qb->createNamedParameter($endDate)));
@@ -1595,7 +1601,7 @@ class TransactionMapper extends QBMapper {
 		$splitSummary = $this->getSplitSpendingSummary(
 			$userId, $startDate, $endDate, $accountId, $tagIds,
 			$includeUntagged, $excludeTransfers, $visibleAccountIds, $transactionType,
-			$netOpposite, $includeUncategorized
+			$netOpposite, $includeUncategorized, $forBudget
 		);
 
 		return $this->mergeSpendingSummaries($summary, $splitSummary);
@@ -1618,6 +1624,7 @@ class TransactionMapper extends QBMapper {
 		string $transactionType,
 		bool $netOpposite = false,
 		bool $includeUncategorized = false,
+		bool $forBudget = false,
 	): array {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('c.id', 'c.name', 'c.color', 'c.icon');
@@ -1640,6 +1647,9 @@ class TransactionMapper extends QBMapper {
 		}
 
 		ReportScope::applyUserScope($qb, $userId, $visibleAccountIds, $accountId !== null);
+		if ($forBudget && $accountId === null) {
+			ReportScope::excludeBudgetExcludedAccounts($qb);
+		}
 
 		$qb->andWhere($qb->expr()->gte('t.date', $qb->createNamedParameter($startDate)))
 			->andWhere($qb->expr()->lte('t.date', $qb->createNamedParameter($endDate)))
@@ -1936,9 +1946,12 @@ class TransactionMapper extends QBMapper {
 	 * surfaces leave it off, since a category can be budgeted yet kept out of
 	 * reports.
 	 *
+	 * With $forBudget accounts left out of budgets don't count either
+	 * (#503), unless $accountId selects one.
+	 *
 	 * @param int[]|null $visibleAccountIds
 	 */
-	public function getCategorySpendingBatch(array $categoryIds, string $startDate, string $endDate, string $transactionType = 'debit', ?int $accountId = null, bool $excludeDeductedTransfers = false, ?string $userId = null, ?array $visibleAccountIds = null, bool $excludeReportCategories = false): array {
+	public function getCategorySpendingBatch(array $categoryIds, string $startDate, string $endDate, string $transactionType = 'debit', ?int $accountId = null, bool $excludeDeductedTransfers = false, ?string $userId = null, ?array $visibleAccountIds = null, bool $excludeReportCategories = false, bool $forBudget = false): array {
 		if (empty($categoryIds)) {
 			return [];
 		}
@@ -1955,7 +1968,7 @@ class TransactionMapper extends QBMapper {
 			->andWhere($qb->expr()->gte('t.date', $qb->createNamedParameter($startDate)))
 			->andWhere($qb->expr()->lte('t.date', $qb->createNamedParameter($endDate)));
 
-		$this->scopeCategorySpendingBatch($qb, $accountId, $userId, $visibleAccountIds);
+		$this->scopeCategorySpendingBatch($qb, $accountId, $userId, $visibleAccountIds, $forBudget);
 
 		if ($excludeDeductedTransfers) {
 			// All linked transfers are deducted by getTransferTotals(), so keep
@@ -1985,7 +1998,7 @@ class TransactionMapper extends QBMapper {
 
 		foreach ($this->getSplitCategorySpendingBatch(
 			$categoryIds, $startDate, $endDate, $transactionType, $accountId, $excludeDeductedTransfers,
-			$userId, $visibleAccountIds, $excludeReportCategories
+			$userId, $visibleAccountIds, $excludeReportCategories, $forBudget
 		) as $categoryId => $total) {
 			// Money accumulates through MoneyCalculator, never float + (#274)
 			$spending[$categoryId] = MoneyCalculator::toFloat(MoneyCalculator::add(
@@ -2008,7 +2021,7 @@ class TransactionMapper extends QBMapper {
 	 *
 	 * @param int[]|null $visibleAccountIds
 	 */
-	private function scopeCategorySpendingBatch(IQueryBuilder $qb, ?int $accountId, ?string $userId, ?array $visibleAccountIds): void {
+	private function scopeCategorySpendingBatch(IQueryBuilder $qb, ?int $accountId, ?string $userId, ?array $visibleAccountIds, bool $forBudget): void {
 		if ($userId !== null) {
 			// Held to the accounts the user can see (#551); drops the
 			// report-excluded accounts as well unless one is selected
@@ -2016,6 +2029,9 @@ class TransactionMapper extends QBMapper {
 		} elseif ($accountId === null) {
 			// All-accounts batch: drop accounts flagged out of reports/budgets (#286)
 			ReportScope::excludeReportExcludedAccounts($qb);
+		}
+		if ($forBudget && $accountId === null) {
+			ReportScope::excludeBudgetExcludedAccounts($qb);
 		}
 		if ($accountId !== null) {
 			$qb->andWhere($qb->expr()->eq('t.account_id', $qb->createNamedParameter($accountId, IQueryBuilder::PARAM_INT)));
@@ -2041,6 +2057,7 @@ class TransactionMapper extends QBMapper {
 		?string $userId = null,
 		?array $visibleAccountIds = null,
 		bool $excludeReportCategories = false,
+		bool $forBudget = false,
 	): array {
 		$qb = $this->db->getQueryBuilder();
 
@@ -2056,7 +2073,7 @@ class TransactionMapper extends QBMapper {
 			->andWhere($qb->expr()->lte('t.date', $qb->createNamedParameter($endDate)))
 			->andWhere(ReportScope::splitParentPredicate($qb));
 
-		$this->scopeCategorySpendingBatch($qb, $accountId, $userId, $visibleAccountIds);
+		$this->scopeCategorySpendingBatch($qb, $accountId, $userId, $visibleAccountIds, $forBudget);
 
 		if ($excludeDeductedTransfers) {
 			$qb->andWhere($qb->expr()->isNull('t.linked_transaction_id'));
@@ -3368,6 +3385,7 @@ class TransactionMapper extends QBMapper {
 		// carried its whole budget forward (#341). applyUserScope also drops
 		// report-excluded accounts, as the explicit call here used to.
 		ReportScope::applyUserScope($qb, $userId, $visibleAccountIds);
+		ReportScope::excludeBudgetExcludedAccounts($qb);
 		ReportScope::excludeScheduledFuture($qb, 't', $this->reportToday($userId));
 
 		$result = $qb->executeQuery();

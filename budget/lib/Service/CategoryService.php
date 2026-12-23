@@ -761,13 +761,16 @@ class CategoryService extends AbstractCrudService {
 	 * dashboard's spending tiles all read their spending here.
 	 *
 	 * @param int[]|null $visibleAccountIds If provided, scope by account IDs for cross-user aggregation
+	 * @param bool $forBudget the figures are set against budgets, so accounts
+	 *                        left out of budgets don't count (#503)
 	 */
-	public function getAllCategorySpending(string $userId, string $startDate, string $endDate, ?array $visibleAccountIds = null, string $transactionType = 'debit'): array {
+	public function getAllCategorySpending(string $userId, string $startDate, string $endDate, ?array $visibleAccountIds = null, string $transactionType = 'debit', bool $forBudget = false): array {
 		$query = fn (?array $accountIds): array => $this->transactionMapper->getSpendingSummary(
 			$userId, $startDate, $endDate,
 			visibleAccountIds: $accountIds,
 			transactionType: $transactionType,
-			netOpposite: true
+			netOpposite: true,
+			forBudget: $forBudget
 		);
 		if ($this->currencyTotals === null) {
 			$summary = $query($visibleAccountIds);
@@ -1053,10 +1056,10 @@ class CategoryService extends AbstractCrudService {
 
 		// Batch queries: debit for expenses, credit for income
 		$spendingMap = $this->transactionMapper->getCategorySpendingBatch(
-			$expenseCategoryIds, $startDate, $endDate, 'debit'
+			$expenseCategoryIds, $startDate, $endDate, 'debit', forBudget: true
 		);
 		$incomeMap = $this->transactionMapper->getCategorySpendingBatch(
-			$incomeCategoryIds, $startDate, $endDate, 'credit'
+			$incomeCategoryIds, $startDate, $endDate, 'credit', forBudget: true
 		);
 		$spendingMap = $spendingMap + $incomeMap;
 
@@ -1146,7 +1149,7 @@ class CategoryService extends AbstractCrudService {
 		// The page's own income figures, in the base currency when the
 		// accounts hold more than one
 		$income = [];
-		foreach ($this->getAllCategorySpending($userId, $startDate, $endDate, $visibleAccountIds, 'credit') as $row) {
+		foreach ($this->getAllCategorySpending($userId, $startDate, $endDate, $visibleAccountIds, 'credit', true) as $row) {
 			$catId = $row['categoryId'];
 			$category = $byId[$catId] ?? null;
 			if ($category === null || $category->getType() !== 'income' || isset($outOfReports[$catId])) {

@@ -222,7 +222,7 @@ class TransactionSplitMapper extends QBMapper {
 	 * The companion of TransactionMapper::getCategorySpendingByBucketBatch(),
 	 * scoped through the same ReportScope predicates so the two halves of the
 	 * partition agree: the accounts the user can see, minus those flagged out
-	 * of reports (#286, #341), split parents per splitParentPredicate()
+	 * of reports (#286, #341) or budgets (#503), split parents per splitParentPredicate()
 	 * (#360), and no future scheduled rows or pension-funding legs (#304).
 	 * Category exclusion is the budget's own business (BudgetScope), so it is
 	 * not applied here.
@@ -241,6 +241,7 @@ class TransactionSplitMapper extends QBMapper {
 			->innerJoin('s', 'budget_transactions', 't', $qb->expr()->eq('s.transaction_id', 't.id'))
 			->innerJoin('t', 'budget_accounts', 'a', $qb->expr()->eq('t.account_id', 'a.id'));
 		ReportScope::applyUserScope($qb, $userId, $visibleAccountIds);
+		ReportScope::excludeBudgetExcludedAccounts($qb);
 		$qb->andWhere($qb->expr()->isNotNull('s.category_id'))
 			->andWhere($qb->expr()->gte('t.date', $qb->createNamedParameter($startDate)))
 			->andWhere($qb->expr()->lte('t.date', $qb->createNamedParameter($endDate)))

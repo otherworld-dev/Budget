@@ -73,6 +73,8 @@ use OCP\AppFramework\Db\Entity;
  * @method void setLastReconciled(?string $lastReconciled)
  * @method bool|null getExcludedFromReports()
  * @method void setExcludedFromReports(?bool $excludedFromReports)
+ * @method bool|null getExcludedFromBudget()
+ * @method void setExcludedFromBudget(?bool $excludedFromBudget)
  * @method bool|null getLiabilityInCredit()
  * @method void setLiabilityInCredit(?bool $liabilityInCredit)
  * @method bool|null getClosed()
@@ -130,6 +132,7 @@ class Account extends Entity implements JsonSerializable {
 	// The account itself stays fully usable (accounts list, detail page, its
 	// own transaction list).
 	protected $excludedFromReports;
+	protected $excludedFromBudget;
 	// For liability accounts only: true when a POSITIVE balance means the
 	// account is in credit / overpaid rather than a mis-signed debt (#353).
 	// NULL = never declared; the Repair Data tool resolves legacy rows.
@@ -153,6 +156,7 @@ class Account extends Entity implements JsonSerializable {
 		$this->addType('interestEnabled', 'boolean');
 		$this->addType('accruedInterest', 'float');
 		$this->addType('excludedFromReports', 'boolean');
+		$this->addType('excludedFromBudget', 'boolean');
 		$this->addType('liabilityInCredit', 'boolean');
 		$this->addType('closed', 'boolean');
 	}
@@ -220,6 +224,7 @@ class Account extends Entity implements JsonSerializable {
 			'updatedAt' => $this->getUpdatedAt(),
 			'lastReconciled' => $this->getLastReconciled(),
 			'excludedFromReports' => $this->getExcludedFromReports() ?? false,
+			'excludedFromBudget' => $this->getExcludedFromBudget() ?? false,
 			'liabilityInCredit' => $this->getLiabilityInCredit(),
 			'closed' => $this->getClosed() ?? false,
 			'hasSensitiveData' => $this->hasSensitiveData(),
@@ -264,6 +269,7 @@ class Account extends Entity implements JsonSerializable {
 			'updatedAt' => $this->getUpdatedAt(),
 			'lastReconciled' => $this->getLastReconciled(),
 			'excludedFromReports' => $this->getExcludedFromReports() ?? false,
+			'excludedFromBudget' => $this->getExcludedFromBudget() ?? false,
 			'liabilityInCredit' => $this->getLiabilityInCredit(),
 			'closed' => $this->getClosed() ?? false,
 		];

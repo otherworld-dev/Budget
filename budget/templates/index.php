@@ -6427,6 +6427,13 @@ style('budget', 'budget-app');
                         </label>
                         <small class="form-text"><?php p($l->t('Keep tracking this account, but leave its transactions and balance out of every "all accounts" total — reports, the dashboard, forecast, net worth and budgets. The account still appears in your accounts list and on its own page.')); ?></small>
                     </div>
+                    <div class="form-group">
+                        <label class="form-check">
+                            <input type="checkbox" id="account-excluded-from-budget">
+                            <span><?php p($l->t('Leave out of budgets')); ?></span>
+                        </label>
+                        <small class="form-text"><?php p($l->t('What is spent or received in this account never counts towards your category budgets, and bills paid from it add nothing to them. Reports and the dashboard still show it. Money moved here from an account that is budgeted counts as spent when it is filed under a category.')); ?></small>
+                    </div>
                     <div class="form-group" id="account-closed-group">
                         <label class="form-check">
                             <input type="checkbox" id="account-closed">

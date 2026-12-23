@@ -567,7 +567,7 @@ class ReportAggregator {
 		$spendingScope = !empty($visibleAccountIds) ? $visibleAccountIds : null;
 		$spending = function (array $categoryIds, string $type) use ($startDate, $endDate, $accountId, $userId, $spendingScope): array {
 			$query = fn (?array $accountIds): array => $this->transactionMapper->getCategorySpendingBatch(
-				$categoryIds, $startDate, $endDate, $type, $accountId, false, $userId, $accountIds
+				$categoryIds, $startDate, $endDate, $type, $accountId, false, $userId, $accountIds, forBudget: true
 			);
 			// Across accounts in more than one currency, in the base currency
 			// as the Budget page's Spent is; one account is in one currency

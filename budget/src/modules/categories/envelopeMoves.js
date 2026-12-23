@@ -208,6 +208,8 @@ export default class EnvelopeMoves {
      * counted. True to go ahead.
      */
     async confirmSwitchOff(categoryId) {
+        // What is left may have changed since the page was drawn
+        await this.load();
         const envelope = this.envelopes.find(e => e.categoryId === categoryId);
         if (!envelope || Math.abs(envelope.available) < 0.005) return true;
         const amount = this.page.formatCurrency(envelope.available);

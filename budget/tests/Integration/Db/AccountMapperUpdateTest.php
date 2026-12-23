@@ -49,6 +49,7 @@ class AccountMapperUpdateTest extends IntegrationTestCase {
 		'updatedAt' => ['2026-01-01 10:00:00', '2026-02-02 11:11:11'],
 		'lastReconciled' => ['2026-01-31', '2026-02-28'],
 		'excludedFromReports' => [false, true],
+		'excludedFromBudget' => [false, true],
 		'liabilityInCredit' => [null, true],
 		'closed' => [false, true],
 		'promoRate' => [0.0, 1.9],

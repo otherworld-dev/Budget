@@ -184,7 +184,7 @@ class BudgetStatusService {
 
 		$spent = [];
 		foreach ($groups as $type => $ids) {
-			$summary = $this->categoryService->getAllCategorySpending($userId, $start, $end, $accountIds, $type);
+			$summary = $this->categoryService->getAllCategorySpending($userId, $start, $end, $accountIds, $type, true);
 			foreach ($summary as $item) {
 				$id = (int)$item['categoryId'];
 				if (isset($ids[$id])) {
