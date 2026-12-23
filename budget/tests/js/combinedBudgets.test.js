@@ -35,7 +35,7 @@ beforeEach(() => {
         <div id="combined-budget-modal" style="display:none"><h3 id="combined-budget-title"></h3><form id="combined-budget-form">
             <input id="combined-budget-name"><input id="combined-budget-amount">
             <select id="combined-budget-period"><option value="monthly"></option><option value="yearly"></option></select>
-            <div id="combined-budget-categories"></div><input type="checkbox" id="combined-budget-some-accounts">
+            <div id="combined-budget-categories"></div><small id="combined-budget-kept" hidden></small><input type="checkbox" id="combined-budget-some-accounts">
             <div id="combined-budget-accounts"></div>
             <button type="submit"></button><button type="button" class="cancel-btn"></button></form></div>`;
     page = { budgetMonth: '2026-10', budgetType: 'expense', categoryTree: tree, accounts: [{ id: 5, name: 'Joint' }, { id: 6, name: 'Mine' }],
@@ -101,5 +101,31 @@ describe('combined budgets', () => {
         await vi.waitFor(() => expect(apiFetch).toHaveBeenCalledWith('/apps/budget/api/combined-budgets/9', expect.objectContaining({
             method: 'PUT', body: { name: 'Going <b>out</b>', amount: 1200, period: 'yearly', categoryIds: [1, 3], accountIds: [5] },
         })));
+    });
+
+    it('keeps chosen categories the list hides, and says so', async () => {
+        page.filterBudgetCategories = (list) => list.filter(cat => cat.id !== 3); // Fun is left out for now
+        await combined.load();
+        combined.open(9);
+        expect(el('combined-budget-kept').hidden).toBe(false);
+        expect(el('combined-budget-kept').textContent).toContain('1 more category is chosen');
+        submit();
+        await vi.waitFor(() => expect(apiFetch).toHaveBeenCalledWith('/apps/budget/api/combined-budgets/9', expect.objectContaining({
+            body: expect.objectContaining({ categoryIds: [1, 3] }),
+        })));
+        await new Promise(resolve => setTimeout(resolve));
+        combined.open(null);
+        expect(el('combined-budget-kept').hidden).toBe(true);
+    });
+
+    it('offers no account left out of reports, and marks one chosen before', async () => {
+        page.accounts = [{ id: 5, name: 'Joint', excludedFromReports: true }, { id: 6, name: 'Mine', excludedFromReports: true }, { id: 7, name: 'Shop' }];
+        await combined.load();
+        expect(el('combined-budgets-list').textContent).toContain('Joint (not counted, left out of reports)');
+        combined.open(9);
+        expect(box('combined-budget-accounts', 5).checked).toBe(true);
+        expect(box('combined-budget-accounts', 5).parentElement.textContent).toContain('not counted');
+        expect(box('combined-budget-accounts', 6)).toBeNull();
+        expect(box('combined-budget-accounts', 7)).not.toBeNull();
     });
 });

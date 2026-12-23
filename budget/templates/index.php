@@ -4627,7 +4627,7 @@ style('budget', 'budget-app');
                                 <input type="checkbox" id="setting-budget-bills-on-top" class="setting-input">
                                 <div>
                                     <strong><?php p($l->t('Show bills in their own column on the Budget page')); ?></strong>
-                                    <small><?php p($l->t('Adds a Bills column (Recurring on the Income tab). The amount you type is then for the variable costs, and the budget is that amount plus the bills. Replaces the setting above while it is on.')); ?></small>
+                                    <small><?php p($l->t('Adds a Bills column (Recurring on the Income tab). The amount you type is then for the variable costs, and the budget is that amount plus the bills. Past months use what the bills really took. Replaces the setting above while it is on.')); ?></small>
                                 </div>
                             </label>
                         </div>
@@ -4635,7 +4635,7 @@ style('budget', 'budget-app');
                         <div class="setting-item" id="budget-bills-counting-item">
                             <label for="setting-budget-bills-counting">
                                 <strong><?php p($l->t('Count bills in the Bills column')); ?></strong>
-                                <small><?php p($l->t('A yearly bill of 120 is 10 every month, or 120 in the month it falls due. Categories budgeted by the quarter or year always use the average.')); ?></small>
+                                <small><?php p($l->t('A yearly bill of 120 is 10 every month, or 120 in the month it falls due. Envelope budgets always count them in the month due, and categories budgeted by the quarter or year always use the average.')); ?></small>
                             </label>
                             <select id="setting-budget-bills-counting" class="setting-input">
                                 <option value="average"><?php p($l->t('Averaged per month')); ?></option>
@@ -5490,6 +5490,7 @@ style('budget', 'budget-app');
                 <span class="project-allocations-label" id="combined-budget-categories-label"><?php p($l->t('Categories')); ?></span>
                 <div id="combined-budget-categories" class="combined-budget-options"></div>
                 <small class="form-text"><?php p($l->t('A category brings its subcategories with it. Each is counted once.')); ?></small>
+                <small class="form-text" id="combined-budget-kept" hidden></small>
             </div>
             <div class="form-group">
                 <label class="checkbox-label" for="combined-budget-some-accounts">

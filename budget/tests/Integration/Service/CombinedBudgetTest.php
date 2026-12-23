@@ -77,6 +77,21 @@ class CombinedBudgetTest extends IntegrationTestCase {
 		$this->assertEqualsWithDelta(20.0, $this->row()['spent'], 0.001);
 	}
 
+	/** Nothing in an account left out of reports is spending, so the budget could only ever show 0. */
+	public function testAnAccountLeftOutOfReportsIsRefusedUnlessItWasChosenBefore(): void {
+		$id = $this->budgets()->create($this->userId, 'Both', 100.0, 'monthly', [$this->food], [$this->joint])->getId();
+		$mapper = $this->service(AccountMapper::class);
+		foreach ([$this->joint, $this->personal] as $accountId) {
+			$account = $mapper->find($accountId, $this->userId);
+			$account->setExcludedFromReports(true);
+			$mapper->update($account);
+		}
+		$this->budgets()->update($this->userId, $id, 'Renamed', 100.0, 'monthly', [$this->food], [$this->joint]);
+		$this->assertSame([$this->joint], $this->row()['accountIds']);
+		$this->expectExceptionMessage('Personal is left out of reports');
+		$this->budgets()->update($this->userId, $id, 'Both', 100.0, 'monthly', [$this->food], [$this->joint, $this->personal]);
+	}
+
 	public function testABudgetWhoseAccountsAreGoneCountsNothing(): void {
 		$budget = $this->budgets()->create($this->userId, 'Personal', 100.0, 'monthly', [$this->food, $this->fun], [$this->personal]);
 		$budget->setIds($budget->categoryIds(), [999999]); // as after the account is deleted

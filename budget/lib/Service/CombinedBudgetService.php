@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\Budget\Service;
 
+use OCA\Budget\Db\AccountMapper;
 use OCA\Budget\Db\Category;
 use OCA\Budget\Db\CategoryMapper;
 use OCA\Budget\Db\CombinedBudget;
@@ -39,6 +40,7 @@ class CombinedBudgetService {
 		private BudgetCarryoverService $carryoverService,
 		private CurrencyTotals $currencyTotals,
 		private CurrencyConversionService $currencyConversion,
+		private AccountMapper $accountMapper,
 		private IL10N $l,
 	) {
 	}
@@ -178,6 +180,13 @@ class CombinedBudgetService {
 			$accountIds = array_values(array_intersect(self::ints($accountIds), $this->shareService->getVisibleAccountIds($userId)));
 			if ($accountIds === []) {
 				throw new \InvalidArgumentException($this->l->t('Choose at least one account, or count all of them'));
+			}
+			// Nothing in an account left out of reports is ever spending. One
+			// chosen before it was left out may stay: it counts nothing.
+			foreach ($this->accountMapper->findByIds(array_values(array_diff($accountIds, $budget->accountIds() ?? []))) as $account) {
+				if ($account->getExcludedFromReports()) {
+					throw new \InvalidArgumentException($this->l->t('%s is left out of reports, so its spending can\'t be counted. Choose another account.', [$account->getName()]));
+				}
 			}
 		}
 

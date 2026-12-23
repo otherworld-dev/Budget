@@ -121,7 +121,8 @@ export default class CombinedBudgets {
             .filter(row => budget.categoryIds.includes(row.id)).map(row => row.name);
         const categories = names.length ? names.join(', ') : t('budget', 'None of its categories are left');
         if (budget.accountIds === null) return categories;
-        const accounts = this._accounts().filter(a => budget.accountIds.includes(a.id)).map(a => a.name);
+        const accounts = this._accounts().filter(a => budget.accountIds.includes(a.id)).map(a => (a.excludedFromReports
+            ? t('budget', '{name} (not counted, left out of reports)', { name: a.name }) : a.name));
         return categories + ' \u00B7 ' + (accounts.length ? accounts.join(', ') : t('budget', 'None of its accounts are left'));
     }
 
@@ -151,13 +152,31 @@ export default class CombinedBudgets {
                 <span>${escapeHtml(row.name)}</span>
             </label>`).join('') || `<p class="form-text">${escapeHtml(t('budget', 'No categories yet'))}</p>`;
         this._syncChildren();
+        // Chosen categories the list doesn't show, because they are left out
+        // of budgets or reports for now, stay chosen
+        const listed = new Set(this._rows.map(row => row.id));
+        this._unlisted = (budget?.categoryIds || []).filter(categoryId => !listed.has(categoryId));
+        const kept = document.getElementById('combined-budget-kept');
+        kept.hidden = this._unlisted.length === 0;
+        kept.textContent = this._unlisted.length === 0 ? '' : n('budget',
+            '%n more category is chosen but left out of budgets or reports. It is kept and counts nothing for now.',
+            '%n more categories are chosen but left out of budgets or reports. They are kept and count nothing for now.',
+            this._unlisted.length);
 
+        // Nothing in an account left out of reports counts as spending, so
+        // it isn't offered; one chosen before that is shown for what it is
         const accounts = new Set(budget?.accountIds || []);
-        document.getElementById('combined-budget-accounts').innerHTML = this._accounts().map(account => `
+        document.getElementById('combined-budget-accounts').innerHTML = this._accounts()
+            .filter(account => !account.excludedFromReports || accounts.has(account.id))
+            .map(account => {
+                const note = account.excludedFromReports ? t('budget', 'not counted, left out of reports')
+                    : (account.closed ? t('budget', 'Closed') : '');
+                return `
             <label class="combined-budget-option">
                 <input type="checkbox" value="${account.id}" ${accounts.has(account.id) ? 'checked' : ''}>
-                <span>${escapeHtml(account.name)}${account.closed ? ` (${escapeHtml(t('budget', 'Closed'))})` : ''}</span>
-            </label>`).join('');
+                <span>${escapeHtml(account.name)}${note ? ` (${escapeHtml(note)})` : ''}</span>
+            </label>`;
+            }).join('');
         document.getElementById('combined-budget-some-accounts').checked = !!budget && budget.accountIds !== null;
         this._syncAccounts();
 
@@ -211,7 +230,7 @@ export default class CombinedBudgets {
             name: document.getElementById('combined-budget-name').value.trim(),
             amount,
             period: document.getElementById('combined-budget-period').value,
-            categoryIds: topmostOnly(this._rows, new Set(ticked('combined-budget-categories'))),
+            categoryIds: [...topmostOnly(this._rows, new Set(ticked('combined-budget-categories'))), ...this._unlisted],
             accountIds: document.getElementById('combined-budget-some-accounts').checked ? ticked('combined-budget-accounts') : null,
         };
         if (body.categoryIds.length === 0) {
