@@ -6785,6 +6785,7 @@ style('budget', 'budget-app');
                         <span class="result-label"><?php p($l->t('Failed')); ?></span>
                     </div>
                 </div>
+                <p id="rule-run-split-parts" class="results-split-parts"></p>
             </div>
 
             <div class="modal-buttons">
@@ -6832,6 +6833,7 @@ style('budget', 'budget-app');
                         <span style="font-weight: 600; font-size: 14px; color: var(--color-main-text); display: block; margin-bottom: 4px;"><?php p($l->t('Only apply to uncategorized transactions')); ?></span>
                         <small style="color: var(--color-text-maxcontrast); font-size: 13px; line-height: 1.4;">
                             <?php p($l->t('When enabled, rules will only be applied to transactions that don\'t have a category assigned')); ?>
+                            <?php p($l->t('Of a split transaction, only the parts without a category are included.')); ?>
                         </small>
                     </div>
                 </label>
@@ -6854,6 +6856,7 @@ style('budget', 'budget-app');
                     <span class="result-label"><?php p($l->t('Failed')); ?></span>
                 </div>
             </div>
+            <p id="result-split-parts" class="results-split-parts"></p>
         </div>
 
         <div class="modal-buttons">

@@ -15392,6 +15392,31 @@ button.secondary.compact {
     border-bottom: none;
 }
 
+/* A part's own tags (#515): one line under the row, opening to the choices */
+.split-tags-field {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.split-tags-field summary {
+    cursor: pointer;
+    padding: 4px 0;
+    font-size: 12px;
+    color: var(--color-text-maxcontrast);
+}
+
+.split-tags-field .split-tags-label {
+    margin-inline-end: 6px;
+}
+
+.split-tags-options {
+    padding: 6px 0 2px;
+}
+
+.split-tags-options .tag-set-selector:last-child {
+    margin-bottom: 0;
+}
+
 .split-row select,
 .split-row input {
     width: 100%;
@@ -17534,6 +17559,22 @@ button.secondary.compact {
 }
 
 /* Results Summary */
+.results-split-parts {
+    margin: 12px 0 0;
+    text-align: center;
+    color: var(--color-text-maxcontrast);
+}
+
+.results-split-parts:empty {
+    display: none;
+}
+
+/* The transaction a split part in the rule preview belongs to */
+.rule-part-of {
+    display: block;
+    color: var(--color-text-maxcontrast);
+}
+
 .results-summary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
