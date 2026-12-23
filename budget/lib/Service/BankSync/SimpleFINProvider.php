@@ -62,7 +62,7 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 		// Claim the token to get the access URL
 		$client = $this->clientService->newClient();
 		try {
-			$response = $client->post($claimUrl, ['timeout' => 30]);
+			$response = $client->post($claimUrl, ['timeout' => 30, 'allow_redirects' => $this->redirectsWithinList()]);
 			$accessUrl = $response->getBody();
 
 			if (empty($accessUrl) || !filter_var($accessUrl, FILTER_VALIDATE_URL)
@@ -115,6 +115,7 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 			$response = $client->get($url, [
 				'auth' => [$username, $password],
 				'timeout' => 30,
+				'allow_redirects' => $this->redirectsWithinList(),
 			]);
 			$data = json_decode($response->getBody(), true);
 		} catch (\Exception $e) {
@@ -173,6 +174,23 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 	public function fetchAccountList(string $credentials, array $options = []): array {
 		// SimpleFIN doesn't have a separate metadata endpoint
 		return $this->fetchAccounts($credentials, $options);
+	}
+
+	/**
+	 * Redirect options that stay on the allowed hosts: a server on the list
+	 * must not be able to send the request, and what comes back, elsewhere.
+	 */
+	private function redirectsWithinList(): array {
+		return [
+			'max' => 3,
+			'strict' => true,
+			'protocols' => ['https'],
+			'on_redirect' => function ($request, $response, $uri): void {
+				if (!$this->isAllowedUrl((string)$uri)) {
+					throw new \Exception('Redirected to a server that is not allowed');
+				}
+			},
+		];
 	}
 
 	/**

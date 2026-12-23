@@ -461,4 +461,14 @@ class SimpleFINProviderTest extends TestCase {
 
 		$this->provider->revokeConnection('https://user:pass@bridge.simplefin.org/access');
 	}
+
+	/** An allowed server can't pass the request on to one that isn't (#514). */
+	public function testRedirectsStayOnTheAllowedServers(): void {
+		$options = (new \ReflectionMethod($this->provider, 'redirectsWithinList'))->invoke($this->provider);
+
+		$this->assertSame(['https'], $options['protocols']);
+		$options['on_redirect'](null, null, 'https://beta-bridge.simplefin.org/x');
+		$this->expectExceptionMessage('not allowed');
+		$options['on_redirect'](null, null, 'https://elsewhere.example/x');
+	}
 }
