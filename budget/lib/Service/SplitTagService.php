@@ -181,7 +181,7 @@ class SplitTagService {
 	 * by guesswork. An old part is matched once.
 	 *
 	 * @param TransactionSplit[] $oldParts
-	 * @param array<int|string, array{id?: mixed, categoryId: ?int, amount: string, description: ?string}> $newParts
+	 * @param array<int|string, array{id?: mixed, categoryId: ?int, amount: string, description: ?string, tagIds?: array|null}> $newParts
 	 * @return array<int|string, TransactionSplit>
 	 */
 	public static function matchParts(array $oldParts, array $newParts): array {
