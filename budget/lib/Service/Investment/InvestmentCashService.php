@@ -453,7 +453,7 @@ class InvestmentCashService {
 	}
 
 	/**
-	 * @param list<array{id: int, date: string, description: string, vendor: ?string, categorised: bool}> $candidates
+	 * @param list<array{id: int, date: string, description: string, vendor: ?string, categorised: bool, ...}> $candidates
 	 * @param string[] $names
 	 */
 	private function pickSameMoney(array $candidates, array $names, string $date): ?int {

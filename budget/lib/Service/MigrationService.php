@@ -1573,12 +1573,13 @@ class MigrationService {
 	 * Import transactions with ID remapping.
 	 */
 	/**
-	 * @return array{map: array<int,int>, links: array<int,int>, billRefs: array<int,int>}
-	 *                                                                                     map: old id => new id; links: NEW id => OLD linkedTransactionId;
-	 *                                                                                     billRefs: NEW id => OLD billId. Links and bill references are
-	 *                                                                                     restored in a fixup pass once both sides have new ids — dropping
-	 *                                                                                     them unlinked every transfer pair on migration (#351), which then
-	 *                                                                                     counted as income/expense in reports.
+	 * map: old id => new id; links: NEW id => OLD linkedTransactionId;
+	 * billRefs: NEW id => OLD billId. Links and bill references are
+	 * restored in a fixup pass once both sides have new ids — dropping
+	 * them unlinked every transfer pair on migration (#351), which then
+	 * counted as income/expense in reports.
+	 *
+	 * @return array{map: array<int,int>, links: array<int,int>, billRefs: array<int,int>, reconRefs: array<int,int>, pensionRefs: array<int,int>, investRefs: array<int,int>}
 	 *
 	 * @param int[]|null $archivedBillIds the archive's bill ids: a row carrying
 	 *                                    any other bill id was booked by another user's bill (see below).

@@ -158,7 +158,7 @@ final class LotCalculator {
 			'quantity' => $held['quantity'],
 			'cost' => $held['cost'],
 			'averagePrice' => self::average($held['cost'], $held['quantity']),
-			'lots' => array_map(static fn (array $lot) => $lot + ['averagePrice' => self::average($lot['cost'], $lot['quantity'])], array_values($lots)),
+			'lots' => array_map(static fn (array $lot) => $lot + ['averagePrice' => self::average($lot['cost'], $lot['quantity'])], $lots),
 			'sales' => $sales,
 			'realisedGain' => $realised,
 			'dividends' => $dividends,
@@ -179,7 +179,7 @@ final class LotCalculator {
 	 * dated on the day of a split is already in new shares. With no price
 	 * yet, the holding counts at cost and 'priced' is false.
 	 *
-	 * @param array{timeline: list<array{date: string, quantity: string, cost: string}>, splits: list<array{date: string, new: string, old: string}>} $result from calculate()
+	 * @param array{timeline: list<array{date: string, quantity: string, cost: string}>, splits: list<array{date: string, new: string, old: string}>, ...} $result from calculate()
 	 * @param list<array{date: string, price: mixed}> $prices in any order
 	 * @param string[] $dates ascending
 	 * @return array<string, array{quantity: string, cost: string, price: ?string, priceDate: ?string, priced: bool, value: string}> by date
