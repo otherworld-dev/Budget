@@ -223,7 +223,8 @@ class RecurringIncomeService extends AbstractCrudService {
 	 * six hours forever.
 	 *
 	 * @return array ['success' => bool, 'message' => string, 'income' => ?RecurringIncome,
-	 *               'disabled' => bool whether a failure switched auto-create off; false when nothing was due]
+	 *               'disabled' => bool whether a failure switched auto-create off; false when nothing was due,
+	 *               'amount' => float what the last payment booked came to]
 	 */
 	public function processAutoCreate(int $incomeId, string $userId): array {
 		try {
@@ -238,6 +239,7 @@ class RecurringIncomeService extends AbstractCrudService {
 
 		$today = $this->today($userId);
 		$booked = 0;
+		$amount = null;
 		try {
 			if (!$income->getAccountId()) {
 				throw new \InvalidArgumentException($this->l->t('No account set for income'));
@@ -263,6 +265,7 @@ class RecurringIncomeService extends AbstractCrudService {
 				}
 				$this->takeClaimed($income, $claimed);
 				$booked++;
+				$amount = $income->amountOn($date);
 			}
 		} catch (\Exception $e) {
 			$this->logger->warning("Auto-create failed for income {$incomeId}: {$e->getMessage()}");
@@ -276,7 +279,7 @@ class RecurringIncomeService extends AbstractCrudService {
 			// Another run booked it first: nothing to report
 			return ['success' => false, 'message' => 'Nothing due', 'income' => $income, 'disabled' => false];
 		}
-		return ['success' => true, 'income' => $income, 'count' => $booked];
+		return ['success' => true, 'income' => $income, 'count' => $booked, 'amount' => $amount];
 	}
 
 	/**
