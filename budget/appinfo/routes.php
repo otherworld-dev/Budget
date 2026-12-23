@@ -260,6 +260,9 @@ return [
 		['name' => 'combinedBudget#create', 'url' => '/api/combined-budgets', 'verb' => 'POST'],
 		['name' => 'combinedBudget#update', 'url' => '/api/combined-budgets/{id}', 'verb' => 'PUT'],
 		['name' => 'combinedBudget#destroy', 'url' => '/api/combined-budgets/{id}', 'verb' => 'DELETE'],
+		// Year plan (#507)
+		['name' => 'yearPlan#show', 'url' => '/api/year-plan/{year}', 'verb' => 'GET'],
+
 		// Project budgets (#391)
 		['name' => 'project#index', 'url' => '/api/projects', 'verb' => 'GET'],
 		['name' => 'project#show', 'url' => '/api/projects/{id}', 'verb' => 'GET'],

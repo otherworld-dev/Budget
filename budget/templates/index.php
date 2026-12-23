@@ -2288,6 +2288,22 @@ style('budget', 'budget-app');
                 <button class="tab-button" role="tab" aria-selected="false" data-budget-type="income">
                     <?php p($l->t('Income')); ?>
                 </button>
+                <button class="tab-button" role="tab" aria-selected="false" data-budget-type="year">
+                    <?php p($l->t('Year plan')); ?>
+                </button>
+            </div>
+
+            <!-- Year plan (#507): in place of the month's budgets on its tab -->
+            <div id="budget-year-plan" class="budget-year-plan" hidden>
+                <div class="year-plan-header">
+                    <div class="budget-period-selector">
+                        <button type="button" id="year-plan-prev" class="budget-month-nav" title="<?php p($l->t('Previous year')); ?>" aria-label="<?php p($l->t('Previous year')); ?>">&#x276E;</button>
+                        <select id="year-plan-year" aria-label="<?php p($l->t('Year')); ?>"></select>
+                        <button type="button" id="year-plan-next" class="budget-month-nav" title="<?php p($l->t('Next year')); ?>" aria-label="<?php p($l->t('Next year')); ?>">&#x276F;</button>
+                    </div>
+                    <p class="form-text"><?php p($l->t('Bills and recurring income in the month they fall due, plus what your budgets allow beside them. It is a plan: what you actually spent is on the other tabs.')); ?></p>
+                </div>
+                <div id="year-plan-content"></div>
             </div>
 
             <!-- Budget Tree Container -->

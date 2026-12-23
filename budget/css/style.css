@@ -12263,6 +12263,133 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     }
 }
 
+/* Year plan (#507): its tab stands in for everything about one month */
+.year-plan-open .budget-container,
+.year-plan-open .budget-section,
+.year-plan-open .budget-summary-cards,
+.year-plan-open .view-header .view-controls {
+    display: none;
+}
+
+.year-plan-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+}
+
+.year-plan-header .form-text {
+    flex: 1 1 300px;
+    margin: 0;
+}
+
+/* The Bills Calendar's heatmap, green for a month with money left */
+.heatmap-grid.year-plan-heatmap {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.year-plan-heatmap .heatmap-month {
+    padding: 12px 8px;
+}
+
+.year-plan-heatmap .heatmap-month.positive {
+    background-color: color-mix(in srgb, var(--budget-color-positive) calc(var(--heat, 0) * 45%), var(--color-main-background));
+}
+
+.year-plan-heatmap .heatmap-month-name {
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.year-plan-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large, 10px);
+}
+
+.year-plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+.year-plan-table th,
+.year-plan-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--color-border);
+    font-weight: normal;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.year-plan-table .amount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.year-plan-table td.zero {
+    color: var(--color-text-maxcontrast);
+}
+
+/* The names stay in view while the months scroll */
+.year-plan-table th:first-child {
+    position: sticky;
+    left: 0;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: var(--color-main-background);
+}
+
+.year-plan-table thead th,
+.year-plan-table .year-plan-heading th {
+    color: var(--color-text-maxcontrast);
+    font-weight: 600;
+}
+
+.year-plan-table .year-plan-heading > :is(th, td) {
+    background: var(--color-background-hover);
+    color: var(--color-main-text);
+}
+
+.year-plan-table .year-plan-total > *,
+.year-plan-table .year-plan-result > * {
+    font-weight: 600;
+}
+
+.year-plan-table .year-plan-result > * {
+    border-top: 2px solid var(--color-border-dark);
+    border-bottom: none;
+    font-size: 0.85rem;
+}
+
+.year-plan-table .year-plan-result .positive {
+    color: var(--budget-color-positive);
+}
+
+.year-plan-table .year-plan-result .negative {
+    color: var(--budget-color-negative);
+}
+
+@media (max-width: 1024px) {
+    .heatmap-grid.year-plan-heatmap {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .heatmap-grid.year-plan-heatmap {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .year-plan-table th:first-child {
+        max-width: 120px;
+    }
+}
+
 /* Budget Snapshot Controls */
 .budget-snapshot-controls {
     display: flex;

@@ -15,6 +15,7 @@ import { nextCategoryColor, distinctCategoryColors } from '../../utils/colors.js
 import { parentPickerTree } from './parentPicker.js';
 import EnvelopeMoves from './envelopeMoves.js';
 import CombinedBudgets from './combinedBudgets.js';
+import YearPlan from './yearPlan.js';
 import { roundMoney } from '../../utils/money.js';
 import { semanticColour } from '../../utils/amountColours.js';
 import { categoryIconChoices, categoryIconColour, categoryIconSvg, resolveCategoryIcon } from '../../utils/categoryIcons.js';
@@ -1956,7 +1957,16 @@ export default class CategoriesModule {
         // Render snapshot controls
         this.renderSnapshotControls();
 
+        // Left on the year plan, whose bills or budgets may have changed since
+        if (this.yearPlan.visible) this.yearPlan.load();
+
         await this._loadBudgetSections();
+    }
+
+    /** The year plan tab (#507). */
+    get yearPlan() {
+        this._yearPlan = this._yearPlan || new YearPlan(this);
+        return this._yearPlan;
     }
 
     /** The sections under the budgets, for the month shown. */
@@ -2294,7 +2304,10 @@ export default class CategoriesModule {
                 });
                 e.currentTarget.classList.add('active');
                 e.currentTarget.setAttribute('aria-selected', 'true');
-                this.budgetType = e.currentTarget.dataset.budgetType;
+                const tab = e.currentTarget.dataset.budgetType;
+                this.yearPlan.toggle(tab === 'year');
+                if (tab === 'year') return; // the month's budgets wait behind it
+                this.budgetType = tab;
                 this.renderBudgetTree();
                 this.updateBudgetSummary();
                 this.envelopeMoves.render();
