@@ -11,7 +11,6 @@ use OCA\Budget\Db\ExpenseShare;
 use OCA\Budget\Db\ExpenseShareMapper;
 use OCA\Budget\Db\Settlement;
 use OCA\Budget\Db\SettlementMapper;
-use OCA\Budget\Db\SharedExpense;
 use OCA\Budget\Db\SharedExpenseMapper;
 use OCA\Budget\Db\Transaction;
 use OCA\Budget\Db\TransactionMapper;
