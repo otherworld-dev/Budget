@@ -148,6 +148,16 @@ class EnvelopeMoveService {
 		$this->mapper->delete($move);
 	}
 
+	/** Whether any move, by anyone, went in or out of the category. */
+	public function hasMoves(int $categoryId, string $ownerId): bool {
+		foreach ($this->mapper->findAll($ownerId) as $move) {
+			if ($move->getFromCategoryId() === $categoryId || $move->getToCategoryId() === $categoryId) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	/**
 	 * A category is being deleted. What it moved out stays where it went.
 	 * What was moved in and not passed on goes back to the envelopes it came
@@ -253,7 +263,8 @@ class EnvelopeMoveService {
 			'date' => substr((string)$move->getCreatedAt(), 0, 10),
 			'month' => $move->getMonth(),
 			'amount' => MoneyCalculator::toFloat((string)$move->getAmount()),
-			'note' => $move->getNote(),
+			// Whoever wrote it may have named the category in it
+			'note' => $sides['fromHidden'] || $sides['toHidden'] ? null : $move->getNote(),
 			'sharedBy' => $sharedBy,
 			'canDelete' => $shared === null || $this->mayDelete($userId, $move),
 		] + $sides;

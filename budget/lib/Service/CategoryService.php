@@ -359,8 +359,8 @@ class CategoryService extends AbstractCrudService {
 	 * Delete a subcategory a Full control recipient added to the owner's tree,
 	 * on that recipient's behalf. Delete is otherwise owner-only, so this is
 	 * kept to what cannot touch anything of the owner's: the category must be
-	 * one $creatorId created, with no subcategories, and no transaction or
-	 * split part anywhere using it. There is no reassign; a category in use
+	 * one $creatorId created, with no subcategories, and no transaction,
+	 * split part or envelope move anywhere using it. There is no reassign; a category in use
 	 * is the owner's to remove.
 	 *
 	 * @throws \InvalidArgumentException when it isn't theirs to delete
@@ -375,6 +375,10 @@ class CategoryService extends AbstractCrudService {
 		}
 		if ($this->transactionMapper->categoryInUseAnywhere($id)) {
 			throw new \InvalidArgumentException($this->l->t('This category has transactions, so only its owner can delete it'));
+		}
+		// Deleting it would hand money back to envelopes that may not be theirs
+		if ($this->envelopeMoves?->hasMoves($id, $ownerId)) {
+			throw new \InvalidArgumentException($this->l->t('Money has been moved in or out of this category\'s envelope, so only its owner can delete it'));
 		}
 		$this->delete($id, $ownerId);
 	}

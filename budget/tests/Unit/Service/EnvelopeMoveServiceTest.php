@@ -238,7 +238,7 @@ class EnvelopeMoveServiceTest extends TestCase {
 	}
 
 	public function testARecipientDoesNotSeeTheNameOfAnUnsharedSide(): void {
-		$this->service->create('alice', 1, 2, 5.0, '2026-03');
+		$this->service->create('alice', 1, 2, 5.0, '2026-03', 'for Cat 2');
 		$this->service->create('alice', 2, 4, 5.0, '2026-03');
 		$this->sharedWithBob = $this->managed = [1];
 
@@ -248,10 +248,27 @@ class EnvelopeMoveServiceTest extends TestCase {
 		$this->assertTrue($overview['moves'][0]['toHidden']);
 		$this->assertNull($overview['moves'][0]['toName']);
 		$this->assertNull($overview['moves'][0]['toCategoryId']);
+		$this->assertNull($overview['moves'][0]['note'], 'a note can name the hidden category');
+		$this->assertStringNotContainsString('Cat 2', json_encode($overview));
 		$this->assertFalse($overview['moves'][0]['canDelete']);
 		$this->assertSame([1], array_column($overview['envelopes'], 'categoryId'));
 		$this->expectException(ReadOnlyShareException::class);
 		$this->service->delete('bob', 1);
+	}
+
+	public function testARecipientOfBothSidesReadsTheNote(): void {
+		$this->service->create('alice', 1, 2, 5.0, '2026-03', 'for Cat 2');
+		$this->sharedWithBob = [1, 2];
+
+		$this->assertSame('for Cat 2', $this->service->overview('bob', '2026-03')['moves'][0]['note']);
+	}
+
+	public function testKnowsWhichCategoriesHaveMoves(): void {
+		$this->service->create('alice', 1, 2, 5.0, '2026-03');
+
+		$this->assertTrue($this->service->hasMoves(1, 'alice'));
+		$this->assertTrue($this->service->hasMoves(2, 'alice'));
+		$this->assertFalse($this->service->hasMoves(4, 'alice'));
 	}
 
 	public function testAStrangerCannotDelete(): void {
