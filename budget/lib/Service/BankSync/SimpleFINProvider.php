@@ -55,7 +55,7 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 		if (!$this->isAllowedUrl($claimUrl)) {
 			throw new \InvalidArgumentException($this->l->t(
 				'This setup token is for %1$s, which is not an allowed SimpleFIN address. An administrator can add it under Admin Settings.',
-				[(string)(parse_url($claimUrl, PHP_URL_HOST) ?: '?')]
+				[parse_url($claimUrl, PHP_URL_HOST) ?: '?']
 			));
 		}
 

@@ -9084,6 +9084,13 @@ label .required {
     transition: border-color 0.15s ease;
 }
 
+/* Holds a list, so it needs the full field width. */
+#setting-simplefin-hosts {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+}
+
 .setting-input:focus {
     outline: none;
     border-color: var(--color-primary-element);
