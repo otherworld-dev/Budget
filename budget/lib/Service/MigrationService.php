@@ -300,6 +300,7 @@ class MigrationService {
 			'table' => 'budget_shared_expenses',
 			'scope' => 'user',
 			'idMap' => 'shared_expenses',
+			'valid' => ['date' => 'date', 'currency' => 'currency', 'amount' => 'total'],
 		],
 		'expense_shares' => [
 			'table' => 'budget_expense_shares',
@@ -309,11 +310,14 @@ class MigrationService {
 				'expense_id' => ['map' => 'shared_expenses', 'onMissing' => 'drop'],
 				'contact_id' => ['map' => 'contacts', 'onMissing' => 'drop'],
 			],
+			// Before the column existed, and for a gone transaction, it is empty
+			'valid' => ['currency' => 'optionalCurrency'],
 		],
 		'settlements' => [
 			'table' => 'budget_settlements',
 			'scope' => 'user',
 			'fk' => ['contact_id' => ['map' => 'contacts', 'onMissing' => 'drop']],
+			'valid' => ['currency' => 'optionalCurrency'],
 		],
 		'dismissed_sugg' => [
 			'table' => 'budget_dismissed_sugg',
@@ -358,6 +362,9 @@ class MigrationService {
 
 	/** Restored contacts whose link to a Nextcloud user was removed, per restore */
 	private int $userLinksRemoved = 0;
+
+	/** Shared expense records left out because the archive's date, currency or amount was not one, per restore */
+	private int $invalidRows = 0;
 
 	public function __construct(
 		private AccountMapper $accountMapper,
@@ -545,6 +552,7 @@ class MigrationService {
 			$this->crossUserLinks?->capture($userId);
 			$this->billsDetached = 0;
 			$this->userLinksRemoved = 0;
+			$this->invalidRows = 0;
 			// Bank connections stay through a restore, so their account
 			// mappings must follow the accounts to their new ids
 			$bankMappings = $this->readBankMappings($userId);
@@ -608,7 +616,15 @@ class MigrationService {
 			// in, and never throwing, as there is no rolling back from here
 			$leftAlone = $this->importFolders !== null ? $this->importFolders->leaveRestoredAlone($userId) : 0;
 
+			$invalidRows = $this->invalidRows;
 			$warnings = $this->restoreWarnings($links['sharesDropped'], $this->billsDetached, $links['othersDetached'], $this->userLinksRemoved, $bankLinksRemoved);
+			if ($invalidRows > 0) {
+				$warnings[] = $this->n(
+					'%n shared expense record in this backup had a date, currency or amount that is not valid, so it was left out.',
+					'%n shared expense records in this backup had a date, currency or amount that is not valid, so they were left out.',
+					$invalidRows
+				);
+			}
 			if ($leftAlone === null) {
 				$warnings[] = $this->t('Your import folders could not be read after the restore, so they were switched off. When you switch one back on, the files already in it will be imported.');
 			} elseif ($leftAlone > 0) {
@@ -2103,6 +2119,11 @@ class MigrationService {
 			if ($row === null) {
 				continue;
 			}
+			$row = $this->validatedRow($row, $spec['valid'] ?? []);
+			if ($row === null) {
+				$this->invalidRows++;
+				continue;
+			}
 			$row = $this->checkUserLink($userId, $spec, $row);
 			$oldId = isset($row['id']) ? (int)$row['id'] : null;
 			unset($row['id'], $row['user_id']);
@@ -2132,6 +2153,36 @@ class MigrationService {
 			}
 		}
 		return $count;
+	}
+
+	/**
+	 * A row whose listed columns hold what saving it in the app would have
+	 * let through, or null. Copied as it was, a crafted backup put any text
+	 * in a currency or date, which linked users are shown too.
+	 *
+	 * @param array<string, mixed> $row
+	 * @param array<string, string> $rules column => date, currency, optionalCurrency
+	 *                                     or total (a positive amount, after its currency)
+	 * @return array<string, mixed>|null
+	 */
+	private function validatedRow(array $row, array $rules): ?array {
+		foreach ($rules as $column => $rule) {
+			$value = $row[$column] ?? null;
+			if ($rule === 'optionalCurrency' && ($value === null || $value === '')) {
+				continue;
+			}
+			$text = is_scalar($value) ? (string)$value : '';
+			$valid = match ($rule) {
+				'date' => SharedExpenseService::isDate($text) ? $text : null,
+				'total' => SharedExpenseService::expenseTotal($text, (string)$row['currency']),
+				default => Currency::tryFromString($text)?->value,
+			};
+			if ($valid === null) {
+				return null;
+			}
+			$row[$column] = $valid;
+		}
+		return $row;
 	}
 
 	/**

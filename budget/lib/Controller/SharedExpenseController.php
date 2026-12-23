@@ -753,6 +753,8 @@ class SharedExpenseController extends Controller {
 				$currency
 			);
 			return new DataResponse($settlement->jsonSerialize(), Http::STATUS_CREATED);
+		} catch (\InvalidArgumentException $e) {
+			return new DataResponse(['error' => $this->l->t('Choose a currency')], Http::STATUS_BAD_REQUEST);
 		} catch (DoesNotExistException $e) {
 			return $this->notFound($this->l->t('Contact not found'));
 		} catch (\Exception $e) {

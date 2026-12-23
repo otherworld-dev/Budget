@@ -64,11 +64,11 @@ export default class SharedExpensesModule {
             list.innerHTML = shares.map(s => {
                 const desc = dom.escapeHtml(s.transactionDescription || t('budget', 'Shared expense'));
                 const owner = dom.escapeHtml(s.ownerName || s.ownerUserId || '');
-                const date = s.transactionDate ? formatters.formatDate(s.transactionDate, this.settings) : '';
+                const date = s.transactionDate ? dom.escapeHtml(formatters.formatDate(s.transactionDate, this.settings)) : '';
                 // Negative is money the person who split it owes you
                 const amount = s.amount < 0 && !s.isSettled
                     ? t('budget', 'Owes you {amount}', { amount: this.formatCurrency(Math.abs(s.amount), s.currency) })
-                    : this.formatCurrency(s.amount, s.currency);
+                    : this._moneyHtml(s.amount, s.currency);
                 const paid = s.paidByMe ? ' · ' + t('budget', 'you paid') : '';
                 const statusBadge = s.isSettled
                     ? `<span class="status-badge badge-settled">${t('budget', 'Settled')}</span>`
@@ -128,7 +128,7 @@ export default class SharedExpensesModule {
                     const allPositive = netParts.every(p => p.net > 0);
                     const allNegative = netParts.every(p => p.net < 0);
                     netEl.innerHTML = netParts
-                        .map(p => (p.net > 0 ? '+' : '-') + this.formatCurrency(Math.abs(p.net), p.cur))
+                        .map(p => (p.net > 0 ? '+' : '-') + this._moneyHtml(Math.abs(p.net), p.cur))
                         .join('<br>');
                     netEl.className = 'split-balance-value ' + (allPositive ? 'positive' : allNegative ? 'negative' : '');
                 }
@@ -483,7 +483,7 @@ export default class SharedExpensesModule {
                     <div class="share-date">${dom.escapeHtml(txn.date)}</div>
                     <div class="share-desc">${dom.escapeHtml(txn.description)}${origin}</div>
                     <div class="share-amount ${share.amount >= 0 ? 'positive' : 'negative'}">
-                        ${share.amount >= 0 ? '+' : ''}${this.formatCurrency(share.amount, share.currency)}
+                        ${share.amount >= 0 ? '+' : ''}${this._moneyHtml(share.amount, share.currency)}
                     </div>
                     <div class="share-status">${share.isSettled ? t('budget', 'Settled') : t('budget', 'Open')}</div>
                     ${actions}
@@ -522,11 +522,11 @@ export default class SharedExpensesModule {
 
         container.innerHTML = settlements.map(settlement => `
             <div class="settlement-item">
-                <div class="settlement-date">${settlement.date}</div>
+                <div class="settlement-date">${dom.escapeHtml(settlement.date)}</div>
                 <div class="settlement-amount ${settlement.amount >= 0 ? 'received' : 'paid'}">
                     ${this._isZero(settlement.amount, settlement.currency)
         ? t('budget', 'Cancelled out, nothing paid')
-        : `${settlement.amount >= 0 ? t('budget', 'Received') : t('budget', 'Paid')} ${this.formatCurrency(Math.abs(settlement.amount), settlement.currency)}`}
+        : `${settlement.amount >= 0 ? t('budget', 'Received') : t('budget', 'Paid')} ${this._moneyHtml(Math.abs(settlement.amount), settlement.currency)}`}
                 </div>
                 ${settlement.notes ? `<div class="settlement-notes">${dom.escapeHtml(settlement.notes)}</div>` : ''}
             </div>
@@ -586,7 +586,7 @@ export default class SharedExpensesModule {
                         <span class="settlement-share-date">${dom.escapeHtml(txn.date)}</span>
                         <span class="settlement-share-desc">${dom.escapeHtml(txn.description)}${paidBy ? ` <span class="share-origin">· ${paidBy}</span>` : ''}</span>
                         <span class="settlement-share-amount ${share.amount >= 0 ? 'positive' : 'negative'}">
-                            ${share.amount >= 0 ? '+' : ''}${this.formatCurrency(share.amount, share.currency)}
+                            ${share.amount >= 0 ? '+' : ''}${this._moneyHtml(share.amount, share.currency)}
                         </span>
                     </label>
                 `;
@@ -1415,6 +1415,15 @@ export default class SharedExpensesModule {
         }
 
         this._shareFormListenersAttached = true;
+    }
+
+    /**
+     * An amount for innerHTML outside a t() placeholder (t() escapes those).
+     * An unknown currency's code is shown as its symbol, and the row it is on
+     * can be another user's.
+     */
+    _moneyHtml(amount, currency) {
+        return dom.escapeHtml(this.formatCurrency(amount, currency));
     }
 
     // Delegate helper methods to app

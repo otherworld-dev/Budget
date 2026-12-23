@@ -8,6 +8,8 @@ use OCA\Budget\Controller\SharedExpenseController;
 use OCA\Budget\Db\Contact;
 use OCA\Budget\Db\ExpenseShare;
 use OCA\Budget\Db\Settlement;
+use OCA\Budget\Db\SharedExpense;
+use OCA\Budget\Exception\DuplicateSplitException;
 use OCA\Budget\Service\GranularShareService;
 use OCA\Budget\Service\SharedExpenseService;
 use OCA\Budget\Service\ShareService;
@@ -516,7 +518,35 @@ class SharedExpenseControllerTest extends TestCase {
 			'settled' => [SharedExpenseService::SPLIT_ERR_SETTLED, 'A split that has been settled cannot be changed'],
 			'amount' => [SharedExpenseService::SPLIT_ERR_AMOUNT, 'Every split needs an amount'],
 			'over total' => [SharedExpenseService::SPLIT_ERR_OVER_TOTAL, 'The splits add up to more than the transaction'],
+			'payer only' => [SharedExpenseService::SPLIT_ERR_PAYER_ONLY, 'Someone other than the person who paid has to take part'],
+			'no payer' => [SharedExpenseService::SPLIT_ERR_NO_PAYER, 'Choose who paid'],
 		];
+	}
+
+	/** A likely duplicate is a question for the user, so nothing is logged and the dialog gets what it needs to ask */
+	public function testALikelyDuplicateIsAnsweredWithWhatItMatched(): void {
+		$this->service->method('savePaidExpense')->willThrowException(new DuplicateSplitException('Bob', 'Groceries', '2026-12-01'));
+		$this->logger->expects($this->never())->method('error');
+
+		$response = $this->controller->createPaidExpense('Food', '2026-12-01', '100', 'EUR', [], 1);
+
+		$this->assertSame(Http::STATUS_CONFLICT, $response->getStatus());
+		$this->assertSame(['name' => 'Bob', 'description' => 'Groceries', 'date' => '2026-12-01'], $response->getData()['duplicate']);
+	}
+
+	public function testCreatePaidExpenseReturnsTheExpenseAndItsSplits(): void {
+		$expense = new SharedExpense();
+		$expense->setId(4);
+		$expense->setAmount('100.00');
+		$this->service->expects($this->once())->method('savePaidExpense')
+			->with('user1', null, 'Room', '2026-12-01', '100', 'EUR', [], 1, null, true)
+			->willReturn(['expense' => $expense, 'shares' => [$this->makeShare(1, -100.0)]]);
+
+		$response = $this->controller->createPaidExpense('Room', '2026-12-01', '100', 'EUR', [], 1, null, true);
+
+		$this->assertSame(Http::STATUS_CREATED, $response->getStatus());
+		$this->assertSame(100.0, $response->getData()['expense']['amount']);
+		$this->assertSame(-100.0, $response->getData()['shares'][0]['amount']);
 	}
 
 	public function testSetTransactionSharesReportsAMissingTransactionOrContact(): void {
@@ -800,6 +830,9 @@ class SharedExpenseControllerTest extends TestCase {
 			'update contact' => ['updateContact', fn (SharedExpenseController $c) => $c->updateContact(9, 'Dora')],
 			'delete contact' => ['deleteContact', fn (SharedExpenseController $c) => $c->destroyContact(9)],
 			'contact details' => ['getContactDetails', fn (SharedExpenseController $c) => $c->contactDetails(9)],
+			'a paid expense' => ['getPaidExpense', fn (SharedExpenseController $c) => $c->paidExpense(9)],
+			'change a paid expense' => ['savePaidExpense', fn (SharedExpenseController $c) => $c->updatePaidExpense(9)],
+			'delete a paid expense' => ['deletePaidExpense', fn (SharedExpenseController $c) => $c->destroyPaidExpense(9)],
 			'share an expense' => ['shareExpense', fn (SharedExpenseController $c) => $c->shareExpense(9, 9, 1.0)],
 			'split 50/50' => ['splitFiftyFifty', fn (SharedExpenseController $c) => $c->splitFiftyFifty(9, 9)],
 			'update a split' => ['updateExpenseShare', fn (SharedExpenseController $c) => $c->updateShare(9, 1.0)],

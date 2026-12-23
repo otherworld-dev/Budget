@@ -521,6 +521,32 @@ class SharedExpenseService {
 		return (int)(new DateTime(substr($a, 0, 10)))->diff(new DateTime(substr($b, 0, 10)))->days;
 	}
 
+	/** Whether this is a real day written as Y-m-d */
+	public static function isDate(string $date): bool {
+		$parsed = DateTime::createFromFormat('!Y-m-d', $date);
+		return $parsed !== false && $parsed->format('Y-m-d') === $date;
+	}
+
+	/** An expense's amount at its currency's decimals, or null when it isn't one above zero that fits the column */
+	public static function expenseTotal(string $amount, string $currency): ?string {
+		$scale = self::scale($currency);
+		$total = is_numeric($amount) ? MoneyCalculator::add($amount, '0', $scale) : '0';
+		// The column holds 16 digits before the point
+		return MoneyCalculator::compare($total, '0', $scale) > 0 && MoneyCalculator::compare($total, '10000000000000000', $scale) < 0
+			? $total
+			: null;
+	}
+
+	/**
+	 * The code of a currency the app knows, crypto included.
+	 *
+	 * @throws \InvalidArgumentException coded SPLIT_ERR_CURRENCY
+	 */
+	private static function knownCurrency(string $currency): string {
+		return Currency::tryFromString($currency)?->value
+			?? throw new \InvalidArgumentException('Unknown currency', self::SPLIT_ERR_CURRENCY);
+	}
+
 	/** Decimals a currency's splits are worked out to: at least two, up to 8 for crypto */
 	private static function scale(?string $currency): int {
 		return max(2, Currency::decimalsFor($currency));
@@ -576,18 +602,13 @@ class SharedExpenseService {
 		if ($description === '') {
 			throw new \InvalidArgumentException('An expense needs a description', self::SPLIT_ERR_DESCRIPTION);
 		}
-		$parsed = DateTime::createFromFormat('!Y-m-d', $date);
-		if ($parsed === false || $parsed->format('Y-m-d') !== $date) {
+		if (!self::isDate($date)) {
 			throw new \InvalidArgumentException('Not a date', self::SPLIT_ERR_DATE);
 		}
-		$currency = Currency::tryFrom(strtoupper(trim($currency)))?->value;
-		if ($currency === null) {
-			throw new \InvalidArgumentException('Unknown currency', self::SPLIT_ERR_CURRENCY);
-		}
+		$currency = self::knownCurrency($currency);
 		$scale = self::scale($currency);
-		$total = is_numeric($amount) ? MoneyCalculator::add($amount, '0', $scale) : '0';
-		// The column holds 16 digits before the point
-		if (MoneyCalculator::compare($total, '0', $scale) <= 0 || MoneyCalculator::compare($total, '10000000000000000', $scale) >= 0) {
+		$total = self::expenseTotal($amount, $currency);
+		if ($total === null) {
 			throw new \InvalidArgumentException('An expense needs an amount', self::SPLIT_ERR_TOTAL);
 		}
 
@@ -774,6 +795,7 @@ class SharedExpenseService {
 	 * Record a settlement payment.
 	 *
 	 * @param float $amount Positive = they paid you, negative = you paid them
+	 * @throws \InvalidArgumentException coded SPLIT_ERR_CURRENCY for a currency the app doesn't know
 	 */
 	public function recordSettlement(
 		string $userId,
@@ -785,7 +807,13 @@ class SharedExpenseService {
 	): Settlement {
 		// Verify contact exists
 		$this->contactMapper->find($contactId, $userId);
+		$currency = $currency === null || trim($currency) === '' ? null : self::knownCurrency($currency);
 
+		return $this->insertSettlement($userId, $contactId, $amount, $date, $notes, $currency);
+	}
+
+	/** $currency as it is on the splits being settled, so an odd one from before can still be settled */
+	private function insertSettlement(string $userId, int $contactId, float $amount, string $date, ?string $notes, ?string $currency): Settlement {
 		$settlement = new Settlement();
 		$settlement->setUserId($userId);
 		$settlement->setContactId($contactId);
@@ -841,7 +869,7 @@ class SharedExpenseService {
 			}
 			foreach ($totals as $contactId => $byCurrency) {
 				foreach ($byCurrency as $currency => $total) {
-					$settlements[] = $this->recordSettlement($userId, (int)$contactId, MoneyCalculator::toFloat($total), $date, $notes, (string)$currency);
+					$settlements[] = $this->insertSettlement($userId, (int)$contactId, MoneyCalculator::toFloat($total), $date, $notes, (string)$currency);
 				}
 			}
 			$this->db->commit();
@@ -882,7 +910,7 @@ class SharedExpenseService {
 				$this->expenseShareMapper->update($share);
 			}
 			foreach ($byCurrency as $currency => $total) {
-				$settlements[] = $this->recordSettlement($userId, $contactId, MoneyCalculator::toFloat($total), $date, $notes, (string)$currency);
+				$settlements[] = $this->insertSettlement($userId, $contactId, MoneyCalculator::toFloat($total), $date, $notes, (string)$currency);
 			}
 			$this->db->commit();
 		} catch (\Throwable $e) {
