@@ -801,8 +801,9 @@ class CategoryService extends AbstractCrudService {
 		$categories = $this->findAll($userId);
 		$now = (new \DateTime())->format('Y-m-d H:i:s');
 
-		// Get the effective budgets for this month (to snapshot from)
-		$effectiveBudgets = $this->budgetSnapshotMapper->findEffectiveBatch($userId, $month);
+		// Get the effective budgets for this month (to snapshot from). One set
+		// for this month only stays this month's: it must not run on from here
+		$effectiveBudgets = $this->budgetSnapshotMapper->findEffectiveBatch($userId, $month, false);
 
 		$snapshots = [];
 		foreach ($categories as $category) {
@@ -917,6 +918,23 @@ class CategoryService extends AbstractCrudService {
 		return $snapshot;
 	}
 
+	/**
+	 * Budget a category for one month only (#507): the month gets this
+	 * amount and the normal budget applies again after it. Null goes back to
+	 * the normal budget.
+	 *
+	 * @throws \InvalidArgumentException|DoesNotExistException
+	 */
+	public function setOneMonthBudget(string $userId, int $categoryId, string $month, ?float $amount): void {
+		$this->find($categoryId, $userId);
+		if ($amount !== null && !($amount >= 0 && $amount < 1e12)) {
+			throw new \InvalidArgumentException($this->l->t('Enter an amount of zero or more'));
+		}
+		$this->budgetSnapshotMapper->setOneMonthBudget(
+			$userId, $categoryId, $month, $amount === null ? null : MoneyCalculator::add('0', $amount, 8)
+		);
+	}
+
 	/** @param BudgetSnapshot[] $snapshots */
 	private static function rowFor(array $snapshots, int $categoryId): ?BudgetSnapshot {
 		foreach ($snapshots as $snapshot) {
@@ -963,6 +981,8 @@ class CategoryService extends AbstractCrudService {
 	 *   moved     — the moved part of carried
 	 *   envelope  — an envelope runs here this month, so money can be moved
 	 *   available — effective budget incl. recurring fallback + carryover
+	 *   oneMonth  — only when the amount is for this month only (#507), with
+	 *   normal    — the amount and period that apply again after it
 	 *
 	 * Returns map of categoryId => array.
 	 */
@@ -1014,6 +1034,14 @@ class CategoryService extends AbstractCrudService {
 				'moved' => isset($envelopes[$catId]) ? round($moved[$catId] ?? 0.0, 2) : 0.0,
 				'envelope' => isset($envelopes[$catId]),
 			];
+			if (!empty($snapshotOverrides[$catId]['oneMonth'])) {
+				$normal = $snapshotOverrides[$catId]['normal'];
+				$result[$catId]['oneMonth'] = true;
+				$result[$catId]['normal'] = [
+					'amount' => $normal !== null ? $normal['amount'] : $category->getBudgetAmount(),
+					'period' => $normal['period'] ?? $category->getBudgetPeriod() ?? 'monthly',
+				];
+			}
 		}
 
 		return $result;

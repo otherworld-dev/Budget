@@ -87,6 +87,7 @@ class SchemaVersionService {
 		'budget_dismiss_imp' => \OCA\Budget\Db\DismissedImport::class,
 		'budget_dismissed_sugg' => \OCA\Budget\Db\DismissedSuggestion::class,
 		'budget_env_moves' => \OCA\Budget\Db\EnvelopeMove::class,
+		'budget_month_bgts' => \OCA\Budget\Db\MonthBudget::class,
 		'budget_exchange_rates' => \OCA\Budget\Db\ExchangeRate::class,
 		'budget_expense_shares' => \OCA\Budget\Db\ExpenseShare::class,
 		'budget_idem_keys' => \OCA\Budget\Db\IdempotencyKey::class,

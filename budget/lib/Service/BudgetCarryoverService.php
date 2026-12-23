@@ -252,6 +252,7 @@ class BudgetCarryoverService {
 		// Snapshot bases: all snapshots up to the last chain month, folded
 		// per category into a sorted (effectiveFrom => [amount, period]) list
 		$snapshotsByCategory = $this->loadSnapshots($userId, end($months));
+		$oneMonth = $this->budgetSnapshotMapper->findOneMonthBudgets($userId);
 
 		// Recurring fallback applies to current/future chain months only
 		$recurring = []; // by month, lazily — most chains are entirely in the past
@@ -271,7 +272,8 @@ class BudgetCarryoverService {
 					continue;
 				}
 
-				$base = $this->resolveBase($category, $snapshotsByCategory[$catId] ?? [], $month);
+				$base = $oneMonth[$month][$catId]
+					?? $this->resolveBase($category, $snapshotsByCategory[$catId] ?? [], $month);
 				if ($base <= 0 && $month >= $currentMonth) {
 					// The bills running in that month, not today's
 					$recurring[$month] ??= $this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $month);

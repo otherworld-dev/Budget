@@ -125,6 +125,7 @@ return [
 		['name' => 'category#destroy', 'url' => '/api/categories/{id}', 'verb' => 'DELETE'],
 
 		// Budget snapshot routes
+		['name' => 'category#setMonthBudget', 'url' => '/api/categories/{id}/month-budget/{month}', 'verb' => 'PUT'],
 		['name' => 'category#snapshotMonths', 'url' => '/api/budget-snapshots', 'verb' => 'GET'],
 		['name' => 'category#effectiveBudgets', 'url' => '/api/budget-snapshots/{month}/budgets', 'verb' => 'GET'],
 		['name' => 'category#createSnapshot', 'url' => '/api/budget-snapshots/{month}', 'verb' => 'POST'],

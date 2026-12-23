@@ -12,7 +12,10 @@ use OCP\IDBConnection;
  * @template-extends QBMapper<BudgetSnapshot>
  */
 class BudgetSnapshotMapper extends QBMapper {
-	public function __construct(IDBConnection $db) {
+	public function __construct(
+		IDBConnection $db,
+		private ?MonthBudgetMapper $monthBudgets = null,
+	) {
 		parent::__construct($db, 'budget_bgt_snapshots', BudgetSnapshot::class);
 	}
 
@@ -85,8 +88,14 @@ class BudgetSnapshotMapper extends QBMapper {
 	/**
 	 * Batch-resolve effective budgets for all categories at a given month.
 	 * Returns map of categoryId => ['amount' => float, 'period' => string, 'effectiveFrom' => string].
+	 *
+	 * A budget set for this month only (#507) takes the place of the normal
+	 * one here, where every surface reads the month's budgets, as a monthly
+	 * amount with 'oneMonth' set and what it replaced under 'normal' (null
+	 * when that is the category's own budget). $withOneMonth false leaves
+	 * them out.
 	 */
-	public function findEffectiveBatch(string $userId, string $month): array {
+	public function findEffectiveBatch(string $userId, string $month, bool $withOneMonth = true): array {
 		// Get all snapshots for this user at or before the given month
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')
@@ -110,7 +119,40 @@ class BudgetSnapshotMapper extends QBMapper {
 			}
 		}
 
+		foreach ($withOneMonth ? ($this->monthBudgets?->findAll($userId, $month) ?? []) : [] as $budget) {
+			$catId = $budget->getCategoryId();
+			$result[$catId] = [
+				'amount' => (float)$budget->getAmount(),
+				'period' => 'monthly',
+				'effectiveFrom' => $month,
+				'oneMonth' => true,
+				'normal' => $result[$catId] ?? null,
+			];
+		}
+
 		return $result;
+	}
+
+	/**
+	 * Every budget the user set for one month only.
+	 *
+	 * @return array<string, array<int, float>> month => categoryId => amount
+	 */
+	public function findOneMonthBudgets(string $userId): array {
+		$budgets = [];
+		foreach ($this->monthBudgets?->findAll($userId) ?? [] as $budget) {
+			$budgets[$budget->getMonth()][$budget->getCategoryId()] = (float)$budget->getAmount();
+		}
+		return $budgets;
+	}
+
+	/** Set a category's budget for one month only, or remove it with null. */
+	public function setOneMonthBudget(string $userId, int $categoryId, string $month, ?string $amount): void {
+		if ($amount === null) {
+			$this->monthBudgets?->remove($userId, $categoryId, $month);
+		} else {
+			$this->monthBudgets?->put($userId, $categoryId, $month, $amount);
+		}
 	}
 
 	/**
@@ -156,9 +198,10 @@ class BudgetSnapshotMapper extends QBMapper {
 	}
 
 	/**
-	 * Delete all snapshots for a specific category.
+	 * Delete all snapshots and one-month budgets for a specific category.
 	 */
 	public function deleteByCategory(int $categoryId, string $userId): void {
+		$this->monthBudgets?->remove($userId, $categoryId);
 		$qb = $this->db->getQueryBuilder();
 		$qb->delete($this->getTableName())
 			->where($qb->expr()->eq('category_id', $qb->createNamedParameter($categoryId, IQueryBuilder::PARAM_INT)))

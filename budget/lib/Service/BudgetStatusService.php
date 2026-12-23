@@ -133,7 +133,7 @@ class BudgetStatusService {
 	 * Each row's own budget and the period it is set for: the page's
 	 * _getEffectiveBudgetForCalc() and _getEffectiveBudgetPeriod(). The
 	 * server's `available` wins (unless $withCarry is off, which leaves the
-	 * base budget); a category with no entry falls back to its own amount,
+	 * normal base budget, not one for this month only); a category with no entry falls back to its own amount,
 	 * then to the recurring figure (never for a past month).
 	 *
 	 * @return array{0: array<int, string>, 1: array<int, string>} [periods, budgets] by category id
@@ -145,6 +145,9 @@ class BudgetStatusService {
 		foreach ($rows as $row) {
 			$id = (int)$row['id'];
 			$entry = $budgets[$id] ?? null;
+			if (!$withCarry && isset($entry['normal'])) {
+				$entry = $entry['normal'];
+			}
 			$periods[$id] = $entry !== null
 				? (((string)($entry['period'] ?? '')) ?: 'monthly')
 				: (((string)($row['budgetPeriod'] ?? '')) ?: 'monthly');

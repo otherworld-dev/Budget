@@ -23,6 +23,9 @@ import { categoryIconChoices, categoryIconColour, categoryIconSvg, resolveCatego
 // budget periods (#447). A view preference, so it lives in the browser.
 const CHART_MONTHS_STORAGE_KEY = 'budget-category-chart-months';
 
+// The period box's choice for a budget that applies to one month only (#507)
+const ONE_MONTH = 'one-month';
+
 export default class CategoriesModule {
     constructor(app) {
         this.app = app;
@@ -2586,7 +2589,9 @@ export default class CategoriesModule {
             const rolloverEnabled = this._getRolloverEnabled(category.id);
             const carried = this._getCarriedAmount(category.id);
             const effectiveBudgetAmount = this._getEffectiveBudgetForCalc(category.id, category.budgetAmount, effectivePeriod);
-            const rolloverEligible = category.type === 'expense' && effectivePeriod === 'monthly';
+            // A budget for this month only (#507), and the one it stands in for
+            const normal = this._oneMonthNormal(category.id);
+            const rolloverEligible = category.type === 'expense' && (normal?.period || effectivePeriod) === 'monthly';
             // The budget shown in the Bills Calendar as estimated spending
             // (#459): an expense budget the user set, as the calendar counts
             // no recurring fallback (those bills are there already). Still
@@ -2655,15 +2660,18 @@ export default class CategoriesModule {
                     : t('budget', '{spent} of {budget} this quarter', figures)}</span>`;
             }
 
+            // A shared category's budget is its owner's: only they, or someone
+            // they gave Full control, can change it. The server refuses anyone
+            // else, so the controls are read-only rather than failing on save.
+            const budgetLocked = !!category._shared && !category._canManage;
+            const oneMonthHint = normal ? `<span class="budget-one-month-hint">${dom.escapeHtml(this._normalText(normal))}${budgetLocked ? '' : ` <button type="button"
+                    class="budget-one-month-clear" data-category-id="${category.id}">${t('budget', 'Go back')}<span class="visually-hidden"> ${dom.escapeHtml(t('budget', 'to the normal budget for {category}', { category: category.name }))}</span></button>`}</span>` : '';
+
             // For income, negative remaining = exceeded target (good), positive = not yet reached (neutral)
             const remainingClass = isIncome
                 ? (remaining <= 0 ? 'positive' : 'zero')
                 : (remaining > 0 ? 'positive' : (remaining < 0 ? 'negative' : 'zero'));
 
-            // A shared category's budget is its owner's: only they, or someone
-            // they gave Full control, can change it. The server refuses anyone
-            // else, so the controls are read-only rather than failing on save.
-            const budgetLocked = !!category._shared && !category._canManage;
             const lockedAttrs = budgetLocked
                 ? `disabled title="${t('budget', 'Only the owner can change the budget of a shared category')}"`
                 : '';
@@ -2704,13 +2712,15 @@ export default class CategoriesModule {
                             : t('budget', '{base} + {carried} carried = {available} available', { base: this.formatCurrency(baseBudgetAmount), carried: this.formatCurrency(carried), available: this.formatCurrency(effectiveBudgetAmount) })
                         ) + this._movedText(category.id) + (carriedProjected ? ' ' + t('budget', '(projected)') : '')}">${carried < 0 ? '\u2212' : '+'}${this.formatCurrency(Math.abs(carried))}${carriedProjected ? '*' : ''}</span>` : ''}
                         ${budgetHint}
+                        ${oneMonthHint}
                     </div>
                     <div data-label="${t('budget', 'Period')}">
                         <select class="budget-period-select" data-category-id="${category.id}" aria-label="${t('budget', 'Budget period for {category}', { category: category.name })}" ${lockedAttrs}>
-                            <option value="monthly" ${effectivePeriod === 'monthly' ? 'selected' : ''}>${t('budget', 'Monthly')}</option>
+                            <option value="monthly" ${effectivePeriod === 'monthly' && !normal ? 'selected' : ''}>${t('budget', 'Monthly')}</option>
                             <option value="weekly" ${effectivePeriod === 'weekly' ? 'selected' : ''}>${t('budget', 'Weekly')}</option>
                             <option value="quarterly" ${effectivePeriod === 'quarterly' ? 'selected' : ''}>${t('budget', 'Quarterly')}</option>
                             <option value="yearly" ${effectivePeriod === 'yearly' ? 'selected' : ''}>${t('budget', 'Yearly')}</option>
+                            <option value="${ONE_MONTH}" ${normal ? 'selected' : ''} title="${t('budget', 'A budget for this month only. The normal one applies again after it.')}">${t('budget', 'This month')}</option>
                         </select>
                     </div>
                     <div class="budget-spent ${Math.abs(spent) < 0.005 ? 'zero' : ''}" data-label="${t('budget', 'Spent')}">
@@ -2758,6 +2768,17 @@ export default class CategoriesModule {
                 // Find the category to get current budget amount
                 const category = this.findCategoryById(categoryId);
                 if (!category) return;
+
+                if (newPeriod === ONE_MONTH) {
+                    // Starts from what the month has now, to be changed
+                    await this.saveOneMonthBudget(categoryId, this._monthsShare(category));
+                    return;
+                }
+                const normal = this._oneMonthNormal(categoryId);
+                if (normal) {
+                    await this.saveOneMonthBudget(categoryId, null);
+                    if (newPeriod === normal.period || this._oneMonthNormal(categoryId)) return;
+                }
 
                 const currentBudget = this._getEffectiveBudgetAmount(categoryId, category.budgetAmount);
                 const currentPeriod = this._getEffectiveBudgetPeriod(categoryId, category.budgetPeriod);
@@ -2812,6 +2833,14 @@ export default class CategoriesModule {
             });
         });
 
+        // Back to the normal budget (#507)
+        document.querySelectorAll('.budget-one-month-clear').forEach(button => {
+            button.addEventListener('click', () => {
+                button.disabled = true;
+                this.saveOneMonthBudget(parseInt(button.dataset.categoryId), null);
+            });
+        });
+
         // Move money buttons (#495)
         this.envelopeMoves.bindRows();
 
@@ -2856,7 +2885,57 @@ export default class CategoriesModule {
         }
     }
 
+    /** The normal budget a one-month budget stands in for, or null (#507). */
+    _oneMonthNormal(categoryId) {
+        const entry = this._effectiveBudgets?.[categoryId];
+        return entry?.oneMonth ? entry.normal : null;
+    }
+
+    _normalText(normal) {
+        const amount = parseFloat(normal.amount) || 0;
+        if (amount <= 0) return t('budget', 'Normally no budget');
+        const figures = { amount: this.formatCurrency(amount) };
+        switch (normal.period) {
+            case 'weekly': return t('budget', 'Normally {amount} a week', figures);
+            case 'quarterly': return t('budget', 'Normally {amount} a quarter', figures);
+            case 'yearly': return t('budget', 'Normally {amount} a year', figures);
+            default: return t('budget', 'Normally {amount}', figures);
+        }
+    }
+
+    /** The category's own budget as the month's share, without any carryover. */
+    _monthsShare(category) {
+        const period = this._getEffectiveBudgetPeriod(category.id, category.budgetPeriod);
+        const base = this._getEffectiveBudgetForCalc(category.id, category.budgetAmount, period) - this._getCarriedAmount(category.id);
+        return Math.round(formatters.prorateBudget(base, period, 'monthly') * 100) / 100;
+    }
+
+    /** Budget the month shown only, or with null go back to the normal budget (#507). */
+    async saveOneMonthBudget(categoryId, amount) {
+        try {
+            await apiFetch(`/apps/budget/api/categories/${categoryId}/month-budget/${this.budgetMonth}`, {
+                method: 'PUT',
+                body: { amount },
+            });
+            await this.fetchEffectiveBudgets();
+            await this.calculateCategorySpending();
+            showSuccess(amount === null
+                ? t('budget', 'Back to the normal budget')
+                : t('budget', 'Budget set for this month only'));
+        } catch (error) {
+            console.error('Failed to save one-month budget:', error);
+            showError(t('budget', 'Failed to update budget: {message}', { message: error.message }));
+        }
+        // After a failure too: the period box shows what was picked
+        this._renderBudgetTreeKeepingInput();
+        this.updateBudgetSummary();
+    }
+
     async saveCategoryBudget(categoryId, updates) {
+        if ('budgetAmount' in updates && !('budgetPeriod' in updates) && this._oneMonthNormal(categoryId)) {
+            await this.saveOneMonthBudget(categoryId, parseFloat(updates.budgetAmount) || 0);
+            return;
+        }
         try {
             // Convert empty string or null to 0 for budgetAmount
             if ('budgetAmount' in updates && (updates.budgetAmount === null || updates.budgetAmount === '')) {

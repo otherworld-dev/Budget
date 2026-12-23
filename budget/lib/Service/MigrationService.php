@@ -268,6 +268,12 @@ class MigrationService {
 			'scope' => 'user',
 			'fk' => ['category_id' => ['map' => 'categories', 'onMissing' => 'drop']],
 		],
+		// Budgets for one month only (#507)
+		'month_bgts' => [
+			'table' => 'budget_month_bgts',
+			'scope' => 'user',
+			'fk' => ['category_id' => ['map' => 'categories', 'onMissing' => 'drop']],
+		],
 		// Money moved between envelopes (#495)
 		'env_moves' => [
 			'table' => 'budget_env_moves',
