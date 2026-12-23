@@ -16673,11 +16673,13 @@ button.secondary.compact {
     text-align: right;
 }
 
-.contact-card .contact-balance.owed {
+.contact-card .contact-balance.owed,
+.contact-card .contact-balance .owed {
     color: var(--color-success);
 }
 
-.contact-card .contact-balance.owing {
+.contact-card .contact-balance.owing,
+.contact-card .contact-balance .owing {
     color: var(--color-error);
 }
 
@@ -16729,11 +16731,13 @@ button.secondary.compact {
     font-weight: 600;
 }
 
-.contact-details-header .balance-value.owed {
+.contact-details-header .balance-value.owed,
+.contact-details-header .balance-value .owed {
     color: var(--color-success);
 }
 
-.contact-details-header .balance-value.owing {
+.contact-details-header .balance-value.owing,
+.contact-details-header .balance-value .owing {
     color: var(--color-error);
 }
 
@@ -16834,6 +16838,66 @@ button.secondary.compact {
 
 .share-item .share-origin {
     font-size: 12px;
+    color: var(--color-text-maxcontrast);
+}
+
+/* An expense without a transaction is edited from its line */
+.share-item.has-actions {
+    grid-template-columns: 80px 1fr 100px 80px 28px;
+}
+
+.share-item .share-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.share-item .share-actions .action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--color-text-maxcontrast);
+    cursor: pointer;
+}
+
+.share-item .share-actions .action-btn:hover {
+    color: var(--color-main-text);
+}
+
+/* Four fixed columns left the description a few letters on a phone */
+@media (max-width: 480px) {
+    .share-item,
+    .share-item.has-actions {
+        grid-template-columns: minmax(0, 1fr) auto 28px;
+        gap: 4px 8px;
+    }
+
+    .share-item .share-date { grid-area: 1 / 1; }
+    .share-item .share-desc { grid-area: 2 / 1; white-space: normal; }
+    .share-item .share-amount { grid-area: 2 / 2; }
+    .share-item .share-status { grid-area: 1 / 2; }
+    .share-item .share-actions { grid-area: 1 / 3 / 3 / 4; }
+}
+
+.settlement-share-item .share-origin {
+    color: var(--color-text-maxcontrast);
+}
+
+.settlement-share-item[hidden] {
+    display: none;
+}
+
+.settlement-total #settlement-total-amount {
+    text-align: right;
+}
+
+.share-person-paid {
     color: var(--color-text-maxcontrast);
 }
 

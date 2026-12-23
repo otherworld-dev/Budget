@@ -11,6 +11,8 @@ use OCA\Budget\Db\ExpenseShare;
 use OCA\Budget\Db\ExpenseShareMapper;
 use OCA\Budget\Db\Settlement;
 use OCA\Budget\Db\SettlementMapper;
+use OCA\Budget\Db\SharedExpense;
+use OCA\Budget\Db\SharedExpenseMapper;
 use OCA\Budget\Db\Transaction;
 use OCA\Budget\Db\TransactionMapper;
 use OCA\Budget\Service\SharedExpenseService;
@@ -29,6 +31,7 @@ class SharedExpenseServiceTest extends TestCase {
 	private TransactionMapper $transactionMapper;
 	private IUserManager $userManager;
 	private IDBConnection $db;
+	private SharedExpenseMapper $sharedExpenseMapper;
 
 	/** Shares findByTransaction() returns; seed it per test (a re-stub can't beat setUp's) */
 	private array $existingShares = [];
@@ -41,6 +44,7 @@ class SharedExpenseServiceTest extends TestCase {
 		$accountMapper = $this->createMock(AccountMapper::class);
 		$this->userManager = $this->createMock(IUserManager::class);
 		$this->db = $this->createMock(IDBConnection::class);
+		$this->sharedExpenseMapper = $this->createMock(SharedExpenseMapper::class);
 
 		// Default: accountMapper->find returns an account with USD currency
 		$account = new \OCA\Budget\Db\Account();
@@ -59,7 +63,8 @@ class SharedExpenseServiceTest extends TestCase {
 			$this->transactionMapper,
 			$accountMapper,
 			$this->userManager,
-			$this->db
+			$this->db,
+			$this->sharedExpenseMapper
 		);
 	}
 
@@ -881,5 +886,154 @@ class SharedExpenseServiceTest extends TestCase {
 		$result = $this->service->getContactDetails(1, 'user1');
 
 		$this->assertSame('settled', $result['direction']);
+	}
+
+	// ===== paid by a contact (#477, #489) =====
+
+	/** @return array<int, ExpenseShare> contact id => the split written for them */
+	private function save(array $splits, ?int $payer): array {
+		$written = [];
+		$keep = function (ExpenseShare $s) use (&$written) {
+			$written[$s->getContactId()] = $s;
+			return $s;
+		};
+		$this->expenseShareMapper->method('insert')->willReturnCallback($keep);
+		$this->expenseShareMapper->method('update')->willReturnCallback($keep);
+		$this->service->setTransactionShares('user1', 10, $splits, null, null, $payer);
+		return $written;
+	}
+
+	public function testAContactWhoPaidIsOwedEverythingButTheirOwnPart(): void {
+		$this->givenTransaction(-100.0);
+
+		$written = $this->save(array_map(fn (int $id) => ['contactId' => $id, 'amount' => 25], [1, 2, 3, 4]), 1);
+
+		$this->assertSame(-75.0, $written[1]->getAmount());
+		$this->assertSame(25.0, $written[1]->getPayerShare());
+		foreach ([2, 3, 4] as $id) {
+			$this->assertSame(25.0, $written[$id]->getAmount());
+			$this->assertNull($written[$id]->getPayerShare());
+		}
+	}
+
+	public function testAPayerWhoTookNoPartIsOwedAllOfIt(): void {
+		$this->givenTransaction(-25.0);
+
+		$written = $this->save([], 1);
+
+		$this->assertCount(1, $written);
+		$this->assertSame(-25.0, $written[1]->getAmount());
+		$this->assertSame(0.0, $written[1]->getPayerShare());
+	}
+
+	/** What someone else has already settled was still fronted by the payer */
+	public function testASettledPartIsStillOwedToThePayer(): void {
+		$this->givenTransaction(-90.0);
+		$this->existingShares = [$this->makeShare(2, 30.0, true, 2)];
+
+		$written = $this->save([['contactId' => 1, 'amount' => 30]], 1);
+
+		$this->assertSame(-60.0, $written[1]->getAmount());
+	}
+
+	public function testGoingBackToYouTurnsThePayersSplitRound(): void {
+		$this->givenTransaction(-90.0);
+		$payer = $this->makeShare(1, -60.0, false, 1);
+		$payer->setPayerShare(30.0);
+		$this->existingShares = [$payer];
+
+		$written = $this->save([['contactId' => 1, 'amount' => 30]], null);
+
+		$this->assertSame(30.0, $written[1]->getAmount());
+		$this->assertNull($written[1]->getPayerShare());
+	}
+
+	#[DataProvider('refusedPayers')]
+	public function testRefusesAPayerThatMakesNoSense(int $code, array $splits, int $payer, array $settled = []): void {
+		$this->givenTransaction(-90.0);
+		foreach ($settled as $contactId => $payerShare) {
+			$share = $this->makeShare($contactId, $payerShare === null ? 30.0 : -60.0, true, $contactId);
+			$share->setPayerShare($payerShare);
+			$this->existingShares[] = $share;
+		}
+		$this->db->expects($this->never())->method('beginTransaction');
+
+		$this->expectException(\InvalidArgumentException::class);
+		$this->expectExceptionCode($code);
+		$this->service->setTransactionShares('user1', 10, $splits, null, null, $payer);
+	}
+
+	public static function refusedPayers(): array {
+		return [
+			'only the payer took part' => [SharedExpenseService::SPLIT_ERR_PAYER_ONLY, [['contactId' => 1, 'amount' => 90]], 1],
+			'a negative part' => [SharedExpenseService::SPLIT_ERR_AMOUNT, [['contactId' => 2, 'amount' => -30]], 1],
+			'more than there is' => [SharedExpenseService::SPLIT_ERR_OVER_TOTAL, [['contactId' => 1, 'amount' => 60], ['contactId' => 2, 'amount' => 31]], 1],
+			'someone who has settled their part' => [SharedExpenseService::SPLIT_ERR_SETTLED, [], 2, [2 => null]],
+			'another payer after the first was paid back' => [SharedExpenseService::SPLIT_ERR_SETTLED, [], 1, [2 => 30.0]],
+		];
+	}
+
+	public function testMoneyInCannotBePaidByAContact(): void {
+		$tx = $this->makeTransaction(10, 90.0);
+		$tx->setType('credit');
+		$this->transactionMapper->method('find')->willReturn($tx);
+
+		$this->expectExceptionCode(SharedExpenseService::SPLIT_ERR_PAYER_INCOME);
+		$this->service->setTransactionShares('user1', 10, [], null, null, 1);
+	}
+
+	#[DataProvider('refusedExpenses')]
+	public function testRefusesAnUnusableExpense(int $code, array $change): void {
+		$this->sharedExpenseMapper->expects($this->never())->method('insert');
+		$a = $change + ['description' => 'Room', 'date' => '2026-12-01', 'amount' => '100', 'currency' => 'EUR', 'payer' => 1];
+
+		$this->expectException(\InvalidArgumentException::class);
+		$this->expectExceptionCode($code);
+		$this->service->savePaidExpense('user1', null, $a['description'], $a['date'], $a['amount'], $a['currency'], [], $a['payer']);
+	}
+
+	public static function refusedExpenses(): array {
+		return [
+			'no description' => [SharedExpenseService::SPLIT_ERR_DESCRIPTION, ['description' => '  ']],
+			'not a date' => [SharedExpenseService::SPLIT_ERR_DATE, ['date' => '2026-02-30']],
+			'nothing' => [SharedExpenseService::SPLIT_ERR_TOTAL, ['amount' => '0.001']],
+			'negative' => [SharedExpenseService::SPLIT_ERR_TOTAL, ['amount' => '-5']],
+			'not a number' => [SharedExpenseService::SPLIT_ERR_TOTAL, ['amount' => 'ten']],
+			'too much for the column' => [SharedExpenseService::SPLIT_ERR_TOTAL, ['amount' => '1e30']],
+			'no such currency' => [SharedExpenseService::SPLIT_ERR_CURRENCY, ['currency' => 'XXQ']],
+			'nobody paid' => [SharedExpenseService::SPLIT_ERR_NO_PAYER, ['payer' => null]],
+		];
+	}
+
+	#[DataProvider('settlementCurrencies')]
+	public function testRecordSettlementTakesOnlyACurrencyTheAppKnows(?string $given, ?string $stored): void {
+		$this->contactMapper->method('find')->willReturn($this->makeContact());
+		$this->settlementMapper->method('insert')->willReturnArgument(0);
+		if ($given !== null && $stored === null) {
+			$this->expectExceptionCode(SharedExpenseService::SPLIT_ERR_CURRENCY);
+		}
+
+		$this->assertSame($stored, $this->service->recordSettlement('user1', 1, 5.0, '2026-12-01', null, $given)->getCurrency());
+	}
+
+	public static function settlementCurrencies(): array {
+		return [
+			'none, as before' => [null, null],
+			'lower case' => [' eur', 'EUR'],
+			'crypto' => ['DOGE', 'DOGE'],
+			'markup' => ['<img src=x onerror=alert(1)>', null],
+			'unknown' => ['XXQ', null],
+		];
+	}
+
+	/** Refusing would leave a split from before that nobody could ever settle */
+	public function testASplitInAnOddCurrencyCanStillBeSettled(): void {
+		$share = $this->makeShare(1, 5.0);
+		$share->setCurrency('OLD');
+		$this->contactMapper->method('find')->willReturn($this->makeContact());
+		$this->expenseShareMapper->method('findUnsettledByContact')->willReturn([$share]);
+		$this->settlementMapper->method('insert')->willReturnArgument(0);
+
+		$this->assertSame('OLD', $this->service->settleWithContact('user1', 1, '2026-12-01')[0]->getCurrency());
 	}
 }

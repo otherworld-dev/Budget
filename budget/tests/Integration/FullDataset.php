@@ -85,6 +85,15 @@ trait FullDataset {
 		$this->tagSplit($this->splitIds($ids['tx_split'])[0], $ids['tag']);
 		$ids['contact'] = $this->makeContact($userId);
 		$this->makeExpenseShare($ids['tx_plain'], $ids['contact'], $userId);
+		// Paid by the contact, with no transaction behind it (#477)
+		$ids['shared_expense'] = $this->insertRow('budget_shared_expenses', [
+			'user_id' => $userId, 'description' => 'Rehearsal room', 'date' => '2026-03-18', 'amount' => '100.00',
+			'currency' => 'GBP', 'created_at' => $now,
+		]);
+		$this->insertRow('budget_expense_shares', [
+			'user_id' => $userId, 'expense_id' => $ids['shared_expense'], 'contact_id' => $ids['contact'],
+			'amount' => '-75.00', 'payer_share' => '25.00', 'currency' => 'GBP', 'is_settled' => false, 'created_at' => $now,
+		]);
 		$this->makeAttachment($ids['tx_plain'], $userId);
 
 		$this->insertRow('budget_import_rules', [

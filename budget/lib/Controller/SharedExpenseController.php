@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Budget\Controller;
 
 use OCA\Budget\AppInfo\Application;
+use OCA\Budget\Exception\DuplicateSplitException;
 use OCA\Budget\Service\GranularShareService;
 use OCA\Budget\Service\SharedExpenseService;
 use OCA\Budget\Service\ShareService;
@@ -409,43 +410,192 @@ class SharedExpenseController extends Controller {
 
 	/**
 	 * Set everyone a transaction is split with in one go (#391). $splits is
-	 * the complete list of open splits, [{contactId, amount}]; see
-	 * SharedExpenseService::setTransactionShares().
+	 * the complete list of open splits, [{contactId, amount}], and
+	 * $payerContactId the contact who paid, if it wasn't the user (#477);
+	 * see SharedExpenseService::setTransactionShares().
 	 *
 	 * @NoAdminRequired
 	 */
 	#[UserRateLimit(limit: 30, period: 60)]
-	public function setTransactionShares(int $transactionId, array $splits = [], ?string $notes = null): DataResponse {
-		try {
-			$shares = $this->service->setTransactionShares(
+	public function setTransactionShares(
+		int $transactionId,
+		array $splits = [],
+		?string $notes = null,
+		?int $payerContactId = null,
+		bool $allowDuplicate = false,
+	): DataResponse {
+		return $this->saveSplit(fn () => array_map(
+			fn ($s) => $s->jsonSerialize(),
+			$this->service->setTransactionShares(
 				$this->getEffectiveUserId(),
 				$transactionId,
 				$splits,
 				$notes,
-				$this->getVisibleAccountIds()
-			);
-			return new DataResponse(array_map(fn ($s) => $s->jsonSerialize(), $shares));
+				$this->getVisibleAccountIds(),
+				$payerContactId,
+				$allowDuplicate
+			)
+		), $this->l->t('Transaction or contact not found'));
+	}
+
+	/**
+	 * Run a save of a whole split and turn every way it can be refused into
+	 * an answer the dialog can show. A likely duplicate is a 409 with
+	 * duplicate set, which the dialog asks about and may send again.
+	 *
+	 * @param callable(): array $save
+	 */
+	private function saveSplit(callable $save, string $notFound, int $status = Http::STATUS_OK): DataResponse {
+		try {
+			return new DataResponse($save(), $status);
 		} catch (\InvalidArgumentException $e) {
 			$message = match ($e->getCode()) {
 				SharedExpenseService::SPLIT_ERR_DUPLICATE => $this->l->t('Each person can only be in a split once'),
 				SharedExpenseService::SPLIT_ERR_SETTLED => $this->l->t('A split that has been settled cannot be changed'),
 				SharedExpenseService::SPLIT_ERR_AMOUNT => $this->l->t('Every split needs an amount'),
 				SharedExpenseService::SPLIT_ERR_OVER_TOTAL => $this->l->t('The splits add up to more than the transaction'),
+				SharedExpenseService::SPLIT_ERR_PAYER_ONLY => $this->l->t('Someone other than the person who paid has to take part'),
+				SharedExpenseService::SPLIT_ERR_PAYER_INCOME => $this->l->t('Money coming in cannot be marked as paid by someone else'),
+				SharedExpenseService::SPLIT_ERR_NO_PAYER => $this->l->t('Choose who paid'),
+				SharedExpenseService::SPLIT_ERR_DESCRIPTION => $this->l->t('Description is required'),
+				SharedExpenseService::SPLIT_ERR_DATE => $this->l->t('Date is required'),
+				SharedExpenseService::SPLIT_ERR_CURRENCY => $this->l->t('Choose a currency'),
+				SharedExpenseService::SPLIT_ERR_TOTAL => $this->l->t('Enter an amount above zero'),
 				default => $this->l->t('Failed to save the split'),
 			};
 			return new DataResponse(['error' => $message], Http::STATUS_BAD_REQUEST);
+		} catch (DuplicateSplitException $e) {
+			return new DataResponse([
+				'error' => $this->l->t('This expense is already recorded'),
+				'duplicate' => ['name' => $e->contactName, 'description' => $e->description, 'date' => $e->date],
+			], Http::STATUS_CONFLICT);
 		} catch (DoesNotExistException $e) {
-			return new DataResponse(
-				['error' => $this->l->t('Transaction or contact not found')],
-				Http::STATUS_NOT_FOUND
-			);
+			return $this->notFound($notFound);
 		} catch (\Exception $e) {
-			$this->logger->error('Failed to set transaction shares', [
+			$this->logger->error('Failed to save a split', [
 				'exception' => $e,
 				'userId' => $this->getEffectiveUserId(),
 			]);
 			return new DataResponse(
 				['error' => $this->l->t('Failed to save the split')],
+				Http::STATUS_INTERNAL_SERVER_ERROR
+			);
+		}
+	}
+
+	// ==================== Expenses paid by a contact, without a transaction (#477) ====================
+
+	/** @param array{expense: \OCA\Budget\Db\SharedExpense, shares: \OCA\Budget\Db\ExpenseShare[]} $paid */
+	private static function paidExpenseJson(array $paid): array {
+		return [
+			'expense' => $paid['expense']->jsonSerialize(),
+			'shares' => array_map(fn ($s) => $s->jsonSerialize(), $paid['shares']),
+		];
+	}
+
+	/**
+	 * An expense a contact paid, with its splits.
+	 *
+	 * @NoAdminRequired
+	 */
+	#[UserRateLimit(limit: 30, period: 60)]
+	public function paidExpense(int $id): DataResponse {
+		try {
+			return new DataResponse(self::paidExpenseJson($this->service->getPaidExpense($id, $this->getEffectiveUserId())));
+		} catch (DoesNotExistException $e) {
+			return $this->notFound($this->l->t('Shared expense not found'));
+		} catch (\Exception $e) {
+			$this->logger->error('Failed to get a shared expense', [
+				'exception' => $e,
+				'userId' => $this->getEffectiveUserId(),
+			]);
+			return new DataResponse(
+				['error' => $this->l->t('Failed to load the expense')],
+				Http::STATUS_INTERNAL_SERVER_ERROR
+			);
+		}
+	}
+
+	/**
+	 * Add an expense a contact paid.
+	 *
+	 * @NoAdminRequired
+	 */
+	#[UserRateLimit(limit: 30, period: 60)]
+	public function createPaidExpense(
+		string $description = '',
+		string $date = '',
+		string $amount = '',
+		string $currency = '',
+		array $splits = [],
+		?int $payerContactId = null,
+		?string $notes = null,
+		bool $allowDuplicate = false,
+	): DataResponse {
+		return $this->saveSplit(fn () => self::paidExpenseJson($this->service->savePaidExpense(
+			$this->getEffectiveUserId(),
+			null,
+			$description,
+			$date,
+			$amount,
+			$currency,
+			$splits,
+			$payerContactId,
+			$notes,
+			$allowDuplicate
+		)), $this->l->t('Contact not found'), Http::STATUS_CREATED);
+	}
+
+	/**
+	 * Change an expense a contact paid.
+	 *
+	 * @NoAdminRequired
+	 */
+	#[UserRateLimit(limit: 30, period: 60)]
+	public function updatePaidExpense(
+		int $id,
+		string $description = '',
+		string $date = '',
+		string $amount = '',
+		string $currency = '',
+		array $splits = [],
+		?int $payerContactId = null,
+		?string $notes = null,
+		bool $allowDuplicate = false,
+	): DataResponse {
+		return $this->saveSplit(fn () => self::paidExpenseJson($this->service->savePaidExpense(
+			$this->getEffectiveUserId(),
+			$id,
+			$description,
+			$date,
+			$amount,
+			$currency,
+			$splits,
+			$payerContactId,
+			$notes,
+			$allowDuplicate
+		)), $this->l->t('Shared expense not found'));
+	}
+
+	/**
+	 * Delete an expense a contact paid, with its splits.
+	 *
+	 * @NoAdminRequired
+	 */
+	#[UserRateLimit(limit: 30, period: 60)]
+	public function destroyPaidExpense(int $id): DataResponse {
+		try {
+			$this->service->deletePaidExpense($id, $this->getEffectiveUserId());
+			return new DataResponse(['status' => 'deleted']);
+		} catch (DoesNotExistException $e) {
+			return $this->notFound($this->l->t('Shared expense not found'));
+		} catch (\Exception $e) {
+			$this->logger->error('Failed to delete a shared expense', [
+				'exception' => $e,
+				'userId' => $this->getEffectiveUserId(),
+			]);
+			return new DataResponse(
+				['error' => $this->l->t('Failed to delete the expense')],
 				Http::STATUS_INTERNAL_SERVER_ERROR
 			);
 		}
@@ -603,6 +753,8 @@ class SharedExpenseController extends Controller {
 				$currency
 			);
 			return new DataResponse($settlement->jsonSerialize(), Http::STATUS_CREATED);
+		} catch (\InvalidArgumentException $e) {
+			return new DataResponse(['error' => $this->l->t('Choose a currency')], Http::STATUS_BAD_REQUEST);
 		} catch (DoesNotExistException $e) {
 			return $this->notFound($this->l->t('Contact not found'));
 		} catch (\Exception $e) {
