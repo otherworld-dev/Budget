@@ -117,6 +117,19 @@ class BalanceProjectorTest extends TestCase {
 		$this->assertSame('2000.00', $due[12]);
 	}
 
+	/** A later year gets the occurrences inside it and none of those before it (#501). */
+	public function testIncomeOfALaterYear(): void {
+		$weekly = $this->income(['frequency' => 'weekly', 'amount' => 100.0, 'nextExpectedDate' => '2099-03-02', 'startDate' => '2099-03-02']);
+
+		$due = $this->projector->incomeByMonth([$this->income(['nextExpectedDate' => '2099-02-25'])], 5, '2099-03-10', 2, 2101);
+		$tenYearsOn = $this->projector->incomeByMonth([$weekly], 5, '2099-03-01', 2, 2109);
+
+		$this->assertSame(range(1, 12), array_keys($due));
+		$this->assertSame('2000.00', $due[1]);
+		$this->assertSame(range(1, 12), array_keys($tenYearsOn));
+		$this->assertSame('5200.00', number_format(array_sum($tenYearsOn), 2, '.', ''));
+	}
+
 	/** Weekly income lands four or five times a month, not once. */
 	public function testWeeklyIncomeCountsEveryOccurrence(): void {
 		$weekly = $this->income(['frequency' => 'weekly', 'amount' => 100.0, 'nextExpectedDate' => '2099-03-02', 'startDate' => '2099-03-02']);

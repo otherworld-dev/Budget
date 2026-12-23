@@ -121,6 +121,9 @@ class BillService {
 	public const MATCH_WINDOW_DEFAULT = 5;
 	private const MATCH_WINDOW_MAX = 30;
 
+	/** How many years past this one the Bills Calendar carries a balance into (#501) */
+	private const MAX_PROJECTED_YEARS = 10;
+
 	/** @var array<string, int> each bill owner's match window, read once */
 	private array $matchWindows = [];
 
@@ -3700,8 +3703,8 @@ class BillService {
 		[$billsData, $monthlyTotals] = $this->calendarRows($userId, $year, $includeTransfers, $billStatus, $accountId, $currencyMap, $baseCurrency, $everyRow);
 
 		// With an account picked: its balance carried through the rest of
-		// this year, from today's (#393). Another year has no today to start
-		// from, so it gets no projection.
+		// this year, from today's (#393), and through the years after it, each
+		// from where the one before ends (#501). A past year is over.
 		$accountSummary = null;
 		$projection = null;
 		$account = $accountId === null ? null : $this->accountAmong($accounts, $accountId);
@@ -3714,14 +3717,23 @@ class BillService {
 				'currency' => $account->getCurrency() ?: $baseCurrency,
 				'balance' => $balance,
 			];
-			if ($year === (int)substr($this->today($userId), 0, 4)) {
+			$thisYear = (int)substr($this->today($userId), 0, 4);
+			$opening = $balance;
+			for ($y = $thisYear; $y <= min($year, $thisYear + self::MAX_PROJECTED_YEARS); $y++) {
 				// The money moves whatever the table is set to show, so a
 				// view without transfers, or of inactive bills only, is
 				// projected from every bill that is still live
-				$projectionRows = ($includeTransfers && $billStatus !== 'inactive')
+				$projectionRows = ($y === $year && $includeTransfers && $billStatus !== 'inactive')
 					? $billsData
-					: $this->calendarRows($userId, $year, true, 'active', $accountId, $currencyMap, $baseCurrency, $everyRow)[0];
-				$projection = $this->projectBalance($userId, $projectionRows, $account, $balance);
+					: $this->calendarRows($userId, $y, true, 'active', $accountId, $currencyMap, $baseCurrency, $everyRow)[0];
+				$throughYear = $this->projectBalance($userId, $projectionRows, $account, $opening, $y);
+				if ($y === $year) {
+					$projection = $throughYear;
+					if ($y > $thisYear) {
+						$accountSummary['openingBalance'] = $opening;
+					}
+				}
+				$opening = (float)$throughYear['balance'][12];
 			}
 		}
 
@@ -4135,20 +4147,21 @@ class BillService {
 	}
 
 	/**
-	 * The account's running balance through the rest of this year: bills
-	 * out, transfers and recurring income in, carried month to month (#393).
+	 * The account's running balance through the rest of this year, or the
+	 * whole of a later one: bills out, transfers and recurring income in,
+	 * carried month to month (#393).
 	 *
 	 * @param array[] $billsData ungrouped calendar rows
 	 * @return array{balance: array<int, float|null>, flows: array<int, array{bills: float, transfersIn: float, income: float}|null>}
 	 */
-	private function projectBalance(string $userId, array $billsData, Account $account, float $balance): array {
+	private function projectBalance(string $userId, array $billsData, Account $account, float $balance, int $year): array {
 		$scale = Currency::decimalsFor($account->getCurrency());
 		$today = $this->today($userId);
 		$projector = new BalanceProjector($this->frequencyCalculator);
 		$incomes = $this->incomeMapper?->findActive($userId) ?? [];
 		// Scheduled pension contributions paid from the account come out of it
 		// like a bill nobody has paid yet
-		$pensionDebits = $this->pensionRecurringService?->upcomingDebitsByMonth($account->getId(), $today) ?? [];
+		$pensionDebits = $this->pensionRecurringService?->upcomingDebitsByMonth($account->getId(), $today, $year) ?? [];
 		if ($pensionDebits !== []) {
 			$billsData[] = [
 				'accountId' => $account->getId(),
@@ -4163,8 +4176,8 @@ class BillService {
 			$billsData,
 			$account->getId(),
 			$balance,
-			$projector->incomeByMonth($incomes, $account->getId(), $today, $scale),
-			(int)substr($today, 5, 2),
+			$projector->incomeByMonth($incomes, $account->getId(), $today, $scale, $year),
+			$year > (int)substr($today, 0, 4) ? 1 : (int)substr($today, 5, 2),
 			$scale
 		);
 	}
