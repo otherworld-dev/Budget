@@ -4,14 +4,20 @@ declare(strict_types=1);
 
 namespace OCA\Budget\Tests\Unit\Service;
 
+use OCA\Budget\Db\AccountMapper;
 use OCA\Budget\Db\BudgetSnapshot;
 use OCA\Budget\Db\BudgetSnapshotMapper;
 use OCA\Budget\Db\Category;
 use OCA\Budget\Db\CategoryMapper;
+use OCA\Budget\Db\EnvelopeMove;
+use OCA\Budget\Db\EnvelopeMoveMapper;
 use OCA\Budget\Db\TransactionMapper;
 use OCA\Budget\Db\TransactionSplitMapper;
+use OCA\Budget\Service\Bill\FrequencyCalculator;
+use OCA\Budget\Service\BillService;
 use OCA\Budget\Service\BudgetCarryoverService;
 use OCA\Budget\Service\RecurringBudgetService;
+use OCA\Budget\Service\RecurringIncomeService;
 use OCA\Budget\Service\SettingService;
 use PHPUnit\Framework\TestCase;
 
@@ -69,6 +75,10 @@ class BudgetCarryoverServiceTest extends TestCase {
 		$this->recurringBudgetService = $this->createMock(RecurringBudgetService::class);
 		$this->recurringBudgetService->method('getMonthlyBudgetsByCategory')
 			->willReturnCallback(fn (string $userId, ?string $month = null) => $this->recurringByMonth[$month] ?? $this->recurring);
+		$this->recurringBudgetService->method('getMonthlyBudgetsForMonths')
+			->willReturnCallback(fn (string $userId, array $months) => array_map(
+				fn (string $month) => $this->recurringByMonth[$month] ?? $this->recurring, array_combine($months, $months)
+			));
 
 		$this->service = new TestableBudgetCarryoverService(
 			$categoryMapper,
@@ -165,6 +175,60 @@ class BudgetCarryoverServiceTest extends TestCase {
 
 		// Mar: 300 − 200 = 100; Apr: 0 + 100 − 40 = 60
 		$this->assertSame(60.0, $result[1]);
+	}
+
+	/**
+	 * March leaves 50, April spends 30 of it and then 50 is moved out: the
+	 * envelope owes 30, where a month that adds up to nothing was forgotten.
+	 */
+	public function testMovingOutWhatCameInKeepsWhatWasSpent(): void {
+		$this->snapshots = [$this->makeSnapshot(1, '2026-04', 0.0)];
+		$this->directSpending = [1 => ['2026-03' => 250.0, '2026-04' => 30.0]];
+		$move = new EnvelopeMove();
+		$move->setMonth('2026-04');
+		$move->setFromCategoryId(1);
+		$move->setToCategoryId(2);
+		$move->setAmount('50.00');
+		$moves = $this->createMock(EnvelopeMoveMapper::class);
+		$moves->method('findAll')->willReturn([$move]);
+		$service = new TestableBudgetCarryoverService(
+			$this->createMock(CategoryMapper::class), $this->snapshotMapper, $this->transactionMapper, $this->splitMapper,
+			$this->recurringBudgetService, $this->settingService, moveMapper: $moves,
+		);
+
+		$this->assertSame(-30.0, $service->getCarryovers('alice', '2026-05', [$this->makeCategory()])[1]);
+	}
+
+	/** Five years of months read the bills, accounts and payments once. */
+	public function testALongChainReadsTheBillsOnce(): void {
+		$bills = $this->createMock(BillService::class);
+		$bills->expects($this->once())->method('findActive')->willReturn([]);
+		$bills->expects($this->once())->method('findByType')->willReturn([]);
+		$income = $this->createMock(RecurringIncomeService::class);
+		$income->expects($this->once())->method('findAll')->willReturn([]);
+		$accounts = $this->createMock(AccountMapper::class);
+		$accounts->expects($this->once())->method('findAll')->willReturn([]);
+		$settings = $this->createMock(SettingService::class);
+		$settings->method('get')->willReturnCallback(static fn (string $user, string $key): ?string => $key === RecurringBudgetService::ON_TOP_SETTING ? 'true' : null);
+		$paid = $this->createMock(TransactionMapper::class);
+		$paid->expects($this->once())->method('getCategorySpendingByBucketBatch')->willReturn([1 => ['2022-01' => 40.0]]);
+		$parts = $this->createMock(TransactionSplitMapper::class);
+		$parts->expects($this->once())->method('getCategoryTotalsByBucket')->willReturn([]);
+		$categories = $this->createMock(CategoryMapper::class);
+		$categories->expects($this->once())->method('findAll')->willReturn([$this->makeCategory(['rolloverStart' => '2021-06'])]);
+		$snapshots = $this->createMock(BudgetSnapshotMapper::class);
+		$snapshots->expects($this->once())->method('findAll')->willReturn([]);
+		$snapshots->expects($this->once())->method('findOneMonthBudgets')->willReturn([]);
+		$snapshots->expects($this->never())->method('findEffectiveBatch');
+		$recurring = new RecurringBudgetService(
+			$bills, $income, new FrequencyCalculator(), $accounts, null, $settings, null, $categories, $snapshots, $paid, $parts,
+		);
+		$service = new TestableBudgetCarryoverService(
+			$this->createMock(CategoryMapper::class), $this->snapshotMapper, $this->transactionMapper, $this->splitMapper, $recurring, $settings,
+		);
+
+		// 60 months of 300, and the 40 a bill took in one of them
+		$this->assertSame(18040.0, $service->getCarryovers('alice', '2026-06', [$this->makeCategory(['rolloverStart' => '2021-06'])])[1]);
 	}
 
 	public function testSnapshotChangesBaseMidChain(): void {

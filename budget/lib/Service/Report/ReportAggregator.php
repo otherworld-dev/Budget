@@ -673,10 +673,11 @@ class ReportAggregator {
 	private function billsInRange(string $userId, string $startDate, string $endDate, ?string $month): array {
 		$startDay = $this->carryoverService->budgetStartDay($userId);
 		$totals = [];
-		foreach ($month !== null ? [$month] : BudgetPeriod::monthsBetween($startDate, $endDate, $startDay) as $m) {
+		$months = $month !== null ? [$month] : BudgetPeriod::monthsBetween($startDate, $endDate, $startDay);
+		foreach ($this->recurringBudgetService->getMonthlyBudgetsForMonths($userId, $months) as $m => $bills) {
 			[$from, $to] = BudgetPeriod::range($m, $startDay);
 			$part = $month !== null ? '1' : BudgetPeriod::monthsIn(max($from, $startDate), min($to, $endDate), $startDay);
-			foreach ($this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $m) as $catId => $amount) {
+			foreach ($bills as $catId => $amount) {
 				$totals[$catId] = MoneyCalculator::add($totals[$catId] ?? '0', MoneyCalculator::multiply($amount, $part, 10), 10);
 			}
 		}

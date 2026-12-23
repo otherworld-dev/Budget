@@ -23,9 +23,11 @@ use OCP\IL10N;
  * never counted both as itself and inside its category's budget: a budget of
  * 100 a month with a yearly bill of 240 costs 1,200 in the year, 80 every
  * month and 240 more in the month the bill is due. With bills on top of the
- * budgets, a budget has no bills in it and is added as it is.
+ * budgets, a budget has no bills in it and is added as it is, and a month
+ * that has closed has what its bills took, as on the Budget page.
  *
- * It is a plan, so nothing here looks at what was spent or carried over.
+ * It is a plan, so nothing else here looks at what was spent, and nothing at
+ * what was carried over.
  * Everything is in the base currency.
  */
 class YearPlanService {
@@ -104,18 +106,24 @@ class YearPlanService {
 			$currencies[$account->getId()] = (string)$account->getCurrency();
 		}
 
+		$taken = [];
+		if ($this->recurring->isOnTop($userId)) {
+			$closed = array_values(array_filter($months, fn (string $month): bool => $this->recurring->isClosed($userId, $month)));
+			$taken = $this->recurring->billsTaken($userId, $closed) + array_fill_keys($closed, []);
+		}
 		$monthIndex = array_flip($months);
 		$outOfReports = BudgetScope::reportExcludedIds(array_values($categories));
 		$due = ['income' => [], 'expense' => []];
 		foreach ($occurrences as $occurrence) {
-			$i = $monthIndex[BudgetPeriod::monthContaining($occurrence['date'], $startDay)] ?? null;
+			$month = BudgetPeriod::monthContaining($occurrence['date'], $startDay);
+			$i = $monthIndex[$month] ?? null;
 			if ($i === null) {
 				continue;
 			}
 			$section = $occurrence['item'] instanceof RecurringIncome ? 'income' : 'expense';
 			$currency = $currencies[(int)$occurrence['item']->getAccountId()] ?? '';
 			foreach ($occurrence['parts'] as [$catId, $amount]) {
-				if (isset($outOfReports[$catId])) {
+				if (isset($outOfReports[$catId]) || ($section === 'expense' && isset($taken[$month], $categories[$catId]))) {
 					continue;
 				}
 				// A category shared with the user is budgeted by its owner,
@@ -123,6 +131,11 @@ class YearPlanService {
 				$key = isset($categories[$catId]) ? $catId : 0;
 				$inBase = $currency === '' ? $amount : $this->currencyConversion->convertToBaseFloat($amount, $currency, $userId);
 				$due[$section][$key][$i] = MoneyCalculator::add($due[$section][$key][$i] ?? '0', $inBase, self::SCALE);
+			}
+		}
+		foreach ($taken as $month => $amounts) {
+			foreach (array_diff_key(array_intersect_key($amounts, $categories), $outOfReports) as $catId => $amount) {
+				$due['expense'][$catId][$monthIndex[$month]] = MoneyCalculator::add($amount, '0', self::SCALE);
 			}
 		}
 		return $due;

@@ -51,7 +51,7 @@ class BudgetStatusService {
 			'totals' => self::totals($rows, $periods, $ownBudget, $ownSpent),
 			'categories' => self::lines(
 				$rows, $budgets, $periods, $monthlyBudget, $spent,
-				$this->periodsToDate($userId, $tree, $rows, $periods, $ownBudget, $month, $accountIds)
+				$this->periodsToDate($userId, $tree, $rows, $periods, $ownBudget, $month, $accountIds, $budgets)
 			),
 		];
 	}
@@ -214,9 +214,10 @@ class BudgetStatusService {
 	 * spending from the start of the period to the end of the month, over
 	 * the branch as the month's figures are.
 	 *
+	 * @param array<int, array<string, mixed>> $entries budgetRows()'s budgets
 	 * @return array<int, array{startDate: string, endDate: string, budgeted: string, spent: string}> by category id
 	 */
-	private function periodsToDate(string $userId, array $tree, array $rows, array $periods, array $ownBudget, string $month, array $accountIds): array {
+	private function periodsToDate(string $userId, array $tree, array $rows, array $periods, array $ownBudget, string $month, array $accountIds, array $entries): array {
 		$startDay = $this->carryoverService->budgetStartDay($userId);
 		$toDate = [];
 		$budgets = null;
@@ -227,7 +228,7 @@ class BudgetStatusService {
 			}
 			$spent = $this->ownSpending($userId, $rows, $range[0], $range[1], $accountIds);
 			self::branchSpending($tree, $spent);
-			$budgets ??= self::rowBudgets($tree, $ownBudget, $periods, null);
+			$budgets ??= self::rowBudgets($tree, $ownBudget, $periods, null, $entries);
 			foreach ($periods as $id => $rowPeriod) {
 				if ($rowPeriod === $period) {
 					$toDate[$id] = [
@@ -274,19 +275,32 @@ class BudgetStatusService {
 	 *
 	 * @param array<int, string> $ownBudget in each row's own period
 	 * @param array<int, string> $periods
+	 * @param array<int, array<string, mixed>> $entries for a total by the
+	 *                                                  quarter or year: what of a budget is this month's alone counts
+	 *                                                  once, and its bills by their average (the page's _getBudgetFor())
 	 * @return array<int, string> by category id
 	 */
-	private static function rowBudgets(array $nodes, array $ownBudget, array $periods, ?string $in): array {
+	private static function rowBudgets(array $nodes, array $ownBudget, array $periods, ?string $in, array $entries = []): array {
 		$budgets = [];
 		foreach ($nodes as $node) {
 			$id = (int)$node['id'];
 			$children = $node['children'] ?? [];
+			$total = $in ?? $periods[$id];
+			$countOnce = in_array($total, ['quarterly', 'yearly'], true);
 			$parts = [[$ownBudget[$id], $periods[$id]]];
+			$extra = '0';
 			foreach ($children as $child) {
-				$parts[] = [$ownBudget[(int)$child['id']], $periods[(int)$child['id']]];
+				$childId = (int)$child['id'];
+				$parts[] = [$ownBudget[$childId], $periods[$childId]];
+				$once = $countOnce ? (float)($entries[$childId]['thisMonthOnly'] ?? 0) : 0.0;
+				$notUsual = $once + ($countOnce ? (float)($entries[$childId]['billsOverAverage'] ?? 0) : 0.0);
+				if ($notUsual != 0.0 || $once != 0.0) {
+					$parts[] = [-$notUsual, 'monthly'];
+					$extra = MoneyCalculator::add($extra, $once, 10);
+				}
 			}
-			$budgets[$id] = BudgetPeriod::totalFor($parts, $in ?? $periods[$id]);
-			$budgets += self::rowBudgets($children, $ownBudget, $periods, $in);
+			$budgets[$id] = MoneyCalculator::add(BudgetPeriod::totalFor($parts, $total), $extra, 10);
+			$budgets += self::rowBudgets($children, $ownBudget, $periods, $in, $entries);
 		}
 		return $budgets;
 	}

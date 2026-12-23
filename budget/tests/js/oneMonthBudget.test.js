@@ -56,6 +56,23 @@ describe('a budget for one month only', () => {
         await vi.waitFor(() => expect(apiFetch).toHaveBeenCalledWith(url, { method: 'PUT', body: { amount: 100 } }));
     });
 
+    it("starts at the currency's own decimals", async () => {
+        mod.app.settings.default_currency = 'BTC';
+        budgets({ amount: 0.1, period: 'yearly', available: 0.1 });
+        mod.renderBudgetTree();
+        pick('one-month');
+        await vi.waitFor(() => expect(apiFetch).toHaveBeenCalledWith(url, { method: 'PUT', body: { amount: 0.00833333 } }));
+    });
+
+    it("counts once in a yearly parent's budget, and bills by their average", () => {
+        const child = { id: 1, budgetAmount: 100, budgetPeriod: 'monthly' };
+        const home = { id: 2, budgetAmount: 600, budgetPeriod: 'yearly', children: [child] };
+        mod._periodSpending = { yearly: { range: {}, spent: {} } };
+        budgets({ amount: 150, period: 'monthly', available: 1350, thisMonthOnly: 50, billsOverAverage: 1100 });
+        expect(mod._getPeriodToDate(home).budget).toBeCloseTo(600 + 1200 + 1200 + 50, 6);
+        expect(mod._getBudgetFor(child, 'monthly')).toBe(1350);
+    });
+
     it('is marked on the row, edited in place and taken off again', async () => {
         budgets({ amount: 140, period: 'monthly', available: 140, oneMonth: true, normal: { amount: 1200, period: 'yearly' } });
         mod.renderBudgetTree();

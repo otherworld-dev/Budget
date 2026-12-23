@@ -985,6 +985,11 @@ class CategoryService extends AbstractCrudService {
 	 *               amount this month, added to amount in available
 	 *   oneMonth  — only when the amount is for this month only (#507), with
 	 *   normal    — the amount and period that apply again after it
+	 *   thisMonthOnly — how much of available belongs to this month alone (a
+	 *               one-month budget's difference, money moved), so a quarter's
+	 *               or year's total counts it once, not three or twelve times
+	 *   billsOverAverage — how far this month's bills are from their monthly
+	 *               average, which is what a quarter or year is made of
 	 *
 	 * Returns map of categoryId => array.
 	 */
@@ -1004,6 +1009,7 @@ class CategoryService extends AbstractCrudService {
 		$recurring = $billsOnTop || $month >= $this->carryoverService->currentBudgetMonth($userId)
 			? $this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $month)
 			: [];
+		$averages = $billsOnTop ? $this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $month, true) : [];
 
 		$result = [];
 		foreach ($categories as $category) {
@@ -1050,9 +1056,29 @@ class CategoryService extends AbstractCrudService {
 					'period' => $normal['period'] ?? $category->getBudgetPeriod() ?? 'monthly',
 				];
 			}
+			if ($period === 'weekly' || $period === 'monthly') {
+				$once = $result[$catId]['moved'] + self::overNormal($result[$catId], (float)($recurring[$catId] ?? 0), $billsOnTop);
+				if (abs($once) >= 0.005) {
+					$result[$catId]['thisMonthOnly'] = round($once, 8);
+				}
+				$over = $billsOnTop ? (float)($recurring[$catId] ?? 0) - (float)($averages[$catId] ?? 0) : 0.0;
+				if (abs($over) >= 0.005) {
+					$result[$catId]['billsOverAverage'] = round($over, 8);
+				}
+			}
 		}
 
 		return $result;
+	}
+
+	/** What a one-month budget has over the normal one's share of the month. */
+	private static function overNormal(array $entry, float $recurring, bool $billsOnTop): float {
+		if (!isset($entry['normal'])) {
+			return 0.0;
+		}
+		$normal = (float)BudgetPeriod::shareOf(max((float)($entry['normal']['amount'] ?? 0), 0.0), $entry['normal']['period'], '1');
+		return RecurringBudgetService::withBills((float)$entry['amount'], $recurring, $billsOnTop)
+			- RecurringBudgetService::withBills($normal, $recurring, $billsOnTop);
 	}
 
 	/** The amount set, with the bills when they come on top of it (#507). */

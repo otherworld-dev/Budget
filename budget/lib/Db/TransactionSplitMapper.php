@@ -227,9 +227,10 @@ class TransactionSplitMapper extends QBMapper {
 	 * Category exclusion is the budget's own business (BudgetScope), so it is
 	 * not applied here.
 	 *
+	 * @param bool $billsOnly only parts of what paid a bill
 	 * @return array<int, array<string, float>> categoryId => bucket => total
 	 */
-	public function getCategoryTotalsByBucket(string $userId, string $startDate, string $endDate, bool $byDay = false, ?array $visibleAccountIds = null): array {
+	public function getCategoryTotalsByBucket(string $userId, string $startDate, string $endDate, bool $byDay = false, ?array $visibleAccountIds = null, bool $billsOnly = false): array {
 		$qb = $this->db->getQueryBuilder();
 
 		$bucketExpr = $byDay ? 'CAST(t.date AS CHAR(10))' : ReportScope::monthExpr();
@@ -250,6 +251,9 @@ class TransactionSplitMapper extends QBMapper {
 			->addGroupBy($qb->createFunction($bucketExpr));
 		// "Arrived" on the user's calendar, not the server's
 		ReportScope::excludeScheduledFuture($qb, 't', $this->userClock?->today($userId));
+		if ($billsOnly) {
+			$qb->andWhere($qb->expr()->gt('t.bill_id', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)));
+		}
 
 		$result = $qb->executeQuery();
 		$totals = [];

@@ -2509,12 +2509,19 @@ export default class CategoriesModule {
     /**
      * A category's own budget (as _getEffectiveBudgetForCalc) as an amount
      * for another period, by the yearly ratios: a yearly 1,200 is 100 a
-     * month, and a weekly 20 is 86.67.
+     * month, and a weekly 20 is 86.67. In a quarter or year, what belongs to
+     * this month alone (a budget for this month only, money moved) counts
+     * once, and bills by their average.
      */
     _getBudgetFor(category, period) {
         const ownPeriod = this._getEffectiveBudgetPeriod(category.id, category.budgetPeriod);
         const budget = this._getEffectiveBudgetForCalc(category.id, category.budgetAmount, ownPeriod);
-        return formatters.prorateBudget(budget, ownPeriod, period);
+        const total = formatters.prorateBudget(budget, ownPeriod, period);
+        if (ownPeriod === period || (period !== 'quarterly' && period !== 'yearly')) return total;
+        const entry = this._effectiveBudgets?.[category.id];
+        const once = parseFloat(entry?.thisMonthOnly) || 0;
+        const notUsual = once + (parseFloat(entry?.billsOverAverage) || 0);
+        return total - formatters.prorateBudget(notUsual, 'monthly', period) + once;
     }
 
     /**
@@ -2954,7 +2961,8 @@ export default class CategoriesModule {
         const base = this._billsOnTop(category.id) !== null
             ? this._getEffectiveBudgetAmount(category.id, category.budgetAmount)
             : this._getEffectiveBudgetForCalc(category.id, category.budgetAmount, period) - this._getCarriedAmount(category.id);
-        return Math.round(formatters.prorateBudget(base, period, 'monthly') * 100) / 100;
+        const currency = formatters.getPrimaryCurrency([], this.settings);
+        return roundMoney(formatters.prorateBudget(base, period, 'monthly'), formatters.currencyDecimals(currency, this.settings));
     }
 
     /** Budget the month shown only, or with null go back to the normal budget (#507). */

@@ -3358,9 +3358,11 @@ class TransactionMapper extends QBMapper {
 	 * savings filed under a Savings category overspent the envelope by the
 	 * whole transfer every month.
 	 *
+	 * @param bool $billsOnly only what paid a bill: the part of the spending
+	 *                        the bills on top of a budget were for (#507)
 	 * @return array<int, array<string, float>> categoryId => bucket => total
 	 */
-	public function getCategorySpendingByBucketBatch(string $userId, string $startDate, string $endDate, bool $byDay = false, ?array $visibleAccountIds = null): array {
+	public function getCategorySpendingByBucketBatch(string $userId, string $startDate, string $endDate, bool $byDay = false, ?array $visibleAccountIds = null, bool $billsOnly = false): array {
 		$qb = $this->db->getQueryBuilder();
 
 		$bucketExpr = $byDay ? 'CAST(t.date AS CHAR(10))' : ReportScope::monthExpr();
@@ -3387,6 +3389,9 @@ class TransactionMapper extends QBMapper {
 		ReportScope::applyUserScope($qb, $userId, $visibleAccountIds);
 		ReportScope::excludeBudgetExcludedAccounts($qb);
 		ReportScope::excludeScheduledFuture($qb, 't', $this->reportToday($userId));
+		if ($billsOnly) {
+			$qb->andWhere($qb->expr()->gt('t.bill_id', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT)));
+		}
 
 		$result = $qb->executeQuery();
 		$totals = [];
