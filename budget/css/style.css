@@ -11690,7 +11690,7 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
 /* Budget Tree Header */
 .budget-tree-header {
     display: grid;
-    grid-template-columns: 2fr 120px 100px 100px 100px 150px;
+    grid-template-columns: minmax(0, 2fr) 120px 100px 100px 100px 150px;
     gap: 8px;
     padding: 12px 16px;
     background: var(--color-background-hover);
@@ -11724,17 +11724,32 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     color: var(--color-text-maxcontrast);
 }
 
-@media (min-width: 1025px) {
+@media (min-width: 1401px) {
     .with-bills .budget-tree-header,
     .with-bills .budget-category-row {
-        grid-template-columns: 2fr 90px 120px 100px 100px 100px 130px;
+        grid-template-columns: minmax(0, 2fr) 90px 120px 100px 100px 100px 130px;
     }
 }
 
-@media (min-width: 769px) and (max-width: 1024px) {
+/* Beside the open navigation there is much less room than the window has */
+@media (min-width: 769px) and (max-width: 1400px) {
     .with-bills .budget-tree-header,
     .with-bills .budget-category-row {
-        grid-template-columns: 1.5fr 75px 90px 90px 75px 75px 90px;
+        grid-template-columns: minmax(0, 1.5fr) 75px 90px 90px 75px 75px 90px;
+        column-gap: 10px;
+    }
+}
+
+/* Not enough room for the bar too, just above where the navigation folds away */
+@media (min-width: 1025px) and (max-width: 1150px) {
+    .with-bills .budget-tree-header,
+    .with-bills .budget-category-row {
+        grid-template-columns: minmax(0, 1fr) 75px 90px 90px 75px 75px;
+    }
+
+    .with-bills .budget-tree-header > .budget-col-progress,
+    .with-bills .budget-progress-wrapper {
+        display: none;
     }
 }
 
@@ -11754,7 +11769,7 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
 /* Budget Category Row */
 .budget-category-row {
     display: grid;
-    grid-template-columns: 2fr 120px 100px 100px 100px 150px;
+    grid-template-columns: minmax(0, 2fr) 120px 100px 100px 100px 150px;
     gap: 8px;
     column-gap: 16px;
     padding: 12px 16px;
@@ -11775,9 +11790,11 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     background: var(--color-background-dark);
 }
 
-/* Category Name Column */
+/* Category Name Column. The buttons go under a long name rather than push
+   the row's other columns out of line with the header. */
 .budget-category-name {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     font-weight: 500;
@@ -11791,6 +11808,7 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
 }
 
 .budget-category-name .category-label {
+    max-width: calc(100% - 20px);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -12663,6 +12681,14 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
 }
 
 /* Responsive Budget */
+@media (min-width: 1025px) and (max-width: 1200px) {
+    .budget-tree-header,
+    .budget-category-row {
+        grid-template-columns: minmax(0, 1.5fr) 100px 90px 80px 80px 100px;
+        column-gap: 10px;
+    }
+}
+
 @media (max-width: 1024px) {
     .budget-summary-cards {
         grid-template-columns: repeat(2, 1fr);
@@ -12670,7 +12696,7 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
 
     .budget-tree-header,
     .budget-category-row {
-        grid-template-columns: 1.5fr 100px 90px 80px 80px 120px;
+        grid-template-columns: minmax(0, 1.5fr) 100px 90px 80px 80px 120px;
     }
 }
 
