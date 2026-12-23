@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Budget\Tests\Integration\Service;
 
 use OCA\Budget\Service\BillService;
+use OCA\Budget\Service\CombinedBudgetService;
 use OCA\Budget\Service\GranularShareService;
 use OCA\Budget\Service\MigrationService;
 use OCA\Budget\Service\RepairService;
@@ -111,6 +112,7 @@ class BackupRestoreLinksTest extends IntegrationTestCase {
 	 */
 	public function testAnOwnersRestoreMovesHerSharesAndWhatUsesThem(): void {
 		$w = $this->sharedWorld();
+		$combined = $this->service(CombinedBudgetService::class)->create($this->bob, 'Shop', 50.0, 'monthly', [$w['food']], [$w['joint'], $w['bobAccount']]);
 
 		$result = $this->migration->importAll($this->userId, $this->migration->exportAll($this->userId)['content']);
 
@@ -122,6 +124,10 @@ class BackupRestoreLinksTest extends IntegrationTestCase {
 		$this->assertSame($joint, (int)$this->fetchRow('budget_share_items', $w['accountItem'])['entity_id']);
 		$this->assertSame($food, (int)$this->fetchRow('budget_share_items', $w['categoryItem'])['entity_id']);
 		$this->assertTrue($this->service(GranularShareService::class)->canWrite($this->bob, 'account', $joint));
+		$this->assertSame(
+			['categoryIds' => [$food], 'accountIds' => [$joint, $w['bobAccount']]],
+			json_decode((string)$this->fetchRow('budget_cmb_budgets', $combined->getId())['scope'], true)
+		);
 
 		$netflix = $this->fetchRow('budget_bills', $w['netflix']);
 		$this->assertSame($joint, (int)$netflix['account_id']);
