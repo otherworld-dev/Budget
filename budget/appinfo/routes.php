@@ -249,6 +249,11 @@ return [
 		['name' => 'goals#progress', 'url' => '/api/savings-goals/{id}/progress', 'verb' => 'GET'],
 		['name' => 'goals#forecast', 'url' => '/api/savings-goals/{id}/forecast', 'verb' => 'GET'],
 
+		// Money moved between envelope budgets (#495)
+		['name' => 'envelopeMove#index', 'url' => '/api/envelope-moves', 'verb' => 'GET'],
+		['name' => 'envelopeMove#create', 'url' => '/api/envelope-moves', 'verb' => 'POST'],
+		['name' => 'envelopeMove#destroy', 'url' => '/api/envelope-moves/{id}', 'verb' => 'DELETE'],
+
 		// Project budgets (#391)
 		['name' => 'project#index', 'url' => '/api/projects', 'verb' => 'GET'],
 		['name' => 'project#show', 'url' => '/api/projects/{id}', 'verb' => 'GET'],

@@ -7,6 +7,7 @@ namespace OCA\Budget\Service;
 use OCA\Budget\Db\BudgetSnapshotMapper;
 use OCA\Budget\Db\Category;
 use OCA\Budget\Db\CategoryMapper;
+use OCA\Budget\Db\EnvelopeMoveMapper;
 use OCA\Budget\Db\TransactionMapper;
 use OCA\Budget\Db\TransactionSplitMapper;
 
@@ -33,6 +34,12 @@ use OCA\Budget\Db\TransactionSplitMapper;
  *
  *   carry(m+1) = base(m) + carry(m) − spent(m)   if base(m) > 0 or carry(m) ≠ 0
  *   carry(m+1) = 0                               otherwise (inactive month)
+ *
+ * Money moved between envelopes (#495, EnvelopeMoveMapper) joins carry(m) in
+ * the month it was moved: what a month's envelope holds besides its own
+ * budget is what came over from before plus what was moved in, less what was
+ * moved out. Every surface adds the carryover to the budget already, so they
+ * all see a move without knowing about it.
  *
  * Past months use the manual/snapshot base only — matching what those
  * months displayed (#269: the auto-derived fallback never applies to
@@ -62,11 +69,13 @@ class BudgetCarryoverService {
 		private SettingService $settingService,
 		private ?UserClock $userClock = null,
 		private ?CurrencyTotals $currencyTotals = null,
+		private ?EnvelopeMoveMapper $moveMapper = null,
 	) {
 	}
 
 	/**
-	 * Carryover into $targetMonth (YYYY-MM) per rollover-enabled category.
+	 * Carryover into $targetMonth (YYYY-MM) per rollover-enabled category,
+	 * with the money moved in and out of its envelope during that month.
 	 * Categories without rollover (or out of v1 scope) are simply absent —
 	 * callers treat missing keys as 0.
 	 *
@@ -77,6 +86,104 @@ class BudgetCarryoverService {
 	 */
 	public function getCarryovers(string $userId, string $targetMonth, ?array $categories = null, ?array $visibleAccountIds = null): array {
 		$categories ??= $this->categoryMapper->findAll($userId);
+		$moved = $this->movedByMonth($userId, $targetMonth);
+
+		$carryovers = $this->carryInto($userId, $targetMonth, $categories, $visibleAccountIds, $moved);
+
+		// An envelope in its first month carries nothing yet, but money can
+		// be moved in or out of it already
+		$movedNow = $moved[$targetMonth] ?? [];
+		if ($movedNow !== []) {
+			foreach (array_keys($this->runningEnvelopes($categories, $targetMonth)) as $catId) {
+				if (isset($movedNow[$catId])) {
+					$carryovers[$catId] = MoneyCalculator::toFloat(MoneyCalculator::add($carryovers[$catId] ?? 0.0, $movedNow[$catId]));
+				}
+			}
+		}
+		return $carryovers;
+	}
+
+	/**
+	 * What each envelope running in $month has left in it: its budget and
+	 * whatever it carried or was moved into it, less what the whole branch
+	 * has spent so far. That is the carry into the month after.
+	 *
+	 * @param Category[] $categories the user's full category list
+	 * @param int[]|null $visibleAccountIds
+	 * @return array<int, float> categoryId => left in the envelope
+	 */
+	public function envelopeBalances(string $userId, string $month, array $categories, ?array $visibleAccountIds = null): array {
+		$running = $this->runningEnvelopes($categories, $month);
+		if ($running === []) {
+			return [];
+		}
+		$next = \DateTime::createFromFormat('!Y-m-d', $month . '-01')->modify('first day of next month')->format('Y-m');
+		$carry = $this->carryInto($userId, $next, $categories, $visibleAccountIds, $this->movedByMonth($userId, $month));
+
+		return array_intersect_key($carry, $running) + array_fill_keys(array_keys($running), 0.0);
+	}
+
+	/**
+	 * The categories running an envelope of their own in $month. A category
+	 * without one sits in the envelope of the nearest parent that has.
+	 *
+	 * @param Category[] $categories the user's full category list
+	 * @return array<int, true> categoryId => true
+	 */
+	public function runningEnvelopes(array $categories, string $month): array {
+		$outOfScope = BudgetScope::excludedCategoryIds($categories) + BudgetScope::reportExcludedIds($categories);
+		$running = [];
+		foreach ($categories as $category) {
+			if (!isset($outOfScope[$category->getId()]) && $this->envelopeRunsIn($category, $month)) {
+				$running[$category->getId()] = true;
+			}
+		}
+		return $running;
+	}
+
+	/**
+	 * Net money moved in and out of each envelope during $month; already
+	 * part of getCarryovers(), listed so a page can say what it is made of.
+	 *
+	 * @return array<int, float> categoryId => net amount
+	 */
+	public function movedIn(string $userId, string $month): array {
+		return array_map(MoneyCalculator::toFloat(...), $this->movedByMonth($userId, $month)[$month] ?? []);
+	}
+
+	/**
+	 * Net money moved per month and category, up to and including $lastMonth:
+	 * in is positive, out negative.
+	 *
+	 * @return array<string, array<int, string>> month => categoryId => amount
+	 */
+	private function movedByMonth(string $userId, string $lastMonth): array {
+		$moved = [];
+		foreach ($this->moveMapper?->findAll($userId) ?? [] as $move) {
+			$month = $move->getMonth();
+			if ($month > $lastMonth) {
+				continue;
+			}
+			$amount = (string)$move->getAmount();
+			foreach ([[$move->getFromCategoryId(), MoneyCalculator::negate($amount, 8)], [$move->getToCategoryId(), $amount]] as [$catId, $change]) {
+				if ($catId !== null) {
+					$moved[$month][$catId] = MoneyCalculator::add($moved[$month][$catId] ?? '0', $change, 8);
+				}
+			}
+		}
+		return $moved;
+	}
+
+	/**
+	 * The chain itself: what each envelope brings into $targetMonth from the
+	 * months before it, without the money moved during $targetMonth.
+	 *
+	 * @param Category[] $categories
+	 * @param int[]|null $visibleAccountIds
+	 * @param array<string, array<int, string>> $moved movedByMonth()
+	 * @return array<int, float>
+	 */
+	private function carryInto(string $userId, string $targetMonth, array $categories, ?array $visibleAccountIds, array $moved): array {
 
 		// A branch the user doesn't budget against has no envelope to carry
 		$notBudgeted = BudgetScope::excludedCategoryIds($categories);
@@ -181,9 +288,10 @@ class BudgetCarryoverService {
 				}
 
 				$base = $branchBase[$catId] ?? 0.0;
-				if ($base > 0 || abs($carryovers[$catId]) >= 0.005) {
+				$held = $carryovers[$catId] + (float)($moved[$month][$catId] ?? 0);
+				if ($base > 0 || abs($held) >= 0.005) {
 					$carryovers[$catId] = round(
-						$base + $carryovers[$catId] - ($branchSpent[$catId] ?? 0.0),
+						$base + $held - ($branchSpent[$catId] ?? 0.0),
 						2
 					);
 				} else {

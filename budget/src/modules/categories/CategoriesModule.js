@@ -13,6 +13,7 @@ import { expenseProgressStatus, progressBarAttrs, overBudgetText } from '../../u
 import { showLoadError } from '../../utils/loading.js';
 import { nextCategoryColor, distinctCategoryColors } from '../../utils/colors.js';
 import { parentPickerTree } from './parentPicker.js';
+import EnvelopeMoves from './envelopeMoves.js';
 import { roundMoney } from '../../utils/money.js';
 import { semanticColour } from '../../utils/amountColours.js';
 import { categoryIconChoices, categoryIconColour, categoryIconSvg, resolveCategoryIcon } from '../../utils/categoryIcons.js';
@@ -1950,6 +1951,23 @@ export default class CategoriesModule {
 
         // Render snapshot controls
         this.renderSnapshotControls();
+
+        await this.envelopeMoves.load();
+    }
+
+    /** Moving money between envelopes, and the list of moves (#495). */
+    get envelopeMoves() {
+        this._envelopeMoves = this._envelopeMoves || new EnvelopeMoves(this);
+        return this._envelopeMoves;
+    }
+
+    /** Load the month's figures again and redraw, after something changed them. */
+    async refreshBudgetFigures() {
+        await this.fetchEffectiveBudgets();
+        await this.calculateCategorySpending();
+        this._renderBudgetTreeKeepingInput();
+        this.updateBudgetSummary();
+        await this.envelopeMoves.load();
     }
 
     async fetchEffectiveBudgets() {
@@ -2011,6 +2029,7 @@ export default class CategoriesModule {
         this.renderBudgetTree();
         this.updateBudgetSummary();
         this.renderSnapshotControls();
+        await this.envelopeMoves.load();
     }
 
     /**
@@ -2106,6 +2125,16 @@ export default class CategoriesModule {
     _getCarriedAmount(categoryId) {
         const eb = this._effectiveBudgets && this._effectiveBudgets[categoryId];
         return eb && eb.carried != null ? (parseFloat(eb.carried) || 0) : 0;
+    }
+
+    /** The part of the carryover moved between envelopes this month (#495). */
+    _movedText(categoryId) {
+        const moved = parseFloat(this._effectiveBudgets?.[categoryId]?.moved) || 0;
+        if (Math.abs(moved) < 0.005) return '';
+        const amount = this.formatCurrency(Math.abs(moved));
+        return ' ' + (moved > 0
+            ? t('budget', '({amount} of it moved in this month)', { amount })
+            : t('budget', '({amount} moved out this month)', { amount }));
     }
 
     /** Whether the envelope (rollover) flag is on for this category. */
@@ -2253,6 +2282,7 @@ export default class CategoriesModule {
                 this.budgetType = e.currentTarget.dataset.budgetType;
                 this.renderBudgetTree();
                 this.updateBudgetSummary();
+                this.envelopeMoves.render();
             });
         });
 
@@ -2637,6 +2667,7 @@ export default class CategoriesModule {
                                 aria-label="${t('budget', 'Envelope budgeting')}"
                                 aria-pressed="${rolloverEnabled ? 'true' : 'false'}"
                                 ${budgetLocked ? 'disabled' : ''}>&#8635;</button>` : ''}
+                        ${this._effectiveBudgets?.[category.id]?.envelope && !budgetLocked ? this.envelopeMoves.buttonHtml(category) : ''}
                         ${calendarEligible ? `<button class="budget-calendar-toggle ${inCalendar ? 'active' : ''}"
                                 data-category-id="${category.id}"
                                 data-enabled="${inCalendar ? '1' : '0'}"
@@ -2658,7 +2689,7 @@ export default class CategoriesModule {
                         ${rolloverEnabled && Math.abs(carried) >= 0.005 ? `<span class="budget-carried-hint ${carried < 0 ? 'negative' : 'positive'}" title="${(carried < 0
                             ? t('budget', '{base} − {over} overspent = {available} available', { base: this.formatCurrency(baseBudgetAmount), over: this.formatCurrency(Math.abs(carried)), available: this.formatCurrency(effectiveBudgetAmount) })
                             : t('budget', '{base} + {carried} carried = {available} available', { base: this.formatCurrency(baseBudgetAmount), carried: this.formatCurrency(carried), available: this.formatCurrency(effectiveBudgetAmount) })
-                        ) + (carriedProjected ? ' ' + t('budget', '(projected)') : '')}">${carried < 0 ? '\u2212' : '+'}${this.formatCurrency(Math.abs(carried))}${carriedProjected ? '*' : ''}</span>` : ''}
+                        ) + this._movedText(category.id) + (carriedProjected ? ' ' + t('budget', '(projected)') : '')}">${carried < 0 ? '\u2212' : '+'}${this.formatCurrency(Math.abs(carried))}${carriedProjected ? '*' : ''}</span>` : ''}
                         ${budgetHint}
                     </div>
                     <div data-label="${t('budget', 'Period')}">
@@ -2740,6 +2771,7 @@ export default class CategoriesModule {
                 const btn = e.currentTarget;
                 const categoryId = parseInt(btn.dataset.categoryId);
                 const enable = btn.dataset.enabled !== '1';
+                if (!enable && !await this.envelopeMoves.confirmSwitchOff(categoryId)) return;
                 btn.disabled = true;
                 try {
                     await apiFetch(`/apps/budget/api/categories/${categoryId}`, {
@@ -2755,6 +2787,7 @@ export default class CategoriesModule {
                     await this.calculateCategorySpending();
                     this.renderBudgetTree();
                     this.updateBudgetSummary();
+                    this.envelopeMoves.load();
                     showSuccess(enable
                         ? t('budget', 'Envelope budgeting enabled — unspent budget now carries to next month')
                         : t('budget', 'Envelope budgeting disabled'));
@@ -2765,6 +2798,9 @@ export default class CategoriesModule {
                 }
             });
         });
+
+        // Move money buttons (#495)
+        this.envelopeMoves.bindRows();
 
         // Bills Calendar toggles (#459)
         document.querySelectorAll('.budget-calendar-toggle').forEach(button => {
@@ -2869,6 +2905,7 @@ export default class CategoriesModule {
             await this.calculateCategorySpending();
             this._renderBudgetTreeKeepingInput();
             this.updateBudgetSummary();
+            this.envelopeMoves.load();
 
             // Refresh dashboard if currently viewing it
             if (window.location.hash === '' || window.location.hash === '#/dashboard') {

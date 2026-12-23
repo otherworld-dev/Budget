@@ -151,6 +151,10 @@ trait FullDataset {
 			'user_id' => $userId, 'category_id' => $ids['food'], 'effective_from' => '2026-01', 'amount' => '300.00',
 			'period' => 'monthly', 'created_at' => $now,
 		]);
+		$this->insertRow('budget_env_moves', [
+			'user_id' => $userId, 'from_category_id' => $ids['food'], 'to_category_id' => $ids['takeaway'], 'amount' => '25.00',
+			'month' => '2026-03', 'note' => 'Pizza night', 'created_at' => $now,
+		]);
 		$this->insertRow('budget_dscn', [
 			'user_id' => $userId, 'name' => 'Plan', 'strategy' => 'avalanche', 'extra_payment' => '50.00', 'lump_sum' => '0.00',
 			'lump_sum_month' => 1, 'selected_debt_ids' => json_encode([$ids['card']]),

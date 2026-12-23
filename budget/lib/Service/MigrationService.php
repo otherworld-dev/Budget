@@ -268,6 +268,15 @@ class MigrationService {
 			'scope' => 'user',
 			'fk' => ['category_id' => ['map' => 'categories', 'onMissing' => 'drop']],
 		],
+		// Money moved between envelopes (#495)
+		'env_moves' => [
+			'table' => 'budget_env_moves',
+			'scope' => 'user',
+			'fk' => [
+				'from_category_id' => ['map' => 'categories', 'onMissing' => 'null'],
+				'to_category_id' => ['map' => 'categories', 'onMissing' => 'null'],
+			],
+		],
 		'recon_sessions' => [
 			'table' => 'budget_recon_sessions',
 			'scope' => 'user',

@@ -11979,7 +11979,9 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     color: var(--color-primary-element, #0082c9);
 }
 
-/* Show the budget in the Bills Calendar (#459): the envelope toggle's twin */
+/* Show the budget in the Bills Calendar (#459) and move money between
+   envelopes (#495): the envelope toggle's twins */
+.budget-move-money,
 .budget-calendar-toggle {
     flex-shrink: 0;
     width: 22px;
@@ -11999,15 +12001,18 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     vertical-align: middle;
 }
 
+.budget-move-money svg,
 .budget-calendar-toggle svg {
     width: 14px;
     height: 14px;
 }
 
+.budget-move-money,
 .budget-category-row:hover .budget-calendar-toggle {
     opacity: 0.8;
 }
 
+.budget-move-money:hover,
 .budget-calendar-toggle:hover {
     opacity: 1;
     background: var(--color-background-hover, rgba(0, 0, 0, 0.05));
@@ -12018,6 +12023,103 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     opacity: 1;
     background: var(--color-primary-element-light, rgba(0, 130, 201, 0.2));
     color: var(--color-primary-element, #0082c9);
+}
+
+/* Sections under the budget tree, e.g. envelope transfers (#495) */
+.budget-section {
+    margin-top: 24px;
+    background: var(--color-main-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large);
+    overflow: clip;
+}
+
+.budget-section > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--color-background-hover);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.budget-section > summary::before {
+    content: '\25B8';
+    color: var(--color-text-maxcontrast);
+}
+
+.budget-section[open] > summary::before {
+    content: '\25BE';
+}
+
+.budget-section-count,
+.envelope-move-off {
+    color: var(--color-text-maxcontrast);
+    font-weight: normal;
+    font-size: 0.8rem;
+}
+
+.budget-section-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.budget-section-table th,
+.budget-section-table td {
+    padding: 8px 16px;
+    border-top: 1px solid var(--color-border);
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.budget-section-table th {
+    font-size: 0.875rem;
+    color: var(--color-text-maxcontrast);
+}
+
+.budget-section-table .amount {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.budget-move-delete {
+    min-height: 0;
+    margin: 0;
+    padding: 6px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .budget-section-table thead {
+        display: none;
+    }
+
+    .budget-section-table tr {
+        display: block;
+        padding: 8px 0;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .budget-section-table td,
+    .budget-section-table td.amount {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 16px;
+        border: none;
+        text-align: right;
+    }
+
+    .budget-section-table td::before {
+        content: attr(data-label);
+        color: var(--color-text-maxcontrast);
+        font-size: 0.75rem;
+    }
 }
 
 /* Budget Snapshot Controls */

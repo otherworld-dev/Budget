@@ -54,6 +54,7 @@ class CategoryService extends AbstractCrudService {
 		private ?BillMapper $billMapper = null,
 		private ?RecurringIncomeMapper $incomeMapper = null,
 		private ?CurrencyTotals $currencyTotals = null,
+		private ?EnvelopeMoveService $envelopeMoves = null,
 	) {
 		$this->mapper = $mapper;
 		$this->transactionMapper = $transactionMapper;
@@ -296,6 +297,9 @@ class CategoryService extends AbstractCrudService {
 
 		// Cascade delete: Delete budget snapshots for this category
 		$this->budgetSnapshotMapper->deleteByCategory($categoryId, $userId);
+
+		// Money moved into its envelope goes back where it came from (#495)
+		$this->envelopeMoves?->releaseCategory($categoryId, $userId);
 
 		// Cascade delete: Delete all tag sets for this category
 		$tagSets = $this->tagSetMapper->findByCategory($categoryId, $userId);
@@ -947,7 +951,10 @@ class CategoryService extends AbstractCrudService {
 	 *   amount    — manual/snapshot value (raw, for the budget input box)
 	 *   period    — budget period
 	 *   rollover  — envelope flag (eligible categories only)
-	 *   carried   — carryover into this month (0 unless rollover)
+	 *   carried   — carryover into this month (0 unless rollover), with the
+	 *               money moved in or out of the envelope during it (#495)
+	 *   moved     — the moved part of carried
+	 *   envelope  — an envelope runs here this month, so money can be moved
 	 *   available — effective budget incl. recurring fallback + carryover
 	 *
 	 * Returns map of categoryId => array.
@@ -956,6 +963,8 @@ class CategoryService extends AbstractCrudService {
 		$categories = $this->findAll($userId);
 		$snapshotOverrides = $this->budgetSnapshotMapper->findEffectiveBatch($userId, $month);
 		$carryovers = $this->carryoverService->getCarryovers($userId, $month, $categories, $visibleAccountIds);
+		$envelopes = $this->carryoverService->runningEnvelopes($categories, $month);
+		$moved = $envelopes === [] ? [] : $this->carryoverService->movedIn($userId, $month);
 		// Categories the user doesn't budget against get no entry at all
 		$notBudgeted = BudgetScope::excludedCategoryIds($categories);
 
@@ -995,6 +1004,8 @@ class CategoryService extends AbstractCrudService {
 					&& $category->getType() === 'expense',
 				'carried' => round($carried, 2),
 				'available' => round($base + $carried, 2),
+				'moved' => isset($envelopes[$catId]) ? round($moved[$catId] ?? 0.0, 2) : 0.0,
+				'envelope' => isset($envelopes[$catId]),
 			];
 		}
 

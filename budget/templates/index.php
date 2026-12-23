@@ -2315,6 +2315,28 @@ style('budget', 'budget-app');
                     </div>
                 </div>
             </div>
+
+            <!-- Money moved between envelopes (#495); hidden until there is some -->
+            <details class="budget-section" id="envelope-moves-section" hidden>
+                <summary>
+                    <span class="section-title"><?php p($l->t('Envelope transfers')); ?></span>
+                    <span class="budget-section-count" id="envelope-moves-count"></span>
+                </summary>
+                <table class="budget-section-table">
+                    <thead>
+                        <tr>
+                            <th><?php p($l->t('Date')); ?></th>
+                            <th><?php p($l->t('Budget month')); ?></th>
+                            <th><?php p($l->t('From')); ?></th>
+                            <th><?php p($l->t('To')); ?></th>
+                            <th class="amount"><?php p($l->t('Amount')); ?></th>
+                            <th><?php p($l->t('Note')); ?></th>
+                            <th><span class="visually-hidden"><?php p($l->t('Actions')); ?></span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="envelope-moves-list"></tbody>
+                </table>
+            </details>
         </div>
 
         <!-- Import View -->
@@ -5373,6 +5395,39 @@ style('budget', 'budget-app');
             <button type="button" id="project-delete-btn" class="danger"><?php p($l->t('Delete')); ?></button>
             <button type="button" class="secondary close-btn"><?php p($l->t('Close')); ?></button>
         </div>
+    </div>
+</div>
+
+<!-- Move money between envelopes (#495) -->
+<div id="envelope-move-modal" class="modal" style="display: none;" role="dialog" aria-labelledby="envelope-move-title" aria-hidden="true">
+    <div class="modal-content">
+        <h3 id="envelope-move-title"><?php p($l->t('Move money')); ?></h3>
+        <form id="envelope-move-form">
+            <div class="form-group">
+                <label for="envelope-move-from"><?php p($l->t('From')); ?></label>
+                <select id="envelope-move-from" required aria-describedby="envelope-move-from-available"></select>
+                <small class="form-text" id="envelope-move-from-available" aria-live="polite"></small>
+            </div>
+            <div class="form-group">
+                <label for="envelope-move-to"><?php p($l->t('To')); ?></label>
+                <select id="envelope-move-to" required aria-describedby="envelope-move-to-available"></select>
+                <small class="form-text" id="envelope-move-to-available" aria-live="polite"></small>
+            </div>
+            <div class="form-group">
+                <label for="envelope-move-amount"><?php p($l->t('Amount')); ?> <span class="required">*</span></label>
+                <input type="text" inputmode="decimal" data-amount id="envelope-move-amount" min="0" required placeholder="0.00">
+                <small class="form-text form-hint-warning" id="envelope-move-warning" role="status" hidden></small>
+            </div>
+            <div class="form-group">
+                <label for="envelope-move-note"><?php p($l->t('Note (optional)')); ?></label>
+                <input type="text" id="envelope-move-note" maxlength="255">
+            </div>
+            <p class="form-text" id="envelope-move-month"></p>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Move money')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
     </div>
 </div>
 
