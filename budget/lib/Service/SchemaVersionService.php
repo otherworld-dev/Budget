@@ -111,6 +111,7 @@ class SchemaVersionService {
 		'budget_share_auto' => \OCA\Budget\Db\ShareAutoConfig::class,
 		'budget_share_items' => \OCA\Budget\Db\ShareItem::class,
 		'budget_shares' => \OCA\Budget\Db\Share::class,
+		'budget_split_tags' => \OCA\Budget\Db\SplitTag::class,
 		'budget_tags' => \OCA\Budget\Db\Tag::class,
 		'budget_tag_sets' => \OCA\Budget\Db\TagSet::class,
 		'budget_transactions' => \OCA\Budget\Db\Transaction::class,

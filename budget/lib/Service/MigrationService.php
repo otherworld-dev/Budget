@@ -143,6 +143,16 @@ class MigrationService {
 				'transaction_id' => ['map' => 'transactions', 'onMissing' => 'drop'],
 				'category_id' => ['map' => 'categories', 'onMissing' => 'null'],
 			],
+			'idMap' => 'tx_splits',
+		],
+		// Cleared before its parts, not after: see UserTableCleaner::clearOrder()
+		'split_tags' => [
+			'table' => 'budget_split_tags',
+			'scope' => ['joins' => [['budget_tx_splits', 'split_id'], ['budget_transactions', 'transaction_id'], ['budget_accounts', 'account_id']]],
+			'fk' => [
+				'split_id' => ['map' => 'tx_splits', 'onMissing' => 'drop'],
+				'tag_id' => ['map' => 'tags', 'onMissing' => 'drop'],
+			],
 		],
 		'recurring_income' => [
 			'table' => 'budget_recurring_income',

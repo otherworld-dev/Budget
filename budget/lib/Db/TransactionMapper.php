@@ -1660,7 +1660,7 @@ class TransactionMapper extends QBMapper {
 			$qb->andWhere($qb->expr()->isNull('t.linked_transaction_id'));
 		}
 
-		ReportScope::applyTagFilter($qb, $tagIds, $includeUntagged);
+		ReportScope::applyTagFilter($qb, $tagIds, $includeUntagged, 's');
 
 		$qb->groupBy('c.id', 'c.name', 'c.color', 'c.icon');
 
@@ -1733,14 +1733,16 @@ class TransactionMapper extends QBMapper {
 		bool $includeReportExcluded = false,
 	): array {
 		$qb = $this->db->getQueryBuilder();
+		// The parts' share of a transaction that only its parts' tags let in (#496)
+		$amount = ReportScope::applyTagFilterToWholes($qb, $tagIds, $includeUntagged);
 
 		$qb->select('t.account_id')
 			->selectAlias(
-				$qb->createFunction('SUM(CASE WHEN t.type = \'credit\' THEN t.amount ELSE 0 END)'),
+				$qb->createFunction('SUM(CASE WHEN t.type = \'credit\' THEN ' . $amount . ' ELSE 0 END)'),
 				'income'
 			)
 			->selectAlias(
-				$qb->createFunction('SUM(CASE WHEN t.type = \'debit\' THEN t.amount ELSE 0 END)'),
+				$qb->createFunction('SUM(CASE WHEN t.type = \'debit\' THEN ' . $amount . ' ELSE 0 END)'),
 				'expenses'
 			)
 			->selectAlias($qb->createFunction('COUNT(DISTINCT t.id)'), 'count')
@@ -1753,9 +1755,6 @@ class TransactionMapper extends QBMapper {
 			->andWhere($qb->expr()->lte('t.date', $qb->createNamedParameter($endDate)));
 
 		ReportScope::excludeScheduledFuture($qb, 't', $this->reportToday($userId));
-
-		// Apply tag filtering if requested
-		ReportScope::applyTagFilter($qb, $tagIds, $includeUntagged);
 
 		$qb->groupBy('t.account_id');
 
@@ -1792,16 +1791,18 @@ class TransactionMapper extends QBMapper {
 		?array $visibleAccountIds = null,
 	): array {
 		$qb = $this->db->getQueryBuilder();
+		// The parts' share of a transaction that only its parts' tags let in (#496)
+		$amount = ReportScope::applyTagFilterToWholes($qb, $tagIds, $includeUntagged);
 
 		// Count ALL linked transfers. A transfer between accounts (including a
 		// debt payment to a credit card/loan) is an internal money movement, not
 		// income or expense, so both sides are deducted from the totals (#262).
 		$qb->selectAlias(
-			$qb->createFunction('SUM(CASE WHEN t.type = \'credit\' THEN t.amount ELSE 0 END)'),
+			$qb->createFunction('SUM(CASE WHEN t.type = \'credit\' THEN ' . $amount . ' ELSE 0 END)'),
 			'income'
 		)
 			->selectAlias(
-				$qb->createFunction('SUM(CASE WHEN t.type = \'debit\' THEN t.amount ELSE 0 END)'),
+				$qb->createFunction('SUM(CASE WHEN t.type = \'debit\' THEN ' . $amount . ' ELSE 0 END)'),
 				'expenses'
 			)
 			->from($this->getTableName(), 't')
@@ -1814,7 +1815,6 @@ class TransactionMapper extends QBMapper {
 			->andWhere($qb->expr()->isNotNull('t.linked_transaction_id'));
 
 		ReportScope::excludeScheduledFuture($qb, 't', $this->reportToday($userId));
-		ReportScope::applyTagFilter($qb, $tagIds, $includeUntagged);
 
 		$result = $qb->executeQuery();
 		$row = $result->fetch();
@@ -1843,16 +1843,18 @@ class TransactionMapper extends QBMapper {
 		?array $visibleAccountIds = null,
 	): array {
 		$qb = $this->db->getQueryBuilder();
+		// The parts' share of a transaction that only its parts' tags let in (#496)
+		$amount = ReportScope::applyTagFilterToWholes($qb, $tagIds, $includeUntagged);
 
 		// Count ALL linked transfers (see getTransferTotals) — transfers are never
 		// income or expense, regardless of the account types involved (#262).
 		$qb->select('t.account_id')
 			->selectAlias(
-				$qb->createFunction('SUM(CASE WHEN t.type = \'credit\' THEN t.amount ELSE 0 END)'),
+				$qb->createFunction('SUM(CASE WHEN t.type = \'credit\' THEN ' . $amount . ' ELSE 0 END)'),
 				'income'
 			)
 			->selectAlias(
-				$qb->createFunction('SUM(CASE WHEN t.type = \'debit\' THEN t.amount ELSE 0 END)'),
+				$qb->createFunction('SUM(CASE WHEN t.type = \'debit\' THEN ' . $amount . ' ELSE 0 END)'),
 				'expenses'
 			)
 			->from($this->getTableName(), 't')
@@ -1864,7 +1866,6 @@ class TransactionMapper extends QBMapper {
 			->andWhere($qb->expr()->isNotNull('t.linked_transaction_id'));
 
 		ReportScope::excludeScheduledFuture($qb, 't', $this->reportToday($userId));
-		ReportScope::applyTagFilter($qb, $tagIds, $includeUntagged);
 
 		$qb->groupBy('t.account_id');
 
@@ -2241,7 +2242,7 @@ class TransactionMapper extends QBMapper {
 			$qb->andWhere($qb->expr()->isNull('t.linked_transaction_id'));
 		}
 
-		$this->scopeDeductionToTotals($qb, $accountIds, $tagIds, $includeUntagged);
+		$this->scopeDeductionToTotals($qb, $accountIds, $tagIds, $includeUntagged, 's');
 		ReportScope::excludeScheduledFuture($qb, 't', $today);
 
 		$qb->groupBy('t.account_id');
@@ -2268,11 +2269,11 @@ class TransactionMapper extends QBMapper {
 	 * @param int[]|null $accountIds
 	 * @param int[] $tagIds
 	 */
-	private function scopeDeductionToTotals(IQueryBuilder $qb, ?array $accountIds, array $tagIds, bool $includeUntagged): void {
+	private function scopeDeductionToTotals(IQueryBuilder $qb, ?array $accountIds, array $tagIds, bool $includeUntagged, string $alloc = 't'): void {
 		if ($accountIds !== null) {
 			$qb->andWhere($qb->expr()->in('t.account_id', $qb->createNamedParameter(array_values(array_map('intval', $accountIds)), IQueryBuilder::PARAM_INT_ARRAY)));
 		}
-		ReportScope::applyTagFilter($qb, $tagIds, $includeUntagged);
+		ReportScope::applyTagFilter($qb, $tagIds, $includeUntagged, $alloc);
 	}
 
 	/**

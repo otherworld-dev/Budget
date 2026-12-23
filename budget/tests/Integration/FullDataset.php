@@ -82,6 +82,7 @@ trait FullDataset {
 		);
 
 		$this->tagTransaction($ids['tx_plain'], $ids['tag']);
+		$this->tagSplit($this->splitIds($ids['tx_split'])[0], $ids['tag']);
 		$ids['contact'] = $this->makeContact($userId);
 		$this->makeExpenseShare($ids['tx_plain'], $ids['contact'], $userId);
 		$this->makeAttachment($ids['tx_plain'], $userId);
