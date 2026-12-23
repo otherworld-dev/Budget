@@ -1032,7 +1032,8 @@ class ForecastService {
 	private function filterForecastTransactions(array $transactions): array {
 		return array_values(array_filter(
 			$transactions,
-			fn ($t) => !($t->getExcludedFromForecast() ?? false)
+			// Shares bought or sold are not spending or income (#500)
+			fn ($t) => !($t->getExcludedFromForecast() ?? false) && !($t->getInvestMove() ?? false)
 		));
 	}
 

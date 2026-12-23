@@ -234,6 +234,8 @@ class MigrationService {
 			'table' => 'budget_inv_ports',
 			'scope' => 'user',
 			'idMap' => 'inv_ports',
+			// Its cash account can be one shared with the user
+			'entity' => CrossUserLinks::PORTFOLIO,
 			'checks' => ['currency' => 'currency'],
 			'fk' => ['account_id' => ['map' => 'accounts', 'onMissing' => 'null', 'shared' => true]],
 		],
@@ -2282,6 +2284,8 @@ class MigrationService {
 			$valid = match ($rule) {
 				'date' => SharedExpenseService::isDate($text) ? $text : null,
 				'total' => SharedExpenseService::expenseTotal($text, (string)$row['currency']),
+				// One stored before codes were checked is kept, if it is a code at all
+				'optionalCurrency' => Currency::tryFromString($text)?->value ?? (preg_match('/^[A-Za-z0-9]{1,10}$/D', $text) === 1 ? $text : null),
 				default => Currency::tryFromString($text)?->value,
 			};
 			if ($valid === null) {

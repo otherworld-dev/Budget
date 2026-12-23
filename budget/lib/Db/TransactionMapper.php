@@ -3105,6 +3105,8 @@ class TransactionMapper extends QBMapper {
 			// Not the same transaction
 			->andWhere($qb->expr()->neq('t.id', $qb->createNamedParameter($transactionId, IQueryBuilder::PARAM_INT)))
 			->orderBy('t.date', 'ASC');
+		// Nor what is left of a deleted portfolio's buys and sales
+		ReportScope::excludeInvestmentMoves($qb);
 		$this->excludeFromTransferMatching($qb, $includeGenerated);
 
 		return $this->findEntities($qb);
@@ -3229,6 +3231,7 @@ class TransactionMapper extends QBMapper {
 			->andWhere($countQb->expr()->isNull('t.linked_transaction_id'))
 			->andWhere($countQb->expr()->isNull('t.pension_contrib_id'))
 			->andWhere($countQb->expr()->isNull('t.invest_tx_id'));
+		ReportScope::excludeInvestmentMoves($countQb);
 		$sources($countQb);
 
 		$countResult = $countQb->executeQuery();
@@ -3251,6 +3254,7 @@ class TransactionMapper extends QBMapper {
 			->orderBy('t.date', 'DESC')
 			->setFirstResult($offset)
 			->setMaxResults($limit);
+		ReportScope::excludeInvestmentMoves($qb);
 		$sources($qb);
 
 		$result = $qb->executeQuery();

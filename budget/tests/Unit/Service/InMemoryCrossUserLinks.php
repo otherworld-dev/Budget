@@ -49,6 +49,11 @@ class InMemoryCrossUserLinks extends CrossUserLinks {
 		return $rows;
 	}
 
+	/** Investments are covered by the integration suite (InvestmentLinksTest) */
+	protected function readForeignInvestmentCash(string $userId): array {
+		return [];
+	}
+
 	protected function readSharedWithUser(string $userId): array {
 		$shared = [];
 		foreach ($this->table('budget_share_items') as $item) {

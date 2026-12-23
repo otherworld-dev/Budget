@@ -69,6 +69,9 @@ class CrossUserLinks {
 		],
 	];
 
+	/** An investment portfolio (#500): not shared itself, but its cash account can be someone else's */
+	public const PORTFOLIO = 'investment_portfolio';
+
 	/** Columns kept from the user's own rows, beyond id, name and created_at */
 	private const KEPT_COLUMNS = [
 		ShareItem::TYPE_BILL => ['account_id', 'destination_account_id', 'category_id', 'split_template', 'paid_undo_state'],
@@ -109,6 +112,15 @@ class CrossUserLinks {
 	/** @var list<array{table: string, id: int, snapshot: array}> other users' undo snapshots naming the user's transactions */
 	private array $othersSnapshots = [];
 
+	/**
+	 * Investment transactions and their cash rows that sit on either side of
+	 * a share: 'mine' says the investment is the user's and the row another
+	 * user's, otherwise it is the other way round.
+	 *
+	 * @var list<array{entryId: int, rowId: int, mine: bool, created: bool, fp: string|null}>
+	 */
+	private array $investmentCash = [];
+
 	/** @var string[] users the user shares with, or who share with the user */
 	private array $partners = [];
 
@@ -144,6 +156,11 @@ class CrossUserLinks {
 			}
 		}
 
+		foreach ($this->readOwned('budget_inv_ports', $userId, ['account_id']) as $row) {
+			$this->owned[self::PORTFOLIO][(int)$row['id']] = self::fingerprint($row['name'] ?? null, $row['created_at'] ?? null);
+			$this->ownRows[self::PORTFOLIO][(int)$row['id']] = $row;
+		}
+
 		$this->sharedWithUser = $this->readSharedWithUser($userId);
 		$this->shareItems = $this->readOutgoingShareItems($userId);
 		$this->partners = $this->readPartners($userId);
@@ -155,6 +172,26 @@ class CrossUserLinks {
 				'billId' => $row['bill_owner'] !== null && $row['bill_owner'] !== $userId ? (int)$row['bill_id'] : null,
 				'linkedId' => $row['linked_owner'] !== null && $row['linked_owner'] !== $userId ? (int)$row['linked_transaction_id'] : null,
 			];
+		}
+
+		$this->investmentCash = [];
+		foreach ($this->readForeignInvestmentCash($userId) as $row) {
+			$mine = $row['entry_owner'] === $userId;
+			$this->investmentCash[] = [
+				'entryId' => (int)$row['entry_id'],
+				'rowId' => (int)$row['id'],
+				'mine' => $mine,
+				'created' => !empty($row['cash_created']),
+				'fp' => self::entryFingerprint($row['entry_type'], $row['entry_date'], $row['entry_created_at']),
+			];
+			if (!$mine) {
+				$this->trackedRows[(int)$row['id']] ??= [
+					'fp' => self::rowFingerprint($row['date'], $row['amount'], $row['type']),
+					'accountId' => (int)$row['account_id'],
+					'billId' => null,
+					'linkedId' => null,
+				];
+			}
 		}
 
 		// Other users' Mark Unpaid / Unreceived snapshots that name the
@@ -317,6 +354,7 @@ class CrossUserLinks {
 		$detached += $this->rePointBillRows();
 		$this->rePointTransferLegs();
 		$this->rePointSnapshots();
+		$detached += $this->rePointInvestmentCash($idMaps['inv_txs'] ?? []);
 
 		return ['sharesDropped' => $sharesDropped, 'othersDetached' => $detached];
 	}
@@ -523,6 +561,38 @@ class CrossUserLinks {
 		}
 	}
 
+	/**
+	 * Investments and their cash rows across a share find each other again,
+	 * or both let go: a row left with the id of an investment that is gone
+	 * could never be linked to anything else, and an investment left with the
+	 * id of a row that is gone went on showing cash. The row keeps the mark
+	 * that holds a buy or a sale out of spending and income.
+	 *
+	 * @param array<int, int> $entryMap old => new investment transaction ids
+	 */
+	private function rePointInvestmentCash(array $entryMap): int {
+		$detached = 0;
+		foreach ($this->investmentCash as $link) {
+			$entryId = $link['mine'] ? ($entryMap[$link['entryId']] ?? null) : $link['entryId'];
+			$rowId = $link['mine'] ? $link['rowId'] : ($this->carried['transaction'][$link['rowId']] ?? null);
+			if ($link['mine'] && $entryId !== null && ($link['fp'] === null || $this->readEntryFingerprint($entryId) !== $link['fp'])) {
+				$entryId = null;
+			}
+			$intact = $entryId !== null && $rowId !== null;
+			$detached += $intact ? 0 : 1;
+			if ($rowId !== null) {
+				$this->updateRow('budget_transactions', $rowId, ['invest_tx_id' => $intact ? $entryId : null]);
+			}
+			if ($entryId !== null) {
+				$this->updateRow('budget_inv_txs', $entryId, [
+					'transaction_id' => $intact ? $rowId : null,
+					'cash_created' => $intact && $link['created'],
+				]);
+			}
+		}
+		return $detached;
+	}
+
 	/** A snapshot id moved to its restored row; $intact turns false when one of the user's rows didn't come back */
 	private function carriedSnapshotId(mixed $id, bool &$intact): mixed {
 		if (!is_numeric($id) || !isset($this->trackedRows[(int)$id])) {
@@ -701,6 +771,11 @@ class CrossUserLinks {
 		return substr(trim((string)$date), 0, 10) . '|' . number_format((float)$amount, 4, '.', '') . '|' . (string)$type;
 	}
 
+	/** An investment transaction's identity across the restore */
+	private static function entryFingerprint(mixed $type, mixed $date, mixed $createdAt): ?string {
+		return self::fingerprint($type . '|' . substr(trim((string)$date), 0, 10), $createdAt);
+	}
+
 	/**
 	 * @param string[] $keys
 	 * @return int[]
@@ -818,6 +893,41 @@ class CrossUserLinks {
 				)
 			));
 		return $this->fetchAll($qb);
+	}
+
+	/**
+	 * Investment transactions whose cash row is in another user's account,
+	 * where the user is on one side or the other.
+	 *
+	 * @return list<array<string, mixed>>
+	 */
+	protected function readForeignInvestmentCash(string $userId): array {
+		$qb = $this->db->getQueryBuilder();
+		$user = $qb->createNamedParameter($userId);
+		$qb->select('t.id', 't.account_id', 't.date', 't.amount', 't.type', 'i.cash_created')
+			->selectAlias('i.id', 'entry_id')
+			->selectAlias('i.user_id', 'entry_owner')
+			->selectAlias('i.type', 'entry_type')
+			->selectAlias('i.date', 'entry_date')
+			->selectAlias('i.created_at', 'entry_created_at')
+			->from('budget_inv_txs', 'i')
+			->innerJoin('i', 'budget_transactions', 't', $qb->expr()->eq('t.id', 'i.transaction_id'))
+			->innerJoin('t', 'budget_accounts', 'a', $qb->expr()->eq('a.id', 't.account_id'))
+			->where($qb->expr()->neq('a.user_id', 'i.user_id'))
+			->andWhere($qb->expr()->orX(
+				$qb->expr()->eq('i.user_id', $user),
+				$qb->expr()->eq('a.user_id', $user)
+			));
+		return $this->fetchAll($qb);
+	}
+
+	protected function readEntryFingerprint(int $id): ?string {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('type', 'date', 'created_at')
+			->from('budget_inv_txs')
+			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)));
+		$row = $this->fetchAll($qb)[0] ?? null;
+		return $row !== null ? self::entryFingerprint($row['type'], $row['date'], $row['created_at']) : null;
 	}
 
 	/**

@@ -102,6 +102,18 @@ class InvestmentServiceTest extends IntegrationTestCase {
 		$this->assertSame($buy, (int)$row['invest_tx_id']);
 	}
 
+	/** Bonus shares cost nothing: corrected to a price of 0, the booked row goes. */
+	public function testTheBookedRowGoesWhenTheEntryNoLongerMovesMoney(): void {
+		$buy = $this->buy('2026-01-10', '10', '100', 'create');
+		$rowId = $this->entry($buy)['transactionId'];
+
+		$this->save(['date' => '2026-01-10', 'quantity' => '10', 'price' => '0', 'cash' => 'keep'], $buy);
+
+		$this->assertNull($this->row($rowId));
+		$this->assertNull($this->entry($buy)['transactionId']);
+		$this->assertSame('5000.00', $this->balance());
+	}
+
 	public function testTheBookedRowFollowsEditsAndGoesWithTheTransaction(): void {
 		$buy = $this->buy('2026-01-10', '10', '100', 'create');
 		$rowId = $this->entry($buy)['transactionId'];

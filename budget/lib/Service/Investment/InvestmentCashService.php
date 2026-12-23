@@ -110,7 +110,7 @@ class InvestmentCashService {
 			}
 			// A stock split has no cash, and the row of an entry that no
 			// longer has any goes with it
-			$mode = self::CREATE;
+			$mode = bccomp($effect, '0', $decimals) === 0 ? self::NONE : self::CREATE;
 		}
 
 		if ($mode === self::NONE) {
