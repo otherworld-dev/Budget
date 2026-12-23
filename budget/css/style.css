@@ -15706,6 +15706,18 @@ button.secondary.compact {
         gap: 8px;
     }
 
+    /* Amount and category side by side, the description below them. The
+       wide-screen columns above win over the rule before this one, and left
+       a category box a few letters wide. */
+    #inline-splits-section .split-row {
+        grid-template-columns: 110px minmax(0, 1fr) 40px;
+    }
+
+    #inline-splits-section .split-category-field,
+    #inline-splits-section .split-description-field {
+        grid-column: span 2;
+    }
+
     .splits-header span:last-child {
         display: none;
     }
