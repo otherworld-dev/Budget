@@ -139,7 +139,9 @@ class TransactionTagMapper extends QBMapper {
 	}
 
 	/**
-	 * Detach a set of tags from a set of transactions in one statement.
+	 * Detach a set of tags from a set of transactions, and from the parts of
+	 * the ones that are split (#496): the tag filter finds a split by its
+	 * parts, so it would stay in the list the tag was removed from.
 	 *
 	 * @param int[] $transactionIds
 	 * @param int[] $tagIds
@@ -158,6 +160,21 @@ class TransactionTagMapper extends QBMapper {
 				->andWhere($qb->expr()->in('tag_id', $qb->createNamedParameter($tagIds, IQueryBuilder::PARAM_INT_ARRAY)));
 
 			$deleted += $qb->executeStatement();
+
+			$parts = $this->db->getQueryBuilder();
+			$parts->select('id')
+				->from('budget_tx_splits')
+				->where($parts->expr()->in('transaction_id', $parts->createNamedParameter($chunk, IQueryBuilder::PARAM_INT_ARRAY)));
+			$result = $parts->executeQuery();
+			$partIds = array_map(static fn (array $row) => (int)$row['id'], $result->fetchAll());
+			$result->closeCursor();
+			foreach (array_chunk($partIds, 500) as $partChunk) {
+				$qb = $this->db->getQueryBuilder();
+				$qb->delete('budget_split_tags')
+					->where($qb->expr()->in('split_id', $qb->createNamedParameter($partChunk, IQueryBuilder::PARAM_INT_ARRAY)))
+					->andWhere($qb->expr()->in('tag_id', $qb->createNamedParameter($tagIds, IQueryBuilder::PARAM_INT_ARRAY)));
+				$deleted += $qb->executeStatement();
+			}
 		}
 
 		return $deleted;

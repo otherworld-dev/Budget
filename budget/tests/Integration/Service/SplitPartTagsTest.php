@@ -358,4 +358,27 @@ class SplitPartTagsTest extends IntegrationTestCase {
 		// The public API's list is as it was
 		$this->assertSame([$byWhole], array_column($list(['tagsOnParts' => false])['transactions'], 'id'));
 	}
+
+	/** The bank's row takes a booked payment's place: its parts take the tags of the same parts. */
+	public function testReplacingABookedRowKeepsTheTagsOnItsParts(): void {
+		$booked = $this->taggedSplit($this->organic, $this->trip);
+		$bank = $this->taggedSplit(null, $this->trip);
+		$transactions = $this->service(\OCA\Budget\Service\TransactionService::class);
+
+		$transactions->replaceBookedRow($transactions->findTransaction($booked), $transactions->findTransaction($bank));
+
+		$this->assertSame([[$this->organic], [$this->trip]], $this->partTags($bank));
+		$this->assertNull($transactions->findTransaction($booked));
+	}
+
+	/** The tag filter finds a split by its parts, so removing the tag in bulk takes it off them too. */
+	public function testBulkRemovalReachesTheParts(): void {
+		$id = $this->taggedSplit($this->trip, $this->car);
+		$other = $this->taggedSplit($this->trip, null);
+
+		$this->service(\OCA\Budget\Service\TransactionTagService::class)->bulkUpdateTags($this->userId, [$id], [], [$this->trip]);
+
+		$this->assertSame([[], [$this->car]], $this->partTags($id));
+		$this->assertSame([[$this->trip], []], $this->partTags($other));
+	}
 }

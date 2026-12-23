@@ -464,7 +464,7 @@ class TransactionService {
 		$billNameLower = mb_strtolower(trim($billName));
 
 		foreach ($candidates as $tx) {
-			if ($tx->getInvestTxId() !== null) {
+			if ($tx->getInvestTxId() !== null || $tx->getInvestMove() === true) {
 				continue;
 			}
 			$score = 0;
@@ -1191,6 +1191,7 @@ class TransactionService {
 		if ($missing !== []) {
 			$this->applyTagsToTransaction($to->getId(), $missing);
 		}
+		$this->movePartTags($from->getId(), $to->getId());
 
 		$current = $this->mapper->findById($to->getId()) ?? $to;
 		$updates = [];
@@ -1205,6 +1206,36 @@ class TransactionService {
 		}
 		if ($updates !== []) {
 			$this->update($to->getId(), $this->ownerOf($to), $updates);
+		}
+	}
+
+	/**
+	 * Give the parts of one split the tags of the same parts of another
+	 * (#496). A part that has no counterpart leaves its tags behind.
+	 */
+	private function movePartTags(int $fromId, int $toId): void {
+		if ($this->splitTagMapper === null) {
+			return;
+		}
+		$fromParts = $this->splitMapper->findByTransaction($fromId);
+		$tags = $fromParts === [] ? [] : $this->splitTagMapper->findTagIdsBySplits(array_map(static fn ($part) => (int)$part->getId(), $fromParts));
+		if ($tags === []) {
+			return;
+		}
+		$toParts = [];
+		foreach ($this->splitMapper->findByTransaction($toId) as $part) {
+			$toParts[(int)$part->getId()] = [
+				'categoryId' => $part->getCategoryId(),
+				'amount' => (string)$part->getAmount(),
+				'description' => $part->getDescription(),
+			];
+		}
+		$has = $this->splitTagMapper->findTagIdsBySplits(array_keys($toParts));
+		foreach (SplitTagService::matchParts($fromParts, $toParts) as $partId => $old) {
+			$missing = array_diff($tags[(int)$old->getId()] ?? [], $has[$partId] ?? []);
+			if ($missing !== []) {
+				$this->splitTagMapper->addTags($partId, $missing, date('Y-m-d H:i:s'));
+			}
 		}
 	}
 
