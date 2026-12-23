@@ -68,6 +68,7 @@ return [
 		['name' => 'transaction#bulkDelete', 'url' => '/api/transactions/bulk-delete', 'verb' => 'POST'],
 		['name' => 'transaction#bulkReconcile', 'url' => '/api/transactions/bulk-reconcile', 'verb' => 'POST'],
 		['name' => 'transaction#bulkEdit', 'url' => '/api/transactions/bulk-edit', 'verb' => 'POST'],
+		['name' => 'bulkTransfer#create', 'url' => '/api/transactions/bulk-transfer', 'verb' => 'POST'],
 		['name' => 'transaction#bulkTags', 'url' => '/api/transactions/bulk-tags', 'verb' => 'POST'],
 		['name' => 'transaction#bulkTagOptions', 'url' => '/api/transactions/bulk-tag-options', 'verb' => 'POST'],
 		['name' => 'transaction#duplicates', 'url' => '/api/transactions/duplicates', 'verb' => 'GET'],

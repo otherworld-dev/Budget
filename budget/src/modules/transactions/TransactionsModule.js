@@ -32,6 +32,9 @@ import { makeAmountInput } from '../../utils/amountInput.js';
 /** Width at which the transactions table turns into cards (shared with the account register). */
 const PHONE_CARD_QUERY = dom.PHONE_CARD_QUERY;
 
+/** Rows sent per bulk transfer request; the server takes at most 100. */
+const BULK_TRANSFER_CHUNK = 50;
+
 export default class TransactionsModule {
     constructor(app) {
         this.app = app;
@@ -242,6 +245,15 @@ export default class TransactionsModule {
                 this.submitBulkTags();
             });
         }
+
+        document.getElementById('bulk-transfer-btn')?.addEventListener('click', () => this.showBulkTransferModal());
+        document.getElementById('bulk-transfer-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            once('bulk-transfer', document.getElementById('bulk-transfer-submit-btn'), () => this.submitBulkTransfer());
+        });
+        document.getElementById('bulk-transfer-close-btn')?.addEventListener('click', () => {
+            document.getElementById('bulk-transfer-modal').style.display = 'none';
+        });
 
         const cancelBulkTagsBtns = document.querySelectorAll('.cancel-bulk-tags-btn');
         cancelBulkTagsBtns.forEach(btn => {
@@ -1072,6 +1084,7 @@ export default class TransactionsModule {
         const bulkUnreconcileBtn = document.getElementById('bulk-unreconcile-btn');
         const bulkEditBtn = document.getElementById('bulk-edit-btn');
         const bulkTagsBtn = document.getElementById('bulk-tags-btn');
+        const bulkTransferBtn = document.getElementById('bulk-transfer-btn');
 
         if (selectedCountElement) {
             selectedCountElement.textContent = selectedCount;
@@ -1101,6 +1114,10 @@ export default class TransactionsModule {
 
         if (bulkTagsBtn) {
             bulkTagsBtn.disabled = disabled;
+        }
+
+        if (bulkTransferBtn) {
+            bulkTransferBtn.disabled = disabled;
         }
     }
 
@@ -1316,6 +1333,116 @@ export default class TransactionsModule {
             console.error('Bulk edit failed:', error);
             showError(t('budget', 'Failed to update transactions'));
         }
+    }
+
+    /**
+     * Link as Transfer for the selection (#510): each row is linked to its
+     * other side in one account, or gets one created there.
+     */
+    showBulkTransferModal() {
+        const modal = document.getElementById('bulk-transfer-modal');
+        const select = document.getElementById('bulk-transfer-account');
+        if (this.selectedTransactions.size === 0 || !modal || !select) {
+            return;
+        }
+
+        document.getElementById('bulk-transfer-description').textContent = n(
+            'budget',
+            'Link %n selected transaction with its other side in another account, so it counts as a transfer and not as income or spending.',
+            'Link %n selected transactions with their other side in another account, so they count as transfers and not as income or spending.',
+            this.selectedTransactions.size
+        );
+        // Not the account the selected rows on this page are all in
+        const inAccounts = new Set((this.transactions || [])
+            .filter(tx => this.selectedTransactions.has(tx.id))
+            .map(tx => tx.accountId));
+        const candidates = openAccounts(this.accounts).filter(a => !(inAccounts.size === 1 && inAccounts.has(a.id)));
+        select.innerHTML = `<option value="">${t('budget', 'Choose an account')}</option>`
+            + candidates.map(a => `<option value="${a.id}">${dom.escapeHtml(a.name)}</option>`).join('');
+
+        const result = document.getElementById('bulk-transfer-result');
+        result.hidden = true;
+        result.replaceChildren();
+        document.getElementById('bulk-transfer-submit-btn').style.display = '';
+        document.getElementById('bulk-transfer-close-btn').textContent = t('budget', 'Cancel');
+        modal.style.display = 'flex';
+    }
+
+    async submitBulkTransfer() {
+        const targetAccountId = parseInt(document.getElementById('bulk-transfer-account').value);
+        if (!targetAccountId) {
+            showWarning(t('budget', 'Please choose the other account'));
+            return;
+        }
+        const window = parseInt(document.getElementById('bulk-transfer-window').value);
+        const createMissing = document.getElementById('bulk-transfer-mode').value === 'create';
+        const ids = Array.from(this.selectedTransactions);
+
+        const outcome = { linked: 0, created: 0, skipped: [] };
+        let failure = null;
+        for (let i = 0; i < ids.length; i += BULK_TRANSFER_CHUNK) {
+            try {
+                const part = await apiFetch('/apps/budget/api/transactions/bulk-transfer', {
+                    method: 'POST',
+                    body: {
+                        ids: ids.slice(i, i + BULK_TRANSFER_CHUNK),
+                        targetAccountId,
+                        createMissing,
+                        dateWindow: Number.isNaN(window) ? 3 : window,
+                    },
+                    errorMessage: t('budget', 'Failed to link the transactions'),
+                });
+                outcome.linked += part.linked;
+                outcome.created += part.created;
+                outcome.skipped.push(...part.skipped);
+            } catch (error) {
+                failure = error.message;
+                break;
+            }
+        }
+
+        if (outcome.linked + outcome.created > 0) {
+            this.selectedTransactions.clear();
+            this.allMatchingSelection = null;
+            this.app.loadTransactions();
+        } else if (failure !== null) {
+            showError(failure);
+            return;
+        }
+        this.showBulkTransferResult(outcome, failure);
+    }
+
+    /** What happened, in the dialog: the counts, and the skipped rows by reason. */
+    showBulkTransferResult({ linked, created, skipped }, failure) {
+        const result = document.getElementById('bulk-transfer-result');
+        const line = (text) => {
+            const p = document.createElement('p');
+            p.textContent = text;
+            return p;
+        };
+        const reasons = new Map();
+        skipped.forEach(({ reason }) => reasons.set(reason, (reasons.get(reason) || 0) + 1));
+
+        result.replaceChildren(
+            line(n('budget', '%n linked to a transaction already there', '%n linked to transactions already there', linked)),
+            line(n('budget', '%n other side created', '%n other sides created', created)),
+            line(n('budget', '%n skipped', '%n skipped', skipped.length)),
+        );
+        if (reasons.size > 0) {
+            const list = document.createElement('ul');
+            reasons.forEach((count, reason) => {
+                const item = document.createElement('li');
+                item.textContent = `${reason}: ${count}`;
+                list.append(item);
+            });
+            result.append(list);
+        }
+        if (failure !== null) {
+            result.append(line(t('budget', 'It stopped before the end: {message}', { message: failure })));
+        }
+        result.hidden = false;
+        document.getElementById('bulk-transfer-submit-btn').style.display = 'none';
+        document.getElementById('bulk-transfer-close-btn').textContent = t('budget', 'Close');
     }
 
     /**
