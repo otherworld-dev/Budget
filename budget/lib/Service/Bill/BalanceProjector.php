@@ -9,14 +9,15 @@ use OCA\Budget\Service\MoneyCalculator;
 
 /**
  * The Bills Calendar's projected balance for one account (#393): today's
- * balance carried from month to month through the rest of the year, taking
+ * balance carried from month to month through the rest of the year, and on
+ * into later years, each opening on the December before it (#501), taking
  * off the bills still due out of the account and adding the transfers and
  * recurring income still due into it. Each month starts where the one before
  * it ended, so a month shows what the account will actually hold by then,
  * not what today's balance would cover of that month on its own.
  */
 class BalanceProjector {
-	/** At most one occurrence a day for a year: a guard, should a schedule ever stop advancing */
+	/** At most one occurrence a day per year covered: a guard, should a schedule ever stop advancing */
 	private const MAX_OCCURRENCES = 366;
 
 	public function __construct(
@@ -26,7 +27,7 @@ class BalanceProjector {
 
 	/**
 	 * What the account's recurring income is expected to pay in each month
-	 * from today to the end of today's year. An occurrence expected before
+	 * of $year (today's when left out) from today on. An occurrence expected before
 	 * today has either arrived, and is in today's balance, or is late and
 	 * cannot be counted on, so neither is added. The amount is in the
 	 * account's currency, as the income pays into it.
@@ -34,18 +35,22 @@ class BalanceProjector {
 	 * @param RecurringIncome[] $incomes the user's active recurring income
 	 * @return array<int, string> month => amount due
 	 */
-	public function incomeByMonth(array $incomes, int $accountId, string $today, int $scale): array {
-		$yearEnd = substr($today, 0, 4) . '-12-31';
+	public function incomeByMonth(array $incomes, int $accountId, string $today, int $scale, ?int $year = null): array {
+		$thisYear = (int)substr($today, 0, 4);
+		$year ??= $thisYear;
+		$from = max($today, $year . '-01-01');
+		$yearEnd = $year . '-12-31';
+		$maxOccurrences = self::MAX_OCCURRENCES * (max(0, $year - $thisYear) + 1);
 		$due = [];
 		foreach ($incomes as $income) {
 			if ($income->getAccountId() !== $accountId || !$income->getIsActive()) {
 				continue;
 			}
 			$date = $income->getNextExpectedDate();
-			for ($i = 0; $date !== null && $date !== '' && $date <= $yearEnd && $i < self::MAX_OCCURRENCES; $i++) {
-				if ($date >= $today) {
+			for ($i = 0; $date !== null && $date !== '' && $date <= $yearEnd && $i < $maxOccurrences; $i++) {
+				if ($date >= $from) {
 					$month = (int)substr($date, 5, 2);
-					$due[$month] = MoneyCalculator::add($due[$month] ?? '0', (string)$income->getAmount(), $scale);
+					$due[$month] = MoneyCalculator::add($due[$month] ?? '0', (string)$income->amountOn($date), $scale);
 				}
 				$next = $this->frequencyCalculator->calculateNextDueDate(
 					$income->getFrequency(),
@@ -66,7 +71,8 @@ class BalanceProjector {
 	}
 
 	/**
-	 * The running balance from $currentMonth to December. Months before it
+	 * The running balance from $currentMonth (1 for a year after this one,
+	 * with $balance what the year before it ends on) to December. Months before it
 	 * are null: what was paid then is already in today's balance. A bill or
 	 * transfer still owed from an earlier month has not happened yet either,
 	 * so it is counted in the current month. Paid and unrecorded (moved

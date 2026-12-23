@@ -68,10 +68,21 @@ class AdminSettingController extends Controller {
 	public function update(): DataResponse {
 		$params = $this->request->getParams();
 
-		// The OCR block is the only part that can reject, and a rejection
-		// answers 400 "nothing was saved" — so it must run before anything
+		// The host list and the OCR block can reject, and a rejection
+		// answers 400 "nothing was saved" — so they must run before anything
 		// else is written, or a mixed payload would commit the bank-sync
 		// change behind an error response claiming total failure.
+		$hosts = $params['simplefinHosts'] ?? null;
+		if (is_string($hosts)) {
+			try {
+				AdminSettingService::parseHosts($hosts);
+			} catch (\InvalidArgumentException $e) {
+				return new DataResponse(
+					['error' => $this->l->t('"%1$s" is not a public host name. Enter names such as example.org.', [$e->getMessage()])],
+					Http::STATUS_BAD_REQUEST
+				);
+			}
+		}
 		if (isset($params['ocr']) && is_array($params['ocr'])) {
 			try {
 				$this->ocrSettings->update(array_intersect_key(
@@ -85,6 +96,9 @@ class AdminSettingController extends Controller {
 
 		if (array_key_exists('bankSyncEnabled', $params)) {
 			$this->service->setBankSyncEnabled((bool)$params['bankSyncEnabled']);
+		}
+		if (is_string($hosts)) {
+			$this->service->setSimpleFinHosts($hosts);
 		}
 
 		return new DataResponse($this->all());

@@ -94,10 +94,39 @@ export default class SettingsModule {
                 }
             }
 
+            this.setupSimpleFinHosts(adminSettings.simplefinHosts || []);
             this.setupOcrSettings(adminSettings.ocr || {});
         } catch (error) {
             // Silently ignore — non-admin users won't see admin settings
         }
+    }
+
+    /** The other SimpleFIN services bank sync may use (#514), saved on change. */
+    setupSimpleFinHosts(hosts) {
+        const input = document.getElementById('setting-simplefin-hosts');
+        if (!input) {
+            return;
+        }
+        input.value = hosts.join(', ');
+        if (this.simpleFinHostsBound) {
+            return;
+        }
+        this.simpleFinHostsBound = true;
+        input.addEventListener('change', async () => {
+            try {
+                const saved = await apiFetch('/apps/budget/api/admin/settings', {
+                    method: 'PUT',
+                    body: { simplefinHosts: input.value },
+                    errorMessage: t('budget', 'Failed to save admin settings'),
+                });
+                // As the server keeps them: a pasted URL becomes its host
+                input.value = (saved.simplefinHosts || []).join(', ');
+                showSuccess(t('budget', 'Admin settings saved'));
+            } catch (error) {
+                // Left as typed, so the wrong name can be corrected
+                showError(error.message);
+            }
+        });
     }
 
     /**

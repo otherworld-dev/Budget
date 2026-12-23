@@ -1977,6 +1977,39 @@
     line-height: 1.4;
 }
 
+/* What bulk linking did, and the rows it skipped (#510) */
+.bulk-transfer-result {
+    margin: 12px 0;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+/* Income amounts that differ by month (#508) */
+.income-month-amounts summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.income-month-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px 12px;
+    margin-top: 10px;
+}
+
+.income-month-grid label {
+    font-weight: normal;
+    margin: 0;
+}
+
+.income-month-grid label[hidden] {
+    display: none;
+}
+
+.income-month-grid input {
+    width: 100%;
+}
+
 /* Nextcloud Button System */
 button {
     display: inline-flex;

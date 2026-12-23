@@ -478,6 +478,19 @@ class PensionRecurringServiceTest extends TestCase {
 		$this->assertArrayNotHasKey(8, $byMonth);
 	}
 
+	/** A later year has its own contributions and nothing owed from before it (#501). */
+	public function testUpcomingDebitsOfALaterYear(): void {
+		$this->recurringMapper->method('findActiveBySourceAccount')->willReturn([
+			$this->makeRecur(['sourceAccountId' => 5, 'nextDueDate' => '2099-08-31']),
+		]);
+		$this->pensionService->method('bankAmount')->willReturnCallback(fn ($pension, $accountId, $amount) => $amount);
+
+		$byMonth = $this->service->upcomingDebitsByMonth(5, '2099-09-20', 2100);
+
+		$this->assertSame(range(1, 12), array_keys($byMonth));
+		$this->assertEqualsWithDelta(200.0, $byMonth[1], 0.001);
+	}
+
 	public function testUpcomingDebitsLeaveOutAPensionThatTakesNoContributions(): void {
 		$this->recurringMapper->method('findActiveBySourceAccount')->willReturn([
 			$this->makeRecur(['pensionId' => 3, 'sourceAccountId' => 5, 'nextDueDate' => '2099-10-01']),

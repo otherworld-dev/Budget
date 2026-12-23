@@ -17,6 +17,7 @@ import { showLoadError } from '../../utils/loading.js';
 import { incomeRowState } from '../../utils/incomeStatus.js';
 import { sendPayment } from '../../utils/paymentRecordedDialog.js';
 import { selectPossiblyUnavailable, clearUnavailableOptions, unavailableCategoryLabel } from '../../utils/formSelects.js';
+import { makeAmountInput } from '../../utils/amountInput.js';
 import { isRepeatClick } from '../../utils/doubleClick.js';
 
 export default class IncomeModule {
@@ -120,7 +121,7 @@ export default class IncomeModule {
                             <span class="income-frequency">${frequencyLabel}</span>
                             ${source ? `<span class="income-source">${dom.escapeHtml(source)}</span>` : ''}
                         </div>
-                        <div class="income-amount">${formatters.formatCurrency(income.amount, income.currency || accountCurrency(this.accounts, income.accountId), this.settings)}</div>
+                        <div class="income-amount">${formatters.formatCurrency(income.nextAmount ?? income.amount, income.currency || accountCurrency(this.accounts, income.accountId), this.settings)}</div>
                     </div>
                     <div class="income-details">
                         <div class="income-next-date">
@@ -267,6 +268,10 @@ export default class IncomeModule {
             frequencySelect.addEventListener('change', () => this.updateIncomeFormFields());
         }
 
+        // Quarterly and half-yearly income offers the months it falls in (#508)
+        document.getElementById('income-expected-month')
+            ?.addEventListener('change', () => this.updateMonthAmounts(frequencySelect.value));
+
         // Choosing a first payment date derives and locks the weekday (#363)
         const incomeStartDate = document.getElementById('income-start-date');
         if (incomeStartDate) {
@@ -377,6 +382,7 @@ export default class IncomeModule {
             clearDateValue('income-start-date');
         }
 
+        this.renderMonthAmounts(income?.monthAmounts || {});
         this.updateIncomeFormFields();
         modal.style.display = 'flex';
         modal.setAttribute('aria-hidden', 'false');
@@ -388,8 +394,62 @@ export default class IncomeModule {
         modal.setAttribute('aria-hidden', 'true');
     }
 
+    /** The twelve amount boxes for income that differs by month (#508). */
+    renderMonthAmounts(amounts) {
+        const grid = document.getElementById('income-month-grid');
+        const details = document.getElementById('income-month-amounts');
+        if (!grid || !details) {
+            return;
+        }
+        grid.replaceChildren(...Array.from({ length: 12 }, (_, i) => {
+            const month = i + 1;
+            const label = document.createElement('label');
+            label.dataset.month = String(month);
+            const name = document.createElement('span');
+            name.textContent = formatters.monthName(month);
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.inputMode = 'decimal';
+            input.min = '0';
+            input.dataset.amount = '';
+            input.value = amounts[month] ?? '';
+            label.append(name, input);
+            return label;
+        }));
+        grid.querySelectorAll('input').forEach(makeAmountInput);
+        details.open = Object.keys(amounts).length > 0;
+    }
+
+    /** What the boxes hold, for the months the income falls in. */
+    readMonthAmounts() {
+        const amounts = {};
+        document.querySelectorAll('#income-month-grid label:not([hidden])').forEach(label => {
+            const value = parseFloat(label.querySelector('input').value);
+            if (value > 0) {
+                amounts[label.dataset.month] = value;
+            }
+        });
+        return amounts;
+    }
+
+    /** Offer only the months a payment falls in: none for income paid once, or once a year. */
+    updateMonthAmounts(frequency) {
+        const details = document.getElementById('income-month-amounts');
+        if (!details) {
+            return;
+        }
+        const single = frequency === 'one-time' || frequency === 'yearly';
+        details.style.display = single ? 'none' : '';
+        const apart = { quarterly: 3, 'semi-annually': 6 }[frequency] || 1;
+        const first = parseInt(document.getElementById('income-expected-month').value) || 1;
+        document.querySelectorAll('#income-month-grid label').forEach(label => {
+            label.hidden = single || (parseInt(label.dataset.month) - first + 12) % apart !== 0;
+        });
+    }
+
     updateIncomeFormFields() {
         const frequency = document.getElementById('income-frequency').value;
+        this.updateMonthAmounts(frequency);
         const expectedDayGroup = document.getElementById('expected-day-group');
         const expectedMonthGroup = document.getElementById('expected-month-group');
         const isOneTime = frequency === 'one-time';
@@ -535,7 +595,8 @@ export default class IncomeModule {
                 // The anchor means something for weekly/biweekly, and is the
                 // date of a one-time income; null clears any stale value when
                 // the frequency changed (#363)
-                startDate: (isAnchored || isOneTime) ? startDateValue : null
+                startDate: (isAnchored || isOneTime) ? startDateValue : null,
+                monthAmounts: this.readMonthAmounts()
             };
 
             const url = isNew

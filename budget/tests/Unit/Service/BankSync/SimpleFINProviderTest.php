@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace OCA\Budget\Tests\Unit\Service\BankSync;
 
+use OCA\Budget\Service\AdminSettingService;
 use OCA\Budget\Service\BankSync\SimpleFINProvider;
 use OCP\Http\Client\IClient;
 use OCP\Http\Client\IClientService;
 use OCP\Http\Client\IResponse;
+use OCP\IL10N;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
@@ -16,6 +18,9 @@ class SimpleFINProviderTest extends TestCase {
 	private IClientService $clientService;
 	private IClient $client;
 	private LoggerInterface $logger;
+	private AdminSettingService $adminSettings;
+	/** @var string[] */
+	private array $allowedHosts = [];
 
 	protected function setUp(): void {
 		$this->clientService = $this->createMock(IClientService::class);
@@ -24,7 +29,12 @@ class SimpleFINProviderTest extends TestCase {
 
 		$this->clientService->method('newClient')->willReturn($this->client);
 
-		$this->provider = new SimpleFINProvider($this->clientService, $this->logger);
+		$this->adminSettings = $this->createMock(AdminSettingService::class);
+		$this->adminSettings->method('getSimpleFinHosts')->willReturnCallback(fn () => $this->allowedHosts);
+		$l = $this->createMock(IL10N::class);
+		$l->method('t')->willReturnCallback(fn (string $text, array $p = []) => vsprintf($text, $p));
+
+		$this->provider = new SimpleFINProvider($this->clientService, $this->logger, $this->adminSettings, $l);
 	}
 
 	// ── Identity ────────────────────────────────────────────────────
@@ -89,6 +99,40 @@ class SimpleFINProviderTest extends TestCase {
 
 		$this->expectException(\InvalidArgumentException::class);
 		$this->provider->initializeConnection(['setupToken' => base64_encode($claimUrl)]);
+	}
+
+	/** Another service speaking the protocol works once the administrator allows it (#514). */
+	public function testAnAllowedHostAndItsSubdomainsWork(): void {
+		$this->allowedHosts = ['synci.example'];
+		$claimed = $this->createMock(IResponse::class);
+		$claimed->method('getBody')->willReturn('https://user:pass@api.synci.example/simplefin');
+		$accounts = $this->createMock(IResponse::class);
+		$accounts->method('getBody')->willReturn('{"accounts":[]}');
+		$this->client->expects($this->once())->method('post')->with('https://synci.example/claim/abc')->willReturn($claimed);
+		$this->client->expects($this->once())->method('get')
+			->with($this->stringStartsWith('https://api.synci.example/simplefin/accounts?'))->willReturn($accounts);
+
+		$result = $this->provider->initializeConnection(['setupToken' => base64_encode('https://synci.example/claim/abc')]);
+
+		$this->assertSame('https://user:pass@api.synci.example/simplefin', $result['credentials']);
+	}
+
+	/** Allowing one host opens no look-alike, and the refusal names the host. */
+	public function testAllowingAHostAllowsNothingLikeIt(): void {
+		$this->allowedHosts = ['synci.example'];
+		$this->client->expects($this->never())->method('post');
+
+		$this->expectException(\InvalidArgumentException::class);
+		$this->expectExceptionMessage('evilsynci.example');
+		$this->provider->initializeConnection(['setupToken' => base64_encode('https://evilsynci.example/claim/abc')]);
+	}
+
+	/** Taking a host off the list stops its stored connections. */
+	public function testAStoredConnectionToAHostNoLongerAllowedIsRefused(): void {
+		$this->client->expects($this->never())->method('get');
+
+		$this->expectException(\Exception::class);
+		$this->provider->fetchAccounts('https://user:pass@api.synci.example/simplefin');
 	}
 
 	public function testInitializeConnectionRefusesAnAccessUrlOutsideSimpleFin(): void {

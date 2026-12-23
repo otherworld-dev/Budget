@@ -1775,6 +1775,7 @@ style('budget', 'budget-app');
                     <button id="bulk-unreconcile-btn" class="secondary"><?php p($l->t('Unreconciled')); ?></button>
                     <button id="bulk-edit-btn" class="secondary"><?php p($l->t('Edit Fields...')); ?></button>
                     <button id="bulk-tags-btn" class="secondary"><?php p($l->t('Tags...')); ?></button>
+                    <button id="bulk-transfer-btn" class="secondary"><?php p($l->t('Link as Transfer...')); ?></button>
                     <button id="bulk-delete-btn" class="danger"><?php p($l->t('Delete')); ?></button>
                     <button id="cancel-bulk-btn" class="secondary"><?php p($l->t('Cancel')); ?></button>
                 </div>
@@ -5075,6 +5076,11 @@ style('budget', 'budget-app');
                                 </div>
                             </label>
                         </div>
+                        <div class="setting-item" id="setting-simplefin-hosts-row">
+                            <label for="setting-simplefin-hosts"><strong><?php p($l->t('Other SimpleFIN services')); ?></strong></label>
+                            <input type="text" id="setting-simplefin-hosts" placeholder="example.org" autocomplete="off" spellcheck="false" aria-describedby="setting-simplefin-hosts-help">
+                            <small id="setting-simplefin-hosts-help"><?php p($l->t('Host names, separated by commas, of other services that speak the SimpleFIN protocol. Subdomains are included, and simplefin.org always works. This server sends requests to these addresses and they see the bank data they pass on, so only add services you trust. Removing one stops its connections from syncing.')); ?></small>
+                        </div>
                     </div>
 
                     <h4><?php p($l->t('Receipt scanning')); ?></h4>
@@ -6909,6 +6915,12 @@ style('budget', 'budget-app');
                 <small id="income-amount-help" class="form-text"><?php p($l->t('Expected amount each period')); ?></small>
             </div>
 
+            <details class="form-group income-month-amounts" id="income-month-amounts">
+                <summary><?php p($l->t('Different amounts by month')); ?></summary>
+                <small class="form-text"><?php p($l->t('For income that isn\'t the same all year, such as interest, dividends or a bonus. A month left blank uses the expected amount.')); ?></small>
+                <div class="income-month-grid" id="income-month-grid"></div>
+            </details>
+
             <div class="form-group">
                 <label for="income-source"><?php p($l->t('Source')); ?></label>
                 <input type="text" id="income-source" aria-describedby="income-source-help" maxlength="255" placeholder="<?php p($l->t('e.g., Employer Name, Company')); ?>">
@@ -7448,6 +7460,38 @@ style('budget', 'budget-app');
 </div>
 
 <!-- Bulk Tags Modal (#379) -->
+<!-- Bulk Transfer Modal -->
+<div id="bulk-transfer-modal" class="modal" style="display: none;" role="dialog" aria-labelledby="bulk-transfer-modal-title" aria-hidden="true">
+    <div class="modal-content">
+        <h3 id="bulk-transfer-modal-title"><?php p($l->t('Link as Transfer')); ?></h3>
+        <p class="modal-description" id="bulk-transfer-description"></p>
+        <form id="bulk-transfer-form" aria-label="<?php p($l->t('Link as Transfer')); ?>">
+            <div class="form-group">
+                <label for="bulk-transfer-account"><?php p($l->t('Other account')); ?></label>
+                <select id="bulk-transfer-account" aria-describedby="bulk-transfer-account-help"></select>
+                <small id="bulk-transfer-account-help" class="form-text"><?php p($l->t('The account the money went to or came from. It must use the same currency.')); ?></small>
+            </div>
+            <div class="form-group">
+                <label for="bulk-transfer-mode"><?php p($l->t('Other side')); ?></label>
+                <select id="bulk-transfer-mode" aria-describedby="bulk-transfer-mode-help">
+                    <option value="create"><?php p($l->t('Link the match, or create it if there is none')); ?></option>
+                    <option value="match"><?php p($l->t('Only link to transactions already there')); ?></option>
+                </select>
+                <small id="bulk-transfer-mode-help" class="form-text"><?php p($l->t('A match has the same amount in the opposite direction. The nearest date is used.')); ?></small>
+            </div>
+            <div class="form-group">
+                <label for="bulk-transfer-window"><?php p($l->t('Match within (days)')); ?></label>
+                <input type="number" id="bulk-transfer-window" min="0" max="30" step="1" value="3">
+            </div>
+            <div id="bulk-transfer-result" class="bulk-transfer-result" role="status" hidden></div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary" id="bulk-transfer-submit-btn"><?php p($l->t('Link Transactions')); ?></button>
+                <button type="button" class="secondary" id="bulk-transfer-close-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <div id="bulk-tags-modal" class="modal" style="display: none;" role="dialog" aria-labelledby="bulk-tags-modal-title" aria-hidden="true">
     <div class="modal-content">
         <h3 id="bulk-tags-modal-title"><?php p($l->t('Bulk Edit Tags')); ?></h3>
@@ -7717,7 +7761,7 @@ style('budget', 'budget-app');
                     <option value=""><?php p($l->t('Select a provider...')); ?></option>
                     <option value="gocardless"><?php p($l->t('GoCardless (UK/Europe)')); ?></option>
                     <option value="enablebanking"><?php p($l->t('Enable Banking (Europe)')); ?></option>
-                    <option value="simplefin"><?php p($l->t('SimpleFIN Bridge (US)')); ?></option>
+                    <option value="simplefin"><?php p($l->t('SimpleFIN (US, and services that support it)')); ?></option>
                 </select>
             </div>
 
@@ -7731,7 +7775,7 @@ style('budget', 'budget-app');
                 <div class="form-group">
                     <label for="bank-sync-setup-token"><?php p($l->t('Setup Token')); ?></label>
                     <input type="text" id="bank-sync-setup-token" placeholder="<?php p($l->t('Paste your SimpleFIN setup token')); ?>" autocomplete="off">
-                    <small class="form-text"><?php p($l->t('Get a token from beta-bridge.simplefin.org')); ?></small>
+                    <small class="form-text"><?php p($l->t('Get a token from beta-bridge.simplefin.org, or from another SimpleFIN service your administrator has allowed')); ?></small>
                 </div>
             </div>
 

@@ -384,6 +384,7 @@ class TransactionService {
 		RecurringIncome $income,
 		?string $transactionDate = null,
 		?string $status = null,
+		?string $expectedDate = null,
 	): Transaction {
 		if (!$income->getAccountId()) {
 			throw new \Exception('Income must have an account to create transaction');
@@ -402,7 +403,8 @@ class TransactionService {
 			accountId: $income->getAccountId(),
 			date: $date,
 			description: $income->getDescription() ?? '',
-			amount: $income->getAmount(),
+			// The payment's own amount when it differs by month (#508)
+			amount: $income->amountOn($expectedDate ?? $date),
 			type: 'credit',
 			categoryId: $income->getCategoryId(),
 			vendor: $income->getName(),

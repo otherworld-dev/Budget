@@ -121,7 +121,7 @@ class RecurringBudgetService {
 				continue;
 			}
 			$catId = (int)$income->getCategoryId();
-			$totals[$catId] = ($totals[$catId] ?? 0.0) + (float)$income->getAmount() * $factor;
+			$totals[$catId] = ($totals[$catId] ?? 0.0) + $this->incomeAmount($income, $from, $to) * $factor;
 		}
 
 		foreach ($totals as $id => $amount) {
@@ -129,6 +129,21 @@ class RecurringBudgetService {
 		}
 
 		return $totals;
+	}
+
+	/**
+	 * What one payment of the income comes to in a budget month: that of the
+	 * calendar month its day falls in, as a month with a start day spans two,
+	 * or the year's average for income that doesn't pay every month (#508).
+	 */
+	private function incomeAmount(\OCA\Budget\Db\RecurringIncome $income, string $from, string $to): float {
+		if (!$income->paysEveryMonth()) {
+			return $income->averageAmount();
+		}
+		$day = (int)($income->getExpectedDay() ?: 1);
+		$inFirstPart = substr($from, 0, 7) === substr($to, 0, 7)
+			|| (!in_array($income->getFrequency(), ['weekly', 'biweekly'], true) && $day >= (int)substr($from, 8, 2));
+		return $income->amountOn($inFirstPart ? $from : $to);
 	}
 
 	/**
