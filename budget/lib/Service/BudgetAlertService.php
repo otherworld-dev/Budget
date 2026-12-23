@@ -46,6 +46,7 @@ class BudgetAlertService {
 		private ?GranularShareService $granularShareService = null,
 		private ?UserClock $userClock = null,
 		private ?CurrencyTotals $currencyTotals = null,
+		private ?CombinedBudgetService $combinedBudgets = null,
 	) {
 		$this->categoryMapper = $categoryMapper;
 		$this->budgetSnapshotMapper = $budgetSnapshotMapper;
@@ -234,13 +235,78 @@ class BudgetAlertService {
 	}
 
 	/**
-	 * Get all budget alerts for a user.
+	 * Get all budget alerts for a user: one per category over its threshold,
+	 * and one per combined budget (#503), which has a 'combinedBudgetId' and
+	 * no 'categoryId'.
 	 *
 	 * @return array Array of alerts with category info, spent, budget, percentage, and severity
 	 */
 	public function getAlerts(string $userId, ?array $visibleAccountIds = null): array {
-		$alerts = [];
 		$visibleAccountIds = $this->spendingScope($userId, $visibleAccountIds);
+		$alerts = array_merge(
+			$this->categoryAlerts($userId, $visibleAccountIds),
+			$this->combinedAlerts($userId, $visibleAccountIds)
+		);
+
+		// Sort by severity (danger first) then by percentage (highest first)
+		usort($alerts, function ($a, $b) {
+			if ($a['severity'] !== $b['severity']) {
+				return $a['severity'] === 'danger' ? -1 : 1;
+			}
+			return $b['percentage'] <=> $a['percentage'];
+		});
+
+		return $alerts;
+	}
+
+	/**
+	 * Combined budgets at or over the threshold, each over its own current
+	 * period. The user set every one of them, so the alert scope and the
+	 * muted categories don't apply.
+	 *
+	 * @param int[]|null $visibleAccountIds
+	 * @return list<array<string, mixed>>
+	 */
+	private function combinedAlerts(string $userId, ?array $visibleAccountIds): array {
+		if ($this->combinedBudgets === null) {
+			return [];
+		}
+		$ranges = $this->calculatePeriodRanges($this->getBudgetStartDay($userId), $userId);
+		$threshold = $this->getAlertThreshold($userId);
+		$alerts = [];
+		foreach ($this->combinedBudgets->spentThisPeriod($userId, $ranges, $visibleAccountIds) as $budget) {
+			$classified = $this->classifySpending($budget['spent'], $budget['amount'], $threshold);
+			if ($classified['severity'] === 'ok') {
+				continue;
+			}
+			$range = $ranges[$budget['period']];
+			$alerts[] = [
+				'categoryId' => null,
+				'combinedBudgetId' => $budget['id'],
+				'categoryName' => $budget['name'],
+				'categoryIcon' => null,
+				'categoryColor' => null,
+				'budgetAmount' => $budget['amount'],
+				'budgetPeriod' => $budget['period'],
+				'carried' => 0.0,
+				'spent' => round($budget['spent'], 2),
+				'remaining' => round(max(0, $budget['amount'] - $budget['spent']), 2),
+				'percentage' => round($classified['percentage'] * 100, 1),
+				'severity' => $classified['severity'],
+				'periodStart' => $range['start'],
+				'periodEnd' => $range['end'],
+				'periodLabel' => $range['label'],
+			];
+		}
+		return $alerts;
+	}
+
+	/**
+	 * @param int[]|null $visibleAccountIds
+	 * @return list<array<string, mixed>>
+	 */
+	private function categoryAlerts(string $userId, ?array $visibleAccountIds): array {
+		$alerts = [];
 
 		// Get all categories and resolve effective budgets for current month
 		$categories = $this->categoryMapper->findAll($userId);
@@ -331,14 +397,6 @@ class BudgetAlertService {
 			}
 		}
 
-		// Sort by severity (danger first) then by percentage (highest first)
-		usort($alerts, function ($a, $b) {
-			if ($a['severity'] !== $b['severity']) {
-				return $a['severity'] === 'danger' ? -1 : 1;
-			}
-			return $b['percentage'] <=> $a['percentage'];
-		});
-
 		return $alerts;
 	}
 
@@ -365,7 +423,7 @@ class BudgetAlertService {
 		$sent = 0;
 
 		foreach ($alerts as $alert) {
-			$categoryKey = (string)$alert['categoryId'];
+			$categoryKey = self::alertKey($alert);
 			$rank = $alert['severity'] === 'danger' ? 2 : 1;
 			$notifiedRank = $this->notifiedRank($notified[$categoryKey] ?? null, $alert['periodStart']);
 
@@ -384,6 +442,11 @@ class BudgetAlertService {
 		}
 
 		return $sent;
+	}
+
+	/** What an alert is about: a category's id, or "c<id>" for a combined budget. */
+	private static function alertKey(array $alert): string {
+		return isset($alert['combinedBudgetId']) ? 'c' . $alert['combinedBudgetId'] : (string)$alert['categoryId'];
 	}
 
 	/**
@@ -412,7 +475,7 @@ class BudgetAlertService {
 		$notification->setApp(Application::APP_ID)
 			->setUser($userId)
 			->setDateTime(new \DateTime())
-			->setObject('budget_alert', (string)$alert['categoryId'])
+			->setObject('budget_alert', self::alertKey($alert))
 			->setSubject('budget_alert', [
 				'categoryName' => $alert['categoryName'],
 				'severity' => $alert['severity'],

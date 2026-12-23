@@ -254,6 +254,11 @@ return [
 		['name' => 'envelopeMove#create', 'url' => '/api/envelope-moves', 'verb' => 'POST'],
 		['name' => 'envelopeMove#destroy', 'url' => '/api/envelope-moves/{id}', 'verb' => 'DELETE'],
 
+		// Combined budgets (#503)
+		['name' => 'combinedBudget#index', 'url' => '/api/combined-budgets', 'verb' => 'GET'],
+		['name' => 'combinedBudget#create', 'url' => '/api/combined-budgets', 'verb' => 'POST'],
+		['name' => 'combinedBudget#update', 'url' => '/api/combined-budgets/{id}', 'verb' => 'PUT'],
+		['name' => 'combinedBudget#destroy', 'url' => '/api/combined-budgets/{id}', 'verb' => 'DELETE'],
 		// Project budgets (#391)
 		['name' => 'project#index', 'url' => '/api/projects', 'verb' => 'GET'],
 		['name' => 'project#show', 'url' => '/api/projects/{id}', 'verb' => 'GET'],

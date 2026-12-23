@@ -12060,6 +12060,71 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     font-size: 0.8rem;
 }
 
+.budget-section-hint {
+    margin: 0;
+    padding: 12px 16px;
+    color: var(--color-text-maxcontrast);
+}
+
+.budget-section-footer {
+    padding: 8px 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+.combined-budget-covers {
+    display: block;
+    color: var(--color-text-maxcontrast);
+    font-weight: normal;
+    font-size: 0.8rem;
+}
+
+.combined-budget-actions {
+    white-space: nowrap !important;
+}
+
+.combined-budget-options {
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--border-radius-element, 8px);
+}
+
+.combined-budget-options[hidden] {
+    display: none;
+}
+
+/* Scoped to win over the generic .form-group label/input rules */
+#combined-budget-modal .combined-budget-option,
+#combined-budget-modal .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 8px;
+    background: none;
+    font-weight: normal;
+    font-size: 14px;
+    color: var(--color-main-text);
+    cursor: pointer;
+}
+
+#combined-budget-modal .combined-budget-option input,
+#combined-budget-modal .checkbox-label input {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    margin: 0;
+}
+
+#combined-budget-modal .project-dates {
+    align-items: end;
+}
+
+.budget-section-table[hidden] {
+    display: none;
+}
+
 .budget-section-table {
     width: 100%;
     border-collapse: collapse;
@@ -12115,7 +12180,20 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
         text-align: right;
     }
 
+    .budget-section-table .budget-progress-bar {
+        flex: 0 0 120px;
+    }
+
+    .budget-section-table td.combined-budget-actions {
+        justify-content: flex-end;
+    }
+
+    .budget-section-table td.combined-budget-actions::before {
+        content: none;
+    }
+
     .budget-section-table td::before {
+        flex-shrink: 0;
         content: attr(data-label);
         color: var(--color-text-maxcontrast);
         font-size: 0.75rem;

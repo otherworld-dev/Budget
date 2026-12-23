@@ -277,6 +277,15 @@ class MigrationService {
 				'to_category_id' => ['map' => 'categories', 'onMissing' => 'null'],
 			],
 		],
+		// One limit over several categories (#503)
+		'cmb_budgets' => [
+			'table' => 'budget_cmb_budgets',
+			'scope' => 'user',
+			'jsonKeyFk' => ['scope' => [
+				'categoryIds' => ['map' => 'categories', 'shared' => ShareItem::TYPE_CATEGORY],
+				'accountIds' => ['map' => 'accounts', 'shared' => ShareItem::TYPE_ACCOUNT],
+			]],
+		],
 		'recon_sessions' => [
 			'table' => 'budget_recon_sessions',
 			'scope' => 'user',

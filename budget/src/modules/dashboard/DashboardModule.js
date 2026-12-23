@@ -1058,7 +1058,8 @@ export default class DashboardModule {
             return;
         }
 
-        const alertCount = Array.isArray(budgetAlerts) ? budgetAlerts.length : 0;
+        // A combined budget's alert is over categories counted already (#503)
+        const alertCount = Array.isArray(budgetAlerts) ? budgetAlerts.filter(a => !a.combinedBudgetId).length : 0;
         const onTrack = Math.max(totalBudgets - alertCount, 0);
         const healthScore = (onTrack / totalBudgets * 100);
 

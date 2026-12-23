@@ -81,6 +81,7 @@ class SchemaVersionService {
 		'budget_bgt_snapshots' => \OCA\Budget\Db\BudgetSnapshot::class,
 		'budget_categories' => \OCA\Budget\Db\Category::class,
 		'budget_cat_mutes' => \OCA\Budget\Db\CategoryMute::class,
+		'budget_cmb_budgets' => \OCA\Budget\Db\CombinedBudget::class,
 		'budget_contacts' => \OCA\Budget\Db\Contact::class,
 		'budget_dscn' => \OCA\Budget\Db\DebtScenario::class,
 		'budget_dismiss_imp' => \OCA\Budget\Db\DismissedImport::class,

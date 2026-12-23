@@ -2316,6 +2316,32 @@ style('budget', 'budget-app');
                 </div>
             </div>
 
+            <!-- Combined budgets (#503): one limit over several categories -->
+            <details class="budget-section" id="combined-budgets-section" hidden>
+                <summary>
+                    <span class="section-title"><?php p($l->t('Combined budgets')); ?></span>
+                    <span class="budget-section-count" id="combined-budgets-count"></span>
+                </summary>
+                <p class="budget-section-hint" id="combined-budgets-empty"><?php p($l->t('A combined budget is one limit over several categories, and only some accounts if you like. It comes on top of your category budgets and adds nothing to the totals above.')); ?></p>
+                <table class="budget-section-table" id="combined-budgets-table" hidden>
+                    <thead>
+                        <tr>
+                            <th><?php p($l->t('Name')); ?></th>
+                            <th class="amount"><?php p($l->t('Budget')); ?></th>
+                            <th><?php p($l->t('Period')); ?></th>
+                            <th class="amount"><?php p($l->t('Spent')); ?></th>
+                            <th class="amount"><?php p($l->t('Remaining')); ?></th>
+                            <th><?php p($l->t('Progress')); ?></th>
+                            <th><span class="visually-hidden"><?php p($l->t('Actions')); ?></span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="combined-budgets-list"></tbody>
+                </table>
+                <div class="budget-section-footer">
+                    <button type="button" class="secondary" id="combined-budget-add"><?php p($l->t('New combined budget')); ?></button>
+                </div>
+            </details>
+
             <!-- Money moved between envelopes (#495); hidden until there is some -->
             <details class="budget-section" id="envelope-moves-section" hidden>
                 <summary>
@@ -5395,6 +5421,51 @@ style('budget', 'budget-app');
             <button type="button" id="project-delete-btn" class="danger"><?php p($l->t('Delete')); ?></button>
             <button type="button" class="secondary close-btn"><?php p($l->t('Close')); ?></button>
         </div>
+    </div>
+</div>
+
+<!-- Combined budget (#503) -->
+<div id="combined-budget-modal" class="modal" style="display: none;" role="dialog" aria-labelledby="combined-budget-title" aria-hidden="true">
+    <div class="modal-content">
+        <h3 id="combined-budget-title"><?php p($l->t('New combined budget')); ?></h3>
+        <form id="combined-budget-form">
+            <div class="form-group">
+                <label for="combined-budget-name"><?php p($l->t('Name')); ?> <span class="required">*</span></label>
+                <input type="text" id="combined-budget-name" maxlength="255" required placeholder="<?php p($l->t('e.g., Going out')); ?>">
+            </div>
+            <div class="project-dates">
+                <div class="form-group">
+                    <label for="combined-budget-amount"><?php p($l->t('Budget')); ?> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="combined-budget-amount" min="0" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label for="combined-budget-period"><?php p($l->t('Period')); ?></label>
+                    <select id="combined-budget-period">
+                        <option value="weekly"><?php p($l->t('Weekly')); ?></option>
+                        <option value="monthly"><?php p($l->t('Monthly')); ?></option>
+                        <option value="quarterly"><?php p($l->t('Quarterly')); ?></option>
+                        <option value="yearly"><?php p($l->t('Yearly')); ?></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group" role="group" aria-labelledby="combined-budget-categories-label">
+                <span class="project-allocations-label" id="combined-budget-categories-label"><?php p($l->t('Categories')); ?></span>
+                <div id="combined-budget-categories" class="combined-budget-options"></div>
+                <small class="form-text"><?php p($l->t('A category brings its subcategories with it. Each is counted once.')); ?></small>
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label" for="combined-budget-some-accounts">
+                    <input type="checkbox" id="combined-budget-some-accounts">
+                    <span><?php p($l->t('Count only some accounts')); ?></span>
+                </label>
+                <div id="combined-budget-accounts" class="combined-budget-options" role="group" aria-label="<?php p($l->t('Accounts')); ?>" hidden></div>
+                <small class="form-text"><?php p($l->t('Otherwise every account counts, except those left out of budgets.')); ?></small>
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Save')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
     </div>
 </div>
 

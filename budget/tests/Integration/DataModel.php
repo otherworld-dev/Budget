@@ -31,6 +31,7 @@ final class DataModel {
 		'budget_bills' => 'user_id',
 		'budget_cat_mutes' => 'user_id',
 		'budget_categories' => 'user_id',
+		'budget_cmb_budgets' => 'user_id',
 		'budget_contacts' => 'user_id',
 		'budget_dismiss_imp' => [['budget_accounts', 'account_id']],
 		'budget_dismissed_sugg' => 'user_id',

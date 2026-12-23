@@ -14,6 +14,7 @@ import { showLoadError } from '../../utils/loading.js';
 import { nextCategoryColor, distinctCategoryColors } from '../../utils/colors.js';
 import { parentPickerTree } from './parentPicker.js';
 import EnvelopeMoves from './envelopeMoves.js';
+import CombinedBudgets from './combinedBudgets.js';
 import { roundMoney } from '../../utils/money.js';
 import { semanticColour } from '../../utils/amountColours.js';
 import { categoryIconChoices, categoryIconColour, categoryIconSvg, resolveCategoryIcon } from '../../utils/categoryIcons.js';
@@ -1952,7 +1953,18 @@ export default class CategoriesModule {
         // Render snapshot controls
         this.renderSnapshotControls();
 
-        await this.envelopeMoves.load();
+        await this._loadBudgetSections();
+    }
+
+    /** The sections under the budgets, for the month shown. */
+    async _loadBudgetSections() {
+        await Promise.all([this.envelopeMoves.load(), this.combinedBudgets.load()]);
+    }
+
+    /** Combined budgets over several categories (#503). */
+    get combinedBudgets() {
+        this._combinedBudgets = this._combinedBudgets || new CombinedBudgets(this);
+        return this._combinedBudgets;
     }
 
     /** Moving money between envelopes, and the list of moves (#495). */
@@ -2029,7 +2041,7 @@ export default class CategoriesModule {
         this.renderBudgetTree();
         this.updateBudgetSummary();
         this.renderSnapshotControls();
-        await this.envelopeMoves.load();
+        await this._loadBudgetSections();
     }
 
     /**
@@ -2283,6 +2295,7 @@ export default class CategoriesModule {
                 this.renderBudgetTree();
                 this.updateBudgetSummary();
                 this.envelopeMoves.render();
+                this.combinedBudgets.render();
             });
         });
 
