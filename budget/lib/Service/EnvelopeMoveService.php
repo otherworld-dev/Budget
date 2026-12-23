@@ -263,8 +263,12 @@ class EnvelopeMoveService {
 			'date' => substr((string)$move->getCreatedAt(), 0, 10),
 			'month' => $move->getMonth(),
 			'amount' => MoneyCalculator::toFloat((string)$move->getAmount()),
-			// Whoever wrote it may have named the category in it
-			'note' => $sides['fromHidden'] || $sides['toHidden'] ? null : $move->getNote(),
+			// Whoever wrote it may have named a category in it, so a recipient
+			// reads it only with both sides shared with them: a deleted side
+			// (null) may have been one they never saw
+			'note' => $shared === null || ($sides['fromCategoryId'] !== null && $sides['toCategoryId'] !== null)
+				? $move->getNote()
+				: null,
 			'sharedBy' => $sharedBy,
 			'canDelete' => $shared === null || $this->mayDelete($userId, $move),
 		] + $sides;

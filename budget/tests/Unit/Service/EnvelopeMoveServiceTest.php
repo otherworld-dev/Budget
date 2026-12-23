@@ -256,6 +256,19 @@ class EnvelopeMoveServiceTest extends TestCase {
 		$this->service->delete('bob', 1);
 	}
 
+	public function testANoteStaysHiddenOnceTheUnsharedSideIsDeleted(): void {
+		// 1 passes its money on, so the first move outlives category 1's end
+		$this->service->create('alice', 4, 1, 30.0, '2026-03', 'for Cat 1');
+		$this->service->create('alice', 1, 2, 30.0, '2026-03', 'from Cat 1');
+		$this->sharedWithBob = [2, 4];
+		$this->service->releaseCategory(1, 'alice');
+
+		$bobs = $this->service->overview('bob', '2026-03')['moves'];
+		$this->assertCount(2, $bobs);
+		$this->assertSame([null, null], array_column($bobs, 'note'));
+		$this->assertSame(['from Cat 1', 'for Cat 1'], array_column($this->service->overview('alice', '2026-03')['moves'], 'note'));
+	}
+
 	public function testARecipientOfBothSidesReadsTheNote(): void {
 		$this->service->create('alice', 1, 2, 5.0, '2026-03', 'for Cat 2');
 		$this->sharedWithBob = [1, 2];
