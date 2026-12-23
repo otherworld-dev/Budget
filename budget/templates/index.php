@@ -5076,6 +5076,11 @@ style('budget', 'budget-app');
                                 </div>
                             </label>
                         </div>
+                        <div class="setting-item" id="setting-simplefin-hosts-row">
+                            <label for="setting-simplefin-hosts"><strong><?php p($l->t('Other SimpleFIN services')); ?></strong></label>
+                            <input type="text" id="setting-simplefin-hosts" placeholder="example.org" autocomplete="off" spellcheck="false" aria-describedby="setting-simplefin-hosts-help">
+                            <small id="setting-simplefin-hosts-help"><?php p($l->t('Host names, separated by commas, of other services that speak the SimpleFIN protocol. Subdomains are included, and simplefin.org always works. This server sends requests to these addresses and they see the bank data they pass on, so only add services you trust. Removing one stops its connections from syncing.')); ?></small>
+                        </div>
                     </div>
 
                     <h4><?php p($l->t('Receipt scanning')); ?></h4>
@@ -7750,7 +7755,7 @@ style('budget', 'budget-app');
                     <option value=""><?php p($l->t('Select a provider...')); ?></option>
                     <option value="gocardless"><?php p($l->t('GoCardless (UK/Europe)')); ?></option>
                     <option value="enablebanking"><?php p($l->t('Enable Banking (Europe)')); ?></option>
-                    <option value="simplefin"><?php p($l->t('SimpleFIN Bridge (US)')); ?></option>
+                    <option value="simplefin"><?php p($l->t('SimpleFIN (US, and services that support it)')); ?></option>
                 </select>
             </div>
 
@@ -7764,7 +7769,7 @@ style('budget', 'budget-app');
                 <div class="form-group">
                     <label for="bank-sync-setup-token"><?php p($l->t('Setup Token')); ?></label>
                     <input type="text" id="bank-sync-setup-token" placeholder="<?php p($l->t('Paste your SimpleFIN setup token')); ?>" autocomplete="off">
-                    <small class="form-text"><?php p($l->t('Get a token from beta-bridge.simplefin.org')); ?></small>
+                    <small class="form-text"><?php p($l->t('Get a token from beta-bridge.simplefin.org, or from another SimpleFIN service your administrator has allowed')); ?></small>
                 </div>
             </div>
 

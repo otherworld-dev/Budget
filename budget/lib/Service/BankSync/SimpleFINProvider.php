@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace OCA\Budget\Service\BankSync;
 
+use OCA\Budget\Service\AdminSettingService;
 use OCP\Http\Client\IClientService;
+use OCP\IL10N;
 use Psr\Log\LoggerInterface;
 
 /**
- * SimpleFIN Bridge provider for US bank integration.
+ * SimpleFIN provider: SimpleFIN Bridge (US banks), and any other service
+ * speaking the protocol whose host the administrator has allowed (#514).
  *
  * Authentication flow:
  * 1. User gets a setup token from https://beta-bridge.simplefin.org
@@ -22,6 +25,8 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 	public function __construct(
 		private IClientService $clientService,
 		private LoggerInterface $logger,
+		private AdminSettingService $adminSettings,
+		private IL10N $l,
 	) {
 	}
 
@@ -41,13 +46,17 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 
 		// Decode the setup token to get the claim URL
 		$claimUrl = base64_decode($setupToken, true);
-		if ($claimUrl === false || !filter_var($claimUrl, FILTER_VALIDATE_URL)) {
+		if ($claimUrl === false || !filter_var($claimUrl, FILTER_VALIDATE_URL)
+			|| strtolower((string)parse_url($claimUrl, PHP_URL_SCHEME)) !== 'https') {
 			throw new \InvalidArgumentException('Invalid setup token');
 		}
 		// The token is user input the server then POSTs to: only ever send
-		// that request to SimpleFIN itself
-		if (!self::isSimpleFinUrl($claimUrl)) {
-			throw new \InvalidArgumentException('Invalid setup token: it must come from SimpleFIN (https://*.simplefin.org)');
+		// that request to SimpleFIN itself or a host the administrator allows
+		if (!$this->isAllowedUrl($claimUrl)) {
+			throw new \InvalidArgumentException($this->l->t(
+				'This setup token is for %1$s, which is not an allowed SimpleFIN address. An administrator can add it under Admin Settings.',
+				[(string)(parse_url($claimUrl, PHP_URL_HOST) ?: '?')]
+			));
 		}
 
 		// Claim the token to get the access URL
@@ -57,7 +66,7 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 			$accessUrl = $response->getBody();
 
 			if (empty($accessUrl) || !filter_var($accessUrl, FILTER_VALIDATE_URL)
-				|| !self::isSimpleFinUrl((string)$accessUrl)) {
+				|| !$this->isAllowedUrl((string)$accessUrl)) {
 				throw new \Exception('Invalid access URL received from SimpleFIN');
 			}
 		} catch (\Exception $e) {
@@ -80,7 +89,7 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 
 		// Parse the access URL to extract Basic Auth credentials
 		$parsed = parse_url($accessUrl);
-		if (!$parsed || empty($parsed['user']) || !self::isSimpleFinUrl($accessUrl)) {
+		if (!$parsed || empty($parsed['user']) || !$this->isAllowedUrl($accessUrl)) {
 			throw new \Exception('Invalid SimpleFIN access URL');
 		}
 
@@ -167,23 +176,28 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 	}
 
 	/**
-	 * Whether a URL points at SimpleFIN over https (bridge.simplefin.org,
-	 * beta-bridge.simplefin.org, ...).
+	 * Whether a URL points over https at SimpleFIN (bridge.simplefin.org,
+	 * beta-bridge.simplefin.org, ...) or a host the administrator allows.
 	 *
 	 * The setup token decodes to an arbitrary URL that the server POSTs to,
 	 * and the claim answers with another URL the server then GETs with
-	 * credentials — both server-side requests steered by user input. The
-	 * protocol's own examples all live on simplefin.org, so nothing else is
-	 * accepted, for the claim URL, the access URL it returns, or a stored
-	 * access URL at sync time.
+	 * credentials — both server-side requests steered by user input. So
+	 * nothing off the list is accepted, for the claim URL, the access URL it
+	 * returns, or a stored access URL at sync time: taking a host off the
+	 * list stops its connections too.
 	 */
-	public static function isSimpleFinUrl(string $url): bool {
+	private function isAllowedUrl(string $url): bool {
 		$parts = parse_url($url);
 		if (!is_array($parts) || strtolower($parts['scheme'] ?? '') !== 'https') {
 			return false;
 		}
 		$host = strtolower(rtrim($parts['host'] ?? '', '.'));
-		return $host === 'simplefin.org' || str_ends_with($host, '.simplefin.org');
+		foreach (['simplefin.org', ...$this->adminSettings->getSimpleFinHosts()] as $allowed) {
+			if ($host === $allowed || str_ends_with($host, '.' . $allowed)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

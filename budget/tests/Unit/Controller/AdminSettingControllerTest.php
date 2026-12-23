@@ -224,4 +224,20 @@ class AdminSettingControllerTest extends TestCase {
 
 		$this->assertSame(Http::STATUS_OK, $this->controller->update()->getStatus());
 	}
+
+	/** A name that isn't a public host saves nothing, the rest of the request included (#514). */
+	public function testUpdateRefusesABadSimpleFinHostBeforeSavingAnything(): void {
+		$this->request->method('getParams')->willReturn(['bankSyncEnabled' => true, 'simplefinHosts' => 'localhost']);
+		$this->service->expects($this->never())->method('setBankSyncEnabled');
+		$this->service->expects($this->never())->method('setSimpleFinHosts');
+
+		$this->assertSame(Http::STATUS_BAD_REQUEST, $this->controller->update()->getStatus());
+	}
+
+	public function testUpdateSavesTheSimpleFinHosts(): void {
+		$this->request->method('getParams')->willReturn(['simplefinHosts' => 'synci.example']);
+		$this->service->expects($this->once())->method('setSimpleFinHosts')->with('synci.example');
+
+		$this->assertSame(Http::STATUS_OK, $this->controller->update()->getStatus());
+	}
 }
