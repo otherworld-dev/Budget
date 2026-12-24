@@ -9,6 +9,8 @@ use OCA\Budget\Db\NetWorthSnapshot;
 use OCA\Budget\Db\NetWorthSnapshotMapper;
 use OCA\Budget\Db\TransactionMapper;
 use OCA\Budget\Enum\AccountType;
+use OCA\Budget\Service\Investment\InvestmentService;
+use OCA\Budget\Service\Investment\LotCalculator;
 
 class NetWorthService {
 	/**
@@ -32,6 +34,7 @@ class NetWorthService {
 		AssetService $assetService,
 		PensionService $pensionService,
 		private ?UserClock $userClock = null,
+		private ?InvestmentService $investmentService = null,
 	) {
 		$this->snapshotMapper = $snapshotMapper;
 		$this->accountMapper = $accountMapper;
@@ -133,6 +136,15 @@ class NetWorthService {
 			$totalAssets = MoneyCalculator::add($totalAssets, $pensionWorth);
 		} catch (\Exception $e) {
 			// Graceful fallback if pensions table doesn't exist yet
+		}
+
+		// Include the investment portfolios that count towards it (#500).
+		// Their linked cash accounts are accounts, already counted above.
+		try {
+			$investments = $this->investmentService?->getSummary($userId);
+			$totalAssets = MoneyCalculator::add($totalAssets, LotCalculator::dec($investments['totalInvestmentWorth'] ?? 0));
+		} catch (\Exception $e) {
+			// Graceful fallback if the investment tables don't exist yet
 		}
 
 		// totalLiabilities is negative (sum of negative balances), so adding gives correct net worth

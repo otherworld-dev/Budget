@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace OCA\Budget\Controller;
 
 use OCA\Budget\AppInfo\Application;
+use OCA\Budget\Db\TransactionSplit;
 use OCA\Budget\Exception\ReadOnlyShareException;
 use OCA\Budget\Service\Export\TransactionCsvExporter;
 use OCA\Budget\Service\GranularShareService;
+use OCA\Budget\Service\SplitTagService;
 use OCA\Budget\Service\TransactionService;
 use OCA\Budget\Service\TransactionSplitService;
 use OCA\Budget\Service\TransactionTagService;
@@ -49,6 +51,9 @@ class TransactionController extends Controller {
 		IL10N $l,
 		string $userId,
 		LoggerInterface $logger,
+		// The parts' own tags (#496, #515); last, as the tests build this
+		// controller by position
+		private ?SplitTagService $splitTagService = null,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 		$this->service = $service;
@@ -115,7 +120,7 @@ class TransactionController extends Controller {
 				$this->getVisibleAccountIds()
 			);
 			$responseData = [
-				'transactions' => $transactions,
+				'transactions' => $this->withListedPartTags($transactions),
 				'total' => $result['total'],
 				'page' => $page,
 				'totalPages' => ceil($result['total'] / $limit),
@@ -1278,6 +1283,43 @@ class TransactionController extends Controller {
 	}
 
 	/**
+	 * The parts with their own tags on them. The caller has found their
+	 * transaction for the user.
+	 *
+	 * @param TransactionSplit[] $splits
+	 * @return TransactionSplit[]
+	 */
+	private function withPartTags(array $splits): array {
+		return $this->splitTagService?->attachTags($splits) ?? $splits;
+	}
+
+	/**
+	 * Name each listed part's own tags, for the rows of the transactions list.
+	 *
+	 * @param array<int, array<string, mixed>> $transactions
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function withListedPartTags(array $transactions): array {
+		$partIds = [];
+		foreach ($transactions as $transaction) {
+			foreach ($transaction['splitCategories'] ?? [] as $part) {
+				$partIds[] = (int)$part['id'];
+			}
+		}
+		if ($partIds === [] || $this->splitTagService === null) {
+			return $transactions;
+		}
+		$tags = $this->splitTagService->getTagsForSplits($partIds);
+		foreach ($transactions as &$transaction) {
+			foreach ($transaction['splitCategories'] ?? [] as $i => $part) {
+				$transaction['splitCategories'][$i]['tags'] = $tags[(int)$part['id']] ?? [];
+			}
+		}
+		unset($transaction);
+		return $transactions;
+	}
+
+	/**
 	 * Get splits for a transaction
 	 *
 	 * @NoAdminRequired
@@ -1287,7 +1329,7 @@ class TransactionController extends Controller {
 			// Readable by anyone who can see the transaction, read-only too
 			[, $owner] = $this->findWithOwner($id, false);
 			$splits = $this->splitService->getSplits($id, $owner);
-			return new DataResponse($splits);
+			return new DataResponse($this->withPartTags($splits));
 		} catch (\Exception $e) {
 			return $this->handleNotFoundError($e, $this->l->t('Transaction'), ['id' => $id]);
 		}
@@ -1335,8 +1377,8 @@ class TransactionController extends Controller {
 					);
 				}
 			}
-			$splits = $this->splitService->splitTransaction($id, $owner, $data['splits']);
-			return new DataResponse($splits, Http::STATUS_CREATED);
+			$splits = $this->splitService->splitTransaction($id, $owner, $data['splits'], $this->userId);
+			return new DataResponse($this->withPartTags($splits), Http::STATUS_CREATED);
 		} catch (\InvalidArgumentException $e) {
 			return $this->handleValidationError($e);
 		} catch (\Exception $e) {
@@ -1399,8 +1441,8 @@ class TransactionController extends Controller {
 					$owner, $this->userId, self::partCategoryOf($data['categoryId']), [$part->getCategoryId()]
 				);
 			}
-			$split = $this->splitService->updateSplit($splitId, $owner, $data);
-			return new DataResponse($split);
+			$split = $this->splitService->updateSplit($splitId, $owner, $data, $this->userId);
+			return new DataResponse($this->withPartTags([$split])[0]);
 		} catch (\InvalidArgumentException $e) {
 			return $this->handleValidationError($e);
 		} catch (\Exception $e) {

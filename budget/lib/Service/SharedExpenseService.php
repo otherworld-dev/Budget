@@ -12,19 +12,33 @@ use OCA\Budget\Db\ExpenseShare;
 use OCA\Budget\Db\ExpenseShareMapper;
 use OCA\Budget\Db\Settlement;
 use OCA\Budget\Db\SettlementMapper;
+use OCA\Budget\Db\SharedExpense;
+use OCA\Budget\Db\SharedExpenseMapper;
 use OCA\Budget\Db\Transaction;
 use OCA\Budget\Db\TransactionMapper;
+use OCA\Budget\Enum\Currency;
+use OCA\Budget\Exception\DuplicateSplitException;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\IDBConnection;
 use OCP\IL10N;
 use OCP\IUserManager;
 
 class SharedExpenseService {
-	/** Why setTransactionShares() refused a set of splits, as the exception code */
+	/** Why setTransactionShares() or savePaidExpense() refused, as the exception code */
 	public const SPLIT_ERR_DUPLICATE = 1;
 	public const SPLIT_ERR_SETTLED = 2;
 	public const SPLIT_ERR_AMOUNT = 3;
 	public const SPLIT_ERR_OVER_TOTAL = 4;
+	public const SPLIT_ERR_PAYER_ONLY = 5;
+	public const SPLIT_ERR_PAYER_INCOME = 6;
+	public const SPLIT_ERR_NO_PAYER = 7;
+	public const SPLIT_ERR_DESCRIPTION = 8;
+	public const SPLIT_ERR_DATE = 9;
+	public const SPLIT_ERR_CURRENCY = 10;
+	public const SPLIT_ERR_TOTAL = 11;
+
+	/** How far apart two people's dates for the same expense may be (refuseDuplicate()) */
+	private const DUPLICATE_DAYS = 3;
 
 	private ContactMapper $contactMapper;
 	private ExpenseShareMapper $expenseShareMapper;
@@ -42,6 +56,7 @@ class SharedExpenseService {
 		AccountMapper $accountMapper,
 		IUserManager $userManager,
 		IDBConnection $db,
+		private SharedExpenseMapper $sharedExpenseMapper,
 		private ?IL10N $l = null,
 	) {
 		$this->contactMapper = $contactMapper;
@@ -60,7 +75,7 @@ class SharedExpenseService {
 	 *
 	 * @return array[] Each: {id, ownerUserId, ownerName, transactionId,
 	 *                 transactionDescription, transactionDate, transactionAmount,
-	 *                 transactionType, amount, isSettled, currency, notes}
+	 *                 transactionType, amount, isSettled, currency, notes, paidByMe}
 	 */
 	public function getExpensesSharedWithMe(string $userId): array {
 		$rows = $this->expenseShareMapper->findSharedWithNextcloudUser($userId);
@@ -78,7 +93,7 @@ class SharedExpenseService {
 				'id' => (int)$row['id'],
 				'ownerUserId' => $ownerId,
 				'ownerName' => $nameCache[$ownerId],
-				'transactionId' => (int)$row['transaction_id'],
+				'transactionId' => $row['transaction_id'] === null ? null : (int)$row['transaction_id'],
 				// Gone, or no longer visible to whoever split it: the split
 				// keeps its own note or a neutral label, never the row's text
 				'transactionDescription' => $row['transaction_date'] === null
@@ -91,6 +106,7 @@ class SharedExpenseService {
 				'isSettled' => (bool)$row['is_settled'],
 				'currency' => $row['currency'] ?? null,
 				'notes' => $row['notes'] ?? null,
+				'paidByMe' => ($row['payer_share'] ?? null) !== null,
 			];
 		}
 
@@ -163,10 +179,13 @@ class SharedExpenseService {
 		// Their splits and settlements go too. Nothing can reach a split whose
 		// contact is gone, so left behind it dropped out of every balance and
 		// kept a Shared badge on its transaction that nothing could clear.
+		// When they paid an expense, what the others owe for it stays: that
+		// is still owed to the user. An expense nobody is left in goes.
 		$this->db->beginTransaction();
 		try {
 			$this->expenseShareMapper->deleteByContact($id, $userId);
 			$this->settlementMapper->deleteByContact($id, $userId);
+			$this->sharedExpenseMapper->deleteWithoutShares($userId);
 			$deleted = $this->contactMapper->delete($contact);
 			$this->db->commit();
 		} catch (\Throwable $e) {
@@ -269,10 +288,16 @@ class SharedExpenseService {
 	 * towards the transaction's amount, which the splits together may not
 	 * exceed.
 	 *
+	 * With $payerContactId the contact paid rather than the user (#477,
+	 * #489), and $splits are the parts people took, all positive: see
+	 * planSplits(). An empty list then means the whole of it was the user's.
+	 *
 	 * @param array<array{contactId: int, amount: float|int|string}> $splits
 	 * @param int[]|null $visibleAccountIds also reach a transaction in an account shared with the user
+	 * @param bool $allowDuplicate save even if a linked contact seems to have recorded the same expense
 	 * @return ExpenseShare[] every split on the transaction afterwards, settled ones included
 	 * @throws \InvalidArgumentException coded with a SPLIT_ERR_* constant
+	 * @throws DuplicateSplitException
 	 * @throws DoesNotExistException when the transaction or a contact is not the user's
 	 */
 	public function setTransactionShares(
@@ -281,76 +306,25 @@ class SharedExpenseService {
 		array $splits,
 		?string $notes = null,
 		?array $visibleAccountIds = null,
+		?int $payerContactId = null,
+		bool $allowDuplicate = false,
 	): array {
 		$transaction = $this->findShareableTransaction($transactionId, $userId, $visibleAccountIds);
-
-		$open = [];
-		$settled = [];
-		foreach ($this->expenseShareMapper->findByTransaction($transactionId, $userId) as $share) {
-			if ($share->getIsSettled()) {
-				$settled[$share->getContactId()] = $share;
-			} else {
-				$open[$share->getContactId()] = $share;
-			}
+		if ($payerContactId !== null && $transaction->getType() === 'credit') {
+			throw new \InvalidArgumentException('Money that came in was not paid by a contact', self::SPLIT_ERR_PAYER_INCOME);
 		}
 
-		$amounts = [];
-		$total = '0';
-		foreach ($splits as $split) {
-			$split = is_array($split) ? $split : [];
-			$contactId = (int)($split['contactId'] ?? 0);
-			$amount = $split['amount'] ?? null;
-			if (!is_numeric($amount) || MoneyCalculator::compare((float)$amount, '0') === 0) {
-				throw new \InvalidArgumentException('Every split needs an amount', self::SPLIT_ERR_AMOUNT);
-			}
-			if (isset($amounts[$contactId])) {
-				throw new \InvalidArgumentException('A contact can only be in a split once', self::SPLIT_ERR_DUPLICATE);
-			}
-			if (isset($settled[$contactId])) {
-				throw new \InvalidArgumentException('A settled split cannot be changed', self::SPLIT_ERR_SETTLED);
-			}
-			$this->contactMapper->find($contactId, $userId);
-
-			$amounts[$contactId] = MoneyCalculator::add((float)$amount, '0');
-			$total = MoneyCalculator::add($total, MoneyCalculator::abs($amounts[$contactId]));
-		}
-		foreach ($settled as $share) {
-			$total = MoneyCalculator::add($total, MoneyCalculator::abs((float)$share->getAmount()));
-		}
-		if (MoneyCalculator::compare($total, MoneyCalculator::abs((float)$transaction->getAmount())) > 0) {
-			throw new \InvalidArgumentException('The splits add up to more than the transaction', self::SPLIT_ERR_OVER_TOTAL);
-		}
-
+		$existing = $this->expenseShareMapper->findByTransaction($transactionId, $userId);
 		$currency = $this->accountCurrency($transaction);
-		$result = array_values($settled);
+		$total = MoneyCalculator::abs((float)$transaction->getAmount(), self::scale($currency));
+		$plan = $this->planSplits($userId, $existing, $total, $currency, $splits, $payerContactId);
+		if (!$allowDuplicate) {
+			$this->refuseDuplicate($userId, $plan, $transactionId, $total, $currency, $transaction->getDate());
+		}
 
 		$this->db->beginTransaction();
 		try {
-			foreach ($open as $contactId => $share) {
-				if (!isset($amounts[$contactId])) {
-					$this->expenseShareMapper->delete($share);
-				}
-			}
-			foreach ($amounts as $contactId => $amount) {
-				$share = $open[$contactId] ?? null;
-				if ($share !== null) {
-					$share->setAmount(MoneyCalculator::toFloat($amount));
-					$share->setNotes($notes);
-					$result[] = $this->expenseShareMapper->update($share);
-					continue;
-				}
-
-				$share = new ExpenseShare();
-				$share->setUserId($userId);
-				$share->setTransactionId($transactionId);
-				$share->setContactId($contactId);
-				$share->setAmount(MoneyCalculator::toFloat($amount));
-				$share->setCurrency($currency);
-				$share->setIsSettled(false);
-				$share->setNotes($notes);
-				$share->setCreatedAt((new DateTime())->format('Y-m-d H:i:s'));
-				$result[] = $this->expenseShareMapper->insert($share);
-			}
+			$result = $this->writeSplits($userId, $plan, $transactionId, null, $currency, $notes);
 			$this->db->commit();
 		} catch (\Throwable $e) {
 			$this->db->rollBack();
@@ -358,6 +332,353 @@ class SharedExpenseService {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Check a complete set of open splits against what is already there and
+	 * work out the row each contact should end up with. Changes nothing.
+	 *
+	 * With no payer the amounts are taken as they are, signed. With a payer,
+	 * $splits are the parts people took (all positive, the payer's own part
+	 * among them if they took part). Everyone else owes the user their part
+	 * and the user owes the payer the whole expense less the payer's part, so
+	 * the user's own part is whatever nobody listed. The payer's row keeps
+	 * their part in payer_share, which also marks them as the payer.
+	 *
+	 * Settled splits are never changed. Once the payer's own row is settled
+	 * the payer can't change either; the rest can still be split.
+	 *
+	 * @param ExpenseShare[] $existing
+	 * @param string $total what there is to split, positive
+	 * @return array{open: array<int, ExpenseShare>, settled: array<int, ExpenseShare>, rows: array<int, array{amount: string, payerShare: ?string}>}
+	 * @throws \InvalidArgumentException coded with a SPLIT_ERR_* constant
+	 * @throws DoesNotExistException when a contact is not the user's
+	 */
+	private function planSplits(string $userId, array $existing, string $total, ?string $currency, array $splits, ?int $payerId): array {
+		$scale = self::scale($currency);
+		$open = [];
+		$settled = [];
+		$settledPayer = null;
+		foreach ($existing as $share) {
+			if ($share->getIsSettled()) {
+				$settled[$share->getContactId()] = $share;
+				$settledPayer = $share->isPayer() ? $share : $settledPayer;
+			} else {
+				$open[$share->getContactId()] = $share;
+			}
+		}
+		if ($payerId !== null) {
+			$settledId = $settledPayer?->getContactId() ?? (isset($settled[$payerId]) ? 0 : $payerId);
+			if ($settledId !== $payerId) {
+				throw new \InvalidArgumentException('A settled split cannot be changed', self::SPLIT_ERR_SETTLED);
+			}
+			$this->contactMapper->find($payerId, $userId);
+		}
+
+		$rows = [];
+		$sum = '0';
+		foreach ($splits as $split) {
+			$split = is_array($split) ? $split : [];
+			$contactId = (int)($split['contactId'] ?? 0);
+			$amount = $split['amount'] ?? null;
+			$sign = is_numeric($amount) ? MoneyCalculator::compare((float)$amount, '0', $scale) : 0;
+			if ($sign === 0 || ($payerId !== null && $sign < 0)) {
+				throw new \InvalidArgumentException('Every split needs an amount', self::SPLIT_ERR_AMOUNT);
+			}
+			if (isset($rows[$contactId])) {
+				throw new \InvalidArgumentException('A contact can only be in a split once', self::SPLIT_ERR_DUPLICATE);
+			}
+			if (isset($settled[$contactId])) {
+				throw new \InvalidArgumentException('A settled split cannot be changed', self::SPLIT_ERR_SETTLED);
+			}
+			$this->contactMapper->find($contactId, $userId);
+
+			$rows[$contactId] = ['amount' => MoneyCalculator::add((float)$amount, '0', $scale), 'payerShare' => null];
+			$sum = MoneyCalculator::add($sum, MoneyCalculator::abs($rows[$contactId]['amount'], $scale), $scale);
+		}
+		foreach ($settled as $share) {
+			$sum = MoneyCalculator::add($sum, MoneyCalculator::abs($share->getPayerShare() ?? (float)$share->getAmount(), $scale), $scale);
+		}
+		if (MoneyCalculator::compare($sum, $total, $scale) > 0) {
+			throw new \InvalidArgumentException('The splits add up to more than the transaction', self::SPLIT_ERR_OVER_TOTAL);
+		}
+
+		if ($payerId !== null && $settledPayer === null) {
+			$ownPart = $rows[$payerId]['amount'] ?? '0';
+			$fronted = MoneyCalculator::subtract($total, $ownPart, $scale);
+			if (MoneyCalculator::compare($fronted, '0', $scale) <= 0) {
+				throw new \InvalidArgumentException('Nobody but the payer takes part', self::SPLIT_ERR_PAYER_ONLY);
+			}
+			$rows[$payerId] = ['amount' => MoneyCalculator::negate($fronted, $scale), 'payerShare' => $ownPart];
+		}
+
+		return ['open' => $open, 'settled' => $settled, 'rows' => $rows];
+	}
+
+	/**
+	 * Bring the open splits of a transaction, or of an expense without one,
+	 * in line with a plan. Runs inside the caller's database transaction.
+	 *
+	 * @param array{open: array<int, ExpenseShare>, settled: array<int, ExpenseShare>, rows: array<int, array{amount: string, payerShare: ?string}>} $plan
+	 * @return ExpenseShare[] every split afterwards, settled ones included
+	 */
+	private function writeSplits(string $userId, array $plan, ?int $transactionId, ?int $expenseId, ?string $currency, ?string $notes): array {
+		$result = array_values($plan['settled']);
+		foreach ($plan['open'] as $contactId => $share) {
+			if (!isset($plan['rows'][$contactId])) {
+				$this->expenseShareMapper->delete($share);
+			}
+		}
+		foreach ($plan['rows'] as $contactId => $row) {
+			$payerShare = $row['payerShare'] === null ? null : MoneyCalculator::toFloat($row['payerShare']);
+			$share = $plan['open'][$contactId] ?? null;
+			if ($share !== null) {
+				$share->setAmount(MoneyCalculator::toFloat($row['amount']));
+				$share->setPayerShare($payerShare);
+				$share->setNotes($notes);
+				if ($expenseId !== null) {
+					// The user can change its currency; a transaction's is its account's
+					$share->setCurrency($currency);
+				}
+				$result[] = $this->expenseShareMapper->update($share);
+				continue;
+			}
+
+			$share = new ExpenseShare();
+			$share->setUserId($userId);
+			$share->setTransactionId($transactionId);
+			$share->setExpenseId($expenseId);
+			$share->setContactId($contactId);
+			$share->setAmount(MoneyCalculator::toFloat($row['amount']));
+			$share->setPayerShare($payerShare);
+			$share->setCurrency($currency);
+			$share->setIsSettled(false);
+			$share->setNotes($notes);
+			$share->setCreatedAt((new DateTime())->format('Y-m-d H:i:s'));
+			$result[] = $this->expenseShareMapper->insert($share);
+		}
+
+		return $result;
+	}
+
+	/**
+	 * Refuse a split that a linked contact has already recorded on their side.
+	 *
+	 * A linked contact's splits with the user count on the user's side too
+	 * (#390), so an expense belongs to whichever of them entered it first.
+	 * When the contact paid, both can record it: the contact as an ordinary
+	 * split, the user as paid by them. That would be the same debt twice.
+	 *
+	 * Only looks where one side says a contact paid, only at rows being added
+	 * or changing payer, and only counts the other side's split as the same
+	 * expense when it moves the debt the same way and is of the same
+	 * transaction, or of the same total, currency and nearly the same date.
+	 * Two real expenses can still match, so the caller may insist.
+	 *
+	 * @throws DuplicateSplitException
+	 */
+	private function refuseDuplicate(string $userId, array $plan, ?int $transactionId, string $total, ?string $currency, ?string $date): void {
+		$scale = self::scale($currency);
+		foreach ($plan['rows'] as $contactId => $row) {
+			$before = $plan['open'][$contactId] ?? null;
+			if ($before !== null && $before->isPayer() === ($row['payerShare'] !== null)) {
+				continue;
+			}
+			$contact = $this->contactMapper->find($contactId, $userId);
+			$sharer = $this->linkedSharer($contact, $userId);
+			if ($sharer === null) {
+				continue;
+			}
+			foreach ($this->expenseShareMapper->findSharedWithNextcloudUser($userId, $sharer) as $theirs) {
+				if ($row['payerShare'] === null && ($theirs['payer_share'] ?? null) === null) {
+					continue;
+				}
+				// Amounts are each from their own side, so the same debt has opposite signs
+				if (((float)$theirs['amount'] > 0) === ((float)$row['amount'] > 0)) {
+					continue;
+				}
+				$sameTransaction = $transactionId !== null && ($theirs['transaction_id'] ?? null) !== null
+					&& (int)$theirs['transaction_id'] === $transactionId;
+				$sameLooking = ($theirs['currency'] ?? null) === $currency
+					&& ($theirs['transaction_amount'] ?? null) !== null
+					&& MoneyCalculator::compare(MoneyCalculator::abs((float)$theirs['transaction_amount'], $scale), $total, $scale) === 0
+					&& self::daysApart($theirs['transaction_date'] ?? null, $date) <= self::DUPLICATE_DAYS;
+				if ($sameTransaction || $sameLooking) {
+					throw new DuplicateSplitException(
+						$contact->getName(),
+						(string)($theirs['transaction_description'] ?? '') ?: $this->splitLabel($theirs['notes'] ?? null),
+						(string)($theirs['transaction_date'] ?? '')
+					);
+				}
+			}
+		}
+	}
+
+	private static function daysApart(?string $a, ?string $b): int {
+		if (!$a || !$b) {
+			return PHP_INT_MAX;
+		}
+		return (int)(new DateTime(substr($a, 0, 10)))->diff(new DateTime(substr($b, 0, 10)))->days;
+	}
+
+	/** Whether this is a real day written as Y-m-d */
+	public static function isDate(string $date): bool {
+		$parsed = DateTime::createFromFormat('!Y-m-d', $date);
+		return $parsed !== false && $parsed->format('Y-m-d') === $date;
+	}
+
+	/** An expense's amount at its currency's decimals, or null when it isn't one above zero that fits the column */
+	public static function expenseTotal(string $amount, string $currency): ?string {
+		$scale = self::scale($currency);
+		$total = is_numeric($amount) ? MoneyCalculator::add($amount, '0', $scale) : '0';
+		// The column holds 16 digits before the point
+		return MoneyCalculator::compare($total, '0', $scale) > 0 && MoneyCalculator::compare($total, '10000000000000000', $scale) < 0
+			? $total
+			: null;
+	}
+
+	/**
+	 * The code of a currency the app knows, crypto included.
+	 *
+	 * @throws \InvalidArgumentException coded SPLIT_ERR_CURRENCY
+	 */
+	private static function knownCurrency(string $currency): string {
+		return Currency::tryFromString($currency)?->value
+			?? throw new \InvalidArgumentException('Unknown currency', self::SPLIT_ERR_CURRENCY);
+	}
+
+	/** Decimals a currency's splits are worked out to: at least two, up to 8 for crypto */
+	private static function scale(?string $currency): int {
+		return max(2, Currency::decimalsFor($currency));
+	}
+
+	// ==================== Expenses without a transaction (#477) ====================
+
+	/**
+	 * An expense a contact paid, with its splits.
+	 *
+	 * @return array{expense: SharedExpense, shares: ExpenseShare[]}
+	 * @throws DoesNotExistException
+	 */
+	public function getPaidExpense(int $id, string $userId): array {
+		return [
+			'expense' => $this->sharedExpenseMapper->find($id, $userId),
+			'shares' => $this->expenseShareMapper->findByExpense($id, $userId),
+		];
+	}
+
+	/**
+	 * Record, or change, an expense a contact paid out of their own pocket.
+	 * There is no transaction: it counts in the shared expense balances and
+	 * nowhere else.
+	 *
+	 * $splits as in setTransactionShares() with a payer: the part each person
+	 * took. Once the payer has been paid back, what they fronted is fixed, so
+	 * the amount can't change; the currency can't once anything is settled.
+	 *
+	 * @param int|null $id null to add one
+	 * @param array<array{contactId: int, amount: float|int|string}> $splits
+	 * @return array{expense: SharedExpense, shares: ExpenseShare[]}
+	 * @throws \InvalidArgumentException coded with a SPLIT_ERR_* constant
+	 * @throws DuplicateSplitException
+	 * @throws DoesNotExistException when the expense or a contact is not the user's
+	 */
+	public function savePaidExpense(
+		string $userId,
+		?int $id,
+		string $description,
+		string $date,
+		string $amount,
+		string $currency,
+		array $splits,
+		?int $payerContactId,
+		?string $notes = null,
+		bool $allowDuplicate = false,
+	): array {
+		$expense = $id === null ? new SharedExpense() : $this->sharedExpenseMapper->find($id, $userId);
+		$existing = $id === null ? [] : $this->expenseShareMapper->findByExpense($id, $userId);
+
+		$description = trim($description);
+		if ($description === '') {
+			throw new \InvalidArgumentException('An expense needs a description', self::SPLIT_ERR_DESCRIPTION);
+		}
+		if (!self::isDate($date)) {
+			throw new \InvalidArgumentException('Not a date', self::SPLIT_ERR_DATE);
+		}
+		$currency = self::knownCurrency($currency);
+		$scale = self::scale($currency);
+		$total = self::expenseTotal($amount, $currency);
+		if ($total === null) {
+			throw new \InvalidArgumentException('An expense needs an amount', self::SPLIT_ERR_TOTAL);
+		}
+
+		$payerSettled = false;
+		foreach ($existing as $share) {
+			if (!$share->getIsSettled()) {
+				continue;
+			}
+			$payerSettled = $payerSettled || $share->isPayer();
+			$amountChanged = $share->isPayer() && MoneyCalculator::compare($expense->getAmount(), $total, $scale) !== 0;
+			if ($amountChanged || $expense->getCurrency() !== $currency) {
+				throw new \InvalidArgumentException('A settled split cannot be changed', self::SPLIT_ERR_SETTLED);
+			}
+		}
+		if ($payerContactId === null && !$payerSettled) {
+			throw new \InvalidArgumentException('Nobody paid', self::SPLIT_ERR_NO_PAYER);
+		}
+
+		$plan = $this->planSplits($userId, $existing, $total, $currency, $splits, $payerContactId);
+		if (!$allowDuplicate) {
+			$this->refuseDuplicate($userId, $plan, null, $total, $currency, $date);
+		}
+
+		$now = (new DateTime())->format('Y-m-d H:i:s');
+		$expense->setUserId($userId);
+		$expense->setDescription(mb_substr($description, 0, 255));
+		$expense->setDate($date);
+		$expense->setAmount($total);
+		$expense->setCurrency($currency);
+		$expense->setNotes($notes);
+
+		$this->db->beginTransaction();
+		try {
+			if ($id === null) {
+				$expense->setCreatedAt($now);
+				$expense = $this->sharedExpenseMapper->insert($expense);
+			} else {
+				$expense->setUpdatedAt($now);
+				$expense = $this->sharedExpenseMapper->update($expense);
+			}
+			// The note is the expense's own, so the splits don't repeat it
+			$shares = $this->writeSplits($userId, $plan, null, $expense->getId(), $currency, null);
+			$this->db->commit();
+		} catch (\Throwable $e) {
+			$this->db->rollBack();
+			throw $e;
+		}
+
+		return ['expense' => $expense, 'shares' => $shares];
+	}
+
+	/**
+	 * Delete an expense a contact paid with every split of it, settled ones
+	 * too. Settlements already recorded stay in the history, as they do when
+	 * a split transaction is deleted.
+	 *
+	 * @throws DoesNotExistException
+	 */
+	public function deletePaidExpense(int $id, string $userId): void {
+		$expense = $this->sharedExpenseMapper->find($id, $userId);
+
+		$this->db->beginTransaction();
+		try {
+			$this->expenseShareMapper->deleteByExpense($id, $userId);
+			$this->sharedExpenseMapper->delete($expense);
+			$this->db->commit();
+		} catch (\Throwable $e) {
+			$this->db->rollBack();
+			throw $e;
+		}
 	}
 
 	/**
@@ -454,7 +775,11 @@ class SharedExpenseService {
 	 */
 	public function deleteExpenseShare(int $id, string $userId): ExpenseShare {
 		$share = $this->expenseShareMapper->find($id, $userId);
-		return $this->expenseShareMapper->delete($share);
+		$deleted = $this->expenseShareMapper->delete($share);
+		if ($share->getExpenseId() !== null) {
+			$this->sharedExpenseMapper->deleteWithoutShares($userId);
+		}
+		return $deleted;
 	}
 
 	/**
@@ -470,6 +795,7 @@ class SharedExpenseService {
 	 * Record a settlement payment.
 	 *
 	 * @param float $amount Positive = they paid you, negative = you paid them
+	 * @throws \InvalidArgumentException coded SPLIT_ERR_CURRENCY for a currency the app doesn't know
 	 */
 	public function recordSettlement(
 		string $userId,
@@ -481,7 +807,13 @@ class SharedExpenseService {
 	): Settlement {
 		// Verify contact exists
 		$this->contactMapper->find($contactId, $userId);
+		$currency = $currency === null || trim($currency) === '' ? null : self::knownCurrency($currency);
 
+		return $this->insertSettlement($userId, $contactId, $amount, $date, $notes, $currency);
+	}
+
+	/** $currency as it is on the splits being settled, so an odd one from before can still be settled */
+	private function insertSettlement(string $userId, int $contactId, float $amount, string $date, ?string $notes, ?string $currency): Settlement {
 		$settlement = new Settlement();
 		$settlement->setUserId($userId);
 		$settlement->setContactId($contactId);
@@ -525,7 +857,7 @@ class SharedExpenseService {
 		foreach ($shares as $share) {
 			$currency = $share->getCurrency() ?? 'USD';
 			$contactId = $share->getContactId();
-			$totals[$contactId][$currency] = MoneyCalculator::add($totals[$contactId][$currency] ?? '0', (float)$share->getAmount());
+			$totals[$contactId][$currency] = MoneyCalculator::add($totals[$contactId][$currency] ?? '0', (float)$share->getAmount(), self::scale($currency));
 		}
 
 		$settlements = [];
@@ -537,7 +869,7 @@ class SharedExpenseService {
 			}
 			foreach ($totals as $contactId => $byCurrency) {
 				foreach ($byCurrency as $currency => $total) {
-					$settlements[] = $this->recordSettlement($userId, (int)$contactId, MoneyCalculator::toFloat($total), $date, $notes, (string)$currency);
+					$settlements[] = $this->insertSettlement($userId, (int)$contactId, MoneyCalculator::toFloat($total), $date, $notes, (string)$currency);
 				}
 			}
 			$this->db->commit();
@@ -567,14 +899,23 @@ class SharedExpenseService {
 		$byCurrency = [];
 		foreach ($shares as $share) {
 			$currency = $share->getCurrency() ?? 'USD';
-			$byCurrency[$currency] = ($byCurrency[$currency] ?? 0.0) + $share->getAmount();
-			$share->setIsSettled(true);
-			$this->expenseShareMapper->update($share);
+			$byCurrency[$currency] = MoneyCalculator::add($byCurrency[$currency] ?? '0', (float)$share->getAmount(), self::scale($currency));
 		}
 
 		$settlements = [];
-		foreach ($byCurrency as $currency => $total) {
-			$settlements[] = $this->recordSettlement($userId, $contactId, $total, $date, $notes, $currency);
+		$this->db->beginTransaction();
+		try {
+			foreach ($shares as $share) {
+				$share->setIsSettled(true);
+				$this->expenseShareMapper->update($share);
+			}
+			foreach ($byCurrency as $currency => $total) {
+				$settlements[] = $this->insertSettlement($userId, $contactId, MoneyCalculator::toFloat($total), $date, $notes, (string)$currency);
+			}
+			$this->db->commit();
+		} catch (\Throwable $e) {
+			$this->db->rollBack();
+			throw $e;
 		}
 
 		return $settlements;
@@ -637,7 +978,7 @@ class SharedExpenseService {
 			$sharer = $this->linkedSharer($contact, $userId);
 			foreach ($sharer !== null ? ($incoming[$sharer] ?? []) : [] as $currency => $amount) {
 				$currencyBalances[$currency] = MoneyCalculator::toFloat(
-					MoneyCalculator::subtract($currencyBalances[$currency] ?? 0.0, $amount)
+					MoneyCalculator::subtract($currencyBalances[$currency] ?? 0.0, $amount, self::scale($currency))
 				);
 			}
 
@@ -645,7 +986,7 @@ class SharedExpenseService {
 			$balanceLines = [];
 			$hasBalance = false;
 			foreach ($currencyBalances as $currency => $amount) {
-				if (abs($amount) < 0.005) {
+				if (abs($amount) < 0.5 / 10 ** self::scale($currency)) {
 					continue;
 				}
 				$hasBalance = true;
@@ -696,11 +1037,33 @@ class SharedExpenseService {
 		$shares = $this->expenseShareMapper->findByContact($contactId, $userId);
 		$settlements = $this->settlementMapper->findByContact($contactId, $userId);
 
+		$payers = $this->expenseShareMapper->findPayers($userId);
+		$expenses = [];
+		foreach ($this->sharedExpenseMapper->findByContact($contactId, $userId) as $expense) {
+			$expenses[$expense->getId()] = $expense;
+		}
+
 		// Enrich shares with transaction data
 		$enrichedShares = [];
 		foreach ($shares as $share) {
+			$expense = $expenses[$share->getExpenseId() ?? 0] ?? null;
+			if ($expense !== null) {
+				$enrichedShares[] = [
+					'share' => $share->jsonSerialize(),
+					'transaction' => [
+						'id' => null,
+						'date' => $expense->getDate(),
+						'description' => $expense->getDescription(),
+						'amount' => (float)$expense->getAmount(),
+					],
+					'notes' => $expense->getNotes(),
+					'paidByContactId' => $payers['expenses'][$expense->getId()] ?? null,
+					'incoming' => false,
+				];
+				continue;
+			}
 			try {
-				$transaction = $this->findShareableTransaction($share->getTransactionId(), $userId, $visibleAccountIds);
+				$transaction = $this->findShareableTransaction($share->getTransactionId() ?? 0, $userId, $visibleAccountIds);
 				$details = [
 					'id' => $transaction->getId(),
 					'date' => $transaction->getDate(),
@@ -717,6 +1080,7 @@ class SharedExpenseService {
 			$enrichedShares[] = [
 				'share' => $share->jsonSerialize(),
 				'transaction' => $details,
+				'paidByContactId' => $payers['transactions'][$share->getTransactionId() ?? 0] ?? null,
 				'incoming' => false,
 			];
 		}
@@ -726,7 +1090,9 @@ class SharedExpenseService {
 		foreach ($shares as $share) {
 			if (!$share->getIsSettled()) {
 				$currency = $share->getCurrency() ?? 'USD';
-				$balancesByCurrency[$currency] = ($balancesByCurrency[$currency] ?? 0.0) + $share->getAmount();
+				$balancesByCurrency[$currency] = MoneyCalculator::toFloat(
+					MoneyCalculator::add($balancesByCurrency[$currency] ?? 0.0, (float)$share->getAmount(), self::scale($currency))
+				);
 			}
 		}
 
@@ -743,14 +1109,15 @@ class SharedExpenseService {
 				if (!$isSettled) {
 					$currency = $row['currency'] ?? 'USD';
 					$balancesByCurrency[$currency] = MoneyCalculator::toFloat(
-						MoneyCalculator::add($balancesByCurrency[$currency] ?? 0.0, $amount)
+						MoneyCalculator::add($balancesByCurrency[$currency] ?? 0.0, $amount, self::scale($currency))
 					);
 				}
+				$incomingTransactionId = $row['transaction_id'] === null ? null : (int)$row['transaction_id'];
 				$enrichedShares[] = [
 					'share' => [
 						'id' => (int)$row['id'],
 						'userId' => $sharer,
-						'transactionId' => (int)$row['transaction_id'],
+						'transactionId' => $incomingTransactionId,
 						'contactId' => $contactId,
 						'amount' => $amount,
 						'isSettled' => $isSettled,
@@ -761,13 +1128,15 @@ class SharedExpenseService {
 					// Gone, or no longer visible to whoever split it (the
 					// query leaves its fields empty): listed all the same
 					'transaction' => $row['transaction_date'] === null
-						? $this->unavailableTransaction((int)$row['transaction_id'], $row['notes'] ?? null)
+						? $this->unavailableTransaction($incomingTransactionId, $row['notes'] ?? null)
 						: [
-							'id' => (int)$row['transaction_id'],
+							'id' => $incomingTransactionId,
 							'date' => $row['transaction_date'],
 							'description' => $row['transaction_description'],
 							'amount' => (float)$row['transaction_amount'],
 						],
+					// They recorded that the user paid this one
+					'paidByMe' => ($row['payer_share'] ?? null) !== null,
 					'incoming' => true,
 				];
 			}
@@ -804,9 +1173,9 @@ class SharedExpenseService {
 	 * transaction: the split's own note, or a neutral label, and no date or
 	 * amount, so the split still lists, counts and settles by its own amount.
 	 *
-	 * @return array{id: int, date: string, description: string, amount: null}
+	 * @return array{id: ?int, date: string, description: string, amount: null}
 	 */
-	private function unavailableTransaction(int $transactionId, ?string $notes): array {
+	private function unavailableTransaction(?int $transactionId, ?string $notes): array {
 		return [
 			'id' => $transactionId,
 			'date' => '',

@@ -54,6 +54,7 @@ class CategoryService extends AbstractCrudService {
 		private ?BillMapper $billMapper = null,
 		private ?RecurringIncomeMapper $incomeMapper = null,
 		private ?CurrencyTotals $currencyTotals = null,
+		private ?EnvelopeMoveService $envelopeMoves = null,
 	) {
 		$this->mapper = $mapper;
 		$this->transactionMapper = $transactionMapper;
@@ -297,6 +298,9 @@ class CategoryService extends AbstractCrudService {
 		// Cascade delete: Delete budget snapshots for this category
 		$this->budgetSnapshotMapper->deleteByCategory($categoryId, $userId);
 
+		// Money moved into its envelope goes back where it came from (#495)
+		$this->envelopeMoves?->releaseCategory($categoryId, $userId);
+
 		// Cascade delete: Delete all tag sets for this category
 		$tagSets = $this->tagSetMapper->findByCategory($categoryId, $userId);
 		foreach ($tagSets as $tagSet) {
@@ -355,8 +359,8 @@ class CategoryService extends AbstractCrudService {
 	 * Delete a subcategory a Full control recipient added to the owner's tree,
 	 * on that recipient's behalf. Delete is otherwise owner-only, so this is
 	 * kept to what cannot touch anything of the owner's: the category must be
-	 * one $creatorId created, with no subcategories, and no transaction or
-	 * split part anywhere using it. There is no reassign; a category in use
+	 * one $creatorId created, with no subcategories, and no transaction,
+	 * split part or envelope move anywhere using it. There is no reassign; a category in use
 	 * is the owner's to remove.
 	 *
 	 * @throws \InvalidArgumentException when it isn't theirs to delete
@@ -371,6 +375,10 @@ class CategoryService extends AbstractCrudService {
 		}
 		if ($this->transactionMapper->categoryInUseAnywhere($id)) {
 			throw new \InvalidArgumentException($this->l->t('This category has transactions, so only its owner can delete it'));
+		}
+		// Deleting it would hand money back to envelopes that may not be theirs
+		if ($this->envelopeMoves?->hasMoves($id, $ownerId)) {
+			throw new \InvalidArgumentException($this->l->t('Money has been moved in or out of this category\'s envelope, so only its owner can delete it'));
 		}
 		$this->delete($id, $ownerId);
 	}
@@ -753,13 +761,16 @@ class CategoryService extends AbstractCrudService {
 	 * dashboard's spending tiles all read their spending here.
 	 *
 	 * @param int[]|null $visibleAccountIds If provided, scope by account IDs for cross-user aggregation
+	 * @param bool $forBudget the figures are set against budgets, so accounts
+	 *                        left out of budgets don't count (#503)
 	 */
-	public function getAllCategorySpending(string $userId, string $startDate, string $endDate, ?array $visibleAccountIds = null, string $transactionType = 'debit'): array {
+	public function getAllCategorySpending(string $userId, string $startDate, string $endDate, ?array $visibleAccountIds = null, string $transactionType = 'debit', bool $forBudget = false): array {
 		$query = fn (?array $accountIds): array => $this->transactionMapper->getSpendingSummary(
 			$userId, $startDate, $endDate,
 			visibleAccountIds: $accountIds,
 			transactionType: $transactionType,
-			netOpposite: true
+			netOpposite: true,
+			forBudget: $forBudget
 		);
 		if ($this->currencyTotals === null) {
 			$summary = $query($visibleAccountIds);
@@ -790,8 +801,9 @@ class CategoryService extends AbstractCrudService {
 		$categories = $this->findAll($userId);
 		$now = (new \DateTime())->format('Y-m-d H:i:s');
 
-		// Get the effective budgets for this month (to snapshot from)
-		$effectiveBudgets = $this->budgetSnapshotMapper->findEffectiveBatch($userId, $month);
+		// Get the effective budgets for this month (to snapshot from). One set
+		// for this month only stays this month's: it must not run on from here
+		$effectiveBudgets = $this->budgetSnapshotMapper->findEffectiveBatch($userId, $month, false);
 
 		$snapshots = [];
 		foreach ($categories as $category) {
@@ -906,6 +918,23 @@ class CategoryService extends AbstractCrudService {
 		return $snapshot;
 	}
 
+	/**
+	 * Budget a category for one month only (#507): the month gets this
+	 * amount and the normal budget applies again after it. Null goes back to
+	 * the normal budget.
+	 *
+	 * @throws \InvalidArgumentException|DoesNotExistException
+	 */
+	public function setOneMonthBudget(string $userId, int $categoryId, string $month, ?float $amount): void {
+		$this->find($categoryId, $userId);
+		if ($amount !== null && !($amount >= 0 && $amount < 1e12)) {
+			throw new \InvalidArgumentException($this->l->t('Enter an amount of zero or more'));
+		}
+		$this->budgetSnapshotMapper->setOneMonthBudget(
+			$userId, $categoryId, $month, $amount === null ? null : MoneyCalculator::add('0', $amount, 8)
+		);
+	}
+
 	/** @param BudgetSnapshot[] $snapshots */
 	private static function rowFor(array $snapshots, int $categoryId): ?BudgetSnapshot {
 		foreach ($snapshots as $snapshot) {
@@ -947,8 +976,20 @@ class CategoryService extends AbstractCrudService {
 	 *   amount    — manual/snapshot value (raw, for the budget input box)
 	 *   period    — budget period
 	 *   rollover  — envelope flag (eligible categories only)
-	 *   carried   — carryover into this month (0 unless rollover)
+	 *   carried   — carryover into this month (0 unless rollover), with the
+	 *               money moved in or out of the envelope during it (#495)
+	 *   moved     — the moved part of carried
+	 *   envelope  — an envelope runs here this month, so money can be moved
 	 *   available — effective budget incl. recurring fallback + carryover
+	 *   bills     — only with bills on top (#507): the category's recurring
+	 *               amount this month, added to amount in available
+	 *   oneMonth  — only when the amount is for this month only (#507), with
+	 *   normal    — the amount and period that apply again after it
+	 *   thisMonthOnly — how much of available belongs to this month alone (a
+	 *               one-month budget's difference, money moved), so a quarter's
+	 *               or year's total counts it once, not three or twelve times
+	 *   billsOverAverage — how far this month's bills are from their monthly
+	 *               average, which is what a quarter or year is made of
 	 *
 	 * Returns map of categoryId => array.
 	 */
@@ -956,13 +997,19 @@ class CategoryService extends AbstractCrudService {
 		$categories = $this->findAll($userId);
 		$snapshotOverrides = $this->budgetSnapshotMapper->findEffectiveBatch($userId, $month);
 		$carryovers = $this->carryoverService->getCarryovers($userId, $month, $categories, $visibleAccountIds);
+		$envelopes = $this->carryoverService->runningEnvelopes($categories, $month);
+		$moved = $envelopes === [] ? [] : $this->carryoverService->movedIn($userId, $month);
 		// Categories the user doesn't budget against get no entry at all
 		$notBudgeted = BudgetScope::excludedCategoryIds($categories);
 
-		// Recurring fallback only applies to current/future months (#269)
-		$recurring = $month >= $this->carryoverService->currentBudgetMonth($userId)
+		// Recurring fallback only applies to current/future months (#269).
+		// Bills on top (#507) are part of every month's limit: without them
+		// a past month was measured against its variable costs alone.
+		$billsOnTop = $this->recurringBudgetService->isOnTop($userId);
+		$recurring = $billsOnTop || $month >= $this->carryoverService->currentBudgetMonth($userId)
 			? $this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $month)
 			: [];
+		$averages = $billsOnTop ? $this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $month, true) : [];
 
 		$result = [];
 		foreach ($categories as $category) {
@@ -979,11 +1026,11 @@ class CategoryService extends AbstractCrudService {
 			}
 
 			$base = (float)($amount ?? 0);
-			if ($base <= 0 && isset($recurring[$catId])) {
-				$base = $this->recurringBudgetService->convertMonthlyToPeriod(
+			if (($billsOnTop || $base <= 0) && isset($recurring[$catId])) {
+				$base = RecurringBudgetService::withBills($base, $this->recurringBudgetService->convertMonthlyToPeriod(
 					(float)$recurring[$catId],
 					$period
-				);
+				), $billsOnTop);
 			}
 			$carried = $carryovers[$catId] ?? 0.0;
 
@@ -995,10 +1042,50 @@ class CategoryService extends AbstractCrudService {
 					&& $category->getType() === 'expense',
 				'carried' => round($carried, 2),
 				'available' => round($base + $carried, 2),
+				'moved' => isset($envelopes[$catId]) ? round($moved[$catId] ?? 0.0, 2) : 0.0,
+				'envelope' => isset($envelopes[$catId]),
 			];
+			if ($billsOnTop) {
+				$result[$catId]['bills'] = (float)($recurring[$catId] ?? 0);
+			}
+			if (!empty($snapshotOverrides[$catId]['oneMonth'])) {
+				$normal = $snapshotOverrides[$catId]['normal'];
+				$result[$catId]['oneMonth'] = true;
+				$result[$catId]['normal'] = [
+					'amount' => $normal !== null ? $normal['amount'] : $category->getBudgetAmount(),
+					'period' => $normal['period'] ?? $category->getBudgetPeriod() ?? 'monthly',
+				];
+			}
+			if ($period === 'weekly' || $period === 'monthly') {
+				$once = $result[$catId]['moved'] + self::overNormal($result[$catId], (float)($recurring[$catId] ?? 0), $billsOnTop);
+				if (abs($once) >= 0.005) {
+					$result[$catId]['thisMonthOnly'] = round($once, 8);
+				}
+				$over = $billsOnTop ? (float)($recurring[$catId] ?? 0) - (float)($averages[$catId] ?? 0) : 0.0;
+				if (abs($over) >= 0.005) {
+					$result[$catId]['billsOverAverage'] = round($over, 8);
+				}
+			}
 		}
 
 		return $result;
+	}
+
+	/** What a one-month budget has over the normal one's share of the month. */
+	private static function overNormal(array $entry, float $recurring, bool $billsOnTop): float {
+		if (!isset($entry['normal'])) {
+			return 0.0;
+		}
+		$normal = (float)BudgetPeriod::shareOf(max((float)($entry['normal']['amount'] ?? 0), 0.0), $entry['normal']['period'], '1');
+		return RecurringBudgetService::withBills((float)$entry['amount'], $recurring, $billsOnTop)
+			- RecurringBudgetService::withBills($normal, $recurring, $billsOnTop);
+	}
+
+	/** The amount set, with the bills when they come on top of it (#507). */
+	private static function ownBudget(array $entry): float {
+		return isset($entry['bills'])
+			? round((float)$entry['available'] - (float)$entry['carried'], 2)
+			: (float)($entry['amount'] ?? 0);
 	}
 
 	public function getBudgetAnalysis(string $userId, ?string $month = null, ?array $visibleAccountIds = null): array {
@@ -1026,7 +1113,7 @@ class CategoryService extends AbstractCrudService {
 				continue;
 			}
 			$catId = $category->getId();
-			$budget = $effectiveBudgets[$catId]['amount'] ?? 0;
+			$budget = self::ownBudget($effectiveBudgets[$catId] ?? []);
 			if ($budget > 0) {
 				if ($category->getType() === 'income') {
 					$incomeCategoryIds[] = $catId;
@@ -1038,10 +1125,10 @@ class CategoryService extends AbstractCrudService {
 
 		// Batch queries: debit for expenses, credit for income
 		$spendingMap = $this->transactionMapper->getCategorySpendingBatch(
-			$expenseCategoryIds, $startDate, $endDate, 'debit'
+			$expenseCategoryIds, $startDate, $endDate, 'debit', forBudget: true
 		);
 		$incomeMap = $this->transactionMapper->getCategorySpendingBatch(
-			$incomeCategoryIds, $startDate, $endDate, 'credit'
+			$incomeCategoryIds, $startDate, $endDate, 'credit', forBudget: true
 		);
 		$spendingMap = $spendingMap + $incomeMap;
 
@@ -1051,7 +1138,7 @@ class CategoryService extends AbstractCrudService {
 				continue;
 			}
 			$catId = $category->getId();
-			$budget = (float)($effectiveBudgets[$catId]['amount'] ?? 0);
+			$budget = self::ownBudget($effectiveBudgets[$catId] ?? []);
 			if ($budget > 0) {
 				$spent = $spendingMap[$catId] ?? 0.0;
 				$remaining = $budget - $spent;
@@ -1131,7 +1218,7 @@ class CategoryService extends AbstractCrudService {
 		// The page's own income figures, in the base currency when the
 		// accounts hold more than one
 		$income = [];
-		foreach ($this->getAllCategorySpending($userId, $startDate, $endDate, $visibleAccountIds, 'credit') as $row) {
+		foreach ($this->getAllCategorySpending($userId, $startDate, $endDate, $visibleAccountIds, 'credit', true) as $row) {
 			$catId = $row['categoryId'];
 			$category = $byId[$catId] ?? null;
 			if ($category === null || $category->getType() !== 'income' || isset($outOfReports[$catId])) {

@@ -221,4 +221,28 @@ class RecurringBudgetServiceTest extends TestCase {
 			$this->assertSame([5 => 100.0], $service->getMonthlyBudgetsByCategory('user1'));
 		}
 	}
+
+	// ===== Income amounts by month (#508) =====
+
+	public function testIncomeIsBudgetedAtTheMonthsOwnAmount(): void {
+		$income = $this->makeIncome(100.0, 'monthly', 9);
+		$income->setExpectedDay(15);
+		$income->setMonthAmounts('{"3":250}');
+		$this->billService->method('findActive')->willReturn([]);
+		$this->recurringIncomeService->method('findActive')->willReturn([$income]);
+
+		$this->assertSame(250.0, $this->service->getMonthlyBudgetsByCategory('user1', '2027-03')[9]);
+		$this->assertSame(100.0, $this->service->getMonthlyBudgetsByCategory('user1', '2027-04')[9]);
+	}
+
+	public function testQuarterlyIncomeIsBudgetedAtItsAverage(): void {
+		$income = $this->makeIncome(300.0, 'quarterly', 9);
+		$income->setExpectedMonth(3);
+		$income->setMonthAmounts('{"12":700}');
+		$this->billService->method('findActive')->willReturn([]);
+		$this->recurringIncomeService->method('findActive')->willReturn([$income]);
+
+		// (300 x 3 + 700) / 12
+		$this->assertSame(133.33, $this->service->getMonthlyBudgetsByCategory('user1', '2027-03')[9]);
+	}
 }

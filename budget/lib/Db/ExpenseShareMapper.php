@@ -59,6 +59,60 @@ class ExpenseShareMapper extends QBMapper {
 	}
 
 	/**
+	 * Find all shares of an expense that has no transaction.
+	 *
+	 * @return ExpenseShare[]
+	 */
+	public function findByExpense(int $expenseId, string $userId): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('*')
+			->from($this->getTableName())
+			->where($qb->expr()->eq('expense_id', $qb->createNamedParameter($expenseId, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)));
+
+		return $this->findEntities($qb);
+	}
+
+	/**
+	 * Delete all shares of an expense that has no transaction.
+	 */
+	public function deleteByExpense(int $expenseId, string $userId): void {
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete($this->getTableName())
+			->where($qb->expr()->eq('expense_id', $qb->createNamedParameter($expenseId, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)));
+
+		$qb->executeStatement();
+	}
+
+	/**
+	 * Which contact paid, for everything the user has split that a contact
+	 * paid for.
+	 *
+	 * @return array{transactions: array<int, int>, expenses: array<int, int>} transaction or expense id => contact id
+	 */
+	public function findPayers(string $userId): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('transaction_id', 'expense_id', 'contact_id')
+			->from($this->getTableName())
+			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)))
+			->andWhere($qb->expr()->isNotNull('payer_share'));
+
+		$result = $qb->executeQuery();
+		$payers = ['transactions' => [], 'expenses' => []];
+		while ($row = $result->fetch()) {
+			if ($row['expense_id'] !== null) {
+				$payers['expenses'][(int)$row['expense_id']] = (int)$row['contact_id'];
+			} elseif ($row['transaction_id'] !== null) {
+				$payers['transactions'][(int)$row['transaction_id']] = (int)$row['contact_id'];
+			}
+		}
+		$result->closeCursor();
+
+		return $payers;
+	}
+
+	/**
 	 * Find all shares for a contact.
 	 *
 	 * @return ExpenseShare[]
@@ -139,25 +193,36 @@ class ExpenseShareMapper extends QBMapper {
 	 * else's row: read live, it went on showing the recipient that row after
 	 * the account stopped being shared, later edits included.
 	 *
-	 * @return array[] Rows with keys: id, owner_user_id, transaction_id, amount,
-	 *                 is_settled, notes, currency, created_at, contact_name,
-	 *                 transaction_description, transaction_date, transaction_amount,
-	 *                 transaction_type
+	 * An expense without a transaction (expense_id set) carries its own
+	 * description, date, amount and note in the same fields.
+	 *
+	 * @return array[] Rows with keys: id, owner_user_id, transaction_id, expense_id,
+	 *                 amount, payer_share, is_settled, notes, currency, created_at,
+	 *                 contact_name, transaction_description, transaction_date,
+	 *                 transaction_amount, transaction_type
 	 */
 	public function findSharedWithNextcloudUser(string $nextcloudUserId, ?string $ownerUserId = null): array {
 		$qb = $this->db->getQueryBuilder();
-		$qb->select('es.id', 'es.transaction_id', 'es.amount', 'es.is_settled', 'es.notes', 'es.currency', 'es.created_at')
+		$qb->select('es.id', 'es.transaction_id', 'es.expense_id', 'es.amount', 'es.payer_share', 'es.is_settled', 'es.notes', 'es.currency', 'es.created_at')
 			->selectAlias('es.user_id', 'owner_user_id')
 			->selectAlias('c.name', 'contact_name')
 			->selectAlias('t.description', 'transaction_description')
 			->selectAlias('t.date', 'transaction_date')
 			->selectAlias('t.amount', 'transaction_amount')
 			->selectAlias('t.type', 'transaction_type')
+			->selectAlias('ex.description', 'expense_description')
+			->selectAlias('ex.date', 'expense_date')
+			->selectAlias('ex.amount', 'expense_amount')
+			->selectAlias('ex.notes', 'expense_notes')
 			->from($this->getTableName(), 'es')
 			->innerJoin('es', 'budget_contacts', 'c', $qb->expr()->eq('es.contact_id', 'c.id'))
 			->leftJoin('es', 'budget_transactions', 't', $qb->expr()->andX(
 				$qb->expr()->eq('es.transaction_id', 't.id'),
 				$this->sharerSeesTransaction($qb)
+			))
+			->leftJoin('es', 'budget_shared_expenses', 'ex', $qb->expr()->andX(
+				$qb->expr()->eq('es.expense_id', 'ex.id'),
+				$qb->expr()->eq('ex.user_id', 'es.user_id')
 			))
 			->where($qb->expr()->eq('c.nextcloud_user_id', $qb->createNamedParameter($nextcloudUserId)))
 			->orderBy('es.created_at', 'DESC');
@@ -170,7 +235,17 @@ class ExpenseShareMapper extends QBMapper {
 		$rows = $result->fetchAll();
 		$result->closeCursor();
 
-		return $rows;
+		return array_map(static function (array $row): array {
+			if (($row['expense_id'] ?? null) !== null) {
+				$row['transaction_description'] = $row['expense_description'];
+				$row['transaction_date'] = $row['expense_date'];
+				$row['transaction_amount'] = $row['expense_amount'];
+				$row['transaction_type'] = 'debit';
+				$row['notes'] = $row['notes'] ?? $row['expense_notes'];
+			}
+			unset($row['expense_description'], $row['expense_date'], $row['expense_amount'], $row['expense_notes']);
+			return $row;
+		}, $rows);
 	}
 
 	/**
@@ -271,7 +346,8 @@ class ExpenseShareMapper extends QBMapper {
 			if (!isset($balances[$contactId])) {
 				$balances[$contactId] = [];
 			}
-			$balances[$contactId][$currency] = (float)$row['balance'];
+			// += because a NULL currency folds into USD alongside a real USD group
+			$balances[$contactId][$currency] = ($balances[$contactId][$currency] ?? 0.0) + (float)$row['balance'];
 		}
 		$result->closeCursor();
 
@@ -279,7 +355,8 @@ class ExpenseShareMapper extends QBMapper {
 	}
 
 	/**
-	 * Get shared transaction IDs with their settlement status.
+	 * Get shared transaction IDs with their settlement status. Expenses
+	 * without a transaction are left out.
 	 *
 	 * @return array<int, string> transaction_id => 'shared' or 'settled'
 	 */
@@ -288,7 +365,8 @@ class ExpenseShareMapper extends QBMapper {
 		$qb->select('transaction_id')
 			->addSelect('is_settled')
 			->from($this->getTableName())
-			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)));
+			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)))
+			->andWhere($qb->expr()->isNotNull('transaction_id'));
 
 		$result = $qb->executeQuery();
 		$statuses = [];

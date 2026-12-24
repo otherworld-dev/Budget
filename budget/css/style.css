@@ -1977,6 +1977,39 @@
     line-height: 1.4;
 }
 
+/* What bulk linking did, and the rows it skipped (#510) */
+.bulk-transfer-result {
+    margin: 12px 0;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+/* Income amounts that differ by month (#508) */
+.income-month-amounts summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.income-month-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px 12px;
+    margin-top: 10px;
+}
+
+.income-month-grid label {
+    font-weight: normal;
+    margin: 0;
+}
+
+.income-month-grid label[hidden] {
+    display: none;
+}
+
+.income-month-grid input {
+    width: 100%;
+}
+
 /* Nextcloud Button System */
 button {
     display: inline-flex;
@@ -9051,6 +9084,13 @@ label .required {
     transition: border-color 0.15s ease;
 }
 
+/* Holds a list, so it needs the full field width. */
+#setting-simplefin-hosts {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+}
+
 .setting-input:focus {
     outline: none;
     border-color: var(--color-primary-element);
@@ -11650,7 +11690,7 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
 /* Budget Tree Header */
 .budget-tree-header {
     display: grid;
-    grid-template-columns: 2fr 120px 100px 100px 100px 150px;
+    grid-template-columns: minmax(0, 2fr) 120px 100px 100px 100px 150px;
     gap: 8px;
     padding: 12px 16px;
     background: var(--color-background-hover);
@@ -11662,6 +11702,55 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     top: 0;
     z-index: 2;
     column-gap: 16px;
+}
+
+/* The Bills column (#507), only when it is on */
+.budget-tree-header > .budget-col-bills {
+    display: none;
+}
+
+.with-bills .budget-tree-header > .budget-col-bills {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.budget-bills {
+    text-align: right;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.budget-bills.zero {
+    color: var(--color-text-maxcontrast);
+}
+
+@media (min-width: 1401px) {
+    .with-bills .budget-tree-header,
+    .with-bills .budget-category-row {
+        grid-template-columns: minmax(0, 2fr) 90px 120px 100px 100px 100px 130px;
+    }
+}
+
+/* Beside the open navigation there is much less room than the window has */
+@media (min-width: 769px) and (max-width: 1400px) {
+    .with-bills .budget-tree-header,
+    .with-bills .budget-category-row {
+        grid-template-columns: minmax(0, 1.5fr) 75px 90px 90px 75px 75px 90px;
+        column-gap: 10px;
+    }
+}
+
+/* Not enough room for the bar too, just above where the navigation folds away */
+@media (min-width: 1025px) and (max-width: 1150px) {
+    .with-bills .budget-tree-header,
+    .with-bills .budget-category-row {
+        grid-template-columns: minmax(0, 1fr) 75px 90px 90px 75px 75px;
+    }
+
+    .with-bills .budget-tree-header > .budget-col-progress,
+    .with-bills .budget-progress-wrapper {
+        display: none;
+    }
 }
 
 .budget-tree-header > div {
@@ -11680,7 +11769,7 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
 /* Budget Category Row */
 .budget-category-row {
     display: grid;
-    grid-template-columns: 2fr 120px 100px 100px 100px 150px;
+    grid-template-columns: minmax(0, 2fr) 120px 100px 100px 100px 150px;
     gap: 8px;
     column-gap: 16px;
     padding: 12px 16px;
@@ -11701,9 +11790,11 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     background: var(--color-background-dark);
 }
 
-/* Category Name Column */
+/* Category Name Column. The buttons go under a long name rather than push
+   the row's other columns out of line with the header. */
 .budget-category-name {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
     font-weight: 500;
@@ -11717,6 +11808,7 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
 }
 
 .budget-category-name .category-label {
+    max-width: calc(100% - 20px);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -11979,7 +12071,9 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     color: var(--color-primary-element, #0082c9);
 }
 
-/* Show the budget in the Bills Calendar (#459): the envelope toggle's twin */
+/* Show the budget in the Bills Calendar (#459) and move money between
+   envelopes (#495): the envelope toggle's twins */
+.budget-move-money,
 .budget-calendar-toggle {
     flex-shrink: 0;
     width: 22px;
@@ -11999,15 +12093,18 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     vertical-align: middle;
 }
 
+.budget-move-money svg,
 .budget-calendar-toggle svg {
     width: 14px;
     height: 14px;
 }
 
+.budget-move-money,
 .budget-category-row:hover .budget-calendar-toggle {
     opacity: 0.8;
 }
 
+.budget-move-money:hover,
 .budget-calendar-toggle:hover {
     opacity: 1;
     background: var(--color-background-hover, rgba(0, 0, 0, 0.05));
@@ -12018,6 +12115,337 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     opacity: 1;
     background: var(--color-primary-element-light, rgba(0, 130, 201, 0.2));
     color: var(--color-primary-element, #0082c9);
+}
+
+/* Sections under the budget tree, e.g. envelope transfers (#495) */
+.budget-section {
+    margin-top: 24px;
+    background: var(--color-main-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large);
+    overflow: clip;
+}
+
+.budget-section > summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--color-background-hover);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.budget-section > summary::before {
+    content: '\25B8';
+    color: var(--color-text-maxcontrast);
+}
+
+.budget-section[open] > summary::before {
+    content: '\25BE';
+}
+
+.budget-section-count,
+.envelope-move-off {
+    color: var(--color-text-maxcontrast);
+    font-weight: normal;
+    font-size: 0.8rem;
+}
+
+.budget-one-month-hint {
+    display: block;
+    width: 100%;
+    color: var(--color-text-maxcontrast);
+    font-size: 0.7rem;
+    line-height: 1.3;
+    text-align: right;
+}
+
+/* Two classes to win over Nextcloud's own button look */
+.budget-one-month-hint .budget-one-month-clear {
+    min-height: 0;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-primary-element);
+    font-size: inherit;
+    font-weight: normal;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.budget-one-month-hint .budget-one-month-clear:hover {
+    background: none;
+    color: var(--color-main-text);
+}
+
+.budget-section-hint {
+    margin: 0;
+    padding: 12px 16px;
+    color: var(--color-text-maxcontrast);
+}
+
+.budget-section-footer {
+    padding: 8px 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+.combined-budget-covers {
+    display: block;
+    color: var(--color-text-maxcontrast);
+    font-weight: normal;
+    font-size: 0.8rem;
+}
+
+.combined-budget-actions {
+    white-space: nowrap !important;
+}
+
+.combined-budget-options {
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--border-radius-element, 8px);
+}
+
+.combined-budget-options[hidden] {
+    display: none;
+}
+
+/* Scoped to win over the generic .form-group label/input rules */
+#combined-budget-modal .combined-budget-option,
+#combined-budget-modal .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 8px;
+    background: none;
+    font-weight: normal;
+    font-size: 14px;
+    color: var(--color-main-text);
+    cursor: pointer;
+}
+
+#combined-budget-modal .combined-budget-option input,
+#combined-budget-modal .checkbox-label input {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    margin: 0;
+}
+
+#combined-budget-modal .project-dates {
+    align-items: end;
+}
+
+.budget-section-table[hidden] {
+    display: none;
+}
+
+.budget-section-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.budget-section-table th,
+.budget-section-table td {
+    padding: 8px 16px;
+    border-top: 1px solid var(--color-border);
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.budget-section-table th {
+    font-size: 0.875rem;
+    color: var(--color-text-maxcontrast);
+}
+
+.budget-section-table .amount {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.budget-move-delete {
+    min-height: 0;
+    margin: 0;
+    padding: 6px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .budget-section-table thead {
+        display: none;
+    }
+
+    .budget-section-table tr {
+        display: block;
+        padding: 8px 0;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .budget-section-table td,
+    .budget-section-table td.amount {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 4px 16px;
+        border: none;
+        text-align: right;
+    }
+
+    .budget-section-table .budget-progress-bar {
+        flex: 0 0 120px;
+    }
+
+    .budget-section-table td.combined-budget-actions {
+        justify-content: flex-end;
+    }
+
+    .budget-section-table td.combined-budget-actions::before {
+        content: none;
+    }
+
+    .budget-section-table td::before {
+        flex-shrink: 0;
+        content: attr(data-label);
+        color: var(--color-text-maxcontrast);
+        font-size: 0.75rem;
+    }
+}
+
+/* Year plan (#507): its tab stands in for everything about one month */
+.year-plan-open .budget-container,
+.year-plan-open .budget-section,
+.year-plan-open .budget-summary-cards,
+.year-plan-open .view-header .view-controls {
+    display: none;
+}
+
+.year-plan-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+}
+
+.year-plan-header .form-text {
+    flex: 1 1 300px;
+    margin: 0;
+}
+
+/* The Bills Calendar's heatmap, green for a month with money left */
+.heatmap-grid.year-plan-heatmap {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.year-plan-heatmap .heatmap-month {
+    padding: 12px 8px;
+}
+
+.year-plan-heatmap .heatmap-month.positive {
+    background-color: color-mix(in srgb, var(--budget-color-positive) calc(var(--heat, 0) * 45%), var(--color-main-background));
+}
+
+.year-plan-heatmap .heatmap-month-name {
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.year-plan-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-large, 10px);
+}
+
+.year-plan-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+.year-plan-table th,
+.year-plan-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--color-border);
+    font-weight: normal;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.year-plan-table .amount {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.year-plan-table td.zero {
+    color: var(--color-text-maxcontrast);
+}
+
+/* The names stay in view while the months scroll */
+.year-plan-table th:first-child {
+    position: sticky;
+    left: 0;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: var(--color-main-background);
+}
+
+.year-plan-table thead th,
+.year-plan-table .year-plan-heading th {
+    color: var(--color-text-maxcontrast);
+    font-weight: 600;
+}
+
+.year-plan-table .year-plan-heading > :is(th, td) {
+    background: var(--color-background-hover);
+    color: var(--color-main-text);
+}
+
+.year-plan-table .year-plan-total > *,
+.year-plan-table .year-plan-result > * {
+    font-weight: 600;
+}
+
+.year-plan-table .year-plan-result > * {
+    border-top: 2px solid var(--color-border-dark);
+    border-bottom: none;
+    font-size: 0.85rem;
+}
+
+.year-plan-table .year-plan-result .positive {
+    color: var(--budget-color-positive);
+}
+
+.year-plan-table .year-plan-result .negative {
+    color: var(--budget-color-negative);
+}
+
+@media (max-width: 1024px) {
+    .heatmap-grid.year-plan-heatmap {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .heatmap-grid.year-plan-heatmap {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .year-plan-table th:first-child {
+        max-width: 120px;
+    }
 }
 
 /* Budget Snapshot Controls */
@@ -12253,6 +12681,14 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
 }
 
 /* Responsive Budget */
+@media (min-width: 1025px) and (max-width: 1200px) {
+    .budget-tree-header,
+    .budget-category-row {
+        grid-template-columns: minmax(0, 1.5fr) 100px 90px 80px 80px 100px;
+        column-gap: 10px;
+    }
+}
+
 @media (max-width: 1024px) {
     .budget-summary-cards {
         grid-template-columns: repeat(2, 1fr);
@@ -12260,7 +12696,7 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
 
     .budget-tree-header,
     .budget-category-row {
-        grid-template-columns: 1.5fr 100px 90px 80px 80px 120px;
+        grid-template-columns: minmax(0, 1.5fr) 100px 90px 80px 80px 120px;
     }
 }
 
@@ -15298,6 +15734,297 @@ button.secondary.compact {
     }
 }
 
+/* ==========================================
+   Investments page (#500)
+   Cards, sections and dialogs are the Assets page's
+   ========================================== */
+
+.investment-icon {
+    background: var(--color-primary-element-light, rgba(0, 130, 201, 0.1));
+    color: var(--color-primary-element, #0082c9);
+}
+
+.invest-min0 {
+    min-width: 0;
+}
+
+.invest-gain {
+    font-variant-numeric: tabular-nums;
+}
+
+.invest-gain.positive {
+    color: var(--budget-color-positive);
+}
+
+.invest-gain.negative {
+    color: var(--budget-color-negative);
+}
+
+.invest-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+    margin: 0;
+}
+
+.invest-facts-wide {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+}
+
+.invest-facts dt,
+.invest-facts dd {
+    /* Nextcloud lays dt and dd out side by side */
+    display: block;
+    width: auto;
+    padding: 0;
+    text-align: start;
+}
+
+.invest-facts dt {
+    font-size: 12px;
+    color: var(--color-text-maxcontrast);
+}
+
+.invest-facts dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.invest-overview-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 48px;
+    margin-bottom: 20px;
+}
+
+.invest-overview-value {
+    font-size: 24px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.invest-note {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--color-text-maxcontrast);
+    line-height: 1.5;
+}
+
+.form-block > .invest-note {
+    margin: 0 0 14px;
+}
+
+.form-block > .invest-note strong {
+    color: var(--color-main-text);
+    font-size: 15px;
+}
+
+.invest-empty {
+    margin: 0;
+    color: var(--color-text-maxcontrast);
+}
+
+.invest-table th,
+.invest-table td {
+    padding: 10px 8px;
+    white-space: normal;
+}
+
+.invest-table td.text-right {
+    white-space: nowrap;
+}
+
+.invest-table td {
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+}
+
+.invest-table small {
+    display: block;
+    font-size: 12px;
+    color: var(--color-text-maxcontrast);
+}
+
+.invest-table .invest-actions {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.invest-table .invest-actions .secondary {
+    padding: 6px 10px;
+}
+
+.invest-table .invest-actions button {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0;
+}
+
+/* The id outranks Nextcloud's own button style */
+#investment-holdings .invest-unfold {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: var(--color-main-text);
+    font-weight: normal;
+    text-align: left;
+}
+
+.invest-unpriced {
+    font-size: 12px;
+    color: var(--color-warning-text, var(--color-main-text));
+}
+
+.data-table .invest-unfolded,
+.data-table tbody .invest-unfolded:hover {
+    background: var(--color-background-dark);
+}
+
+.invest-unfolded h5 {
+    margin: 18px 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.invest-subtable tr.invest-sale td {
+    font-weight: 600;
+}
+
+.invest-subtable tr.invest-sale-lot td:first-child {
+    padding-left: 28px;
+}
+
+.invest-prices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.invest-prices li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-element, 8px);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.invest-prices .icon-button {
+    margin: 0;
+}
+
+.invest-new-security {
+    margin-bottom: 14px;
+    padding-left: 14px;
+    border-left: 3px solid var(--color-border-dark, var(--color-border));
+}
+
+.invest-ratio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.invest-ratio input {
+    width: 90px;
+}
+
+.invest-total {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Room for a table inside the holdings table */
+.data-table .invest-unfolded > td {
+    padding: 4px 16px 16px;
+}
+
+/* A phone has no room for seven columns: each row becomes a card, every
+   figure beside the name of its column. */
+@media (max-width: 640px) {
+    .invest-table,
+    .invest-table tbody,
+    .invest-table tr,
+    .invest-table td {
+        display: block;
+    }
+
+    .invest-table thead {
+        display: none;
+    }
+
+    .invest-table tr {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .invest-table tr.invest-unfolded {
+        padding: 10px;
+    }
+
+    .invest-table td,
+    .invest-table td.text-right {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: baseline;
+        gap: 0 12px;
+        padding: 4px 0;
+        border-bottom: none;
+        text-align: right;
+        font-weight: normal;
+    }
+
+    .invest-table td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 auto;
+        max-width: 50%;
+        margin-inline-end: auto;
+        font-size: 12px;
+        color: var(--color-text-maxcontrast);
+        text-align: left;
+    }
+
+    .invest-table td:has(.invest-unfold) {
+        justify-content: flex-start;
+    }
+
+    .invest-table td:has(.invest-unfold)::before {
+        content: none;
+    }
+
+    .invest-table tr.invest-unfolded > td {
+        display: block;
+        text-align: left;
+    }
+
+    .invest-table td.invest-actions {
+        justify-content: flex-end;
+    }
+
+    .invest-subtable tr.invest-sale-lot {
+        padding-left: 14px;
+    }
+
+    .invest-subtable tr.invest-sale-lot td:first-child {
+        padding-left: 0;
+    }
+}
+
 /* ========================================
    Split Transaction Modal Styles
    ======================================== */
@@ -15390,6 +16117,31 @@ button.secondary.compact {
 
 .split-row:last-child {
     border-bottom: none;
+}
+
+/* A part's own tags (#515): one line under the row, opening to the choices */
+.split-tags-field {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.split-tags-field summary {
+    cursor: pointer;
+    padding: 4px 0;
+    font-size: 12px;
+    color: var(--color-text-maxcontrast);
+}
+
+.split-tags-field .split-tags-label {
+    margin-inline-end: 6px;
+}
+
+.split-tags-options {
+    padding: 6px 0 2px;
+}
+
+.split-tags-options .tag-set-selector:last-child {
+    margin-bottom: 0;
 }
 
 .split-row select,
@@ -15679,6 +16431,18 @@ button.secondary.compact {
     .split-row {
         grid-template-columns: 1fr;
         gap: 8px;
+    }
+
+    /* Amount and category side by side, the description below them. The
+       wide-screen columns above win over the rule before this one, and left
+       a category box a few letters wide. */
+    #inline-splits-section .split-row {
+        grid-template-columns: 110px minmax(0, 1fr) 40px;
+    }
+
+    #inline-splits-section .split-category-field,
+    #inline-splits-section .split-description-field {
+        grid-column: span 2;
     }
 
     .splits-header span:last-child {
@@ -16603,11 +17367,13 @@ button.secondary.compact {
     text-align: right;
 }
 
-.contact-card .contact-balance.owed {
+.contact-card .contact-balance.owed,
+.contact-card .contact-balance .owed {
     color: var(--color-success);
 }
 
-.contact-card .contact-balance.owing {
+.contact-card .contact-balance.owing,
+.contact-card .contact-balance .owing {
     color: var(--color-error);
 }
 
@@ -16659,11 +17425,13 @@ button.secondary.compact {
     font-weight: 600;
 }
 
-.contact-details-header .balance-value.owed {
+.contact-details-header .balance-value.owed,
+.contact-details-header .balance-value .owed {
     color: var(--color-success);
 }
 
-.contact-details-header .balance-value.owing {
+.contact-details-header .balance-value.owing,
+.contact-details-header .balance-value .owing {
     color: var(--color-error);
 }
 
@@ -16764,6 +17532,66 @@ button.secondary.compact {
 
 .share-item .share-origin {
     font-size: 12px;
+    color: var(--color-text-maxcontrast);
+}
+
+/* An expense without a transaction is edited from its line */
+.share-item.has-actions {
+    grid-template-columns: 80px 1fr 100px 80px 28px;
+}
+
+.share-item .share-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.share-item .share-actions .action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    min-height: 28px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--color-text-maxcontrast);
+    cursor: pointer;
+}
+
+.share-item .share-actions .action-btn:hover {
+    color: var(--color-main-text);
+}
+
+/* Four fixed columns left the description a few letters on a phone */
+@media (max-width: 480px) {
+    .share-item,
+    .share-item.has-actions {
+        grid-template-columns: minmax(0, 1fr) auto 28px;
+        gap: 4px 8px;
+    }
+
+    .share-item .share-date { grid-area: 1 / 1; }
+    .share-item .share-desc { grid-area: 2 / 1; white-space: normal; }
+    .share-item .share-amount { grid-area: 2 / 2; }
+    .share-item .share-status { grid-area: 1 / 2; }
+    .share-item .share-actions { grid-area: 1 / 3 / 3 / 4; }
+}
+
+.settlement-share-item .share-origin {
+    color: var(--color-text-maxcontrast);
+}
+
+.settlement-share-item[hidden] {
+    display: none;
+}
+
+.settlement-total #settlement-total-amount {
+    text-align: right;
+}
+
+.share-person-paid {
     color: var(--color-text-maxcontrast);
 }
 
@@ -17534,6 +18362,22 @@ button.secondary.compact {
 }
 
 /* Results Summary */
+.results-split-parts {
+    margin: 12px 0 0;
+    text-align: center;
+    color: var(--color-text-maxcontrast);
+}
+
+.results-split-parts:empty {
+    display: none;
+}
+
+/* The transaction a split part in the rule preview belongs to */
+.rule-part-of {
+    display: block;
+    color: var(--color-text-maxcontrast);
+}
+
 .results-summary {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));

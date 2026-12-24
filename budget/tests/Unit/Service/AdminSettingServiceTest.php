@@ -63,13 +63,42 @@ class AdminSettingServiceTest extends TestCase {
 
 	public function testGetAllReturnsStructuredArray(): void {
 		$this->config->method('getAppValue')
-			->with(Application::APP_ID, 'bank_sync_enabled', 'false')
-			->willReturn('true');
+			->willReturnMap([
+				[Application::APP_ID, 'bank_sync_enabled', 'false', 'true'],
+				[Application::APP_ID, 'simplefin_hosts', '[]', '[]'],
+			]);
 
 		$result = $this->service->getAll();
 
 		$this->assertIsArray($result);
 		$this->assertArrayHasKey('bankSyncEnabled', $result);
 		$this->assertTrue($result['bankSyncEnabled']);
+		$this->assertSame([], $result['simplefinHosts']);
+	}
+
+	// ===== SimpleFIN hosts (#514) =====
+
+	public function testHostsAreNormalised(): void {
+		$this->assertSame(
+			['synci.example', 'fin.example.org'],
+			AdminSettingService::parseHosts(" Synci.example,\nhttps://fin.example.org/claim/1 ; *.synci.example. ")
+		);
+		$this->assertSame([], AdminSettingService::parseHosts(' '));
+	}
+
+	public static function badHosts(): array {
+		return [['localhost'], ['10.0.0.1'], ['[::1]'], ['nas.local'], ['com'], ['router.lan'], ['http://'], ['a b_c.example'], ['127.1']];
+	}
+
+	/** The server would send requests there, so nothing on the local network. */
+	#[\PHPUnit\Framework\Attributes\DataProvider('badHosts')]
+	public function testLocalNamesAndAddressesAreRefused(string $host): void {
+		$this->expectException(\InvalidArgumentException::class);
+		AdminSettingService::parseHosts($host);
+	}
+
+	public function testAnUnreadableStoredListIsEmpty(): void {
+		$this->config->method('getAppValue')->willReturn('oops');
+		$this->assertSame([], $this->service->getSimpleFinHosts());
 	}
 }

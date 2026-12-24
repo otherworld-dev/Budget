@@ -1829,14 +1829,14 @@ export default class ReportsModule {
         const picked = Number(yearSelect.value) || currentYear;
         yearSelect.innerHTML = '';
 
-        // Add 5 years: 2 past, current, 2 future
-        for (let year = currentYear - 2; year <= currentYear + 2; year++) {
+        // 2 past, current, 5 future
+        for (let year = currentYear - 2; year <= currentYear + 5; year++) {
             const option = document.createElement('option');
             option.value = year;
             option.textContent = year;
             yearSelect.appendChild(option);
         }
-        yearSelect.value = String(picked >= currentYear - 2 && picked <= currentYear + 2 ? picked : currentYear);
+        yearSelect.value = String(picked >= currentYear - 2 && picked <= currentYear + 5 ? picked : currentYear);
     }
 
     async generateBillsCalendar() {
@@ -2051,7 +2051,8 @@ export default class ReportsModule {
      * income still due (#393). Drawn in the account's own currency; the
      * months already gone are blank. Each cell's tooltip breaks the month
      * down and the row's gives the starting balance and the lowest point.
-     * With no account picked, or another year, there is no balance to start
+     * A later year opens on the balance the year before it ends on (#501).
+     * With no account picked, or a past year, there is no balance to start
      * from, so a hint stands in for the row. An account shared with the user
      * gets none either: the server knows only the user's own bills and
      * income, so the other person's bills on it would be missing.
@@ -2063,10 +2064,10 @@ export default class ReportsModule {
             if (picked && picked._shared) {
                 return `<tr class="balance-hint-row"><td colspan="13">${t('budget', 'The projected balance is only shown for your own accounts, not ones shared with you.')}</td></tr>`;
             }
-            return `<tr class="balance-hint-row"><td colspan="13">${t('budget', 'Pick an account above to see its projected balance for the rest of the year.')}</td></tr>`;
+            return `<tr class="balance-hint-row"><td colspan="13">${t('budget', 'Pick an account above to see its projected balance.')}</td></tr>`;
         }
         if (!projectedBalance) {
-            return `<tr class="balance-hint-row"><td colspan="13">${t('budget', 'The projected balance is only shown for the current year.')}</td></tr>`;
+            return `<tr class="balance-hint-row"><td colspan="13">${t('budget', 'The projected balance is only shown for this year and later years.')}</td></tr>`;
         }
 
         const monthNames = Array.from({ length: 12 }, (_, i) => formatters.monthName(i + 1));
@@ -2093,10 +2094,17 @@ export default class ReportsModule {
             cells.push(`<td class="balance-cell${balance < 0 ? ' negative' : ''}" title="${dom.escapeHtml(title)}">${money(balance)}</td>`);
         }
 
-        let title = t('budget', '{account} today: {balance}. Each month carries on from the month before, less the bills and plus the transfers and recurring income still due.', {
-            account: account.name,
-            balance: money(account.balance),
-        });
+        const laterYear = this.billsCalendarData?.year > new Date().getFullYear();
+        let title = laterYear
+            ? t('budget', '{account} at the start of {year}: {balance}, as projected from today. Each month carries on from the month before, less the bills and plus the transfers and recurring income still due.', {
+                account: account.name,
+                year: this.billsCalendarData.year,
+                balance: money(account.openingBalance),
+            })
+            : t('budget', '{account} today: {balance}. Each month carries on from the month before, less the bills and plus the transfers and recurring income still due.', {
+                account: account.name,
+                balance: money(account.balance),
+            });
         if (lowest !== null) {
             title += ' ' + t('budget', 'Lowest: {balance} in {month}.', {
                 balance: money(lowest.balance),

@@ -173,6 +173,16 @@ style('budget', 'budget-app');
                 <?php p($l->t('Assets')); ?>
             </a>
         </li>
+        <li class="app-navigation-entry" data-id="investments">
+            <a href="#investments" class="nav-icon-investments svg">
+                <span class="app-navigation-entry-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+                    </svg>
+                </span>
+                <?php p($l->t('Investments')); ?>
+            </a>
+        </li>
         <li class="app-navigation-entry" data-id="shared-expenses">
             <a href="#shared-expenses" class="nav-icon-split svg">
                 <span class="app-navigation-entry-icon">
@@ -903,6 +913,15 @@ style('budget', 'budget-app');
                             <h3><?php p($l->t('Pension Projection')); ?></h3>
                         </div>
                         <div id="pension-projection-widget-content" class="widget-content">
+                            <div class="empty-state-small"><?php p($l->t('Loading...')); ?></div>
+                        </div>
+                    </div>
+
+                    <div id="investments-card" class="dashboard-card dashboard-tile-s" data-widget-id="investments" data-widget-category="widget" style="display: none;">
+                        <div class="card-header">
+                            <h3><?php p($l->t('Investments')); ?></h3>
+                        </div>
+                        <div id="investments-widget-content" class="widget-content">
                             <div class="empty-state-small"><?php p($l->t('Loading...')); ?></div>
                         </div>
                     </div>
@@ -1775,6 +1794,7 @@ style('budget', 'budget-app');
                     <button id="bulk-unreconcile-btn" class="secondary"><?php p($l->t('Unreconciled')); ?></button>
                     <button id="bulk-edit-btn" class="secondary"><?php p($l->t('Edit Fields...')); ?></button>
                     <button id="bulk-tags-btn" class="secondary"><?php p($l->t('Tags...')); ?></button>
+                    <button id="bulk-transfer-btn" class="secondary"><?php p($l->t('Link as Transfer...')); ?></button>
                     <button id="bulk-delete-btn" class="danger"><?php p($l->t('Delete')); ?></button>
                     <button id="cancel-bulk-btn" class="secondary"><?php p($l->t('Cancel')); ?></button>
                 </div>
@@ -2288,12 +2308,29 @@ style('budget', 'budget-app');
                 <button class="tab-button" role="tab" aria-selected="false" data-budget-type="income">
                     <?php p($l->t('Income')); ?>
                 </button>
+                <button class="tab-button" role="tab" aria-selected="false" data-budget-type="year">
+                    <?php p($l->t('Year plan')); ?>
+                </button>
+            </div>
+
+            <!-- Year plan (#507): in place of the month's budgets on its tab -->
+            <div id="budget-year-plan" class="budget-year-plan" hidden>
+                <div class="year-plan-header">
+                    <div class="budget-period-selector">
+                        <button type="button" id="year-plan-prev" class="budget-month-nav" title="<?php p($l->t('Previous year')); ?>" aria-label="<?php p($l->t('Previous year')); ?>">&#x276E;</button>
+                        <select id="year-plan-year" aria-label="<?php p($l->t('Year')); ?>"></select>
+                        <button type="button" id="year-plan-next" class="budget-month-nav" title="<?php p($l->t('Next year')); ?>" aria-label="<?php p($l->t('Next year')); ?>">&#x276F;</button>
+                    </div>
+                    <p class="form-text"><?php p($l->t('Bills and recurring income in the month they fall due, plus what your budgets allow beside them. It is a plan: what you actually spent is on the other tabs.')); ?></p>
+                </div>
+                <div id="year-plan-content"></div>
             </div>
 
             <!-- Budget Tree Container -->
             <div class="budget-container">
                 <div class="budget-tree-header">
                     <div class="budget-col-name"><?php p($l->t('Category')); ?></div>
+                    <div class="budget-col-bills" id="budget-col-bills"></div>
                     <div class="budget-col-budget"><?php p($l->t('Budget')); ?></div>
                     <div class="budget-col-period"><?php p($l->t('Period')); ?></div>
                     <div class="budget-col-spent"><?php p($l->t('Spent')); ?></div>
@@ -2315,6 +2352,54 @@ style('budget', 'budget-app');
                     </div>
                 </div>
             </div>
+
+            <!-- Combined budgets (#503): one limit over several categories -->
+            <details class="budget-section" id="combined-budgets-section" hidden>
+                <summary>
+                    <span class="section-title"><?php p($l->t('Combined budgets')); ?></span>
+                    <span class="budget-section-count" id="combined-budgets-count"></span>
+                </summary>
+                <p class="budget-section-hint" id="combined-budgets-empty"><?php p($l->t('A combined budget is one limit over several categories, and only some accounts if you like. It comes on top of your category budgets and adds nothing to the totals above.')); ?></p>
+                <table class="budget-section-table" id="combined-budgets-table" hidden>
+                    <thead>
+                        <tr>
+                            <th><?php p($l->t('Name')); ?></th>
+                            <th class="amount"><?php p($l->t('Budget')); ?></th>
+                            <th><?php p($l->t('Period')); ?></th>
+                            <th class="amount"><?php p($l->t('Spent')); ?></th>
+                            <th class="amount"><?php p($l->t('Remaining')); ?></th>
+                            <th><?php p($l->t('Progress')); ?></th>
+                            <th><span class="visually-hidden"><?php p($l->t('Actions')); ?></span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="combined-budgets-list"></tbody>
+                </table>
+                <div class="budget-section-footer">
+                    <button type="button" class="secondary" id="combined-budget-add"><?php p($l->t('New combined budget')); ?></button>
+                </div>
+            </details>
+
+            <!-- Money moved between envelopes (#495); hidden until there is some -->
+            <details class="budget-section" id="envelope-moves-section" hidden>
+                <summary>
+                    <span class="section-title"><?php p($l->t('Envelope transfers')); ?></span>
+                    <span class="budget-section-count" id="envelope-moves-count"></span>
+                </summary>
+                <table class="budget-section-table">
+                    <thead>
+                        <tr>
+                            <th><?php p($l->t('Date')); ?></th>
+                            <th><?php p($l->t('Budget month')); ?></th>
+                            <th><?php p($l->t('From')); ?></th>
+                            <th><?php p($l->t('To')); ?></th>
+                            <th class="amount"><?php p($l->t('Amount')); ?></th>
+                            <th><?php p($l->t('Note')); ?></th>
+                            <th><span class="visually-hidden"><?php p($l->t('Actions')); ?></span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="envelope-moves-list"></tbody>
+                </table>
+            </details>
         </div>
 
         <!-- Import View -->
@@ -4206,6 +4291,99 @@ style('budget', 'budget-app');
             </div>
         </div>
 
+        <!-- Investments View (#500) -->
+        <div id="investments-view" class="view">
+            <div class="view-header">
+                <h2><?php p($l->t('Investments')); ?></h2>
+                <button id="add-investment-btn" class="primary">
+                    <span class="icon-add" aria-hidden="true"></span>
+                    <?php p($l->t('Add Portfolio')); ?>
+                </button>
+            </div>
+
+            <div id="investments-totals">
+                <div class="assets-summary">
+                <div class="summary-card">
+                    <div class="summary-content">
+                        <div class="summary-value" id="investments-total-value">--</div>
+                        <div class="summary-label"><?php p($l->t('Total value')); ?></div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-content">
+                        <div class="summary-value" id="investments-total-gain">--</div>
+                        <div class="summary-label"><?php p($l->t('Unrealised gain')); ?></div>
+                    </div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-content">
+                        <div class="summary-value" id="investments-total-return">--</div>
+                        <div class="summary-label"><?php p($l->t('Total return')); ?></div>
+                    </div>
+                </div>
+                </div>
+                <div id="investments-warning" class="conversion-warning" style="display: none;"></div>
+            </div>
+
+            <div id="investments-list" class="assets-list"></div>
+
+            <div class="empty-investments" id="empty-investments" style="display: none;">
+                <div class="empty-content">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor" style="opacity: 0.5;" aria-hidden="true">
+                        <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+                    </svg>
+                    <h3><?php p($l->t('No investments yet')); ?></h3>
+                    <p><?php p($l->t('Keep track of shares, funds and ETFs. Make a portfolio for each account you hold them in, enter what you buy and sell, and type in a price now and then. You will see what each holding cost, what it is worth, and what every sale gained. Prices are not downloaded.')); ?></p>
+                    <button class="primary" id="empty-investments-add-btn">
+                        <span class="icon-add" aria-hidden="true"></span>
+                        <?php p($l->t('Add Your First Portfolio')); ?>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Investment Details View (separate full-page view, like asset-details-view) -->
+        <div id="investment-details-view" class="view" style="display: none;">
+            <div class="view-header">
+                <div class="breadcrumb">
+                    <button id="back-to-investments-btn" class="breadcrumb-back">
+                        <span aria-hidden="true">←</span>
+                        <?php p($l->t('Investments')); ?>
+                    </button>
+                    <span class="breadcrumb-separator">/</span>
+                    <h2 id="investment-detail-name"></h2>
+                </div>
+                <div class="view-controls">
+                    <button id="investment-edit-btn" class="secondary">
+                        <span class="icon-rename" aria-hidden="true"></span>
+                        <?php p($l->t('Edit')); ?>
+                    </button>
+                    <button id="investment-add-transaction-btn" class="primary">
+                        <span class="icon-add" aria-hidden="true"></span>
+                        <?php p($l->t('Add Transaction')); ?>
+                    </button>
+                </div>
+            </div>
+
+            <div class="asset-details-container">
+                <div id="investment-overview" class="asset-overview-card"></div>
+                <div id="investment-chart-section" class="asset-chart-section" style="display: none;">
+                    <h4><?php p($l->t('Value over time')); ?></h4>
+                    <div class="chart-container">
+                        <canvas id="investment-value-chart"></canvas>
+                    </div>
+                </div>
+                <div class="asset-chart-section">
+                    <h4><?php p($l->t('Holdings')); ?></h4>
+                    <div id="investment-holdings" class="table-responsive"></div>
+                </div>
+                <div class="asset-chart-section">
+                    <h4><?php p($l->t('Transactions')); ?></h4>
+                    <div id="investment-transactions" class="table-responsive"></div>
+                </div>
+            </div>
+        </div>
+
         <!-- Asset Modal (Add/Edit) -->
 
         <!-- Asset Value Update Modal -->
@@ -4294,6 +4472,7 @@ style('budget', 'budget-app');
             <div class="view-header">
                 <h2><?php p($l->t('Shared Expenses')); ?></h2>
                 <div class="view-controls">
+                    <button id="add-paid-expense-btn" class="secondary"><?php p($l->t('Add expense paid by someone else')); ?></button>
                     <button id="add-contact-btn" class="primary">
                         <span class="icon-add" aria-hidden="true"></span>
                         <?php p($l->t('Add Contact')); ?>
@@ -4555,6 +4734,27 @@ style('budget', 'budget-app');
                                     <small><?php p($l->t('A category with no budget of its own uses the monthly total of its recurring bills and income as its budget, marked auto on the Budget page. Turn this off to budget only the amounts you set. Bills keep working the same either way.')); ?></small>
                                 </div>
                             </label>
+                        </div>
+
+                        <div class="setting-item checkbox-setting">
+                            <label>
+                                <input type="checkbox" id="setting-budget-bills-on-top" class="setting-input">
+                                <div>
+                                    <strong><?php p($l->t('Show bills in their own column on the Budget page')); ?></strong>
+                                    <small><?php p($l->t('Adds a Bills column (Recurring on the Income tab). The amount you type is then for the variable costs, and the budget is that amount plus the bills. Past months use what the bills really took. Replaces the setting above while it is on.')); ?></small>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="setting-item" id="budget-bills-counting-item">
+                            <label for="setting-budget-bills-counting">
+                                <strong><?php p($l->t('Count bills in the Bills column')); ?></strong>
+                                <small><?php p($l->t('A yearly bill of 120 is 10 every month, or 120 in the month it falls due. Envelope budgets always count them in the month due, and categories budgeted by the quarter or year always use the average.')); ?></small>
+                            </label>
+                            <select id="setting-budget-bills-counting" class="setting-input">
+                                <option value="average"><?php p($l->t('Averaged per month')); ?></option>
+                                <option value="due"><?php p($l->t('In full in the month due')); ?></option>
+                            </select>
                         </div>
 
                         <div class="setting-item">
@@ -5075,6 +5275,11 @@ style('budget', 'budget-app');
                                 </div>
                             </label>
                         </div>
+                        <div class="setting-item" id="setting-simplefin-hosts-row">
+                            <label for="setting-simplefin-hosts"><strong><?php p($l->t('Other SimpleFIN services')); ?></strong></label>
+                            <input type="text" id="setting-simplefin-hosts" placeholder="example.org" autocomplete="off" spellcheck="false" aria-describedby="setting-simplefin-hosts-help">
+                            <small id="setting-simplefin-hosts-help"><?php p($l->t('Host names, separated by commas, of other services that speak the SimpleFIN protocol. Subdomains are included, and simplefin.org always works. This server sends requests to these addresses and they see the bank data they pass on, so only add services you trust. Removing one stops its connections from syncing.')); ?></small>
+                        </div>
                     </div>
 
                     <h4><?php p($l->t('Receipt scanning')); ?></h4>
@@ -5373,6 +5578,85 @@ style('budget', 'budget-app');
             <button type="button" id="project-delete-btn" class="danger"><?php p($l->t('Delete')); ?></button>
             <button type="button" class="secondary close-btn"><?php p($l->t('Close')); ?></button>
         </div>
+    </div>
+</div>
+
+<!-- Combined budget (#503) -->
+<div id="combined-budget-modal" class="modal" style="display: none;" role="dialog" aria-labelledby="combined-budget-title" aria-hidden="true">
+    <div class="modal-content">
+        <h3 id="combined-budget-title"><?php p($l->t('New combined budget')); ?></h3>
+        <form id="combined-budget-form">
+            <div class="form-group">
+                <label for="combined-budget-name"><?php p($l->t('Name')); ?> <span class="required">*</span></label>
+                <input type="text" id="combined-budget-name" maxlength="255" required placeholder="<?php p($l->t('e.g., Going out')); ?>">
+            </div>
+            <div class="project-dates">
+                <div class="form-group">
+                    <label for="combined-budget-amount"><?php p($l->t('Budget')); ?> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="combined-budget-amount" min="0" required placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label for="combined-budget-period"><?php p($l->t('Period')); ?></label>
+                    <select id="combined-budget-period">
+                        <option value="weekly"><?php p($l->t('Weekly')); ?></option>
+                        <option value="monthly"><?php p($l->t('Monthly')); ?></option>
+                        <option value="quarterly"><?php p($l->t('Quarterly')); ?></option>
+                        <option value="yearly"><?php p($l->t('Yearly')); ?></option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group" role="group" aria-labelledby="combined-budget-categories-label">
+                <span class="project-allocations-label" id="combined-budget-categories-label"><?php p($l->t('Categories')); ?></span>
+                <div id="combined-budget-categories" class="combined-budget-options"></div>
+                <small class="form-text"><?php p($l->t('A category brings its subcategories with it. Each is counted once.')); ?></small>
+                <small class="form-text" id="combined-budget-kept" hidden></small>
+            </div>
+            <div class="form-group">
+                <label class="checkbox-label" for="combined-budget-some-accounts">
+                    <input type="checkbox" id="combined-budget-some-accounts">
+                    <span><?php p($l->t('Count only some accounts')); ?></span>
+                </label>
+                <div id="combined-budget-accounts" class="combined-budget-options" role="group" aria-label="<?php p($l->t('Accounts')); ?>" hidden></div>
+                <small class="form-text"><?php p($l->t('Otherwise every account counts, except those left out of budgets.')); ?></small>
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Save')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Move money between envelopes (#495) -->
+<div id="envelope-move-modal" class="modal" style="display: none;" role="dialog" aria-labelledby="envelope-move-title" aria-hidden="true">
+    <div class="modal-content">
+        <h3 id="envelope-move-title"><?php p($l->t('Move money')); ?></h3>
+        <form id="envelope-move-form">
+            <div class="form-group">
+                <label for="envelope-move-from"><?php p($l->t('From')); ?></label>
+                <select id="envelope-move-from" required aria-describedby="envelope-move-from-available"></select>
+                <small class="form-text" id="envelope-move-from-available" aria-live="polite"></small>
+            </div>
+            <div class="form-group">
+                <label for="envelope-move-to"><?php p($l->t('To')); ?></label>
+                <select id="envelope-move-to" required aria-describedby="envelope-move-to-available"></select>
+                <small class="form-text" id="envelope-move-to-available" aria-live="polite"></small>
+            </div>
+            <div class="form-group">
+                <label for="envelope-move-amount"><?php p($l->t('Amount')); ?> <span class="required">*</span></label>
+                <input type="text" inputmode="decimal" data-amount id="envelope-move-amount" min="0" required placeholder="0.00">
+                <small class="form-text form-hint-warning" id="envelope-move-warning" role="status" hidden></small>
+            </div>
+            <div class="form-group">
+                <label for="envelope-move-note"><?php p($l->t('Note (optional)')); ?></label>
+                <input type="text" id="envelope-move-note" maxlength="255">
+            </div>
+            <p class="form-text" id="envelope-move-month"></p>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Move money')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
     </div>
 </div>
 
@@ -5879,6 +6163,274 @@ style('budget', 'budget-app');
     </div>
 </div>
 
+<!-- Investment modals (#500) -->
+<div id="investment-portfolio-modal" class="modal modal-columns modal-columns-2" style="display: none;" role="dialog" aria-labelledby="investment-portfolio-title" aria-hidden="true">
+    <div class="modal-content">
+        <div class="asset-modal-header modal-head">
+            <div class="asset-modal-title-row">
+            <div class="asset-modal-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+            </svg>
+            </div>
+            <h3 id="investment-portfolio-title"><?php p($l->t('Add Portfolio')); ?></h3>
+            </div>
+            <button type="button" class="modal-close cancel-btn" aria-label="<?php p($l->t('Close')); ?>">&times;</button>
+        </div>
+        <form id="investment-portfolio-form" class="wide-form">
+            <div class="modal-scroll">
+              <div class="form-columns form-columns-2">
+                <div class="form-col">
+                  <div class="form-block">
+                    <h4><?php p($l->t('Portfolio')); ?></h4>
+                    <div class="form-group">
+                    <label for="investment-portfolio-name"><?php p($l->t('Name')); ?> <span class="required">*</span></label>
+                    <input type="text" id="investment-portfolio-name" maxlength="255" placeholder="<?php p($l->t('e.g., Retirement shares')); ?>" required>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-portfolio-currency"><?php p($l->t('Currency')); ?> <span class="required">*</span></label>
+                    <select id="investment-portfolio-currency" required>
+                    <!-- Populated dynamically from /api/settings/options -->
+                    </select>
+                    <small class="form-text"><?php p($l->t('Every price and amount in the portfolio is in this currency. It is converted at today\'s rate only for totals over all your portfolios and for net worth. It cannot change once there are transactions or prices.')); ?></small>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-portfolio-notes"><?php p($l->t('Notes')); ?></label>
+                    <textarea id="investment-portfolio-notes" rows="2" maxlength="2000"></textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-col">
+                  <div class="form-block">
+                    <h4><?php p($l->t('Cash')); ?></h4>
+                    <div class="form-group">
+                    <label for="investment-portfolio-account"><?php p($l->t('Cash account')); ?></label>
+                    <select id="investment-portfolio-account"></select>
+                    <small class="form-text"><?php p($l->t('Optional. The account you pay for shares from, in the same currency. Each transaction can then add its cash there, or link the one your bank import brought in.')); ?></small>
+                    </div>
+                  </div>
+                  <div class="form-block">
+                    <h4><?php p($l->t('Net worth')); ?></h4>
+                    <div class="form-group">
+                    <label class="form-check"><input type="checkbox" id="investment-portfolio-networth" checked> <span><?php p($l->t('Count in net worth')); ?></span></label>
+                    <small class="form-text"><?php p($l->t('If you already have an account of the type Investment for these same holdings, only one of the two may count: untick this, or exclude or delete that account.')); ?></small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Save Portfolio')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="investment-security-modal" class="modal modal-columns modal-columns-1" style="display: none;" role="dialog" aria-labelledby="investment-security-title" aria-hidden="true">
+    <div class="modal-content">
+        <div class="asset-modal-header modal-head">
+            <div class="asset-modal-title-row">
+            <div class="asset-modal-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+            </svg>
+            </div>
+            <h3 id="investment-security-title"><?php p($l->t('Edit Security')); ?></h3>
+            </div>
+            <button type="button" class="modal-close cancel-btn" aria-label="<?php p($l->t('Close')); ?>">&times;</button>
+        </div>
+        <form id="investment-security-form" class="wide-form">
+            <div class="modal-scroll">
+              <div class="form-columns form-columns-1">
+                <div class="form-col">
+                  <div class="form-block">
+                    <div class="form-group">
+                    <label for="investment-security-name"><?php p($l->t('Name')); ?> <span class="required">*</span></label>
+                    <input type="text" id="investment-security-name" maxlength="255" placeholder="<?php p($l->t('e.g., MSCI World ETF')); ?>" required>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-security-isin"><?php p($l->t('ISIN')); ?></label>
+                    <input type="text" id="investment-security-isin" maxlength="20" autocomplete="off" spellcheck="false">
+                    <small class="form-text"><?php p($l->t('Optional. The 12 characters on your statement; checked for typing mistakes.')); ?></small>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-security-ticker"><?php p($l->t('Ticker')); ?></label>
+                    <input type="text" id="investment-security-ticker" maxlength="32" autocomplete="off" spellcheck="false">
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-security-exchange"><?php p($l->t('Exchange')); ?></label>
+                    <input type="text" id="investment-security-exchange" maxlength="64" placeholder="<?php p($l->t('e.g., Xetra')); ?>">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Save Security')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+                <button type="button" class="secondary" id="investment-security-delete-btn"><?php p($l->t('Delete')); ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="investment-price-modal" class="modal modal-columns modal-columns-1" style="display: none;" role="dialog" aria-labelledby="investment-price-title" aria-hidden="true">
+    <div class="modal-content">
+        <div class="asset-modal-header modal-head">
+            <div class="asset-modal-title-row">
+            <div class="asset-modal-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+            </svg>
+            </div>
+            <h3 id="investment-price-title"><?php p($l->t('Add Price')); ?></h3>
+            </div>
+            <button type="button" class="modal-close cancel-btn" aria-label="<?php p($l->t('Close')); ?>">&times;</button>
+        </div>
+        <form id="investment-price-form" class="wide-form">
+            <div class="modal-scroll">
+              <div class="form-columns form-columns-1">
+                <div class="form-col">
+                  <div class="form-block">
+                    <p class="invest-note"><strong id="investment-price-security"></strong></p>
+                    <div class="form-group">
+                    <label for="investment-price-date"><?php p($l->t('Date')); ?> <span class="required">*</span></label>
+                    <input type="date" id="investment-price-date" required>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-price-value"><span id="investment-price-label"><?php p($l->t('Price')); ?></span> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="investment-price-value" min="0.00000001" placeholder="0.00" autocomplete="off" required>
+                    <small class="form-text"><?php p($l->t('A second price for the same day replaces the first. After a stock split, enter the price of one new share.')); ?></small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Save Price')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="investment-tx-modal" class="modal modal-columns modal-columns-2" style="display: none;" role="dialog" aria-labelledby="investment-tx-title" aria-hidden="true">
+    <div class="modal-content">
+        <div class="asset-modal-header modal-head">
+            <div class="asset-modal-title-row">
+            <div class="asset-modal-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+            </svg>
+            </div>
+            <h3 id="investment-tx-title"><?php p($l->t('Add Transaction')); ?></h3>
+            </div>
+            <button type="button" class="modal-close cancel-btn" aria-label="<?php p($l->t('Close')); ?>">&times;</button>
+        </div>
+        <form id="investment-tx-form" class="wide-form">
+            <div class="modal-scroll">
+              <div class="form-columns form-columns-2">
+                <div class="form-col">
+                  <div class="form-block">
+                    <h4><?php p($l->t('Transaction')); ?></h4>
+                    <div class="form-group">
+                    <label for="investment-tx-type"><?php p($l->t('Type')); ?></label>
+                    <select id="investment-tx-type"><option value="buy"><?php p($l->t('Buy')); ?></option><option value="sell"><?php p($l->t('Sell')); ?></option><option value="dividend"><?php p($l->t('Dividend')); ?></option><option value="fee"><?php p($l->t('Fee')); ?></option><option value="split"><?php p($l->t('Stock split')); ?></option></select>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-tx-date"><?php p($l->t('Date')); ?> <span class="required">*</span></label>
+                    <input type="date" id="investment-tx-date" required>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-tx-security"><?php p($l->t('Security')); ?></label>
+                    <select id="investment-tx-security"></select>
+                    </div>
+                    <div id="investment-tx-new-security" class="invest-new-security">
+                    <div class="form-group">
+                    <label for="investment-tx-new-name"><?php p($l->t('Name')); ?> <span class="required">*</span></label>
+                    <input type="text" id="investment-tx-new-name" maxlength="255" placeholder="<?php p($l->t('e.g., MSCI World ETF')); ?>" data-required>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-tx-new-isin"><?php p($l->t('ISIN')); ?></label>
+                    <input type="text" id="investment-tx-new-isin" maxlength="20" autocomplete="off" spellcheck="false">
+                    <small class="form-text"><?php p($l->t('Optional. The 12 characters on your statement; checked for typing mistakes.')); ?></small>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-tx-new-ticker"><?php p($l->t('Ticker')); ?></label>
+                    <input type="text" id="investment-tx-new-ticker" maxlength="32" autocomplete="off" spellcheck="false">
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-tx-new-exchange"><?php p($l->t('Exchange')); ?></label>
+                    <input type="text" id="investment-tx-new-exchange" maxlength="64" placeholder="<?php p($l->t('e.g., Xetra')); ?>">
+                    </div>
+                    </div>
+                    <div class="form-group">
+                    <label for="investment-tx-notes"><?php p($l->t('Notes')); ?></label>
+                    <textarea id="investment-tx-notes" rows="2" maxlength="2000"></textarea>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-col">
+                  <div class="form-block">
+                    <h4><?php p($l->t('Amounts')); ?></h4>
+                    <p class="invest-note" id="investment-tx-currency-hint"></p>
+                    <div class="form-group" id="investment-tx-quantity-group">
+                    <label for="investment-tx-quantity"><?php p($l->t('Quantity')); ?> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-quantity" min="0.00000001" placeholder="0" autocomplete="off" data-required>
+                    <small class="form-text"><?php p($l->t('Parts of a share are fine, up to 8 decimals.')); ?></small>
+                    </div>
+                    <div class="form-group" id="investment-tx-price-group">
+                    <label for="investment-tx-price"><?php p($l->t('Price of one share')); ?> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-price" min="0" placeholder="0.00" autocomplete="off" data-required>
+                    </div>
+                    <div class="form-group" id="investment-tx-amount-group">
+                    <label for="investment-tx-amount"><span id="investment-tx-amount-label"><?php p($l->t('Amount')); ?></span> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-amount" min="0.00000001" placeholder="0.00" autocomplete="off" data-required>
+                    </div>
+                    <div class="form-group" id="investment-tx-fees-group">
+                    <label for="investment-tx-fees"><?php p($l->t('Fees')); ?></label>
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-fees" min="0" placeholder="0.00" autocomplete="off">
+                    </div>
+                    <div class="form-group" id="investment-tx-tax-group">
+                    <label for="investment-tx-tax"><?php p($l->t('Tax')); ?></label>
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-tax" min="0" placeholder="0.00" autocomplete="off">
+                    </div>
+                    <div class="form-group" id="investment-tx-ratio-group">
+                    <label for="investment-tx-ratio-new"><?php p($l->t('New shares for old shares')); ?> <span class="required">*</span></label>
+                    <div class="invest-ratio">
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-ratio-new" min="0.00000001" placeholder="4" autocomplete="off" data-required>
+                    <span aria-hidden="true">:</span>
+                    <input type="text" inputmode="decimal" data-amount id="investment-tx-ratio-old" min="0.00000001" placeholder="1" autocomplete="off" data-required aria-label="<?php p($l->t('Old shares')); ?>">
+                    </div>
+                    <small class="form-text"><?php p($l->t('4 : 1 turns every share into four. The split applies before anything else on that day.')); ?></small>
+                    </div>
+                    <p class="invest-total" id="investment-tx-total" role="status"></p>
+                  </div>
+                  <div class="form-block" id="investment-tx-cash-block">
+                    <h4><?php p($l->t('Cash account')); ?></h4>
+                    <div class="form-group">
+                    <label for="investment-tx-cash"><?php p($l->t('Cash transaction')); ?></label>
+                    <select id="investment-tx-cash"></select>
+                    <small class="form-text" id="investment-tx-cash-hint"></small>
+                    </div>
+                    <div class="form-group" id="investment-tx-cash-row-group">
+                    <label for="investment-tx-cash-row"><?php p($l->t('Transaction to link')); ?> <span class="required">*</span></label>
+                    <select id="investment-tx-cash-row" data-required></select>
+                    </div>
+                    <p class="conversion-warning" id="investment-tx-reconciled" style="display: none;"><?php p($l->t('The cash transaction was reconciled against a bank statement. Changing the date or the amount here will make past reconciliations no longer match.')); ?></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary"><?php p($l->t('Save Transaction')); ?></button>
+                <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <!-- Asset Value Modal (moved out of #app-content so it can sit above the app navigation) -->
 <div id="asset-value-modal" class="modal" style="display: none;" role="dialog" aria-labelledby="asset-value-modal-title" aria-hidden="true">
     <div class="modal-content">
@@ -6372,6 +6924,13 @@ style('budget', 'budget-app');
                         </label>
                         <small class="form-text"><?php p($l->t('Keep tracking this account, but leave its transactions and balance out of every "all accounts" total — reports, the dashboard, forecast, net worth and budgets. The account still appears in your accounts list and on its own page.')); ?></small>
                     </div>
+                    <div class="form-group">
+                        <label class="form-check">
+                            <input type="checkbox" id="account-excluded-from-budget">
+                            <span><?php p($l->t('Leave out of budgets')); ?></span>
+                        </label>
+                        <small class="form-text"><?php p($l->t('What is spent or received in this account never counts towards your category budgets, and bills paid from it add nothing to them. Reports and the dashboard still show it. Money moved here from an account that is budgeted counts as spent when it is filed under a category.')); ?></small>
+                    </div>
                     <div class="form-group" id="account-closed-group">
                         <label class="form-check">
                             <input type="checkbox" id="account-closed">
@@ -6785,6 +7344,7 @@ style('budget', 'budget-app');
                         <span class="result-label"><?php p($l->t('Failed')); ?></span>
                     </div>
                 </div>
+                <p id="rule-run-split-parts" class="results-split-parts"></p>
             </div>
 
             <div class="modal-buttons">
@@ -6832,6 +7392,7 @@ style('budget', 'budget-app');
                         <span style="font-weight: 600; font-size: 14px; color: var(--color-main-text); display: block; margin-bottom: 4px;"><?php p($l->t('Only apply to uncategorized transactions')); ?></span>
                         <small style="color: var(--color-text-maxcontrast); font-size: 13px; line-height: 1.4;">
                             <?php p($l->t('When enabled, rules will only be applied to transactions that don\'t have a category assigned')); ?>
+                            <br><?php p($l->t('Of a split transaction, only the parts without a category are included.')); ?>
                         </small>
                     </div>
                 </label>
@@ -6854,6 +7415,7 @@ style('budget', 'budget-app');
                     <span class="result-label"><?php p($l->t('Failed')); ?></span>
                 </div>
             </div>
+            <p id="result-split-parts" class="results-split-parts"></p>
         </div>
 
         <div class="modal-buttons">
@@ -6908,6 +7470,12 @@ style('budget', 'budget-app');
                 <input type="text" inputmode="decimal" data-amount id="income-amount" required min="0" aria-describedby="income-amount-help" placeholder="0.00">
                 <small id="income-amount-help" class="form-text"><?php p($l->t('Expected amount each period')); ?></small>
             </div>
+
+            <details class="form-group income-month-amounts" id="income-month-amounts">
+                <summary><?php p($l->t('Different amounts by month')); ?></summary>
+                <small class="form-text"><?php p($l->t('For income that isn\'t the same all year, such as interest, dividends or a bonus. A month left blank uses the expected amount.')); ?></small>
+                <div class="income-month-grid" id="income-month-grid"></div>
+            </details>
 
             <div class="form-group">
                 <label for="income-source"><?php p($l->t('Source')); ?></label>
@@ -7448,6 +8016,38 @@ style('budget', 'budget-app');
 </div>
 
 <!-- Bulk Tags Modal (#379) -->
+<!-- Bulk Transfer Modal -->
+<div id="bulk-transfer-modal" class="modal" style="display: none;" role="dialog" aria-labelledby="bulk-transfer-modal-title" aria-hidden="true">
+    <div class="modal-content">
+        <h3 id="bulk-transfer-modal-title"><?php p($l->t('Link as Transfer')); ?></h3>
+        <p class="modal-description" id="bulk-transfer-description"></p>
+        <form id="bulk-transfer-form" aria-label="<?php p($l->t('Link as Transfer')); ?>">
+            <div class="form-group">
+                <label for="bulk-transfer-account"><?php p($l->t('Other account')); ?></label>
+                <select id="bulk-transfer-account" aria-describedby="bulk-transfer-account-help"></select>
+                <small id="bulk-transfer-account-help" class="form-text"><?php p($l->t('The account the money went to or came from. It must use the same currency.')); ?></small>
+            </div>
+            <div class="form-group">
+                <label for="bulk-transfer-mode"><?php p($l->t('Other side')); ?></label>
+                <select id="bulk-transfer-mode" aria-describedby="bulk-transfer-mode-help">
+                    <option value="create"><?php p($l->t('Link the match, or create it if there is none')); ?></option>
+                    <option value="match"><?php p($l->t('Only link to transactions already there')); ?></option>
+                </select>
+                <small id="bulk-transfer-mode-help" class="form-text"><?php p($l->t('A match has the same amount in the opposite direction. The nearest date is used.')); ?></small>
+            </div>
+            <div class="form-group">
+                <label for="bulk-transfer-window"><?php p($l->t('Match within (days)')); ?></label>
+                <input type="number" id="bulk-transfer-window" min="0" max="30" step="1" value="3">
+            </div>
+            <div id="bulk-transfer-result" class="bulk-transfer-result" role="status" hidden></div>
+            <div class="modal-buttons">
+                <button type="submit" class="primary" id="bulk-transfer-submit-btn"><?php p($l->t('Link Transactions')); ?></button>
+                <button type="button" class="secondary" id="bulk-transfer-close-btn"><?php p($l->t('Cancel')); ?></button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <div id="bulk-tags-modal" class="modal" style="display: none;" role="dialog" aria-labelledby="bulk-tags-modal-title" aria-hidden="true">
     <div class="modal-content">
         <h3 id="bulk-tags-modal-title"><?php p($l->t('Bulk Edit Tags')); ?></h3>
@@ -7518,10 +8118,36 @@ style('budget', 'budget-app');
         <form id="share-expense-form" aria-label="<?php p($l->t('Share expense form')); ?>">
             <input type="hidden" id="share-transaction-id" name="transactionId">
 
-            <div class="share-transaction-info">
+            <div id="share-transaction-info" class="share-transaction-info">
                 <span id="share-transaction-date" class="share-date"></span>
                 <span id="share-transaction-desc" class="share-desc"></span>
                 <span id="share-transaction-amount" class="share-amount"></span>
+            </div>
+
+            <!-- An expense a contact paid that has no transaction here (#477) -->
+            <div id="share-expense-fields" style="display: none;">
+                <div class="form-group">
+                    <label for="share-expense-description"><?php p($l->t('Description')); ?> <span class="required">*</span></label>
+                    <input type="text" id="share-expense-description" maxlength="255">
+                </div>
+                <div class="form-group">
+                    <label for="share-expense-date"><?php p($l->t('Date')); ?> <span class="required">*</span></label>
+                    <input type="date" id="share-expense-date">
+                </div>
+                <div class="form-group">
+                    <label for="share-expense-amount"><?php p($l->t('Amount')); ?> <span class="required">*</span></label>
+                    <input type="text" inputmode="decimal" data-amount id="share-expense-amount" min="0">
+                </div>
+                <div class="form-group">
+                    <label for="share-expense-currency"><?php p($l->t('Currency')); ?></label>
+                    <select id="share-expense-currency"></select>
+                </div>
+            </div>
+
+            <div id="share-paid-by-group" class="form-group">
+                <label for="share-paid-by"><?php p($l->t('Paid by')); ?></label>
+                <select id="share-paid-by" aria-describedby="share-paid-by-hint"></select>
+                <small id="share-paid-by-hint" class="form-text" style="display: none;"></small>
             </div>
 
             <div class="form-group">
@@ -7547,6 +8173,7 @@ style('budget', 'budget-app');
 
             <div class="modal-buttons">
                 <button type="submit" class="primary"><?php p($l->t('Save Split')); ?></button>
+                <button type="button" id="share-remove-btn" class="danger" style="display: none;"></button>
                 <button type="button" class="secondary cancel-btn"><?php p($l->t('Cancel')); ?></button>
             </div>
         </form>
@@ -7565,6 +8192,11 @@ style('budget', 'budget-app');
                 <span id="settlement-balance" class="balance-amount"></span>
             </div>
 
+            <div id="settlement-direction-group" class="form-group" style="display: none;">
+                <label for="settlement-direction"><?php p($l->t('What this payment covers')); ?></label>
+                <select id="settlement-direction"></select>
+            </div>
+
             <div class="form-group">
                 <label><?php p($l->t('Select expenses to settle')); ?></label>
                 <div class="settlement-select-all">
@@ -7577,7 +8209,7 @@ style('budget', 'budget-app');
                 </div>
                 <div class="settlement-total">
                     <span><?php p($l->t('Total')); ?></span>
-                    <span id="settlement-total-amount">0.00</span>
+                    <div id="settlement-total-amount" aria-live="polite"></div>
                 </div>
             </div>
 
@@ -7659,6 +8291,7 @@ style('budget', 'budget-app');
                 <li><?php p($l->t('All bills and recurring income')); ?></li>
                 <li><?php p($l->t('All categories and budget settings')); ?></li>
                 <li><?php p($l->t('All savings goals and pension accounts')); ?></li>
+                <li><?php p($l->t('All investments, their prices and transactions')); ?></li>
                 <li><?php p($l->t('All import rules and settings')); ?></li>
                 <li><?php p($l->t('All shared expenses and contacts')); ?></li>
             </ul>
@@ -7717,7 +8350,7 @@ style('budget', 'budget-app');
                     <option value=""><?php p($l->t('Select a provider...')); ?></option>
                     <option value="gocardless"><?php p($l->t('GoCardless (UK/Europe)')); ?></option>
                     <option value="enablebanking"><?php p($l->t('Enable Banking (Europe)')); ?></option>
-                    <option value="simplefin"><?php p($l->t('SimpleFIN Bridge (US)')); ?></option>
+                    <option value="simplefin"><?php p($l->t('SimpleFIN (US, and services that support it)')); ?></option>
                 </select>
             </div>
 
@@ -7731,7 +8364,7 @@ style('budget', 'budget-app');
                 <div class="form-group">
                     <label for="bank-sync-setup-token"><?php p($l->t('Setup Token')); ?></label>
                     <input type="text" id="bank-sync-setup-token" placeholder="<?php p($l->t('Paste your SimpleFIN setup token')); ?>" autocomplete="off">
-                    <small class="form-text"><?php p($l->t('Get a token from beta-bridge.simplefin.org')); ?></small>
+                    <small class="form-text"><?php p($l->t('Get a token from beta-bridge.simplefin.org, or from another SimpleFIN service your administrator has allowed')); ?></small>
                 </div>
             </div>
 

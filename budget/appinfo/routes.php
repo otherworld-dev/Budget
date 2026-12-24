@@ -68,6 +68,7 @@ return [
 		['name' => 'transaction#bulkDelete', 'url' => '/api/transactions/bulk-delete', 'verb' => 'POST'],
 		['name' => 'transaction#bulkReconcile', 'url' => '/api/transactions/bulk-reconcile', 'verb' => 'POST'],
 		['name' => 'transaction#bulkEdit', 'url' => '/api/transactions/bulk-edit', 'verb' => 'POST'],
+		['name' => 'bulkTransfer#create', 'url' => '/api/transactions/bulk-transfer', 'verb' => 'POST'],
 		['name' => 'transaction#bulkTags', 'url' => '/api/transactions/bulk-tags', 'verb' => 'POST'],
 		['name' => 'transaction#bulkTagOptions', 'url' => '/api/transactions/bulk-tag-options', 'verb' => 'POST'],
 		['name' => 'transaction#duplicates', 'url' => '/api/transactions/duplicates', 'verb' => 'GET'],
@@ -125,6 +126,7 @@ return [
 		['name' => 'category#destroy', 'url' => '/api/categories/{id}', 'verb' => 'DELETE'],
 
 		// Budget snapshot routes
+		['name' => 'category#setMonthBudget', 'url' => '/api/categories/{id}/month-budget/{month}', 'verb' => 'PUT'],
 		['name' => 'category#snapshotMonths', 'url' => '/api/budget-snapshots', 'verb' => 'GET'],
 		['name' => 'category#effectiveBudgets', 'url' => '/api/budget-snapshots/{month}/budgets', 'verb' => 'GET'],
 		['name' => 'category#createSnapshot', 'url' => '/api/budget-snapshots/{month}', 'verb' => 'POST'],
@@ -249,6 +251,19 @@ return [
 		['name' => 'goals#progress', 'url' => '/api/savings-goals/{id}/progress', 'verb' => 'GET'],
 		['name' => 'goals#forecast', 'url' => '/api/savings-goals/{id}/forecast', 'verb' => 'GET'],
 
+		// Money moved between envelope budgets (#495)
+		['name' => 'envelopeMove#index', 'url' => '/api/envelope-moves', 'verb' => 'GET'],
+		['name' => 'envelopeMove#create', 'url' => '/api/envelope-moves', 'verb' => 'POST'],
+		['name' => 'envelopeMove#destroy', 'url' => '/api/envelope-moves/{id}', 'verb' => 'DELETE'],
+
+		// Combined budgets (#503)
+		['name' => 'combinedBudget#index', 'url' => '/api/combined-budgets', 'verb' => 'GET'],
+		['name' => 'combinedBudget#create', 'url' => '/api/combined-budgets', 'verb' => 'POST'],
+		['name' => 'combinedBudget#update', 'url' => '/api/combined-budgets/{id}', 'verb' => 'PUT'],
+		['name' => 'combinedBudget#destroy', 'url' => '/api/combined-budgets/{id}', 'verb' => 'DELETE'],
+		// Year plan (#507)
+		['name' => 'yearPlan#show', 'url' => '/api/year-plan/{year}', 'verb' => 'GET'],
+
 		// Project budgets (#391)
 		['name' => 'project#index', 'url' => '/api/projects', 'verb' => 'GET'],
 		['name' => 'project#show', 'url' => '/api/projects/{id}', 'verb' => 'GET'],
@@ -317,6 +332,23 @@ return [
 		['name' => 'asset#projection', 'url' => '/api/assets/{id}/projection', 'verb' => 'GET'],
 		['name' => 'asset#destroySnapshot', 'url' => '/api/assets/snapshots/{snapshotId}', 'verb' => 'DELETE'],
 
+		// Investment routes (#500) - specific paths before {id} wildcard
+		['name' => 'investment#index', 'url' => '/api/investments', 'verb' => 'GET'],
+		['name' => 'investment#create', 'url' => '/api/investments', 'verb' => 'POST'],
+		['name' => 'investment#summary', 'url' => '/api/investments/summary', 'verb' => 'GET'],
+		['name' => 'investment#updateSecurity', 'url' => '/api/investments/securities/{securityId}', 'verb' => 'PUT'],
+		['name' => 'investment#destroySecurity', 'url' => '/api/investments/securities/{securityId}', 'verb' => 'DELETE'],
+		['name' => 'investment#savePrice', 'url' => '/api/investments/securities/{securityId}/prices', 'verb' => 'POST'],
+		['name' => 'investment#destroyPrice', 'url' => '/api/investments/prices/{priceId}', 'verb' => 'DELETE'],
+		['name' => 'investment#destroyTransaction', 'url' => '/api/investments/transactions/{entryId}', 'verb' => 'DELETE'],
+		['name' => 'investment#show', 'url' => '/api/investments/{id}', 'verb' => 'GET'],
+		['name' => 'investment#update', 'url' => '/api/investments/{id}', 'verb' => 'PUT'],
+		['name' => 'investment#destroy', 'url' => '/api/investments/{id}', 'verb' => 'DELETE'],
+		['name' => 'investment#createSecurity', 'url' => '/api/investments/{id}/securities', 'verb' => 'POST'],
+		['name' => 'investment#createTransaction', 'url' => '/api/investments/{id}/transactions', 'verb' => 'POST'],
+		['name' => 'investment#updateTransaction', 'url' => '/api/investments/{id}/transactions/{entryId}', 'verb' => 'PUT'],
+		['name' => 'investment#cashCandidates', 'url' => '/api/investments/{id}/cash-candidates', 'verb' => 'POST'],
+
 		// Budget Alert routes
 		['name' => 'alert#index', 'url' => '/api/alerts', 'verb' => 'GET'],
 		['name' => 'alert#status', 'url' => '/api/alerts/status', 'verb' => 'GET'],
@@ -362,6 +394,10 @@ return [
 		['name' => 'sharedExpense#splitFiftyFifty', 'url' => '/api/shared/shares/split', 'verb' => 'POST'],
 		['name' => 'sharedExpense#transactionShares', 'url' => '/api/shared/transactions/{transactionId}/shares', 'verb' => 'GET'],
 		['name' => 'sharedExpense#setTransactionShares', 'url' => '/api/shared/transactions/{transactionId}/shares', 'verb' => 'PUT'],
+		['name' => 'sharedExpense#createPaidExpense', 'url' => '/api/shared/expenses', 'verb' => 'POST'],
+		['name' => 'sharedExpense#paidExpense', 'url' => '/api/shared/expenses/{id}', 'verb' => 'GET'],
+		['name' => 'sharedExpense#updatePaidExpense', 'url' => '/api/shared/expenses/{id}', 'verb' => 'PUT'],
+		['name' => 'sharedExpense#destroyPaidExpense', 'url' => '/api/shared/expenses/{id}', 'verb' => 'DELETE'],
 		['name' => 'sharedExpense#updateShare', 'url' => '/api/shared/shares/{id}', 'verb' => 'PUT'],
 		['name' => 'sharedExpense#markSettled', 'url' => '/api/shared/shares/{id}/settle', 'verb' => 'POST'],
 		['name' => 'sharedExpense#destroyShare', 'url' => '/api/shared/shares/{id}', 'verb' => 'DELETE'],

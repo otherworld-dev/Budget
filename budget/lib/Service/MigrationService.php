@@ -12,6 +12,7 @@ use OCA\Budget\Db\Category;
 use OCA\Budget\Db\CategoryMapper;
 use OCA\Budget\Db\ImportRule;
 use OCA\Budget\Db\ImportRuleMapper;
+use OCA\Budget\Db\InvestmentTransaction;
 use OCA\Budget\Db\LegacyBillRows;
 use OCA\Budget\Db\Setting;
 use OCA\Budget\Db\SettingMapper;
@@ -94,6 +95,9 @@ class MigrationService {
 	 *   keyedTypes  [suggestion_type => idMap]: dismissals of that type are
 	 *           keyed by a row id, moved to the row's restored id: see
 	 *           remapKeyedDismissal()
+	 *   checks  [column => 'currency'|'investmentType'|'date'|'number']: what
+	 *           a value must be for the row to come back, see passesChecks().
+	 *           With a '?' in front it may also be empty
 	 *   userLink  a column naming a Nextcloud user the row is linked to,
 	 *           kept only when the restoring user could link it today
 	 *           (ContactLinkPolicy)
@@ -142,6 +146,16 @@ class MigrationService {
 			'fk' => [
 				'transaction_id' => ['map' => 'transactions', 'onMissing' => 'drop'],
 				'category_id' => ['map' => 'categories', 'onMissing' => 'null'],
+			],
+			'idMap' => 'tx_splits',
+		],
+		// Cleared before its parts, not after: see UserTableCleaner::clearOrder()
+		'split_tags' => [
+			'table' => 'budget_split_tags',
+			'scope' => ['joins' => [['budget_tx_splits', 'split_id'], ['budget_transactions', 'transaction_id'], ['budget_accounts', 'account_id']]],
+			'fk' => [
+				'split_id' => ['map' => 'tx_splits', 'onMissing' => 'drop'],
+				'tag_id' => ['map' => 'tags', 'onMissing' => 'drop'],
 			],
 		],
 		'recurring_income' => [
@@ -214,6 +228,44 @@ class MigrationService {
 			'scope' => 'user',
 			'fk' => ['pension_id' => ['map' => 'pensions', 'onMissing' => 'drop']],
 		],
+		// Investments (#500): lots and values are worked out from these rows,
+		// so there is nothing else to carry
+		'inv_ports' => [
+			'table' => 'budget_inv_ports',
+			'scope' => 'user',
+			'idMap' => 'inv_ports',
+			// Its cash account can be one shared with the user
+			'entity' => CrossUserLinks::PORTFOLIO,
+			'checks' => ['currency' => 'currency'],
+			'fk' => ['account_id' => ['map' => 'accounts', 'onMissing' => 'null', 'shared' => true]],
+		],
+		'inv_secs' => [
+			'table' => 'budget_inv_secs',
+			'scope' => 'user',
+			'idMap' => 'inv_secs',
+			'fk' => ['portfolio_id' => ['map' => 'inv_ports', 'onMissing' => 'drop']],
+		],
+		'inv_txs' => [
+			'table' => 'budget_inv_txs',
+			'scope' => 'user',
+			'idMap' => 'inv_txs',
+			'checks' => [
+				'type' => 'investmentType', 'date' => 'date',
+				'quantity' => '?number', 'price' => '?number', 'fees' => '?number', 'tax' => '?number',
+				'amount' => '?number', 'ratio_new' => '?number', 'ratio_old' => '?number',
+			],
+			'fk' => [
+				'portfolio_id' => ['map' => 'inv_ports', 'onMissing' => 'drop'],
+				'security_id' => ['map' => 'inv_secs', 'onMissing' => 'drop'],
+				'transaction_id' => ['map' => 'transactions', 'onMissing' => 'null'],
+			],
+		],
+		'inv_prices' => [
+			'table' => 'budget_inv_prices',
+			'scope' => 'user',
+			'checks' => ['date' => 'date', 'price' => 'number'],
+			'fk' => ['security_id' => ['map' => 'inv_secs', 'onMissing' => 'drop']],
+		],
 		'interest_rates' => [
 			'table' => 'budget_interest_rates',
 			'scope' => 'user',
@@ -268,6 +320,30 @@ class MigrationService {
 			'scope' => 'user',
 			'fk' => ['category_id' => ['map' => 'categories', 'onMissing' => 'drop']],
 		],
+		// Budgets for one month only (#507)
+		'month_bgts' => [
+			'table' => 'budget_month_bgts',
+			'scope' => 'user',
+			'fk' => ['category_id' => ['map' => 'categories', 'onMissing' => 'drop']],
+		],
+		// Money moved between envelopes (#495)
+		'env_moves' => [
+			'table' => 'budget_env_moves',
+			'scope' => 'user',
+			'fk' => [
+				'from_category_id' => ['map' => 'categories', 'onMissing' => 'null'],
+				'to_category_id' => ['map' => 'categories', 'onMissing' => 'null'],
+			],
+		],
+		// One limit over several categories (#503)
+		'cmb_budgets' => [
+			'table' => 'budget_cmb_budgets',
+			'scope' => 'user',
+			'jsonKeyFk' => ['scope' => [
+				'categoryIds' => ['map' => 'categories', 'shared' => ShareItem::TYPE_CATEGORY],
+				'accountIds' => ['map' => 'accounts', 'shared' => ShareItem::TYPE_ACCOUNT],
+			]],
+		],
 		'recon_sessions' => [
 			'table' => 'budget_recon_sessions',
 			'scope' => 'user',
@@ -294,18 +370,30 @@ class MigrationService {
 			// A linked contact's shared expenses reach that user
 			'userLink' => 'nextcloud_user_id',
 		],
+		// Expenses a contact paid that have no transaction (#477). Before
+		// expense_shares, which point at them.
+		'shared_expenses' => [
+			'table' => 'budget_shared_expenses',
+			'scope' => 'user',
+			'idMap' => 'shared_expenses',
+			'valid' => ['date' => 'date', 'currency' => 'currency', 'amount' => 'total'],
+		],
 		'expense_shares' => [
 			'table' => 'budget_expense_shares',
 			'scope' => 'user',
 			'fk' => [
 				'transaction_id' => ['map' => 'transactions', 'onMissing' => 'drop'],
+				'expense_id' => ['map' => 'shared_expenses', 'onMissing' => 'drop'],
 				'contact_id' => ['map' => 'contacts', 'onMissing' => 'drop'],
 			],
+			// Before the column existed, and for a gone transaction, it is empty
+			'valid' => ['currency' => 'optionalCurrency'],
 		],
 		'settlements' => [
 			'table' => 'budget_settlements',
 			'scope' => 'user',
 			'fk' => ['contact_id' => ['map' => 'contacts', 'onMissing' => 'drop']],
+			'valid' => ['currency' => 'optionalCurrency'],
 		],
 		'dismissed_sugg' => [
 			'table' => 'budget_dismissed_sugg',
@@ -350,6 +438,9 @@ class MigrationService {
 
 	/** Restored contacts whose link to a Nextcloud user was removed, per restore */
 	private int $userLinksRemoved = 0;
+
+	/** Shared expense records left out because the archive's date, currency or amount was not one, per restore */
+	private int $invalidRows = 0;
 
 	public function __construct(
 		private AccountMapper $accountMapper,
@@ -537,6 +628,7 @@ class MigrationService {
 			$this->crossUserLinks?->capture($userId);
 			$this->billsDetached = 0;
 			$this->userLinksRemoved = 0;
+			$this->invalidRows = 0;
 			// Bank connections stay through a restore, so their account
 			// mappings must follow the accounts to their new ids
 			$bankMappings = $this->readBankMappings($userId);
@@ -600,7 +692,10 @@ class MigrationService {
 			// in, and never throwing, as there is no rolling back from here
 			$leftAlone = $this->importFolders !== null ? $this->importFolders->leaveRestoredAlone($userId) : 0;
 
-			$warnings = $this->restoreWarnings($links['sharesDropped'], $this->billsDetached, $links['othersDetached'], $this->userLinksRemoved, $bankLinksRemoved);
+			$warnings = [
+				...$this->restoreWarnings($links['sharesDropped'], $this->billsDetached, $links['othersDetached'], $this->userLinksRemoved, $bankLinksRemoved),
+				...$this->invalidRowWarnings($this->invalidRows),
+			];
 			if ($leftAlone === null) {
 				$warnings[] = $this->t('Your import folders could not be read after the restore, so they were switched off. When you switch one back on, the files already in it will be imported.');
 			} elseif ($leftAlone > 0) {
@@ -748,6 +843,20 @@ class MigrationService {
 				->where($qb->expr()->eq('id', $qb->createNamedParameter($mappingId, IQueryBuilder::PARAM_INT)));
 			$qb->executeStatement();
 		}
+	}
+
+	/**
+	 * @return string[]
+	 */
+	private function invalidRowWarnings(int $invalidRows): array {
+		if ($invalidRows === 0) {
+			return [];
+		}
+		return [$this->n(
+			'%n shared expense record in this backup had a date, currency or amount that is not valid, so it was left out.',
+			'%n shared expense records in this backup had a date, currency or amount that is not valid, so they were left out.',
+			$invalidRows
+		)];
 	}
 
 	/**
@@ -1059,7 +1168,7 @@ class MigrationService {
 	private const SCALAR_KEYS = [
 		'categories' => ['id', 'parentId', 'name', 'type'],
 		'accounts' => ['id', 'name', 'type', 'currency', 'balance', 'openingBalance'],
-		'transactions' => ['id', 'accountId', 'categoryId', 'billId', 'linkedTransactionId', 'reconSessionId', 'pensionContribId', 'amount', 'date', 'type'],
+		'transactions' => ['id', 'accountId', 'categoryId', 'billId', 'linkedTransactionId', 'reconSessionId', 'pensionContribId', 'investTxId', 'amount', 'date', 'type'],
 		'bills' => ['id', 'accountId', 'destinationAccountId', 'categoryId', 'name'],
 		'import_rules' => ['id', 'categoryId', 'name'],
 	];
@@ -1261,6 +1370,7 @@ class MigrationService {
 		$this->fixupTransactionColumn('bill_id', $txResult['billRefs'], $idMaps['bills']);
 		$this->fixupTransactionColumn('recon_session_id', $txResult['reconRefs'], $idMaps['recon_sessions'] ?? []);
 		$this->fixupTransactionColumn('pension_contrib_id', $txResult['pensionRefs'], $idMaps['pen_contribs'] ?? []);
+		$this->fixupTransactionColumn('invest_tx_id', $txResult['investRefs'], $idMaps['inv_txs'] ?? []);
 
 		return $idMaps;
 	}
@@ -1532,12 +1642,13 @@ class MigrationService {
 	 * Import transactions with ID remapping.
 	 */
 	/**
-	 * @return array{map: array<int,int>, links: array<int,int>, billRefs: array<int,int>}
-	 *                                                                                     map: old id => new id; links: NEW id => OLD linkedTransactionId;
-	 *                                                                                     billRefs: NEW id => OLD billId. Links and bill references are
-	 *                                                                                     restored in a fixup pass once both sides have new ids — dropping
-	 *                                                                                     them unlinked every transfer pair on migration (#351), which then
-	 *                                                                                     counted as income/expense in reports.
+	 * map: old id => new id; links: NEW id => OLD linkedTransactionId;
+	 * billRefs: NEW id => OLD billId. Links and bill references are
+	 * restored in a fixup pass once both sides have new ids — dropping
+	 * them unlinked every transfer pair on migration (#351), which then
+	 * counted as income/expense in reports.
+	 *
+	 * @return array{map: array<int,int>, links: array<int,int>, billRefs: array<int,int>, reconRefs: array<int,int>, pensionRefs: array<int,int>, investRefs: array<int,int>}
 	 *
 	 * @param int[]|null $archivedBillIds the archive's bill ids: a row carrying
 	 *                                    any other bill id was booked by another user's bill (see below).
@@ -1550,6 +1661,7 @@ class MigrationService {
 		$billRefs = [];
 		$reconRefs = [];
 		$pensionRefs = [];
+		$investRefs = [];
 		$ownBills = $archivedBillIds === null ? null : array_flip($archivedBillIds);
 		$archivedIds = [];
 		foreach ($transactions as $txnData) {
@@ -1602,6 +1714,8 @@ class MigrationService {
 			// Without this the imported splits exist but the transaction
 			// doesn't show as split (#351)
 			$transaction->setIsSplit(!empty($txnData['isSplit']));
+			// The cash of a security bought or sold stays out of spending
+			$transaction->setInvestMove(self::flag($txnData, 'investMove', false));
 			$transaction->setCreatedAt($txnData['createdAt'] ?? date('Y-m-d H:i:s'));
 			$transaction->setUpdatedAt($txnData['updatedAt'] ?? date('Y-m-d H:i:s'));
 
@@ -1634,6 +1748,9 @@ class MigrationService {
 			if (!empty($txnData['pensionContribId'])) {
 				$pensionRefs[$inserted->getId()] = (int)$txnData['pensionContribId'];
 			}
+			if (!empty($txnData['investTxId'])) {
+				$investRefs[$inserted->getId()] = (int)$txnData['investTxId'];
+			}
 		}
 
 		return [
@@ -1642,6 +1759,7 @@ class MigrationService {
 			'billRefs' => $billRefs,
 			'reconRefs' => $reconRefs,
 			'pensionRefs' => $pensionRefs,
+			'investRefs' => $investRefs,
 		];
 	}
 
@@ -1746,6 +1864,42 @@ class MigrationService {
 		}
 	}
 
+	private static function isPlainDate(string $value): bool {
+		$date = \DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+		return $date !== false && $date->format('Y-m-d') === $value;
+	}
+
+	/**
+	 * Whether an archived row holds what the app itself would have written.
+	 * The archive is a file the user supplies, and these columns are read
+	 * back into sums, dates and the page without another look.
+	 *
+	 * @param array<string,mixed> $row raw column => value
+	 * @param array<string,string> $checks see EXTRA_TABLES_PRE
+	 */
+	private static function passesChecks(array $row, array $checks): bool {
+		foreach ($checks as $column => $check) {
+			$value = $row[$column] ?? null;
+			if (str_starts_with($check, '?')) {
+				if ($value === null) {
+					continue;
+				}
+				$check = substr($check, 1);
+			}
+			$passes = match ($check) {
+				'currency' => is_string($value) && Currency::tryFrom($value) !== null,
+				'investmentType' => in_array($value, InvestmentTransaction::TYPES, true),
+				'date' => is_string($value) && self::isPlainDate($value),
+				'number' => is_numeric($value) && (float)$value >= 0 && (float)$value < 1e15,
+				default => false,
+			};
+			if (!$passes) {
+				return false;
+			}
+		}
+		return true;
+	}
+
 	/**
 	 * Remap a raw table row's foreign keys per its EXTRA_TABLES spec (#351).
 	 * Returns the adjusted row, or null when a required reference cannot be
@@ -1754,6 +1908,9 @@ class MigrationService {
 	 * @param array<string,mixed> $row raw column => value
 	 */
 	private function remapRow(array $row, array $spec, array $idMaps): ?array {
+		if (!self::passesChecks($row, $spec['checks'] ?? [])) {
+			return null;
+		}
 		$archived = $row;
 		// Columns kept on another user's id, still shared with this user
 		$keptShared = [];
@@ -2095,6 +2252,11 @@ class MigrationService {
 			if ($row === null) {
 				continue;
 			}
+			$row = $this->validatedRow($row, $spec['valid'] ?? []);
+			if ($row === null) {
+				$this->invalidRows++;
+				continue;
+			}
 			$row = $this->checkUserLink($userId, $spec, $row);
 			$oldId = isset($row['id']) ? (int)$row['id'] : null;
 			unset($row['id'], $row['user_id']);
@@ -2124,6 +2286,38 @@ class MigrationService {
 			}
 		}
 		return $count;
+	}
+
+	/**
+	 * A row whose listed columns hold what saving it in the app would have
+	 * let through, or null. Copied as it was, a crafted backup put any text
+	 * in a currency or date, which linked users are shown too.
+	 *
+	 * @param array<string, mixed> $row
+	 * @param array<string, string> $rules column => date, currency, optionalCurrency
+	 *                                     or total (a positive amount, after its currency)
+	 * @return array<string, mixed>|null
+	 */
+	private function validatedRow(array $row, array $rules): ?array {
+		foreach ($rules as $column => $rule) {
+			$value = $row[$column] ?? null;
+			if ($rule === 'optionalCurrency' && ($value === null || $value === '')) {
+				continue;
+			}
+			$text = is_scalar($value) ? (string)$value : '';
+			$valid = match ($rule) {
+				'date' => SharedExpenseService::isDate($text) ? $text : null,
+				'total' => SharedExpenseService::expenseTotal($text, (string)$row['currency']),
+				// One stored before codes were checked is kept, if it is a code at all
+				'optionalCurrency' => Currency::tryFromString($text)?->value ?? (preg_match('/^[A-Za-z0-9]{1,10}$/D', $text) === 1 ? $text : null),
+				default => Currency::tryFromString($text)?->value,
+			};
+			if ($valid === null) {
+				return null;
+			}
+			$row[$column] = $valid;
+		}
+		return $row;
 	}
 
 	/**

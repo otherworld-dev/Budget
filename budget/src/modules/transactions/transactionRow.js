@@ -17,6 +17,7 @@ import { translate as t, translatePlural as n } from '@nextcloud/l10n';
 import { escapeHtml } from '../../utils/dom.js';
 import { hasSplitPortion, transactionDisplayAmount } from '../../utils/helpers.js';
 import { isReadOnlyShare } from '../../utils/accounts.js';
+import { splitPartText } from '../../utils/tags.js';
 
 /**
  * The items of a main-list row's ⋮ menu, in order. A transaction in an
@@ -98,12 +99,12 @@ export function transactionBadges(tx, ctx) {
         linked = `<button type="button" class="linked-indicator" data-transaction-id="${tx.id}" data-linked-id="${tx.linkedTransactionId}" data-linked-account-id="${tx.linkedAccountId || ''}" title="${title}"><span aria-hidden="true">&#x1F517;</span> ${label}</button>`;
     }
 
-    // Filtering by a category also matches a split through its parts, and
+    // Filtering by a category or tag also matches a split through its parts, and
     // the row then stands for the part that matched rather than the whole
     // transaction (#359).
     const split = isSplit
         ? `<span class="split-indicator" title="${isSplitPortion
-            ? t('budget', 'Part of a split transaction. The amount shown is the part in this category.')
+            ? t('budget', 'Part of a split transaction. The amount shown is the part that matches your filters.')
             : t('budget', 'Split transaction')}">${isSplitPortion ? t('budget', 'Split part') : t('budget', 'Split')}</span>`
         : '';
     const shared = ctx.sharedStatus === 'shared'
@@ -115,7 +116,13 @@ export function transactionBadges(tx, ctx) {
         ? `<span class="pension-indicator" title="${t('budget', 'Funds a pension contribution — excluded from spending')}">${t('budget', 'Pension')}</span>`
         : '';
 
-    const all = scheduled + pending + forecastExcluded + attachment + linked + split + shared + pension;
+    const investment = tx.investTxId || tx.investMove
+        ? `<span class="pension-indicator" title="${tx.investMove
+            ? t('budget', 'Buys or sells an investment, so it is not counted as spending or income')
+            : t('budget', 'Belongs to an investment')}">${t('budget', 'Investment')}</span>`
+        : '';
+
+    const all = scheduled + pending + forecastExcluded + attachment + linked + split + shared + pension + investment;
     return all ? `<div class="transaction-badges">${all}</div>` : '';
 }
 
@@ -151,8 +158,8 @@ export function transactionAmountParts(tx, currency, formatCurrency) {
 
 /**
  * The category cell's content for a split transaction: the parts' names, the
- * one that matched a category filter marked, and each part's amount in the
- * tooltip.
+ * one that matched a category or tag filter marked, and each part's amount
+ * and tags in the tooltip.
  *
  * @returns {{label: string, title: string}|null} null when the row carries no part list
  */
@@ -163,7 +170,9 @@ function splitCategoryParts(tx, currency, formatCurrency) {
         label: tx.splitCategories.map(part =>
             '<span class="split-cat-item' + (part.matched ? ' is-match' : '') + '">' + escapeHtml(name(part)) + '</span>'
         ).join(' / '),
-        title: tx.splitCategories.map(part => escapeHtml(name(part) + ': ' + formatCurrency(part.amount, currency))).join('&#10;'),
+        title: tx.splitCategories.map(part =>
+            escapeHtml(splitPartText(part, formatCurrency(part.amount, currency), t('budget', 'Uncategorized')))
+        ).join('&#10;'),
     };
 }
 

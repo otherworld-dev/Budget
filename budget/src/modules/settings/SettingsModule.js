@@ -94,10 +94,39 @@ export default class SettingsModule {
                 }
             }
 
+            this.setupSimpleFinHosts(adminSettings.simplefinHosts || []);
             this.setupOcrSettings(adminSettings.ocr || {});
         } catch (error) {
             // Silently ignore — non-admin users won't see admin settings
         }
+    }
+
+    /** The other SimpleFIN services bank sync may use (#514), saved on change. */
+    setupSimpleFinHosts(hosts) {
+        const input = document.getElementById('setting-simplefin-hosts');
+        if (!input) {
+            return;
+        }
+        input.value = hosts.join(', ');
+        if (this.simpleFinHostsBound) {
+            return;
+        }
+        this.simpleFinHostsBound = true;
+        input.addEventListener('change', async () => {
+            try {
+                const saved = await apiFetch('/apps/budget/api/admin/settings', {
+                    method: 'PUT',
+                    body: { simplefinHosts: input.value },
+                    errorMessage: t('budget', 'Failed to save admin settings'),
+                });
+                // As the server keeps them: a pasted URL becomes its host
+                input.value = (saved.simplefinHosts || []).join(', ');
+                showSuccess(t('budget', 'Admin settings saved'));
+            } catch (error) {
+                // Left as typed, so the wrong name can be corrected
+                showError(error.message);
+            }
+        });
     }
 
     /**
@@ -292,6 +321,16 @@ export default class SettingsModule {
         });
 
         this.syncAmountColourControls();
+        this.syncBillsOnTopControls();
+    }
+
+    /** What bills on top (#507) puts out of use, and what it needs. */
+    syncBillsOnTopControls() {
+        const onTop = !!document.getElementById('setting-budget-bills-on-top')?.checked;
+        const fromBills = document.getElementById('setting-budget-from-bills');
+        if (fromBills) fromBills.disabled = onTop;
+        const counting = document.getElementById('budget-bills-counting-item');
+        if (counting) counting.style.display = onTop ? '' : 'none';
     }
 
     /**
@@ -357,6 +396,7 @@ export default class SettingsModule {
             // follows the change at once rather than waiting for the save.
             if (SettingsModule.PREVIEW_INPUTS.includes(el.id)) this.updateNumberFormatPreview();
             if (el.id === 'setting-amount-color-scheme') this.syncAmountColourControls();
+            if (el.id === 'setting-budget-bills-on-top') this.syncBillsOnTopControls();
             this.saveSetting(el);
         });
 

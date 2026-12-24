@@ -140,7 +140,7 @@ class ScenarioBuilder {
 		// spending, as in the main forecast
 		$transactions = PatternAnalyzer::withoutInternalTransfers(array_filter(
 			self::inScope($this->transactionMapper->findAllByUserAndDateRange($userId, $startDate, $endDate), $rates),
-			fn ($t) => !($t->getExcludedFromForecast() ?? false)
+			fn ($t) => !($t->getExcludedFromForecast() ?? false) && !($t->getInvestMove() ?? false)
 		));
 
 		$monthlyIncome = 0.0;

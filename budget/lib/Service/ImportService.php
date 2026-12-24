@@ -74,6 +74,7 @@ class ImportService {
 		private ?PensionService $pensionService = null,
 		private ?RecurringIncomeService $incomeService = null,
 		private ?SpreadsheetConverter $spreadsheetConverter = null,
+		private ?Investment\InvestmentCashService $investmentCash = null,
 	) {
 		$this->appData = $appData;
 		$this->transactionService = $transactionService;
@@ -2172,6 +2173,12 @@ class ImportService {
 		} catch (\Exception $e) {
 			// ignore
 		}
+		// Likewise the cash of an investment transaction (#500)
+		try {
+			$this->investmentCash?->adoptImportedDuplicates($createdForBillMatch);
+		} catch (\Exception $e) {
+			// ignore
+		}
 
 		// Remember the routing so the next same-format import can pre-fill it.
 		// Best-effort: never let this break a completed import.
@@ -2507,6 +2514,12 @@ class ImportService {
 		// money leaving the account twice. Best-effort, like the bill match.
 		try {
 			$this->pensionService?->adoptImportedDuplicates($userId, $createdForBillMatch);
+		} catch (\Exception $e) {
+			// ignore
+		}
+		// Likewise the cash of an investment transaction (#500)
+		try {
+			$this->investmentCash?->adoptImportedDuplicates($createdForBillMatch);
 		} catch (\Exception $e) {
 			// ignore
 		}

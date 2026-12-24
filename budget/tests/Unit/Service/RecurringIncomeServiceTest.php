@@ -613,4 +613,40 @@ class RecurringIncomeServiceTest extends TestCase {
 		$this->assertSame(9, $quarterly->getExpectedMonth());
 		$this->assertContains((int)substr($quarterly->getNextExpectedDate(), 5, 2), [3, 6, 9, 12]);
 	}
+
+	// ===== Amounts by month (#508) =====
+
+	public function testUpdateStoresOnlyTheMonthsWithAnAmount(): void {
+		$income = $this->makeIncome();
+		$this->mapper->method('find')->willReturn($income);
+		$this->mapper->method('update')->willReturnArgument(0);
+
+		$this->service->update(1, 'user1', ['monthAmounts' => ['12' => '800', '3' => 120.5, '4' => null, '5' => '']]);
+		$this->assertSame('{"3":120.5,"12":800}', str_replace('.0', '', (string)$income->getMonthAmounts()));
+
+		$this->service->update(1, 'user1', ['monthAmounts' => []]);
+		$this->assertNull($income->getMonthAmounts());
+	}
+
+	/** @dataProvider badMonthAmounts */
+	public function testUpdateRefusesBadMonthAmounts(mixed $amounts): void {
+		$this->mapper->method('find')->willReturn($this->makeIncome());
+		$this->mapper->expects($this->never())->method('update');
+
+		$this->expectException(\InvalidArgumentException::class);
+		$this->service->update(1, 'user1', ['monthAmounts' => $amounts]);
+	}
+
+	public static function badMonthAmounts(): array {
+		return [[['13' => 5]], [['0' => 5]], [['3' => -5]], [['3' => 'x']], ['text']];
+	}
+
+	public function testReceivedLateItBooksTheAmountOfThePaymentDue(): void {
+		$this->mapper->method('find')->willReturn($this->makeIncome(['accountId' => 1]));
+		$this->mapper->method('update')->willReturnArgument(0);
+		$this->transactionService->expects($this->once())->method('createFromIncome')
+			->with('user1', $this->anything(), '2026-05-02', 'cleared', '2026-04-25');
+
+		$this->service->markReceived(1, 'user1', '2026-05-02', true);
+	}
 }

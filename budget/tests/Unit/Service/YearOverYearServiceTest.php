@@ -325,7 +325,7 @@ class YearOverYearServiceTest extends TestCase {
 
 		$lastYear = (int)date('Y') - 1;
 		$this->assertSame(
-			[[1, 2], date('Y') . '-01-01', date('Y-m-d'), 'debit', null, true, 'user1', [7, 8], true],
+			[[1, 2], date('Y') . '-01-01', date('Y-m-d'), 'debit', null, true, 'user1', [7, 8], true, false],
 			$calls[0]
 		);
 		$this->assertSame(["$lastYear-01-01", "$lastYear-12-31"], [$calls[1][1], $calls[1][2]]);

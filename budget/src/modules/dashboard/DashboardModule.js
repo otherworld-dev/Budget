@@ -23,6 +23,7 @@ import { apiFetch, ApiError } from '../../utils/api.js';
 import { isClosedAccount } from '../../utils/accounts.js';
 import { isLiabilityType } from '../../utils/helpers.js';
 import { semanticColour } from '../../utils/amountColours.js';
+import { splitPartText } from '../../utils/tags.js';
 import { hiddenCategoryBranch, withoutHiddenCategories, categoryPickerRows } from '../../utils/categoryVisibility.js';
 import { rowCategoryName } from '../transactions/transactionRow.js';
 import { loadRunway, resetRunway, renderRunwayTile, openRunwaySetup, setRunwayContext, RUNWAY_TILE_KEYS } from './runway/RunwayTiles.js';
@@ -221,7 +222,7 @@ export default class DashboardModule {
             };
 
             // Load all dashboard data in parallel for better performance
-            const [summary, previousSummary, trendData, transactions, billsRaw, budgetDataRaw, goalsRaw, pensionRaw, assetRaw, netWorthRaw, alertsRaw, debtSummary, assetValueHistory] = await Promise.all([
+            const [summary, previousSummary, trendData, transactions, billsRaw, budgetDataRaw, goalsRaw, pensionRaw, assetRaw, netWorthRaw, alertsRaw, debtSummary, assetValueHistory, investmentRaw] = await Promise.all([
                 // Current budget cycle summary for hero stats
                 apiFetch(`/apps/budget/api/reports/summary?startDate=${periodStart}&endDate=${periodEnd}&_=${cacheBuster}`).catch(orEmpty({})),
                 // The same days of the cycle before, for the hero tiles' "vs last month"
@@ -237,7 +238,8 @@ export default class DashboardModule {
                 apiFetch('/apps/budget/api/net-worth/snapshots?days=30').catch(() => null),
                 apiFetch('/apps/budget/api/alerts').catch(() => null),
                 apiFetch('/apps/budget/api/debts/summary').catch(() => null),
-                apiFetch('/apps/budget/api/assets/value-history?days=30').catch(() => null)
+                apiFetch('/apps/budget/api/assets/value-history?days=30').catch(() => null),
+                apiFetch('/apps/budget/api/investments/summary').catch(() => null)
             ]);
 
             const bills = billsRaw ?? [];
@@ -250,7 +252,7 @@ export default class DashboardModule {
 
             // Update Hero Section (current month data)
             summary.previousTotals = previousSummary.totals || null;
-            this.updateDashboardHero(summary, pensionSummary, assetSummary);
+            this.updateDashboardHero(summary, pensionSummary, assetSummary, investmentRaw ?? {});
             this.updateHeroPeriodHints(budgetStartDay > 1 ? currentPeriod.label : null);
 
             // Reveal hero section after data is loaded
@@ -395,19 +397,20 @@ export default class DashboardModule {
     // Hero Tile Updates
     // ===========================
 
-    updateDashboardHero(summary, pensionSummary = {}, assetSummary = {}) {
+    updateDashboardHero(summary, pensionSummary = {}, assetSummary = {}, investmentSummary = {}) {
         const totals = summary.totals || {};
         const currency = summary.baseCurrency || this.getPrimaryCurrency();
 
         // Show conversion indicator if multi-currency conversion was applied
         this.updateConversionIndicator(summary);
 
-        // Net Worth (accounts + pensions + assets)
+        // Net Worth (accounts + pensions + assets + investments)
         const netWorthEl = document.getElementById('hero-net-worth-value');
         if (netWorthEl) {
             const netWorth = (totals.currentBalance || 0)
                 + (pensionSummary.totalPensionWorth || 0)
-                + (assetSummary.totalAssetWorth || 0);
+                + (assetSummary.totalAssetWorth || 0)
+                + (investmentSummary.totalInvestmentWorth || 0);
             netWorthEl.textContent = this.formatCurrency(netWorth, currency);
             netWorthEl.className = `hero-value ${netWorth >= 0 ? '' : 'expenses'}`;
         }
@@ -1058,7 +1061,8 @@ export default class DashboardModule {
             return;
         }
 
-        const alertCount = Array.isArray(budgetAlerts) ? budgetAlerts.length : 0;
+        // A combined budget's alert is over categories counted already (#503)
+        const alertCount = Array.isArray(budgetAlerts) ? budgetAlerts.filter(a => !a.combinedBudgetId).length : 0;
         const onTrack = Math.max(totalBudgets - alertCount, 0);
         const healthScore = (onTrack / totalBudgets * 100);
 
@@ -1410,7 +1414,7 @@ export default class DashboardModule {
                 distinct.slice(0, MAX_SPLIT_CATEGORY_DOTS).map(part => dot(colorFor(part.categoryId))).join(''),
                 distinct.map(part => dom.escapeHtml(part.categoryName || uncategorized)).join(' / '),
                 parts.map(part => dom.escapeHtml(
-                    (part.categoryName || uncategorized) + ': ' + this.formatCurrency(part.amount)
+                    splitPartText(part, this.formatCurrency(part.amount), uncategorized)
                 )).join('&#10;')
             );
         }
@@ -2668,6 +2672,30 @@ export default class DashboardModule {
         `;
     }
 
+    updateInvestmentsWidget() {
+        const container = document.getElementById('investments-widget-content');
+        if (!container) return;
+
+        const data = this.widgetData.investments;
+        if (!data || !data.portfolioCount) {
+            container.innerHTML = `<div class="empty-state-small">${t('budget', 'No investments yet')}</div>`;
+            return;
+        }
+
+        const gain = data.totalUnrealisedGain || 0;
+        container.innerHTML = `
+            <div class="widget-stat">
+                <div class="widget-stat-value">${dom.escapeHtml(this.formatCurrency(data.totalValue || 0, data.baseCurrency))}</div>
+                <div class="widget-stat-label">${gain > 0 ? '+' : ''}${dom.escapeHtml(this.formatCurrency(gain, data.baseCurrency))} ${t('budget', 'unrealised gain')}</div>
+            </div>
+            ${data.portfolios.map(portfolio => `
+                <div class="widget-list-item">
+                    <div class="widget-item-info"><div class="widget-item-name">${dom.escapeHtml(portfolio.name)}</div></div>
+                    <div class="widget-item-amount">${dom.escapeHtml(this.formatCurrency(Number(portfolio.value), portfolio.currency))}</div>
+                </div>`).join('')}
+        `;
+    }
+
     updatePensionProjectionWidget() {
         const container = document.getElementById('pension-projection-widget-content');
         if (!container) return;
@@ -2855,7 +2883,7 @@ export default class DashboardModule {
                         <div class="widget-item-name">${dom.escapeHtml(income.name)}</div>
                         <div class="widget-item-meta">${income.nextExpectedDate ? dom.escapeHtml(formatters.formatDate(income.nextExpectedDate, this.settings)) : ''}</div>
                     </div>
-                    <div class="widget-item-amount positive">${this.formatCurrency(income.amount, income.currency || null)}</div>
+                    <div class="widget-item-amount positive">${this.formatCurrency(income.nextAmount ?? income.amount, income.currency || null)}</div>
                 </div>
             `).join('')}
         `;
@@ -4936,6 +4964,14 @@ export default class DashboardModule {
                     break;
                 }
 
+                case 'investments': {
+                    this.widgetData.investments = await apiFetch('/apps/budget/api/investments/summary').catch((e) => {
+                        if (e instanceof ApiError) return null;
+                        throw e;
+                    });
+                    break;
+                }
+
                 case 'pensionProjection': {
                     this.widgetData.pensionProjection = await apiFetch('/apps/budget/api/pensions/projection').catch((e) => {
                         if (e instanceof ApiError) return null;
@@ -5832,6 +5868,7 @@ export default class DashboardModule {
             // repainting the cached data would silently ignore the change.
             'monthlyComparison': () => this.loadWidgetData('monthlyComparison', true).then(() => this.updateMonthlyComparisonWidget?.()),
             'largeTransactions': () => this.loadWidgetData('largeTransactions', true).then(() => this.updateLargeTransactionsWidget?.()),
+            'investments': () => this.updateInvestmentsWidget?.(),
             'pensionProjection': () => this.updatePensionProjectionWidget?.(),
             'weeklyTrend': () => this.loadWidgetData('weeklyTrend', true).then(() => this.updateWeeklyTrendWidget?.()),
             'categoryTrends': () => this.loadWidgetData('categoryTrends', true).then(() => this.updateCategoryTrendsWidget?.()),

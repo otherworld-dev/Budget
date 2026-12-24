@@ -46,6 +46,7 @@ class BudgetAlertService {
 		private ?GranularShareService $granularShareService = null,
 		private ?UserClock $userClock = null,
 		private ?CurrencyTotals $currencyTotals = null,
+		private ?CombinedBudgetService $combinedBudgets = null,
 	) {
 		$this->categoryMapper = $categoryMapper;
 		$this->budgetSnapshotMapper = $budgetSnapshotMapper;
@@ -69,7 +70,7 @@ class BudgetAlertService {
 	 *
 	 * @return array{amount: float, period: string, base: float, carried: float, source: string}
 	 */
-	private function resolveEffectiveBudget($category, array $snapshotOverrides, array $recurringBudgets, array $carryovers = []): array {
+	private function resolveEffectiveBudget($category, array $snapshotOverrides, array $recurringBudgets, array $carryovers = [], bool $billsOnTop = false): array {
 		$catId = $category->getId();
 		$period = isset($snapshotOverrides[$catId])
 			? ($snapshotOverrides[$catId]['period'] ?? 'monthly')
@@ -81,12 +82,12 @@ class BudgetAlertService {
 			? (isset($snapshotOverrides[$catId]) ? 'snapshot' : 'manual')
 			: 'none';
 
-		if ($amount <= 0 && isset($recurringBudgets[$catId])) {
-			$amount = $this->recurringBudgetService->convertMonthlyToPeriod(
+		if (($billsOnTop || $amount <= 0) && isset($recurringBudgets[$catId])) {
+			$amount = RecurringBudgetService::withBills($amount, $this->recurringBudgetService->convertMonthlyToPeriod(
 				(float)$recurringBudgets[$catId],
 				$period
-			);
-			if ($amount > 0) {
+			), $billsOnTop);
+			if ($amount > 0 && $source === 'none') {
 				$source = 'recurring';
 			}
 		}
@@ -234,19 +235,85 @@ class BudgetAlertService {
 	}
 
 	/**
-	 * Get all budget alerts for a user.
+	 * Get all budget alerts for a user: one per category over its threshold,
+	 * and one per combined budget (#503), which has a 'combinedBudgetId' and
+	 * no 'categoryId'.
 	 *
 	 * @return array Array of alerts with category info, spent, budget, percentage, and severity
 	 */
 	public function getAlerts(string $userId, ?array $visibleAccountIds = null): array {
-		$alerts = [];
 		$visibleAccountIds = $this->spendingScope($userId, $visibleAccountIds);
+		$alerts = array_merge(
+			$this->categoryAlerts($userId, $visibleAccountIds),
+			$this->combinedAlerts($userId, $visibleAccountIds)
+		);
+
+		// Sort by severity (danger first) then by percentage (highest first)
+		usort($alerts, function ($a, $b) {
+			if ($a['severity'] !== $b['severity']) {
+				return $a['severity'] === 'danger' ? -1 : 1;
+			}
+			return $b['percentage'] <=> $a['percentage'];
+		});
+
+		return $alerts;
+	}
+
+	/**
+	 * Combined budgets at or over the threshold, each over its own current
+	 * period. The user set every one of them, so the alert scope and the
+	 * muted categories don't apply.
+	 *
+	 * @param int[]|null $visibleAccountIds
+	 * @return list<array<string, mixed>>
+	 */
+	private function combinedAlerts(string $userId, ?array $visibleAccountIds): array {
+		if ($this->combinedBudgets === null) {
+			return [];
+		}
+		$ranges = $this->calculatePeriodRanges($this->getBudgetStartDay($userId), $userId);
+		$threshold = $this->getAlertThreshold($userId);
+		$alerts = [];
+		foreach ($this->combinedBudgets->spentThisPeriod($userId, $ranges, $visibleAccountIds) as $budget) {
+			$classified = $this->classifySpending($budget['spent'], $budget['amount'], $threshold);
+			if ($classified['severity'] === 'ok') {
+				continue;
+			}
+			$range = $ranges[$budget['period']];
+			$alerts[] = [
+				'categoryId' => null,
+				'combinedBudgetId' => $budget['id'],
+				'categoryName' => $budget['name'],
+				'categoryIcon' => null,
+				'categoryColor' => null,
+				'budgetAmount' => $budget['amount'],
+				'budgetPeriod' => $budget['period'],
+				'carried' => 0.0,
+				'spent' => round($budget['spent'], 2),
+				'remaining' => round(max(0, $budget['amount'] - $budget['spent']), 2),
+				'percentage' => round($classified['percentage'] * 100, 1),
+				'severity' => $classified['severity'],
+				'periodStart' => $range['start'],
+				'periodEnd' => $range['end'],
+				'periodLabel' => $range['label'],
+			];
+		}
+		return $alerts;
+	}
+
+	/**
+	 * @param int[]|null $visibleAccountIds
+	 * @return list<array<string, mixed>>
+	 */
+	private function categoryAlerts(string $userId, ?array $visibleAccountIds): array {
+		$alerts = [];
 
 		// Get all categories and resolve effective budgets for current month
 		$categories = $this->categoryMapper->findAll($userId);
 		$currentMonth = $this->currentBudgetMonth($userId);
 		$snapshotOverrides = $this->budgetSnapshotMapper->findEffectiveBatch($userId, $currentMonth);
 		$recurringBudgets = $this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $currentMonth);
+		$billsOnTop = $this->recurringBudgetService->isOnTop($userId);
 		$carryovers = $this->carryoverService->getCarryovers($userId, $currentMonth, $categories, $visibleAccountIds);
 		$notBudgeted = BudgetScope::excludedCategoryIds($categories);
 		// A whole branch kept out of reports, as the Budget page drops it
@@ -265,7 +332,7 @@ class BudgetAlertService {
 				|| isset($outOfReports[$category->getId()])) {
 				continue;
 			}
-			$resolved = $this->resolveEffectiveBudget($category, $snapshotOverrides, $recurringBudgets, $carryovers);
+			$resolved = $this->resolveEffectiveBudget($category, $snapshotOverrides, $recurringBudgets, $carryovers, $billsOnTop);
 			if (!($resolved['base'] > 0 || abs($resolved['carried']) >= 0.005)) {
 				continue;
 			}
@@ -331,14 +398,6 @@ class BudgetAlertService {
 			}
 		}
 
-		// Sort by severity (danger first) then by percentage (highest first)
-		usort($alerts, function ($a, $b) {
-			if ($a['severity'] !== $b['severity']) {
-				return $a['severity'] === 'danger' ? -1 : 1;
-			}
-			return $b['percentage'] <=> $a['percentage'];
-		});
-
 		return $alerts;
 	}
 
@@ -365,7 +424,7 @@ class BudgetAlertService {
 		$sent = 0;
 
 		foreach ($alerts as $alert) {
-			$categoryKey = (string)$alert['categoryId'];
+			$categoryKey = self::alertKey($alert);
 			$rank = $alert['severity'] === 'danger' ? 2 : 1;
 			$notifiedRank = $this->notifiedRank($notified[$categoryKey] ?? null, $alert['periodStart']);
 
@@ -384,6 +443,11 @@ class BudgetAlertService {
 		}
 
 		return $sent;
+	}
+
+	/** What an alert is about: a category's id, or "c<id>" for a combined budget. */
+	private static function alertKey(array $alert): string {
+		return isset($alert['combinedBudgetId']) ? 'c' . $alert['combinedBudgetId'] : (string)$alert['categoryId'];
 	}
 
 	/**
@@ -412,7 +476,7 @@ class BudgetAlertService {
 		$notification->setApp(Application::APP_ID)
 			->setUser($userId)
 			->setDateTime(new \DateTime())
-			->setObject('budget_alert', (string)$alert['categoryId'])
+			->setObject('budget_alert', self::alertKey($alert))
 			->setSubject('budget_alert', [
 				'categoryName' => $alert['categoryName'],
 				'severity' => $alert['severity'],
@@ -449,6 +513,7 @@ class BudgetAlertService {
 		$currentMonth = $this->currentBudgetMonth($userId);
 		$snapshotOverrides = $this->budgetSnapshotMapper->findEffectiveBatch($userId, $currentMonth);
 		$recurringBudgets = $this->recurringBudgetService->getMonthlyBudgetsByCategory($userId, $currentMonth);
+		$billsOnTop = $this->recurringBudgetService->isOnTop($userId);
 		$carryovers = $this->carryoverService->getCarryovers($userId, $currentMonth, $categories, $visibleAccountIds);
 		$notBudgeted = BudgetScope::excludedCategoryIds($categories);
 		$outOfReports = BudgetScope::reportExcludedIds($categories);
@@ -462,7 +527,7 @@ class BudgetAlertService {
 				|| isset($outOfReports[$category->getId()])) {
 				continue;
 			}
-			$resolved = $this->resolveEffectiveBudget($category, $snapshotOverrides, $recurringBudgets, $carryovers);
+			$resolved = $this->resolveEffectiveBudget($category, $snapshotOverrides, $recurringBudgets, $carryovers, $billsOnTop);
 			if ($resolved['base'] > 0 || abs($resolved['carried']) >= 0.005) {
 				$categoriesWithBudgets[] = $category;
 				$resolvedBudgets[$category->getId()] = $resolved;
@@ -702,7 +767,8 @@ class BudgetAlertService {
 				null,
 				false,
 				$userId,
-				$accountIds
+				$accountIds,
+				forBudget: true
 			);
 			// In the base currency when the accounts hold more than one, as
 			// the Budget page's Spent is

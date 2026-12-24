@@ -139,6 +139,25 @@ trait BudgetFixtures {
 		]);
 	}
 
+	protected function tagSplit(int $splitId, int $tagId): int {
+		return $this->insertRow('budget_split_tags', [
+			'split_id' => $splitId,
+			'tag_id' => $tagId,
+			'created_at' => $this->now(),
+		]);
+	}
+
+	/** @return int[] the ids of a transaction's parts, in the order they were made */
+	protected function splitIds(int $transactionId): array {
+		$result = $this->db()->executeQuery(
+			'SELECT id FROM *PREFIX*budget_tx_splits WHERE transaction_id = ? ORDER BY id',
+			[$transactionId]
+		);
+		$ids = array_map('intval', array_column($result->fetchAll(), 'id'));
+		$result->closeCursor();
+		return $ids;
+	}
+
 	protected function makeAttachment(int $transactionId, ?string $userId = null): int {
 		return $this->insertRow('budget_attachments', [
 			'transaction_id' => $transactionId,

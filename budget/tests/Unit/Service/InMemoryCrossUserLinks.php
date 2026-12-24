@@ -49,6 +49,11 @@ class InMemoryCrossUserLinks extends CrossUserLinks {
 		return $rows;
 	}
 
+	/** Investments are covered by the integration suite (InvestmentLinksTest) */
+	protected function readForeignInvestmentCash(string $userId): array {
+		return [];
+	}
+
 	protected function readSharedWithUser(string $userId): array {
 		$shared = [];
 		foreach ($this->table('budget_share_items') as $item) {
@@ -179,6 +184,16 @@ class InMemoryCrossUserLinks extends CrossUserLinks {
 		foreach ($this->table('budget_bills') as $id => $row) {
 			if (in_array($row['user_id'], $userIds, true) && ($row['split_template'] ?? null) !== null) {
 				$rows[] = ['id' => $id, 'split_template' => $row['split_template']];
+			}
+		}
+		return $rows;
+	}
+
+	protected function readCombinedBudgets(array $userIds): array {
+		$rows = [];
+		foreach ($this->table('budget_cmb_budgets') as $id => $row) {
+			if (in_array($row['user_id'], $userIds, true)) {
+				$rows[] = ['id' => $id, 'scope' => $row['scope']];
 			}
 		}
 		return $rows;

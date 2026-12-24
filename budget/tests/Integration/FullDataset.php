@@ -82,8 +82,18 @@ trait FullDataset {
 		);
 
 		$this->tagTransaction($ids['tx_plain'], $ids['tag']);
+		$this->tagSplit($this->splitIds($ids['tx_split'])[0], $ids['tag']);
 		$ids['contact'] = $this->makeContact($userId);
 		$this->makeExpenseShare($ids['tx_plain'], $ids['contact'], $userId);
+		// Paid by the contact, with no transaction behind it (#477)
+		$ids['shared_expense'] = $this->insertRow('budget_shared_expenses', [
+			'user_id' => $userId, 'description' => 'Rehearsal room', 'date' => '2026-03-18', 'amount' => '100.00',
+			'currency' => 'GBP', 'created_at' => $now,
+		]);
+		$this->insertRow('budget_expense_shares', [
+			'user_id' => $userId, 'expense_id' => $ids['shared_expense'], 'contact_id' => $ids['contact'],
+			'amount' => '-75.00', 'payer_share' => '25.00', 'currency' => 'GBP', 'is_settled' => false, 'created_at' => $now,
+		]);
 		$this->makeAttachment($ids['tx_plain'], $userId);
 
 		$this->insertRow('budget_import_rules', [
@@ -116,6 +126,29 @@ trait FullDataset {
 		]);
 		$this->insertRow('budget_pen_snaps', [
 			'user_id' => $userId, 'pension_id' => $ids['pension'], 'balance' => '5000.00', 'date' => '2026-03-01', 'created_at' => $now,
+		]);
+		$ids['inv_port'] = $this->insertRow('budget_inv_ports', [
+			'user_id' => $userId, 'name' => 'ISA', 'account_id' => $ids['current'], 'currency' => 'GBP',
+			'in_net_worth' => true, 'created_at' => $now,
+		]);
+		$ids['inv_sec'] = $this->insertRow('budget_inv_secs', [
+			'user_id' => $userId, 'portfolio_id' => $ids['inv_port'], 'name' => 'World ETF', 'isin' => 'IE00B4L5Y983',
+			'created_at' => $now,
+		]);
+		$ids['inv_tx'] = $this->insertRow('budget_inv_txs', [
+			'user_id' => $userId, 'portfolio_id' => $ids['inv_port'], 'security_id' => $ids['inv_sec'], 'type' => 'buy',
+			'date' => '2026-03-22', 'quantity' => '1.12345678', 'price' => '80.50', 'fees' => '1.00', 'tax' => '0',
+			'cash_created' => true, 'created_at' => $now,
+		]);
+		$ids['tx_invest'] = $this->makeTransaction($ids['current'], [
+			'amount' => '91.44', 'description' => 'Buy: World ETF', 'invest_tx_id' => $ids['inv_tx'], 'invest_move' => true,
+		]);
+		$this->db()->executeStatement(
+			'UPDATE *PREFIX*budget_inv_txs SET transaction_id = ? WHERE id = ?',
+			[$ids['tx_invest'], $ids['inv_tx']]
+		);
+		$this->insertRow('budget_inv_prices', [
+			'user_id' => $userId, 'security_id' => $ids['inv_sec'], 'date' => '2026-03-31', 'price' => '82.12345678', 'created_at' => $now,
 		]);
 		$this->insertRow('budget_interest_rates', [
 			'account_id' => $ids['current'], 'user_id' => $userId, 'rate' => '1.5000', 'compounding_frequency' => 'monthly',
@@ -150,6 +183,18 @@ trait FullDataset {
 		$this->insertRow('budget_bgt_snapshots', [
 			'user_id' => $userId, 'category_id' => $ids['food'], 'effective_from' => '2026-01', 'amount' => '300.00',
 			'period' => 'monthly', 'created_at' => $now,
+		]);
+		$this->insertRow('budget_env_moves', [
+			'user_id' => $userId, 'from_category_id' => $ids['food'], 'to_category_id' => $ids['takeaway'], 'amount' => '25.00',
+			'month' => '2026-03', 'note' => 'Pizza night', 'created_at' => $now,
+		]);
+		$this->insertRow('budget_month_bgts', [
+			'user_id' => $userId, 'category_id' => $ids['food'], 'month' => '2026-12', 'amount' => '600.00',
+		]);
+		$this->insertRow('budget_cmb_budgets', [
+			'user_id' => $userId, 'name' => 'Going out', 'amount' => '150.00', 'period' => 'monthly',
+			'scope' => json_encode(['categoryIds' => [$ids['takeaway']], 'accountIds' => [$ids['current']]]),
+			'created_at' => $now, 'updated_at' => $now,
 		]);
 		$this->insertRow('budget_dscn', [
 			'user_id' => $userId, 'name' => 'Plan', 'strategy' => 'avalanche', 'extra_payment' => '50.00', 'lump_sum' => '0.00',

@@ -484,7 +484,8 @@ class BillReminderJob extends TimedJob {
 						$notificationManager,
 						$settingService,
 						$userId,
-						$result['income']
+						$result['income'],
+						(float)($result['amount'] ?? $result['income']->getAmount())
 					);
 				} elseif ($result['disabled'] ?? true) {
 					$failedCount++;
@@ -509,6 +510,7 @@ class BillReminderJob extends TimedJob {
 		SettingService $settingService,
 		string $userId,
 		$income,
+		float $amount,
 	): void {
 		$notification = $notificationManager->createNotification();
 
@@ -519,7 +521,7 @@ class BillReminderJob extends TimedJob {
 			->setSubject('income_auto_created', [
 				'incomeId' => $income->getId(),
 				'incomeName' => $income->getName(),
-				'amount' => $this->formatAmount($settingService, $userId, $income->getAmount(), $income->getCurrency()),
+				'amount' => $this->formatAmount($settingService, $userId, $amount, $income->getCurrency()),
 				'nextExpectedDate' => $income->getNextExpectedDate(),
 			]);
 
@@ -542,7 +544,7 @@ class BillReminderJob extends TimedJob {
 			->setSubject('income_auto_create_failed', [
 				'incomeId' => $income->getId(),
 				'incomeName' => $income->getName(),
-				'amount' => $this->formatAmount($settingService, $userId, $income->getAmount(), $income->getCurrency()),
+				'amount' => $this->formatAmount($settingService, $userId, $income->amountOn($income->getNextExpectedDate()), $income->getCurrency()),
 				'reason' => $reason,
 			]);
 

@@ -87,6 +87,7 @@ class RecurringIncomeService extends AbstractCrudService {
 		?string $description = null,
 		bool $excludedFromForecast = false,
 		?string $startDate = null,
+		?array $monthAmounts = null,
 	): RecurringIncome {
 		$startDate = ($startDate === null || $startDate === '') ? null : $startDate;
 		$this->validateSchedule($frequency, $startDate);
@@ -108,6 +109,7 @@ class RecurringIncomeService extends AbstractCrudService {
 		$income->setNotes($notes);
 		$income->setExcludedFromForecast($excludedFromForecast);
 		$income->setStartDate($startDate);
+		$income->setMonthAmounts($this->encodeMonthAmounts($monthAmounts));
 		$income->setCreatedAt(date('Y-m-d H:i:s'));
 
 		// The first occurrence from today, never before the start date. A
@@ -128,6 +130,9 @@ class RecurringIncomeService extends AbstractCrudService {
 		$income = $this->find($id, $userId);
 		$before = clone $income;
 		$directDbUpdates = [];
+		if (array_key_exists('monthAmounts', $updates)) {
+			$updates['monthAmounts'] = $this->encodeMonthAmounts($updates['monthAmounts']);
+		}
 
 		// The schedule changed only if one of its fields did, not because the
 		// form sent them back unchanged: recalculating on every edit dropped
@@ -218,7 +223,8 @@ class RecurringIncomeService extends AbstractCrudService {
 	 * six hours forever.
 	 *
 	 * @return array ['success' => bool, 'message' => string, 'income' => ?RecurringIncome,
-	 *               'disabled' => bool whether a failure switched auto-create off; false when nothing was due]
+	 *               'disabled' => bool whether a failure switched auto-create off; false when nothing was due,
+	 *               'amount' => float what the last payment booked came to]
 	 */
 	public function processAutoCreate(int $incomeId, string $userId): array {
 		try {
@@ -233,6 +239,7 @@ class RecurringIncomeService extends AbstractCrudService {
 
 		$today = $this->today($userId);
 		$booked = 0;
+		$amount = null;
 		try {
 			if (!$income->getAccountId()) {
 				throw new \InvalidArgumentException($this->l->t('No account set for income'));
@@ -258,6 +265,7 @@ class RecurringIncomeService extends AbstractCrudService {
 				}
 				$this->takeClaimed($income, $claimed);
 				$booked++;
+				$amount = $income->amountOn($date);
 			}
 		} catch (\Exception $e) {
 			$this->logger->warning("Auto-create failed for income {$incomeId}: {$e->getMessage()}");
@@ -271,7 +279,7 @@ class RecurringIncomeService extends AbstractCrudService {
 			// Another run booked it first: nothing to report
 			return ['success' => false, 'message' => 'Nothing due', 'income' => $income, 'disabled' => false];
 		}
-		return ['success' => true, 'income' => $income, 'count' => $booked];
+		return ['success' => true, 'income' => $income, 'count' => $booked, 'amount' => $amount];
 	}
 
 	/**
@@ -323,7 +331,7 @@ class RecurringIncomeService extends AbstractCrudService {
 
 		if ($willBook) {
 			try {
-				$transaction = $this->transactionService->createFromIncome($userId, $income, $received, 'cleared');
+				$transaction = $this->transactionService->createFromIncome($userId, $income, $received, 'cleared', $snapshot['nextExpectedDate']);
 				$snapshot['transactionIds'][] = $transaction->getId();
 			} catch (\Exception $e) {
 				$this->logger->warning("Failed to create transaction for income {$id}: {$e->getMessage()}");
@@ -682,6 +690,34 @@ class RecurringIncomeService extends AbstractCrudService {
 	}
 
 	/**
+	 * The amounts by month as stored: only months with one, null when none.
+	 * A blank month pays the usual amount.
+	 *
+	 * @throws \InvalidArgumentException
+	 */
+	private function encodeMonthAmounts(mixed $amounts): ?string {
+		if ($amounts === null || $amounts === '' || $amounts === []) {
+			return null;
+		}
+		if (!is_array($amounts)) {
+			throw new \InvalidArgumentException($this->l->t('The amounts by month are not valid'));
+		}
+		$kept = [];
+		foreach ($amounts as $month => $amount) {
+			if ($amount === null || $amount === '') {
+				continue;
+			}
+			if (!is_numeric($month) || (int)$month < 1 || (int)$month > 12
+				|| !is_numeric($amount) || (float)$amount <= 0 || (float)$amount > 999999999999) {
+				throw new \InvalidArgumentException($this->l->t('The amounts by month are not valid'));
+			}
+			$kept[(int)$month] = (float)$amount;
+		}
+		ksort($kept);
+		return $kept === [] ? null : json_encode((object)$kept);
+	}
+
+	/**
 	 * One-time income needs its date, and income has no pattern to run a
 	 * custom schedule on.
 	 *
@@ -945,7 +981,7 @@ class RecurringIncomeService extends AbstractCrudService {
 
 		$total = 0.0;
 		foreach ($expected as $income) {
-			$total += $income->getAmount();
+			$total += $income->amountOn($income->getNextExpectedDate());
 		}
 
 		return [
@@ -967,7 +1003,7 @@ class RecurringIncomeService extends AbstractCrudService {
 			return 0.0;
 		}
 		return $this->frequencyCalculator->getMonthlyEquivalentFromValues(
-			$income->getAmount(),
+			$income->averageAmount(),
 			$income->getFrequency()
 		);
 	}
@@ -1069,7 +1105,7 @@ class RecurringIncomeService extends AbstractCrudService {
 				// transfer's arrival since it was imported
 				$current = $this->transactionService->findTransaction($transaction->getId());
 				if ($current === null || $current->getBillId() !== null || $current->getLinkedTransactionId() !== null
-					|| $current->getPensionContribId() !== null) {
+					|| $current->isBookedLeg()) {
 					break;
 				}
 				try {
@@ -1103,8 +1139,14 @@ class RecurringIncomeService extends AbstractCrudService {
 		if ($pattern === '' || stripos($haystack, $pattern) === false) {
 			return false;
 		}
-		$amount = (float)$income->getAmount();
-		if ($amount <= 0 || abs((float)$transaction->getAmount() - $amount) > $amount * 0.2) {
+		// The amount of the month it arrived in, or of the payment expected
+		// next: one due on the 1st can arrive on the 31st
+		$near = false;
+		foreach ([$transaction->getDate(), $income->getNextExpectedDate()] as $date) {
+			$amount = $income->amountOn($date);
+			$near = $near || ($amount > 0 && abs((float)$transaction->getAmount() - $amount) <= $amount * 0.2);
+		}
+		if (!$near) {
 			return false;
 		}
 		return $income->getAccountId() === null || $income->getAccountId() === $transaction->getAccountId();
@@ -1156,7 +1198,7 @@ class RecurringIncomeService extends AbstractCrudService {
 			$amountOff = abs((float)$generated->getAmount() - (float)$imported->getAmount());
 			if ($generated->getId() === $imported->getId() || $generated->getReconciled()
 				|| (string)$generated->getNotes() !== $prefix
-				|| $amountOff > (float)$income->getAmount() * 0.2) {
+				|| $amountOff > $income->amountOn($generated->getDate()) * 0.2) {
 				continue;
 			}
 			$thisRank = [abs(strtotime($generated->getDate()) - $on->getTimestamp()), $amountOff];
@@ -1193,7 +1235,7 @@ class RecurringIncomeService extends AbstractCrudService {
 			}
 
 			if (stripos($description, $pattern) !== false) {
-				$incomeAmount = $income->getAmount();
+				$incomeAmount = $income->amountOn($income->getNextExpectedDate());
 				// Allow 20% variance for income (more forgiving than bills)
 				if (abs($amount - $incomeAmount) <= $incomeAmount * 0.2) {
 					return $income;

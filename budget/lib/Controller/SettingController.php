@@ -63,6 +63,8 @@ class SettingController extends Controller {
 		'budget_period' => 'monthly',
 		'budget_start_day' => '1',
 		RecurringBudgetService::ENABLED_SETTING => 'true', // bills budget a category with none of its own (#479)
+		RecurringBudgetService::ON_TOP_SETTING => 'false', // bills added to the amount typed in (#507)
+		RecurringBudgetService::COUNTING_SETTING => 'average', // or 'due': in full in the month due
 		BudgetCarryoverService::REPORT_MONTHS_SETTING => 'calendar', // or 'budget' (#457)
 		'budget_alert_threshold' => '80',
 		'budget_alert_scope' => 'all', // or 'manual': only budgets the user set (#389)

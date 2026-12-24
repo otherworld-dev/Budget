@@ -55,6 +55,10 @@ class TransactionService {
 		// Whether the other side of a transfer may carry its category
 		// (#494); without it that side is left uncategorised
 		private ?GranularShareService $granularShareService = null,
+		// Which parts a tag filter matched (#496)
+		private ?\OCA\Budget\Db\SplitTagMapper $splitTagMapper = null,
+		// Investment transactions let go of a deleted cash row (#500)
+		private ?\OCA\Budget\Db\InvestmentTransactionMapper $investmentTransactionMapper = null,
 	) {
 		$this->mapper = $mapper;
 		$this->accountMapper = $accountMapper;
@@ -384,6 +388,7 @@ class TransactionService {
 		RecurringIncome $income,
 		?string $transactionDate = null,
 		?string $status = null,
+		?string $expectedDate = null,
 	): Transaction {
 		if (!$income->getAccountId()) {
 			throw new \Exception('Income must have an account to create transaction');
@@ -402,7 +407,8 @@ class TransactionService {
 			accountId: $income->getAccountId(),
 			date: $date,
 			description: $income->getDescription() ?? '',
-			amount: $income->getAmount(),
+			// The payment's own amount when it differs by month (#508)
+			amount: $income->amountOn($expectedDate ?? $date),
 			type: 'credit',
 			categoryId: $income->getCategoryId(),
 			vendor: $income->getName(),
@@ -458,6 +464,9 @@ class TransactionService {
 		$billNameLower = mb_strtolower(trim($billName));
 
 		foreach ($candidates as $tx) {
+			if ($tx->getInvestTxId() !== null || $tx->getInvestMove() === true) {
+				continue;
+			}
 			$score = 0;
 			$reasons = [];
 
@@ -1182,6 +1191,7 @@ class TransactionService {
 		if ($missing !== []) {
 			$this->applyTagsToTransaction($to->getId(), $missing);
 		}
+		$this->movePartTags($from->getId(), $to->getId());
 
 		$current = $this->mapper->findById($to->getId()) ?? $to;
 		$updates = [];
@@ -1196,6 +1206,36 @@ class TransactionService {
 		}
 		if ($updates !== []) {
 			$this->update($to->getId(), $this->ownerOf($to), $updates);
+		}
+	}
+
+	/**
+	 * Give the parts of one split the tags of the same parts of another
+	 * (#496). A part that has no counterpart leaves its tags behind.
+	 */
+	private function movePartTags(int $fromId, int $toId): void {
+		if ($this->splitTagMapper === null) {
+			return;
+		}
+		$fromParts = $this->splitMapper->findByTransaction($fromId);
+		$tags = $fromParts === [] ? [] : $this->splitTagMapper->findTagIdsBySplits(array_map(static fn ($part) => (int)$part->getId(), $fromParts));
+		if ($tags === []) {
+			return;
+		}
+		$toParts = [];
+		foreach ($this->splitMapper->findByTransaction($toId) as $part) {
+			$toParts[(int)$part->getId()] = [
+				'categoryId' => $part->getCategoryId(),
+				'amount' => (string)$part->getAmount(),
+				'description' => $part->getDescription(),
+			];
+		}
+		$has = $this->splitTagMapper->findTagIdsBySplits(array_keys($toParts));
+		foreach (SplitTagService::matchParts($fromParts, $toParts) as $partId => $old) {
+			$missing = array_diff($tags[(int)$old->getId()] ?? [], $has[$partId] ?? []);
+			if ($missing !== []) {
+				$this->splitTagMapper->addTags($partId, $missing, date('Y-m-d H:i:s'));
+			}
 		}
 	}
 
@@ -1310,6 +1350,7 @@ class TransactionService {
 		if (($transaction->getBillId() ?? 0) === $billId) {
 			return $transaction;
 		}
+		$this->refuseInvestmentCash($transaction);
 		if (($transaction->getStatus() ?? 'cleared') === 'scheduled') {
 			throw new \InvalidArgumentException($this->l !== null
 				? $this->l->t('This transaction is still scheduled, so it can\'t be a bill\'s payment yet')
@@ -1711,6 +1752,10 @@ class TransactionService {
 		if ($transaction->getPensionContribId() !== null) {
 			$this->pensionContributionMapper->unlinkByTransaction($id);
 		}
+		// Likewise the investment transaction it was the cash side of (#500)
+		if ($transaction->getInvestTxId() !== null) {
+			$this->investmentTransactionMapper?->unlinkByTransaction($id);
+		}
 
 		// Record dismissed import ID for bank-synced transactions so they
 		// don't get re-imported on the next sync. Only applies to provider-
@@ -1757,6 +1802,37 @@ class TransactionService {
 		$tx->setPensionContribId($contribId);
 		$tx->setUpdatedAt(date('Y-m-d H:i:s'));
 		$this->mapper->update($tx);
+	}
+
+	/**
+	 * Mark a row as the cash side of an investment transaction (#500), or
+	 * with null make it an ordinary transaction again. The cash of a buy or a
+	 * sale ($move) stays out of spending and income; a dividend or a fee
+	 * counts. Neither changes the account's balance.
+	 *
+	 * @throws DoesNotExistException
+	 */
+	public function markInvestmentCash(int $txId, string $userId, ?int $investTxId, bool $move): void {
+		$tx = $this->mapper->find($txId, $userId);
+		$tx->setInvestTxId($investTxId);
+		$tx->setInvestMove($move);
+		$tx->setUpdatedAt(date('Y-m-d H:i:s'));
+		$this->mapper->update($tx);
+	}
+
+	/**
+	 * The cash side of an investment transaction is accounted for: made one
+	 * side of a transfer or a bill's payment, a dividend would drop out of
+	 * income and a buy would be counted twice.
+	 *
+	 * @throws \InvalidArgumentException
+	 */
+	private function refuseInvestmentCash(Transaction $transaction): void {
+		if ($transaction->getInvestTxId() !== null) {
+			throw new \InvalidArgumentException($this->l !== null
+				? $this->l->t('This transaction belongs to an investment. Remove the link on the Investments page first')
+				: 'This transaction belongs to an investment. Remove the link on the Investments page first');
+		}
 	}
 
 	/**
@@ -1902,14 +1978,17 @@ class TransactionService {
 
 	/**
 	 * Attach each split transaction's parts to it for display, and — when the
-	 * caller filtered by category — the share of it that belongs to that
-	 * category (#359).
+	 * caller filtered by category or tag — the share of it the filter matched
+	 * (#359, #496).
 	 *
 	 * A split transaction carries no category of its own, so a category filter
 	 * matches it through its parts (see QueryFilterBuilder). The row still IS
 	 * the whole transaction; matchedSplitAmount is the part of it the filter
 	 * asked about, so a list and its total can agree with the spending charts
 	 * instead of showing the full amount under every category it touches.
+	 *
+	 * A tag filter works the same way for a transaction only its parts' tags
+	 * let in. One that carries the tag itself is matched whole.
 	 *
 	 * Parts in the same filtered category are summed, so a receipt with two
 	 * grocery lines reports one figure and still occupies one row. The absent
@@ -1942,6 +2021,7 @@ class TransactionService {
 		$splitDetails = $this->splitMapper->findByTransactionIds($splitTxIds);
 
 		$filterIds = QueryFilterBuilder::parseCategoryIds($filters['category'] ?? null);
+		$partsByTag = $this->partsMatchedByTag($splitDetails, $filters);
 
 		// One pass: resolve the tri-state flag from what actually came back —
 		// a candidate with no parts (false-negative NULL flag, or a stray
@@ -1957,12 +2037,14 @@ class TransactionService {
 				continue;
 			}
 
-			if ($filterIds !== []) {
+			$taggedParts = $partsByTag[(int)$tx['id']] ?? null;
+			if ($filterIds !== [] || $taggedParts !== null) {
 				$matchedTotal = null;
 				$matchedNames = [];
 				foreach ($parts as $i => $part) {
-					$matched = $part['categoryId'] !== null
-						&& in_array((int)$part['categoryId'], $filterIds, true);
+					$matched = ($filterIds === []
+							|| ($part['categoryId'] !== null && in_array((int)$part['categoryId'], $filterIds, true)))
+						&& ($taggedParts === null || isset($taggedParts[(int)$part['id']]));
 					$parts[$i]['matched'] = $matched;
 					if ($matched) {
 						$matchedTotal = ($matchedTotal ?? 0.0) + (float)$part['amount'];
@@ -1982,6 +2064,41 @@ class TransactionService {
 		unset($tx);
 
 		return $transactions;
+	}
+
+	/**
+	 * For each split a tag filter only matched through its parts, the parts
+	 * that carry one of the tags. A transaction carrying one itself is not
+	 * listed: all of it matched.
+	 *
+	 * @param array<int, array> $splitDetails transactionId => its parts
+	 * @return array<int, array<int, true>> transactionId => ids of the parts, as keys
+	 */
+	private function partsMatchedByTag(array $splitDetails, array $filters): array {
+		$tagIds = is_array($filters['tagIds'] ?? null) ? array_map('intval', $filters['tagIds']) : [];
+		if ($tagIds === [] || $splitDetails === [] || $this->splitTagMapper === null || ($filters['tagsOnParts'] ?? true) === false) {
+			return [];
+		}
+
+		$whole = $this->transactionTagMapper->findTagIdsByTransactions(array_keys($splitDetails));
+		$ofParts = $this->splitTagMapper->findTagIdsBySplits(array_merge(...array_map(
+			static fn (array $parts): array => array_column($parts, 'id'),
+			array_values($splitDetails)
+		)));
+
+		$matched = [];
+		foreach ($splitDetails as $transactionId => $parts) {
+			if (array_intersect($whole[$transactionId] ?? [], $tagIds) !== []) {
+				continue;
+			}
+			$matched[$transactionId] = [];
+			foreach ($parts as $part) {
+				if (array_intersect($ofParts[(int)$part['id']] ?? [], $tagIds) !== []) {
+					$matched[$transactionId][(int)$part['id']] = true;
+				}
+			}
+		}
+		return $matched;
 	}
 
 	/**
@@ -2328,6 +2445,9 @@ class TransactionService {
 		$transaction = $this->findScoped($transactionId, $userId, $visibleAccountIds);
 		$target = $this->findScoped($targetId, $userId, $visibleAccountIds);
 
+		$this->refuseInvestmentCash($transaction);
+		$this->refuseInvestmentCash($target);
+
 		// Validation: must be different accounts
 		if ($transaction->getAccountId() === $target->getAccountId()) {
 			throw new \Exception('Cannot link transactions from the same account');
@@ -2388,6 +2508,8 @@ class TransactionService {
 	 */
 	public function convertToTransfer(int $transactionId, int $targetAccountId, string $userId, ?array $visibleAccountIds = null, ?int $counterpartCategoryId = null): array {
 		$transaction = $this->findScoped($transactionId, $userId, $visibleAccountIds);
+
+		$this->refuseInvestmentCash($transaction);
 
 		// Validate before creating the counterpart so a failed conversion
 		// never leaves an orphaned transaction behind

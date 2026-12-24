@@ -98,7 +98,7 @@ class TransactionMapperRunwayTest extends TestCase {
 		$this->result->method('fetchAll')->willReturn([[
 			'id' => '7', 'account_id' => '3', 'date' => '2026-02-01', 'amount' => '-12.50',
 			'description' => 'Rent', 'category_id' => null, 'status' => 'scheduled',
-			'excluded_from_forecast' => null, 'pension_contrib_id' => '4',
+			'excluded_from_forecast' => null, 'pension_contrib_id' => '4', 'invest_move' => null,
 			'linked_transaction_id' => '9', 'linked_account_id' => '5',
 			'bill_id' => null, 'is_split' => '1',
 		]]);
@@ -108,7 +108,7 @@ class TransactionMapperRunwayTest extends TestCase {
 		$this->assertSame([[
 			'id' => 7, 'account_id' => 3, 'date' => '2026-02-01', 'amount' => '-12.50',
 			'description' => 'Rent', 'category_id' => null, 'status' => 'scheduled',
-			'excluded_from_forecast' => false, 'pension_contrib_id' => 4,
+			'excluded_from_forecast' => false, 'pension_contrib_id' => 4, 'invest_move' => false,
 			'linked_transaction_id' => 9, 'linked_account_id' => 5,
 			'bill_id' => null, 'is_split' => true,
 		]], $rows);

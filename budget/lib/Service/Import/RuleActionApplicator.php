@@ -114,9 +114,11 @@ class RuleActionApplicator {
 	 * @param Transaction $transaction Transaction to modify
 	 * @param ImportRule[] $matchingRules Rules sorted by priority DESC
 	 * @param string $userId User ID for validation
+	 * @param (callable(array): bool)|null $isAllowed Leaves out the actions it refuses
+	 *                                                (one part of a split takes only some, see SplitPartRules)
 	 * @return array Changes made ['field' => 'old_value' => 'new_value']
 	 */
-	public function applyRules(Transaction $transaction, array $matchingRules, string $userId): array {
+	public function applyRules(Transaction $transaction, array $matchingRules, string $userId, ?callable $isAllowed = null): array {
 		$changes = [];
 		$appliedActions = []; // Track what's been applied for conflict resolution
 
@@ -133,6 +135,10 @@ class RuleActionApplicator {
 			} else {
 				// Legacy v1 format: {"categoryId": 5, "vendor": "X", "notes": "Y"}
 				$actionList = $this->convertLegacyActions($actions);
+			}
+
+			if ($isAllowed !== null) {
+				$actionList = array_values(array_filter($actionList, $isAllowed));
 			}
 
 			// Apply this rule's actions

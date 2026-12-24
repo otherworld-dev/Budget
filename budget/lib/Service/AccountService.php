@@ -10,6 +10,7 @@ use OCA\Budget\Db\BillMapper;
 use OCA\Budget\Db\ImportAccountLinkMapper;
 use OCA\Budget\Db\ImportFolderMapper;
 use OCA\Budget\Db\InterestRateMapper;
+use OCA\Budget\Db\InvestmentPortfolioMapper;
 use OCA\Budget\Db\PensionRecurringContributionMapper;
 use OCA\Budget\Db\ShareItem;
 use OCA\Budget\Db\TransactionMapper;
@@ -52,6 +53,7 @@ class AccountService extends AbstractCrudService {
 		private ?ImportFolderMapper $importFolderMapper = null,
 		private ?ImportAccountLinkMapper $importLinkMapper = null,
 		private ?PromoRateWarningService $promoWarnings = null,
+		private ?InvestmentPortfolioMapper $investmentPortfolioMapper = null,
 	) {
 		$this->mapper = $mapper;
 		$this->transactionMapper = $transactionMapper;
@@ -91,6 +93,7 @@ class AccountService extends AbstractCrudService {
 		?float $promoRate = null,
 		?string $promoStart = null,
 		?string $promoEnd = null,
+		bool $excludedFromBudget = false,
 	): Account {
 		// '' is not a date: the mapper would bind it as one and Postgres would refuse
 		$promoStart = ($promoStart === '') ? null : $promoStart;
@@ -130,6 +133,7 @@ class AccountService extends AbstractCrudService {
 		$account->setMinimumPayment($minimumPayment);
 		$account->setStatementDay($statementDay);
 		$account->setExcludedFromReports($excludedFromReports);
+		$account->setExcludedFromBudget($excludedFromBudget);
 		$account->setPromoRate($promoRate);
 		$account->setPromoStart($promoStart);
 		$account->setPromoEnd($promoEnd);
@@ -160,6 +164,8 @@ class AccountService extends AbstractCrudService {
 		// Pension schedules funded from it would fail every run trying to
 		// post into an account that no longer exists
 		$this->pensionRecurringMapper?->detachSourceAccount($entity->getId());
+		// Investment portfolios (anyone's) paid from it keep their history
+		$this->investmentPortfolioMapper?->detachAccount($entity->getId());
 		// Import folders pointing at it would fail every file dropped in them (#425)
 		$this->importFolderMapper?->deleteByAccount($entity->getId());
 		// So would an OFX/QIF statement routed by a remembered link, and a

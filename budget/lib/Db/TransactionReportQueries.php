@@ -240,7 +240,7 @@ class TransactionReportQueries {
 				$qb->select($qb->createFunction($bucket . ' as month'));
 				ReportScope::selectIncomeExpenses($qb, $alloc);
 				$qb->selectAlias($qb->createFunction('COUNT(DISTINCT t.id)'), 'count');
-				ReportScope::applyTagFilter($qb, $tagIds, $includeUntagged);
+				ReportScope::applyTagFilter($qb, $tagIds, $includeUntagged, $alloc);
 				$qb->groupBy($qb->createFunction($bucket));
 			}
 		);
@@ -290,7 +290,7 @@ class TransactionReportQueries {
 					->addSelect($qb->createFunction($bucket . ' as month'));
 				ReportScope::selectIncomeExpenses($qb, $alloc);
 				$qb->selectAlias($qb->createFunction('COUNT(DISTINCT t.id)'), 'count');
-				ReportScope::applyTagFilter($qb, $tagIds, $includeUntagged);
+				ReportScope::applyTagFilter($qb, $tagIds, $includeUntagged, $alloc);
 				$qb->groupBy('t.account_id', $qb->createFunction($bucket));
 			}
 		);
@@ -438,13 +438,12 @@ class TransactionReportQueries {
 		?array $visibleAccountIds,
 		string $type,
 	): array {
-		[$direct, $split] = $this->reportHalves(
+		[$direct, $split] = $this->tagHalves(
 			$userId, $accountId, $startDate, $endDate, $visibleAccountIds, $accountId === null,
 			function (IQueryBuilder $qb, string $alloc) use ($tagSetId, $categoryId, $type): void {
 				$qb->select('tag.id', 'tag.name', 'tag.color')
 					->selectAlias($qb->func()->sum("{$alloc}.amount"), 'total')
 					->selectAlias($qb->createFunction('COUNT(DISTINCT t.id)'), 'count')
-					->innerJoin('t', 'budget_transaction_tags', 'tt', $qb->expr()->eq('t.id', 'tt.transaction_id'))
 					->innerJoin('tt', 'budget_tags', 'tag', $qb->expr()->eq('tt.tag_id', 'tag.id'))
 					->andWhere($qb->expr()->eq('tag.tag_set_id', $qb->createNamedParameter($tagSetId, IQueryBuilder::PARAM_INT)))
 					->andWhere($qb->expr()->eq('t.type', $qb->createNamedParameter($type)))
@@ -490,13 +489,12 @@ class TransactionReportQueries {
 		?int $accountId = null,
 		?array $visibleAccountIds = null,
 	): array {
-		[$direct, $split] = $this->reportHalves(
+		[$direct, $split] = $this->tagHalves(
 			$userId, $accountId, $startDate, $endDate, $visibleAccountIds, $accountId === null,
 			function (IQueryBuilder $qb, string $alloc) use ($categoryId): void {
 				$qb->select('ts.id as tag_set_id', 'ts.name as tag_set_name', 'tag.id as tag_id', 'tag.name as tag_name', 'tag.color')
 					->selectAlias($qb->func()->sum("{$alloc}.amount"), 'total')
 					->selectAlias($qb->createFunction('COUNT(DISTINCT t.id)'), 'count')
-					->innerJoin('t', 'budget_transaction_tags', 'tt', $qb->expr()->eq('t.id', 'tt.transaction_id'))
 					->innerJoin('tt', 'budget_tags', 'tag', $qb->expr()->eq('tt.tag_id', 'tag.id'))
 					->innerJoin('tag', 'budget_tag_sets', 'ts', $qb->expr()->eq('tag.tag_set_id', 'ts.id'))
 					->andWhere($qb->expr()->eq("{$alloc}.category_id", $qb->createNamedParameter($categoryId, IQueryBuilder::PARAM_INT)))
@@ -533,22 +531,89 @@ class TransactionReportQueries {
 	}
 
 	/**
-	 * Each tagged transaction's report-scoped amount and its tags, for the
-	 * tag reports that group by transaction (combinations, cross-tab).
+	 * reportHalves() for a report grouped by tag: $build finds the tag links
+	 * already joined as 'tt'.
+	 *
+	 * A tag on the whole transaction gives the tag everything the transaction
+	 * has in scope. A tag on one part of a split gives it that part alone
+	 * (#496), and not where the transaction carries the same tag, which has
+	 * counted the part already. So no transaction counts twice for a tag, and
+	 * the part rows can join the split half's.
+	 *
+	 * @param callable(IQueryBuilder, string): void $build
+	 * @param int[]|null $visibleAccountIds
+	 * @return array{0: array[], 1: array[]}
+	 */
+	private function tagHalves(
+		string $userId,
+		?int $accountId,
+		string $startDate,
+		string $endDate,
+		?array $visibleAccountIds,
+		bool $excludeTransfers,
+		callable $build,
+	): array {
+		[$direct, $split] = $this->reportHalves(
+			$userId, $accountId, $startDate, $endDate, $visibleAccountIds, $excludeTransfers,
+			static function (IQueryBuilder $qb, string $alloc) use ($build): void {
+				$qb->innerJoin('t', 'budget_transaction_tags', 'tt', $qb->expr()->eq('t.id', 'tt.transaction_id'));
+				$build($qb, $alloc);
+			}
+		);
+		$parts = $this->partTagRows($userId, $accountId, $startDate, $endDate, $visibleAccountIds, $excludeTransfers, $build);
+
+		return [$direct, array_merge($split, $parts)];
+	}
+
+	/**
+	 * The split half joined to the parts' own tags ('tt'), leaving out a tag
+	 * the whole transaction carries too.
+	 *
+	 * @param callable(IQueryBuilder, string): void $build
+	 * @param int[]|null $visibleAccountIds
+	 * @return array[]
+	 */
+	private function partTagRows(
+		string $userId,
+		?int $accountId,
+		string $startDate,
+		string $endDate,
+		?array $visibleAccountIds,
+		bool $excludeTransfers,
+		callable $build,
+	): array {
+		return ReportScope::fetchReportHalf(
+			$this->db, true, $userId, $accountId, $startDate, $endDate, $visibleAccountIds, $excludeTransfers,
+			static function (IQueryBuilder $qb, string $alloc) use ($build): void {
+				$qb->innerJoin('s', 'budget_split_tags', 'tt', $qb->expr()->eq('s.id', 'tt.split_id'))
+					->andWhere('NOT EXISTS (SELECT 1 FROM ' . $qb->getTableName('budget_transaction_tags') . ' btw'
+						. ' WHERE btw.transaction_id = t.id AND btw.tag_id = tt.tag_id)');
+				$build($qb, $alloc);
+			},
+			$this->userClock?->today($userId)
+		);
+	}
+
+	/**
+	 * The report-scoped amounts that share one set of tags, for the tag
+	 * reports that group by set (combinations, cross-tab).
 	 *
 	 * Report-scoped like the other groupings (scopeReportHalf()): excluded
 	 * and muted categories never count - a split contributes only its parts
 	 * in categories that do - and neither do future scheduled rows, pension
-	 * legs or, in the all-accounts view, transfers. Each (transaction, tag)
-	 * row carries the transaction's in-scope amount: a transaction lives in
-	 * one half only, and every one of its tags sees the same parts.
+	 * legs or, in the all-accounts view, transfers.
+	 *
+	 * A transaction is one entry, with its in-scope amount and its tags,
+	 * unless parts of it carry tags of their own (#496): then those parts
+	 * stand apart, each with the transaction's tags and its own, and what is
+	 * left keeps the transaction's. Parts that end up with the same tags are
+	 * one entry, so a transaction counts once per set of tags.
 	 *
 	 * @param int[]|null $tagSetIds Only tags of these sets (null: any tag)
 	 * @param int[]|null $visibleAccountIds
-	 * @return array<int, array{amount: float, tags: list<array{id: int, name: string, color: ?string, tagSetId: int}>}>
-	 *                                                                                                                   transaction id => its amount and tags, ordered by transaction id
+	 * @return list<array{amount: float, tags: list<array{id: int, name: string, color: ?string, tagSetId: int}>}> ordered by transaction id
 	 */
-	private function getTaggedTransactionAmounts(
+	private function getTaggedAmounts(
 		string $userId,
 		string $startDate,
 		string $endDate,
@@ -557,48 +622,91 @@ class TransactionReportQueries {
 		?array $tagSetIds,
 		?array $visibleAccountIds,
 	): array {
+		$build = static function (IQueryBuilder $qb, string $alloc) use ($categoryId, $tagSetIds): void {
+			$qb->select('tag.id as tag_id', 'tag.name as tag_name', 'tag.color', 'tag.tag_set_id')
+				->selectAlias($qb->func()->sum("{$alloc}.amount"), 'amount')
+				->innerJoin('tt', 'budget_tags', 'tag', $qb->expr()->eq('tt.tag_id', 'tag.id'))
+				->andWhere($qb->expr()->eq('t.type', $qb->createNamedParameter('debit')))
+				->groupBy('tag.id', 'tag.name', 'tag.color', 'tag.tag_set_id');
+			if ($categoryId !== null) {
+				$qb->andWhere($qb->expr()->eq("{$alloc}.category_id", $qb->createNamedParameter($categoryId, IQueryBuilder::PARAM_INT)));
+			}
+			if ($tagSetIds !== null) {
+				$qb->andWhere($qb->expr()->in('tag.tag_set_id', $qb->createNamedParameter($tagSetIds, IQueryBuilder::PARAM_INT_ARRAY)));
+			}
+		};
+		$tagOf = static fn (array $row): array => [
+			'id' => (int)$row['tag_id'],
+			'name' => (string)$row['tag_name'],
+			'color' => $row['color'] ?? null,
+			'tagSetId' => (int)$row['tag_set_id'],
+		];
+
 		[$direct, $split] = $this->reportHalves(
 			$userId, $accountId, $startDate, $endDate, $visibleAccountIds, $accountId === null,
-			function (IQueryBuilder $qb, string $alloc) use ($categoryId, $tagSetIds): void {
-				$qb->select('t.id', 'tag.id as tag_id', 'tag.name as tag_name', 'tag.color', 'tag.tag_set_id')
-					->selectAlias($qb->func()->sum("{$alloc}.amount"), 'amount')
-					->innerJoin('t', 'budget_transaction_tags', 'tt', $qb->expr()->eq('t.id', 'tt.transaction_id'))
-					->innerJoin('tt', 'budget_tags', 'tag', $qb->expr()->eq('tt.tag_id', 'tag.id'))
-					->andWhere($qb->expr()->eq('t.type', $qb->createNamedParameter('debit')))
-					->groupBy('t.id', 'tag.id', 'tag.name', 'tag.color', 'tag.tag_set_id');
-				if ($categoryId !== null) {
-					$qb->andWhere($qb->expr()->eq("{$alloc}.category_id", $qb->createNamedParameter($categoryId, IQueryBuilder::PARAM_INT)));
-				}
-				if ($tagSetIds !== null) {
-					$qb->andWhere($qb->expr()->in('tag.tag_set_id', $qb->createNamedParameter($tagSetIds, IQueryBuilder::PARAM_INT_ARRAY)));
-				}
+			static function (IQueryBuilder $qb, string $alloc) use ($build): void {
+				$qb->innerJoin('t', 'budget_transaction_tags', 'tt', $qb->expr()->eq('t.id', 'tt.transaction_id'));
+				$build($qb, $alloc);
+				$qb->addSelect('t.id')->addGroupBy('t.id');
 			}
 		);
-
 		$transactions = [];
 		foreach ([$direct, $split] as $rows) {
 			foreach ($rows as $row) {
 				$txId = (int)$row['id'];
-				$transactions[$txId] ??= [
-					'amount' => MoneyCalculator::toFloat(ReportScope::sqlMoney($row['amount'] ?? null)),
-					'tags' => [],
-				];
-				$transactions[$txId]['tags'][] = [
-					'id' => (int)$row['tag_id'],
-					'name' => (string)$row['tag_name'],
-					'color' => $row['color'] ?? null,
-					'tagSetId' => (int)$row['tag_set_id'],
-				];
+				$transactions[$txId] ??= ['amount' => ReportScope::sqlMoney($row['amount'] ?? null), 'tags' => []];
+				$transactions[$txId]['tags'][] = $tagOf($row);
 			}
 		}
-		ksort($transactions);
 
-		return $transactions;
+		$parts = [];
+		$rows = $this->partTagRows(
+			$userId, $accountId, $startDate, $endDate, $visibleAccountIds, $accountId === null,
+			static function (IQueryBuilder $qb, string $alloc) use ($build): void {
+				$build($qb, $alloc);
+				$qb->addSelect('t.id', 's.id as split_id')->addGroupBy('t.id', 's.id');
+			}
+		);
+		foreach ($rows as $row) {
+			$txId = (int)$row['id'];
+			$splitId = (int)$row['split_id'];
+			$parts[$txId][$splitId] ??= ['amount' => ReportScope::sqlMoney($row['amount'] ?? null), 'tags' => $transactions[$txId]['tags'] ?? []];
+			$parts[$txId][$splitId]['tags'][] = $tagOf($row);
+		}
+
+		$entries = [];
+		foreach ($parts as $txId => $taggedParts) {
+			foreach ($taggedParts as $part) {
+				$ids = array_column($part['tags'], 'id');
+				sort($ids);
+				$key = implode(',', $ids);
+				$entries[$txId][$key] ??= ['amount' => '0', 'tags' => $part['tags']];
+				$entries[$txId][$key]['amount'] = MoneyCalculator::add($entries[$txId][$key]['amount'], $part['amount'], ReportScope::MERGE_SCALE);
+				if (isset($transactions[$txId])) {
+					$transactions[$txId]['amount'] = MoneyCalculator::subtract($transactions[$txId]['amount'], $part['amount'], ReportScope::MERGE_SCALE);
+				}
+			}
+		}
+		foreach ($transactions as $txId => $transaction) {
+			// Nothing left once every part stands apart
+			if (!isset($parts[$txId]) || MoneyCalculator::compare($transaction['amount'], '0', ReportScope::MERGE_SCALE) !== 0) {
+				$entries[$txId][''] = $transaction;
+			}
+		}
+		ksort($entries);
+
+		$amounts = [];
+		foreach ($entries as $ofTransaction) {
+			foreach ($ofTransaction as $entry) {
+				$amounts[] = ['amount' => MoneyCalculator::toFloat($entry['amount']), 'tags' => $entry['tags']];
+			}
+		}
+		return $amounts;
 	}
 
 	/**
 	 * Get spending by tag combinations (transactions with specific sets of tags),
-	 * report-scoped like the other tag reports (getTaggedTransactionAmounts()).
+	 * report-scoped like the other tag reports (getTaggedAmounts()).
 	 *
 	 * @param string $userId
 	 * @param string $startDate
@@ -620,7 +728,7 @@ class TransactionReportQueries {
 		int $limit = 50,
 		?array $visibleAccountIds = null,
 	): array {
-		$transactions = $this->getTaggedTransactionAmounts(
+		$transactions = $this->getTaggedAmounts(
 			$userId, $startDate, $endDate, $accountId, $categoryId, null, $visibleAccountIds
 		);
 
@@ -666,7 +774,7 @@ class TransactionReportQueries {
 	 * Get cross-tabulation (pivot table) of spending by two tag sets
 	 * Returns a matrix where rows are tags from tagSet1 and columns are tags from tagSet2
 	 *
-	 * Report-scoped like the other tag reports (getTaggedTransactionAmounts()),
+	 * Report-scoped like the other tag reports (getTaggedAmounts()),
 	 * over every account the viewer can see - shared ones included - that
 	 * $visibleAccountIds names.
 	 *
@@ -690,7 +798,7 @@ class TransactionReportQueries {
 		?int $categoryId = null,
 		?array $visibleAccountIds = null,
 	): array {
-		$transactions = $this->getTaggedTransactionAmounts(
+		$transactions = $this->getTaggedAmounts(
 			$userId, $startDate, $endDate, $accountId, $categoryId, [$tagSetId1, $tagSetId2], $visibleAccountIds
 		);
 
@@ -761,13 +869,12 @@ class TransactionReportQueries {
 			return [];
 		}
 
-		[$direct, $split] = $this->reportHalves(
+		[$direct, $split] = $this->tagHalves(
 			$userId, $accountId, $startDate, $endDate, $visibleAccountIds, $accountId === null,
 			function (IQueryBuilder $qb, string $alloc) use ($tagIds): void {
 				$qb->select($qb->createFunction(ReportScope::monthExpr() . ' as month'))
 					->addSelect('tag.id as tag_id', 'tag.name as tag_name', 'tag.color')
 					->selectAlias($qb->func()->sum("{$alloc}.amount"), 'total')
-					->innerJoin('t', 'budget_transaction_tags', 'tt', $qb->expr()->eq('t.id', 'tt.transaction_id'))
 					->innerJoin('tt', 'budget_tags', 'tag', $qb->expr()->eq('tt.tag_id', 'tag.id'))
 					->andWhere($qb->expr()->in('tag.id', $qb->createNamedParameter(array_map('intval', $tagIds), IQueryBuilder::PARAM_INT_ARRAY)))
 					->andWhere($qb->expr()->eq('t.type', $qb->createNamedParameter('debit')))

@@ -166,6 +166,21 @@ final class ReportScope {
 	}
 
 	/**
+	 * Drop transactions in accounts left out of budgets (#503). Reports keep
+	 * counting them, so this belongs in the queries behind what a budget has
+	 * spent or received, and in all of them: the Budget page, alerts, the
+	 * budget report, budget status and the envelopes' carryover have to
+	 * agree. NULL counts as not left out. The alias must reference
+	 * budget_accounts.
+	 */
+	public static function excludeBudgetExcludedAccounts(IQueryBuilder $qb, string $alias = 'a'): void {
+		$qb->andWhere($qb->expr()->orX(
+			$qb->expr()->isNull($alias . '.excluded_from_budget'),
+			$qb->expr()->eq($alias . '.excluded_from_budget', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL))
+		));
+	}
+
+	/**
 	 * Add a condition that drops transactions whose CATEGORY is flagged
 	 * excluded_from_reports (#219). NULL/unflagged categories are kept. Use this
 	 * overload when budget_categories is already joined under $alias.
@@ -220,7 +235,9 @@ final class ReportScope {
 	 *    occurrence the bill hasn't settled, and an overdue unpaid bill isn't
 	 *    spending (the payment that settles it is); and
 	 *  - bank legs that fund a pension contribution / withdrawal (#304) — the money
-	 *    moved to/from a pension, so it is a transfer, never spending or income.
+	 *    moved to/from a pension, so it is a transfer, never spending or income; and
+	 *  - the cash of a security bought or sold (#500), for the same reason.
+	 *    Dividends and investment fees stay: they are income and spending.
 	 *
 	 * Called by every spending/income/category/tag/trend/cash-flow aggregate (and
 	 * never by balance or list queries, where the pension leg must still appear),
@@ -242,6 +259,18 @@ final class ReportScope {
 			)
 		);
 		$qb->andWhere($qb->expr()->isNull("{$alias}.pension_contrib_id"));
+		self::excludeInvestmentMoves($qb, $alias);
+	}
+
+	/**
+	 * Drop the cash of securities bought and sold (#500). NULL on every row
+	 * from before the column, and on every other row.
+	 */
+	public static function excludeInvestmentMoves(IQueryBuilder $qb, string $alias = 't'): void {
+		$qb->andWhere($qb->expr()->orX(
+			$qb->expr()->isNull("{$alias}.invest_move"),
+			$qb->expr()->eq("{$alias}.invest_move", $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL))
+		));
 	}
 
 	// ==================== Filters and sums shared by the aggregates ====================
@@ -255,32 +284,113 @@ final class ReportScope {
 	 * the chosen tags became two rows and every SUM over it counted its money
 	 * twice.
 	 *
+	 * On the split half of a report ($alloc 's', see scopeReportHalf()) each
+	 * part answers for itself: it is in when the whole transaction carries a
+	 * chosen tag or the part does, and it is untagged when neither carries
+	 * any (#496). A query that sums t.amount whole needs applyTagFilterToWholes().
+	 *
 	 * @param IQueryBuilder $qb Query builder to modify
 	 * @param int[] $tagIds Array of tag IDs to filter by
 	 * @param bool $includeUntagged Include transactions without tags
+	 * @param string $alloc alias carrying the money: 't' or 's'
 	 */
-	public static function applyTagFilter(IQueryBuilder $qb, array $tagIds, bool $includeUntagged = true): void {
+	public static function applyTagFilter(IQueryBuilder $qb, array $tagIds, bool $includeUntagged = true, string $alloc = 't'): void {
 		if (empty($tagIds)) {
 			return;
 		}
 
-		$tagTable = $qb->getTableName('budget_transaction_tags');
-		$ids = implode(', ', array_map(
-			static fn ($id) => (string)(int)$id,
-			array_values($tagIds)
-		));
-		$tagged = "EXISTS (SELECT 1 FROM {$tagTable} btt WHERE btt.transaction_id = t.id AND btt.tag_id IN ({$ids}))";
+		$tagged = self::wholeTagged($qb, $tagIds);
+		$untagged = self::wholeUntagged($qb);
+		if ($alloc !== 't') {
+			$tagged = '(' . $tagged . ' OR ' . self::partTagged($qb, $tagIds, $alloc) . ')';
+			$untagged = '(' . $untagged . ' AND ' . self::partUntagged($qb, $alloc) . ')';
+		}
 
 		if ($includeUntagged) {
-			// Only a link to a tag that still exists makes a row tagged. A
-			// bill kept applying a deleted tag to its payments, and those rows
-			// were neither tagged nor untagged: every filtered report lost them.
-			$tags = $qb->getTableName('budget_tags');
-			$untagged = "NOT EXISTS (SELECT 1 FROM {$tagTable} btu INNER JOIN {$tags} btg ON btg.id = btu.tag_id WHERE btu.transaction_id = t.id)";
 			$qb->andWhere($qb->expr()->orX($tagged, $untagged));
 		} else {
 			$qb->andWhere($tagged);
 		}
+	}
+
+	/**
+	 * applyTagFilter() for a query that sums whole transactions (t.amount)
+	 * rather than running once per half. Returns the SQL for the amount to
+	 * sum: the transaction's, or for one that is only in through the tags on
+	 * its parts, the sum of the parts that match (#496). Without $tagIds the
+	 * query is left alone and the amount is t.amount.
+	 *
+	 * @param int[] $tagIds
+	 */
+	public static function applyTagFilterToWholes(IQueryBuilder $qb, array $tagIds, bool $includeUntagged = true): string {
+		if (empty($tagIds)) {
+			return 't.amount';
+		}
+
+		$tagged = self::wholeTagged($qb, $tagIds);
+		$untagged = self::wholeUntagged($qb);
+		$parts = $qb->getTableName('budget_tx_splits');
+		$partTags = $qb->getTableName('budget_split_tags');
+		// splitParentPredicate() without a parameter, as the text is used in
+		// more than one place of the query
+		$hasTaggedParts = "((t.is_split IS NULL OR t.is_split) AND EXISTS (SELECT 1 FROM {$parts} bsh INNER JOIN {$partTags} bth ON bth.split_id = bsh.id WHERE bsh.transaction_id = t.id))";
+
+		$partMatches = self::partTagged($qb, $tagIds, 'bsm');
+		if ($includeUntagged) {
+			$partMatches = "({$partMatches} OR ({$untagged} AND " . self::partUntagged($qb, 'bsm') . '))';
+		}
+		$matching = "FROM {$parts} bsm WHERE bsm.transaction_id = t.id AND {$partMatches}";
+
+		$byParts = "({$hasTaggedParts} AND EXISTS (SELECT 1 {$matching}))";
+		$qb->andWhere($includeUntagged
+			? $qb->expr()->orX($tagged, "({$untagged} AND NOT {$hasTaggedParts})", $byParts)
+			: $qb->expr()->orX($tagged, $byParts));
+
+		return "(CASE WHEN {$tagged} OR NOT {$hasTaggedParts} THEN t.amount ELSE (SELECT SUM(bsm.amount) {$matching}) END)";
+	}
+
+	/**
+	 * EXISTS: the whole transaction 't' carries one of $tagIds.
+	 *
+	 * @param int[] $tagIds
+	 */
+	private static function wholeTagged(IQueryBuilder $qb, array $tagIds): string {
+		$tagTable = $qb->getTableName('budget_transaction_tags');
+		return "EXISTS (SELECT 1 FROM {$tagTable} btt WHERE btt.transaction_id = t.id AND btt.tag_id IN (" . self::idList($tagIds) . '))';
+	}
+
+	/**
+	 * NOT EXISTS: the whole transaction 't' carries no tag. Only a link to a
+	 * tag that still exists makes a row tagged. A bill kept applying a deleted
+	 * tag to its payments, and those rows were neither tagged nor untagged:
+	 * every filtered report lost them.
+	 */
+	private static function wholeUntagged(IQueryBuilder $qb): string {
+		$tagTable = $qb->getTableName('budget_transaction_tags');
+		$tags = $qb->getTableName('budget_tags');
+		return "NOT EXISTS (SELECT 1 FROM {$tagTable} btu INNER JOIN {$tags} btg ON btg.id = btu.tag_id WHERE btu.transaction_id = t.id)";
+	}
+
+	/**
+	 * EXISTS: the split part under $alias carries one of $tagIds itself.
+	 *
+	 * @param int[] $tagIds
+	 */
+	public static function partTagged(IQueryBuilder $qb, array $tagIds, string $alias): string {
+		$partTags = $qb->getTableName('budget_split_tags');
+		return "EXISTS (SELECT 1 FROM {$partTags} bst WHERE bst.split_id = {$alias}.id AND bst.tag_id IN (" . self::idList($tagIds) . '))';
+	}
+
+	/** NOT EXISTS: the split part under $alias carries no tag of its own. */
+	private static function partUntagged(IQueryBuilder $qb, string $alias): string {
+		$partTags = $qb->getTableName('budget_split_tags');
+		$tags = $qb->getTableName('budget_tags');
+		return "NOT EXISTS (SELECT 1 FROM {$partTags} bsu INNER JOIN {$tags} bsg ON bsg.id = bsu.tag_id WHERE bsu.split_id = {$alias}.id)";
+	}
+
+	/** @param int[] $ids */
+	private static function idList(array $ids): string {
+		return implode(', ', array_map(static fn ($id) => (string)(int)$id, array_values($ids)));
 	}
 
 	/**
@@ -412,20 +522,42 @@ final class ReportScope {
 		callable $build,
 		?string $today = null,
 	): array {
-		$run = static function (bool $splitHalf) use ($db, $userId, $accountId, $startDate, $endDate, $visibleAccountIds, $excludeTransfers, $build, $today): array {
-			$qb = $db->getQueryBuilder();
-			$alloc = self::scopeReportHalf(
-				$qb, $splitHalf, $userId, $accountId, $startDate, $endDate, $visibleAccountIds, $excludeTransfers, $today
-			);
-			$build($qb, $alloc);
-
-			$result = $qb->executeQuery();
-			$rows = $result->fetchAll();
-			$result->closeCursor();
-			return $rows;
-		};
+		$run = static fn (bool $splitHalf): array => self::fetchReportHalf(
+			$db, $splitHalf, $userId, $accountId, $startDate, $endDate, $visibleAccountIds, $excludeTransfers, $build, $today
+		);
 
 		return [$run(false), $run(true)];
+	}
+
+	/**
+	 * Run a report aggregate over one half only: see fetchReportHalves().
+	 *
+	 * @param callable(IQueryBuilder, string): void $build
+	 * @param int[]|null $visibleAccountIds
+	 * @return array[]
+	 */
+	public static function fetchReportHalf(
+		IDBConnection $db,
+		bool $splitHalf,
+		string $userId,
+		?int $accountId,
+		string $startDate,
+		string $endDate,
+		?array $visibleAccountIds,
+		bool $excludeTransfers,
+		callable $build,
+		?string $today = null,
+	): array {
+		$qb = $db->getQueryBuilder();
+		$alloc = self::scopeReportHalf(
+			$qb, $splitHalf, $userId, $accountId, $startDate, $endDate, $visibleAccountIds, $excludeTransfers, $today
+		);
+		$build($qb, $alloc);
+
+		$result = $qb->executeQuery();
+		$rows = $result->fetchAll();
+		$result->closeCursor();
+		return $rows;
 	}
 
 	/**

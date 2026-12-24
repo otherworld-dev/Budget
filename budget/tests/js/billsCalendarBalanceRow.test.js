@@ -92,10 +92,22 @@ describe('Bills Calendar projected balance row', () => {
         expect(hintRow().textContent).toContain('Pick an account');
     });
 
-    it('says the projection is for this year only when another year is shown', () => {
+    it('names the balance a later year opens on', () => {
+        const mod = makeModule();
+        const year = new Date().getFullYear() + 1;
+        mod.billsCalendarData = { year };
+        mod.renderBillsCalendarTable([], {}, { ...ACCOUNT, openingBalance: 250 },
+            { ...blank(), 1: 200 }, { ...blank(), 1: noFlows });
+
+        const title = balanceRow().getAttribute('title');
+        expect(title).toContain(`at the start of ${year}: 250.00 EUR`);
+        expect(title).not.toContain('1000.00 EUR');
+    });
+
+    it('says a past year has no projection', () => {
         makeModule().renderBillsCalendarTable([], {}, ACCOUNT, null, null);
 
         expect(balanceRow()).toBeNull();
-        expect(hintRow().textContent).toContain('current year');
+        expect(hintRow().textContent).toContain('this year and later');
     });
 });

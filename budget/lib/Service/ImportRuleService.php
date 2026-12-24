@@ -8,12 +8,14 @@ use OCA\Budget\Db\CategoryMapper;
 use OCA\Budget\Db\ImportRule;
 use OCA\Budget\Db\ImportRuleMapper;
 use OCA\Budget\Db\QueryFilterBuilder;
+use OCA\Budget\Db\ReportScope;
 use OCA\Budget\Db\ShareItem;
 use OCA\Budget\Db\Transaction;
 use OCA\Budget\Db\TransactionMapper;
 use OCA\Budget\Service\Import\CriteriaEvaluator;
 use OCA\Budget\Service\Import\RuleActionApplicator;
 use OCA\Budget\Service\Import\SetupDefaultRules;
+use OCA\Budget\Service\Import\SplitPartRules;
 use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IDBConnection;
@@ -47,6 +49,9 @@ class ImportRuleService extends AbstractCrudService {
 		GranularShareService $granularShareService,
 		?AutoShareService $autoShareService = null,
 		?LoggerInterface $logger = null,
+		// Rules over the parts of split transactions (#506); last, as the
+		// tests build this service by position
+		private ?SplitPartRules $partRules = null,
 	) {
 		$this->mapper = $mapper;
 		$this->categoryMapper = $categoryMapper;
@@ -536,7 +541,6 @@ class ImportRuleService extends AbstractCrudService {
 
 		// Filter uncategorized only
 		if (!empty($filters['uncategorizedOnly'])) {
-			$qb->andWhere($qb->expr()->isNull('t.category_id'));
 			// Never hand a split parent to a rule run: its null category is
 			// deliberate (the splits hold the categories), and categorising
 			// the parent double-counts it against its own splits (#356).
@@ -544,9 +548,22 @@ class ImportRuleService extends AbstractCrudService {
 			// NULL-flag row that HAS parts is a split parent from before the
 			// column existed, and offering it for categorization is exactly
 			// how damaged rows carrying both a category and parts get made.
+			$uncategorized = $qb->expr()->andX(
+				$qb->expr()->isNull('t.category_id'),
+				$qb->expr()->orX(
+					$qb->expr()->eq('t.is_split', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL)),
+					'NOT ' . QueryFilterBuilder::hasSplitPartsExpr($qb, 't')
+				)
+			);
+			// A split with an uncategorised part comes along for that part
+			// alone: applyRulesToRow() leaves the transaction itself be (#506)
 			$qb->andWhere($qb->expr()->orX(
-				$qb->expr()->eq('t.is_split', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL)),
-				'NOT ' . QueryFilterBuilder::hasSplitPartsExpr($qb, 't')
+				$uncategorized,
+				$qb->expr()->andX(
+					ReportScope::splitParentPredicate($qb),
+					'EXISTS (SELECT 1 FROM ' . $qb->getTableName('budget_tx_splits') . ' bsn'
+						. ' WHERE bsn.transaction_id = t.id AND bsn.category_id IS NULL)'
+				)
 			));
 		}
 
@@ -594,11 +611,17 @@ class ImportRuleService extends AbstractCrudService {
 
 		$preview = [];
 		$matchCount = 0;
+		$partCount = 0;
+		$partsOf = $this->partRules?->partsOf($transactions) ?? [];
+		$uncategorizedOnly = !empty($filters['uncategorizedOnly']);
 
 		foreach ($transactions as $transaction) {
 			$transactionData = $this->extractTransactionData($transaction, $userId);
+			$parts = $partsOf[$transaction->getId()] ?? [];
+			// A split listed for its uncategorised parts is not itself up for rules
+			$wholeRules = $uncategorizedOnly && $parts !== [] ? [] : $rules;
 
-			foreach ($rules as $rule) {
+			foreach ($wholeRules as $rule) {
 				if ($this->testRule($rule, $transactionData)) {
 					// Listed up to a limit: a whole ledger's matches came to
 					// 5 MB (T6-3). matchCount still counts every one.
@@ -617,13 +640,46 @@ class ImportRuleService extends AbstractCrudService {
 					break; // First matching rule wins
 				}
 			}
+
+			if ($parts === [] || $this->partRules === null) {
+				continue;
+			}
+			$wholeTagIds = $this->partRules->wholeTagIdsAfter($transaction, $this->matchingRules($wholeRules, $transactionData), $userId);
+			foreach ($parts as $part) {
+				if ($uncategorizedOnly && $part->getCategoryId() !== null) {
+					continue;
+				}
+				// A part is only listed when a run would change it, with what
+				// it would be filed under: which of the parts a rule means is
+				// not something the row alone shows
+				$plan = $this->partRules->plan($transaction, $part, $transactionData, $rules, $userId, $wholeTagIds);
+				if ($plan === null) {
+					continue;
+				}
+				$partCount++;
+				if (count($preview) < self::RESULT_LIST_LIMIT) {
+					$preview[] = [
+						'transactionId' => $transaction->getId(),
+						'transactionDescription' => $transaction->getDescription(),
+						'transactionDate' => $transaction->getDate(),
+						'transactionAmount' => (float)$part->getAmount(),
+						'transactionCategoryId' => $part->getCategoryId(),
+						'ruleId' => $plan['rules'][0]->getId(),
+						'ruleName' => $plan['rules'][0]->getName(),
+						'splitId' => $part->getId(),
+						'partDescription' => $part->getDescription(),
+						'newCategoryId' => $plan['categoryId'],
+					];
+				}
+			}
 		}
 
 		return [
 			'totalTransactions' => count($transactions),
 			'matchCount' => $matchCount,
+			'splitPartCount' => $partCount,
 			'preview' => $preview,
-			'previewTruncated' => $matchCount > count($preview),
+			'previewTruncated' => $matchCount + $partCount > count($preview),
 		];
 	}
 
@@ -659,7 +715,7 @@ class ImportRuleService extends AbstractCrudService {
 
 		$outcome = self::emptyRunOutcome();
 		foreach (array_chunk($transactions, self::RUN_CHUNK) as $chunk) {
-			$this->applyRulesToChunk($chunk, $rules, $userId, $outcome);
+			$this->applyRulesToChunk($chunk, $rules, $userId, $outcome, !empty($filters['uncategorizedOnly']));
 		}
 
 		// Accounts whose ledger a rule changed, recomputed once each after the
@@ -686,10 +742,13 @@ class ImportRuleService extends AbstractCrudService {
 			'success' => $outcome['success'],
 			'failed' => $outcome['failed'],
 			'skipped' => $outcome['skipped'],
+			// A transaction counts once above, whether it changed or parts of
+			// it did; this is how many parts
+			'splitParts' => $outcome['splitParts'],
 			// Listed up to a limit: a run over a whole ledger sent every
 			// change back, 6 MB for 27,000 rows (T6-3). The counts are whole.
 			'applied' => $outcome['applied'],
-			'appliedTruncated' => $outcome['success'] > count($outcome['applied']),
+			'appliedTruncated' => $outcome['entries'] > count($outcome['applied']),
 		];
 	}
 
@@ -700,10 +759,10 @@ class ImportRuleService extends AbstractCrudService {
 	private const RESULT_LIST_LIMIT = 500;
 
 	/**
-	 * @return array{success: int, failed: int, skipped: int, applied: array, touched: array<int, true>}
+	 * @return array{success: int, failed: int, skipped: int, splitParts: int, entries: int, applied: array, touched: array<int, true>}
 	 */
 	private static function emptyRunOutcome(): array {
-		return ['success' => 0, 'failed' => 0, 'skipped' => 0, 'applied' => [], 'touched' => []];
+		return ['success' => 0, 'failed' => 0, 'skipped' => 0, 'splitParts' => 0, 'entries' => 0, 'applied' => [], 'touched' => []];
 	}
 
 	/**
@@ -719,14 +778,15 @@ class ImportRuleService extends AbstractCrudService {
 	 *
 	 * @param Transaction[] $chunk
 	 * @param ImportRule[] $rules
-	 * @param array{success: int, failed: int, skipped: int, applied: array, touched: array<int, true>} $outcome
+	 * @param array{success: int, failed: int, skipped: int, splitParts: int, entries: int, applied: array, touched: array<int, true>} $outcome
 	 */
-	private function applyRulesToChunk(array $chunk, array $rules, string $userId, array &$outcome): void {
+	private function applyRulesToChunk(array $chunk, array $rules, string $userId, array &$outcome, bool $uncategorizedOnly): void {
 		$chunkOutcome = self::emptyRunOutcome();
+		$parts = $this->partRules?->partsOf($chunk) ?? [];
 		$this->db->beginTransaction();
 		try {
 			foreach ($chunk as $transaction) {
-				$this->applyRulesToRow($transaction, $rules, $userId, $chunkOutcome, true);
+				$this->applyRulesToRow($transaction, $parts[$transaction->getId()] ?? [], $rules, $userId, $chunkOutcome, true, $uncategorizedOnly);
 			}
 			// A failed statement whose error was handled further down (a tag,
 			// a transfer link) still leaves PostgreSQL refusing what follows
@@ -744,14 +804,18 @@ class ImportRuleService extends AbstractCrudService {
 			]);
 			$chunkOutcome = self::emptyRunOutcome();
 			$ids = array_map(static fn (Transaction $transaction) => $transaction->getId(), $chunk);
-			foreach ($this->findTransactionsForRules($userId, ['ids' => $ids]) as $transaction) {
-				$this->applyRulesToRow($transaction, $rules, $userId, $chunkOutcome, false);
+			$stored = $this->findTransactionsForRules($userId, ['ids' => $ids]);
+			$parts = $this->partRules?->partsOf($stored) ?? [];
+			foreach ($stored as $transaction) {
+				$this->applyRulesToRow($transaction, $parts[$transaction->getId()] ?? [], $rules, $userId, $chunkOutcome, false, $uncategorizedOnly);
 			}
 		}
 
 		$outcome['success'] += $chunkOutcome['success'];
 		$outcome['failed'] += $chunkOutcome['failed'];
 		$outcome['skipped'] += $chunkOutcome['skipped'];
+		$outcome['splitParts'] += $chunkOutcome['splitParts'];
+		$outcome['entries'] += count($chunkOutcome['applied']);
 		$outcome['touched'] += $chunkOutcome['touched'];
 		foreach ($chunkOutcome['applied'] as $entry) {
 			if (count($outcome['applied']) >= self::RESULT_LIST_LIMIT) {
@@ -762,16 +826,50 @@ class ImportRuleService extends AbstractCrudService {
 	}
 
 	/**
-	 * Apply the matching rules to one row and save it.
+	 * Apply the matching rules to one transaction and, when it is split, to
+	 * each of its parts, and save them. It is counted once, however many of
+	 * them changed.
 	 *
+	 * @param \OCA\Budget\Db\TransactionSplit[] $parts the transaction's parts, if it is split
 	 * @param ImportRule[] $rules
-	 * @param array{success: int, failed: int, skipped: int, applied: array, touched: array<int, true>} $outcome
+	 * @param array{success: int, failed: int, skipped: int, splitParts: int, entries: int, applied: array, touched: array<int, true>} $outcome
 	 * @param bool $inChunkTransaction A database error is passed up, for the chunk to be done again row by row
+	 * @param bool $uncategorizedOnly Of a split, only the parts without a category
 	 */
-	private function applyRulesToRow(Transaction $transaction, array $rules, string $userId, array &$outcome, bool $inChunkTransaction): void {
+	private function applyRulesToRow(Transaction $transaction, array $parts, array $rules, string $userId, array &$outcome, bool $inChunkTransaction, bool $uncategorizedOnly): void {
+		// The rules are tested against the row as it was, its parts included
 		$transactionData = $this->extractTransactionData($transaction, $userId);
 
-		// Find all matching rules
+		$result = $uncategorizedOnly && $parts !== []
+			? 'skipped'
+			: $this->applyRulesToWhole($transaction, $transactionData, $rules, $userId, $outcome, $inChunkTransaction);
+
+		if ($parts !== [] && $result !== 'failed') {
+			if ($uncategorizedOnly) {
+				$parts = array_values(array_filter($parts, static fn ($part): bool => $part->getCategoryId() === null));
+			}
+			try {
+				if ($this->applyRulesToParts($transaction, $parts, $transactionData, $rules, $userId, $outcome) > 0) {
+					$result = 'success';
+				}
+			} catch (\Exception $e) {
+				if ($inChunkTransaction && $e instanceof \OCP\DB\Exception) {
+					throw $e;
+				}
+				$result = 'failed';
+			}
+		}
+
+		$outcome[$result]++;
+	}
+
+	/**
+	 * The rules a row matches, up to the first that stops processing.
+	 *
+	 * @param ImportRule[] $rules
+	 * @return ImportRule[]
+	 */
+	private function matchingRules(array $rules, array $transactionData): array {
 		$matchingRules = [];
 		foreach ($rules as $rule) {
 			if ($this->testRule($rule, $transactionData)) {
@@ -783,10 +881,65 @@ class ImportRuleService extends AbstractCrudService {
 				}
 			}
 		}
+		return $matchingRules;
+	}
 
+	/**
+	 * Apply the rules to the parts of a split.
+	 *
+	 * @param \OCA\Budget\Db\TransactionSplit[] $parts
+	 * @param ImportRule[] $rules
+	 * @return int how many parts changed
+	 */
+	private function applyRulesToParts(Transaction $transaction, array $parts, array $transactionData, array $rules, string $userId, array &$outcome): int {
+		if ($this->partRules === null) {
+			return 0;
+		}
+
+		$changed = 0;
+		$wholeTagIds = null;
+		foreach ($parts as $part) {
+			$wholeTagIds ??= $this->partRules->wholeTagIds($transaction);
+			$plan = $this->partRules->plan($transaction, $part, $transactionData, $rules, $userId, $wholeTagIds);
+			if ($plan === null) {
+				continue;
+			}
+			$this->partRules->save($part, $plan);
+			$changed++;
+			$outcome['splitParts']++;
+			$outcome['applied'][] = [
+				'transactionId' => $transaction->getId(),
+				'splitId' => $part->getId(),
+				'date' => $transaction->getDate(),
+				'description' => $transaction->getDescription(),
+				'partDescription' => $part->getDescription(),
+				'amount' => (float)$part->getAmount(),
+				'categoryId' => $part->getCategoryId(),
+				'isSplit' => false,
+				'rules' => array_map(fn ($r) => ['id' => $r->getId(), 'name' => $r->getName()], $plan['rules']),
+				'changes' => $plan['changes'],
+			];
+		}
+
+		if ($changed > 0) {
+			// The parts are the transaction's: a client that syncs by
+			// updated_at would otherwise never see them change
+			$transaction->setUpdatedAt(date('Y-m-d H:i:s'));
+			$this->transactionMapper->update($transaction);
+		}
+		return $changed;
+	}
+
+	/**
+	 * Apply the matching rules to a transaction itself.
+	 *
+	 * @param ImportRule[] $rules
+	 * @return string which of the run's counts it belongs under: success, skipped or failed
+	 */
+	private function applyRulesToWhole(Transaction $transaction, array $transactionData, array $rules, string $userId, array &$outcome, bool $inChunkTransaction): string {
+		$matchingRules = $this->matchingRules($rules, $transactionData);
 		if (empty($matchingRules)) {
-			$outcome['skipped']++;
-			return;
+			return 'skipped';
 		}
 
 		try {
@@ -824,7 +977,6 @@ class ImportRuleService extends AbstractCrudService {
 					}
 				}
 
-				$outcome['success']++;
 				$outcome['applied'][] = [
 					'transactionId' => $updatedTransaction->getId(),
 					'date' => $updatedTransaction->getDate(),
@@ -835,16 +987,16 @@ class ImportRuleService extends AbstractCrudService {
 					'rules' => array_map(fn ($r) => ['id' => $r->getId(), 'name' => $r->getName()], $matchingRules),
 					'changes' => $changes
 				];
-			} else {
-				$outcome['skipped']++;
+				return 'success';
 			}
+			return 'skipped';
 		} catch (\OCP\DB\Exception $e) {
 			if ($inChunkTransaction) {
 				throw $e;
 			}
-			$outcome['failed']++;
+			return 'failed';
 		} catch (\Exception $e) {
-			$outcome['failed']++;
+			return 'failed';
 		}
 	}
 
@@ -926,6 +1078,8 @@ class ImportRuleService extends AbstractCrudService {
 
 		$matches = [];
 		$count = 0;
+		$partsOf = $this->partRules?->partsOf($transactions) ?? [];
+		$uncategorizedOnly = !empty($filters['uncategorizedOnly']);
 
 		foreach ($transactions as $transaction) {
 			if ($count >= $limit) {
@@ -933,6 +1087,7 @@ class ImportRuleService extends AbstractCrudService {
 			}
 
 			$transactionData = $this->extractTransactionData($transaction, $userId);
+			$parts = $partsOf[$transaction->getId()] ?? [];
 
 			// Test criteria against transaction
 			$isMatch = false;
@@ -943,7 +1098,7 @@ class ImportRuleService extends AbstractCrudService {
 				$isMatch = $this->criteriaEvaluator->evaluate($criteria, $transactionData, $schemaVersion);
 			}
 
-			if ($isMatch) {
+			if ($isMatch && !($uncategorizedOnly && $parts !== [])) {
 				$matches[] = [
 					'id' => $transaction->getId(),
 					'date' => $transaction->getDate(),
@@ -956,6 +1111,29 @@ class ImportRuleService extends AbstractCrudService {
 					// not set one on it (#360). Say so, rather than leaving the
 					// preview to show "Uncategorized" and imply a change coming.
 					'isSplit' => (bool)$transaction->getIsSplit(),
+				];
+				$count++;
+			}
+
+			foreach ($parts as $part) {
+				if ($count >= $limit) {
+					break;
+				}
+				if (($uncategorizedOnly && $part->getCategoryId() !== null)
+					|| !$this->partRules?->matches($criteria, $schemaVersion, $part, $transactionData)) {
+					continue;
+				}
+				$matches[] = [
+					'id' => $transaction->getId(),
+					'splitId' => $part->getId(),
+					'date' => $transaction->getDate(),
+					'description' => $transaction->getDescription(),
+					'partDescription' => $part->getDescription(),
+					'vendor' => $transaction->getVendor(),
+					'amount' => (float)$part->getAmount(),
+					'categoryId' => $part->getCategoryId(),
+					'accountId' => $transaction->getAccountId(),
+					'isSplit' => false,
 				];
 				$count++;
 			}

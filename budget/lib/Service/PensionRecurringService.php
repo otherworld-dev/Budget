@@ -299,15 +299,18 @@ class PensionRecurringService {
 
 	/**
 	 * What the schedules funded from an account will take out of it from
-	 * today to the end of the year, by month, in the account's currency:
+	 * today to the end of the year, or in a later $year, by month, in the
+	 * account's currency:
 	 * every occurrence not yet posted. One still owed from before today
 	 * comes out now, so it counts in the current month. Feeds the Bills
 	 * Calendar's projected balance, which left them out.
 	 *
 	 * @return array<int, float> month => amount
 	 */
-	public function upcomingDebitsByMonth(int $accountId, string $today): array {
-		$yearEnd = substr($today, 0, 4) . '-12-31';
+	public function upcomingDebitsByMonth(int $accountId, string $today, ?int $year = null): array {
+		$thisYear = (int)substr($today, 0, 4);
+		$year ??= $thisYear;
+		$yearEnd = $year . '-12-31';
 		$currentMonth = (int)substr($today, 5, 2);
 		$byMonth = [];
 		foreach ($this->recurringMapper->findActiveBySourceAccount($accountId) as $recur) {
@@ -323,6 +326,9 @@ class PensionRecurringService {
 				$recur->getFrequency(), null, null, $recur->getNextDueDate(), $yearEnd, null, $this->anchorOf($recur)
 			);
 			foreach ($dates as $date) {
+				if ($year > $thisYear && $date < $year . '-01-01') {
+					continue;
+				}
 				try {
 					$amount = $this->pensionService->bankAmount($pension, $accountId, (float)$recur->getAmount(), $date);
 				} catch (DoesNotExistException $e) {

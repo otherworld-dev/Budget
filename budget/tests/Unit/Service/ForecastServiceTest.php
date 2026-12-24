@@ -144,11 +144,14 @@ class ForecastServiceTest extends TestCase {
 			$t->setLinkedTransactionId($linked);
 			return $t;
 		};
+		$shares = $tx(5, 'credit', null);
+		$shares->setInvestMove(true);
 		$this->transactionMapper->method('findAllByUserAndDateRange')->willReturn([
 			$tx(1, 'credit', null),   // salary
 			$tx(2, 'debit', 3),       // to savings ...
 			$tx(3, 'credit', 2),      // ... and arriving there
 			$tx(4, 'debit', 99),      // to an account the forecast doesn't cover
+			$shares,                  // shares sold: not income (#500)
 		]);
 		$seen = [];
 		$this->patternAnalyzer->method('aggregateMonthlyData')->willReturnCallback(function (array $transactions) use (&$seen) {

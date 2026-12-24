@@ -8,9 +8,12 @@ import { showSuccess, showError, showWarning } from '../../utils/notifications.j
 import { once } from '../../utils/submitGuard.js';
 import { confirmDialog } from '../../utils/dialogs.js';
 import { setDateValue } from '../../utils/datepicker.js';
-import { computeSplit, toCents } from './splitMath.js';
+import { computeSplit, toUnits } from './splitMath.js';
 import { apiFetch, ApiError } from '../../utils/api.js';
 import { attachUserPicker } from '../../utils/userPicker.js';
+
+/** For a t() written with textContent, or into a dialog, which escape for themselves */
+const AS_TEXT = { escape: false, sanitize: false };
 
 export default class SharedExpensesModule {
     constructor(app) {
@@ -61,8 +64,12 @@ export default class SharedExpensesModule {
             list.innerHTML = shares.map(s => {
                 const desc = dom.escapeHtml(s.transactionDescription || t('budget', 'Shared expense'));
                 const owner = dom.escapeHtml(s.ownerName || s.ownerUserId || '');
-                const date = s.transactionDate ? formatters.formatDate(s.transactionDate, this.settings) : '';
-                const amount = this.formatCurrency(s.amount, s.currency);
+                const date = s.transactionDate ? dom.escapeHtml(formatters.formatDate(s.transactionDate, this.settings)) : '';
+                // Negative is money the person who split it owes you
+                const amount = s.amount < 0 && !s.isSettled
+                    ? t('budget', 'Owes you {amount}', { amount: this.formatCurrency(Math.abs(s.amount), s.currency) })
+                    : this._moneyHtml(s.amount, s.currency);
+                const paid = s.paidByMe ? ' · ' + t('budget', 'you paid') : '';
                 const statusBadge = s.isSettled
                     ? `<span class="status-badge badge-settled">${t('budget', 'Settled')}</span>`
                     : `<span class="status-badge badge-outstanding">${t('budget', 'Outstanding')}</span>`;
@@ -70,7 +77,7 @@ export default class SharedExpensesModule {
                     <div class="shared-with-me-item">
                         <div class="shared-with-me-main">
                             <span class="shared-with-me-desc">${desc}</span>
-                            <span class="shared-with-me-meta">${t('budget', 'from {owner}', { owner }, undefined, { escape: false })}${date ? ' · ' + date : ''}</span>
+                            <span class="shared-with-me-meta">${t('budget', 'from {owner}', { owner }, undefined, { escape: false })}${date ? ' · ' + date : ''}${paid}</span>
                         </div>
                         <div class="shared-with-me-right">
                             <span class="shared-with-me-amount">${amount}</span>
@@ -112,7 +119,7 @@ export default class SharedExpensesModule {
                 const totals = data.totalsByCurrency || {};
                 const netParts = Object.entries(totals)
                     .map(([cur, v]) => ({ cur, net: v.owed - v.owing }))
-                    .filter(({ net }) => Math.abs(net) > 0.005);
+                    .filter(({ cur, net }) => !this._isZero(net, cur));
 
                 if (netParts.length === 0) {
                     netEl.textContent = this.formatCurrency(0);
@@ -121,7 +128,7 @@ export default class SharedExpensesModule {
                     const allPositive = netParts.every(p => p.net > 0);
                     const allNegative = netParts.every(p => p.net < 0);
                     netEl.innerHTML = netParts
-                        .map(p => (p.net > 0 ? '+' : '-') + this.formatCurrency(Math.abs(p.net), p.cur))
+                        .map(p => (p.net > 0 ? '+' : '-') + this._moneyHtml(Math.abs(p.net), p.cur))
                         .join('<br>');
                     netEl.className = 'split-balance-value ' + (allPositive ? 'positive' : allNegative ? 'negative' : '');
                 }
@@ -132,6 +139,11 @@ export default class SharedExpensesModule {
         } catch (error) {
             console.error('Failed to load balances:', error);
         }
+    }
+
+    /** Less than half of the currency's smallest unit; a fixed 0.005 hid real crypto amounts */
+    _isZero(amount, currency) {
+        return Math.abs(amount) < 0.5 / 10 ** this._splitDecimals(currency);
     }
 
     async loadContacts() {
@@ -166,11 +178,7 @@ export default class SharedExpensesModule {
             const hasBalance = balanceLines.length > 0;
             const balanceClass = !hasBalance ? 'settled' : item.direction;
             const balanceText = !hasBalance ? t('budget', 'Settled') :
-                balanceLines.map(b =>
-                    b.amount > 0
-                        ? t('budget', 'Owes you {amount}', { amount: this.formatCurrency(b.amount, b.currency) })
-                        : t('budget', 'You owe {amount}', { amount: this.formatCurrency(Math.abs(b.amount), b.currency) })
-                ).join('<br>');
+                this._balanceLinesHtml(balanceLines.map(b => [b.currency, b.amount]));
 
             return `
                 <div class="contact-card" data-contact-id="${item.contact.id}" tabindex="0">
@@ -225,6 +233,8 @@ export default class SharedExpensesModule {
         if (addContactBtn) {
             addContactBtn.addEventListener('click', () => this.showContactModal());
         }
+
+        document.getElementById('add-paid-expense-btn')?.addEventListener('click', () => this.showPaidExpenseModal());
 
         // Contact form submission
         const contactForm = document.getElementById('contact-form');
@@ -346,7 +356,7 @@ export default class SharedExpensesModule {
     }
 
     async deleteContact(id) {
-        if (!await confirmDialog(t('budget', 'Are you sure you want to delete this contact? This will also remove all shared expense records with them.'), { destructive: true })) {
+        if (!await confirmDialog(t('budget', 'Are you sure you want to delete this contact? This will also remove all shared expense records with them. If they paid an expense, what other people owe you for it stays.'), { destructive: true })) {
             return;
         }
 
@@ -376,23 +386,19 @@ export default class SharedExpensesModule {
 
             const balanceEl = document.getElementById('contact-details-balance');
             const currencyBalances = data.balances || {};
-            const balanceEntries = Object.entries(currencyBalances).filter(([, amt]) => Math.abs(amt) > 0.005);
+            const balanceEntries = Object.entries(currencyBalances).filter(([cur, amt]) => !this._isZero(amt, cur));
 
             if (balanceEntries.length === 0) {
                 balanceEl.textContent = t('budget', 'Settled');
                 balanceEl.className = 'balance-value settled';
             } else {
-                balanceEl.innerHTML = balanceEntries.map(([cur, amt]) =>
-                    amt > 0
-                        ? t('budget', 'Owes you {amount}', { amount: this.formatCurrency(amt, cur) })
-                        : t('budget', 'You owe {amount}', { amount: this.formatCurrency(Math.abs(amt), cur) })
-                ).join('<br>');
+                balanceEl.innerHTML = this._balanceLinesHtml(balanceEntries);
                 const overallDirection = data.direction || 'settled';
                 balanceEl.className = 'balance-value ' + overallDirection;
             }
 
             // Render shares
-            this.renderContactShares(data.shares, data.contact.name);
+            this.renderContactShares(data.shares, data.contact);
             this.renderContactSettlements(data.settlements);
 
             // Settling only reaches your own splits; ones the contact split
@@ -433,7 +439,7 @@ export default class SharedExpensesModule {
         }
     }
 
-    renderContactShares(shares, contactName = '') {
+    renderContactShares(shares, contact = {}) {
         const container = document.getElementById('contact-shares-list');
         if (!shares || shares.length === 0) {
             container.innerHTML = `<div class="empty-state-small">${t('budget', 'No shared expenses')}</div>`;
@@ -441,7 +447,7 @@ export default class SharedExpensesModule {
         }
 
         // Passed raw: t() HTML-escapes placeholder values itself
-        const name = contactName;
+        const name = contact.name || '';
         const hasIncomingOpen = shares.some(item => item.incoming && !item.share.isSettled);
         const note = hasIncomingOpen
             ? `<div class="shares-note">${t('budget', 'Only {name} can settle the expenses they split with you.', { name })}</div>`
@@ -451,21 +457,52 @@ export default class SharedExpensesModule {
             const share = item.share;
             const txn = item.transaction;
             const statusClass = share.isSettled ? 'settled' : (share.amount > 0 ? 'owed' : 'owing');
-            const origin = item.incoming
-                ? ` <span class="share-origin">· ${t('budget', 'split by {name}', { name })}</span>`
-                : '';
+            const origin = [
+                item.incoming ? t('budget', 'split by {name}', { name }) : '',
+                this._paidByText(item, contact),
+                item.notes && share.expenseId ? dom.escapeHtml(item.notes) : '',
+            ].filter(Boolean).map(text => ` <span class="share-origin">· ${text}</span>`).join('');
+            // An expense without a transaction can only be reached from here
+            const actions = share.expenseId && !item.incoming ? `
+                    <div class="share-actions">
+                        <button class="action-btn edit-paid-expense-btn" data-id="${share.expenseId}" title="${t('budget', 'Edit')}" aria-label="${t('budget', 'Edit')}">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z"/></svg>
+                        </button>
+                    </div>` : '';
 
             return `
-                <div class="share-item ${statusClass}">
+                <div class="share-item ${statusClass}${actions ? ' has-actions' : ''}">
                     <div class="share-date">${dom.escapeHtml(txn.date)}</div>
                     <div class="share-desc">${dom.escapeHtml(txn.description)}${origin}</div>
                     <div class="share-amount ${share.amount >= 0 ? 'positive' : 'negative'}">
-                        ${share.amount >= 0 ? '+' : ''}${this.formatCurrency(share.amount, share.currency)}
+                        ${share.amount >= 0 ? '+' : ''}${this._moneyHtml(share.amount, share.currency)}
                     </div>
                     <div class="share-status">${share.isSettled ? t('budget', 'Settled') : t('budget', 'Open')}</div>
+                    ${actions}
                 </div>
             `;
         }).join('');
+
+        container.querySelectorAll('.edit-paid-expense-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                this.closeModal(document.getElementById('contact-details-modal'));
+                this.showPaidExpenseModal(Number(btn.dataset.id), contact.id);
+            });
+        });
+    }
+
+    /** "paid by …" for a split someone other than you paid for, as HTML */
+    _paidByText(item, contact) {
+        if (item.paidByMe) {
+            return t('budget', 'you paid');
+        }
+        if (!item.paidByContactId) {
+            return '';
+        }
+        const name = item.paidByContactId === contact.id
+            ? contact.name
+            : this._contactName(item.paidByContactId);
+        return t('budget', 'paid by {name}', { name });
     }
 
     renderContactSettlements(settlements) {
@@ -477,9 +514,11 @@ export default class SharedExpensesModule {
 
         container.innerHTML = settlements.map(settlement => `
             <div class="settlement-item">
-                <div class="settlement-date">${settlement.date}</div>
+                <div class="settlement-date">${dom.escapeHtml(settlement.date)}</div>
                 <div class="settlement-amount ${settlement.amount >= 0 ? 'received' : 'paid'}">
-                    ${settlement.amount >= 0 ? t('budget', 'Received') : t('budget', 'Paid')} ${this.formatCurrency(Math.abs(settlement.amount), settlement.currency)}
+                    ${this._isZero(settlement.amount, settlement.currency)
+        ? t('budget', 'Cancelled out, nothing paid')
+        : `${settlement.amount >= 0 ? t('budget', 'Received') : t('budget', 'Paid')} ${this._moneyHtml(Math.abs(settlement.amount), settlement.currency)}`}
                 </div>
                 ${settlement.notes ? `<div class="settlement-notes">${dom.escapeHtml(settlement.notes)}</div>` : ''}
             </div>
@@ -494,16 +533,12 @@ export default class SharedExpensesModule {
         document.getElementById('settlement-contact-name').textContent = contactName;
         // Show per-currency balance in settlement modal
         const balanceData = this.currentContactDetails?.balances || {};
-        const balEntries = Object.entries(balanceData).filter(([, amt]) => Math.abs(amt) > 0.005);
+        const balEntries = Object.entries(balanceData).filter(([cur, amt]) => !this._isZero(amt, cur));
         const settlementBalanceEl = document.getElementById('settlement-balance');
         if (balEntries.length === 0) {
             settlementBalanceEl.textContent = t('budget', 'Settled');
         } else {
-            settlementBalanceEl.innerHTML = balEntries.map(([cur, amt]) =>
-                amt > 0
-                    ? t('budget', 'Owes you {amount}', { amount: this.formatCurrency(amt, cur) })
-                    : t('budget', 'You owe {amount}', { amount: this.formatCurrency(Math.abs(amt), cur) })
-            ).join('<br>');
+            settlementBalanceEl.innerHTML = this._balanceLinesHtml(balEntries);
         }
 
         setDateValue('settlement-date', formatters.getTodayDateString());
@@ -528,27 +563,31 @@ export default class SharedExpensesModule {
             sharesList.innerHTML = unsettledShares.map(item => {
                 const share = item.share;
                 const txn = item.transaction;
+                const paidBy = this._paidByText(item, data.contact);
                 return `
                     <label class="settlement-share-item">
                         <input type="checkbox" class="settlement-share-checkbox"
                                data-share-id="${share.id}"
                                data-amount="${share.amount}"
+                               data-currency="${dom.escapeHtml(share.currency || '')}"
                                checked>
-                        <span class="settlement-share-date">${txn.date}</span>
-                        <span class="settlement-share-desc">${dom.escapeHtml(txn.description)}</span>
+                        <span class="settlement-share-date">${dom.escapeHtml(txn.date)}</span>
+                        <span class="settlement-share-desc">${dom.escapeHtml(txn.description)}${paidBy ? ` <span class="share-origin">· ${paidBy}</span>` : ''}</span>
                         <span class="settlement-share-amount ${share.amount >= 0 ? 'positive' : 'negative'}">
-                            ${share.amount >= 0 ? '+' : ''}${this.formatCurrency(share.amount, share.currency)}
+                            ${share.amount >= 0 ? '+' : ''}${this._moneyHtml(share.amount, share.currency)}
                         </span>
                     </label>
                 `;
             }).join('');
+
+            this._setupSettlementDirection(contactName, unsettledShares.map(item => item.share.amount));
 
             // Select all checkbox
             const selectAll = document.getElementById('settlement-select-all');
             selectAll.checked = true;
             selectAll.onchange = () => {
                 sharesList.querySelectorAll('.settlement-share-checkbox').forEach(cb => {
-                    cb.checked = selectAll.checked;
+                    cb.checked = selectAll.checked && !cb.closest('.settlement-share-item').hidden;
                 });
                 this._updateSettlementTotal();
             };
@@ -565,16 +604,59 @@ export default class SharedExpensesModule {
         }
     }
 
+    /**
+     * Which way the money goes. With splits open both ways the default nets
+     * them, and the other two list one side only, to record a payment that
+     * covers just that side. One-sided splits need no choice.
+     */
+    _setupSettlementDirection(name, amounts) {
+        const group = document.getElementById('settlement-direction-group');
+        const select = document.getElementById('settlement-direction');
+        select.innerHTML = `
+            <option value="net">${t('budget', 'The difference, settling both ways')}</option>
+            <option value="in">${t('budget', '{name} pays you', { name })}</option>
+            <option value="out">${t('budget', 'You pay {name}', { name })}</option>`;
+        select.value = 'net';
+        const bothWays = amounts.some(a => a > 0) && amounts.some(a => a < 0);
+        group.style.display = bothWays ? '' : 'none';
+        select.onchange = () => {
+            document.querySelectorAll('.settlement-share-item').forEach(item => {
+                const checkbox = item.querySelector('.settlement-share-checkbox');
+                const amount = parseFloat(checkbox.dataset.amount);
+                const shown = select.value === 'net' || (select.value === 'in' ? amount > 0 : amount < 0);
+                item.hidden = !shown;
+                checkbox.checked = shown;
+            });
+            document.getElementById('settlement-select-all').checked = true;
+            this._updateSettlementTotal();
+        };
+    }
+
+    /** What the ticked splits come to, one payment per currency, and who pays it */
     _updateSettlementTotal() {
-        let total = 0;
+        const totals = new Map();
         document.querySelectorAll('.settlement-share-checkbox:checked').forEach(cb => {
-            total += parseFloat(cb.dataset.amount);
+            const currency = cb.dataset.currency || null;
+            const decimals = this._splitDecimals(currency);
+            totals.set(currency, (totals.get(currency) || 0) + toUnits(cb.dataset.amount, decimals));
         });
         const totalEl = document.getElementById('settlement-total-amount');
-        if (totalEl) {
-            totalEl.textContent = this.formatCurrency(Math.abs(total));
-            totalEl.className = total >= 0 ? 'positive' : 'negative';
-        }
+        if (!totalEl) return;
+
+        const name = document.getElementById('settlement-contact-name').textContent;
+        totalEl.replaceChildren(...[...totals].map(([currency, units]) => {
+            const line = document.createElement('div');
+            const amount = this.formatCurrency(Math.abs(units) / 10 ** this._splitDecimals(currency), currency);
+            if (units === 0) {
+                line.textContent = t('budget', 'These cancel out, so there is nothing to pay');
+            } else {
+                line.className = units > 0 ? 'positive' : 'negative';
+                line.textContent = units > 0
+                    ? t('budget', '{name} pays you {amount}', { name, amount }, undefined, AS_TEXT)
+                    : t('budget', 'You pay {name} {amount}', { name, amount }, undefined, AS_TEXT);
+            }
+            return line;
+        }));
     }
 
     /** One at a time: a double click created two (see utils/submitGuard.js) */
@@ -647,21 +729,7 @@ export default class SharedExpensesModule {
      * locked, and what they cover is left out of what there is to split.
      */
     async showShareExpenseModal(transaction) {
-        const modal = document.getElementById('share-expense-modal');
-
-        // Ensure form listeners are attached (may not be if user hasn't visited Shared Expenses page)
-        this._ensureShareFormListeners();
-
-        // Load contacts if not already loaded
-        if (!this.contacts || this.contacts.length === 0) {
-            await this.loadContacts();
-        }
-
-        // Check if there are any contacts
-        if (!this.contacts || this.contacts.length === 0) {
-            showWarning(t('budget', 'Please add contacts first in Shared Expenses'));
-            return;
-        }
+        if (!await this._readyToSplit()) return;
 
         let shares;
         try {
@@ -673,45 +741,233 @@ export default class SharedExpensesModule {
         }
 
         const account = (this.app.accounts || []).find(a => a.id === transaction.accountId);
-        const settled = shares.filter(s => s.isSettled);
-        const open = shares.filter(s => !s.isSettled);
-        const settledCents = settled.reduce((sum, s) => sum + Math.abs(toCents(s.amount)), 0);
-
-        this._share = {
+        this._startShare({
             transactionId: transaction.id,
             currency: account?.currency || null,
             isCredit: transaction.type === 'credit',
-            availableCents: Math.max(0, Math.abs(toCents(transaction.amount)) - settledCents),
-            settled,
-            hadOpen: open.length > 0,
-            // An existing split reopens as the amounts it was saved as
-            method: open.length > 0 ? 'amount' : 'equal',
-            includeMe: true,
-            ticked: new Set(open.map(s => s.contactId)),
-            values: {
-                percent: new Map(),
-                amount: new Map(open.map(s => [s.contactId, (Math.abs(toCents(s.amount)) / 100).toFixed(2)])),
-            },
-            // Until a percentage is typed, ticking someone re-spreads them evenly
-            percentTyped: false,
-        };
+            amount: Math.abs(transaction.amount),
+            shares,
+        });
 
         document.getElementById('share-transaction-id').value = transaction.id;
         document.getElementById('share-transaction-date').textContent = transaction.date;
         document.getElementById('share-transaction-desc').textContent = transaction.description;
         document.getElementById('share-transaction-amount').textContent = this.formatCurrency(Math.abs(transaction.amount), this._share.currency);
-        document.getElementById('share-split-type').value = this._share.method;
-        document.getElementById('share-notes').value = open.find(s => s.notes)?.notes || '';
+        document.getElementById('share-notes').value = shares.find(s => !s.isSettled && s.notes)?.notes || '';
+        this._openShareModal(t('budget', 'Share Expense'));
+    }
 
-        const settledNote = document.getElementById('share-settled-note');
-        settledNote.textContent = settledCents > 0
-            ? t('budget', '{amount} of this has already been settled, so it is left out of the split.', { amount: this.formatCurrency(settledCents / 100, this._share.currency) })
-            : '';
-        settledNote.style.display = settledCents > 0 ? 'block' : 'none';
+    /**
+     * An expense a contact paid out of their own pocket (#477): the same
+     * split, with the date, amount and so on typed in because there is no
+     * transaction to take them from. Nothing but the balances here changes.
+     *
+     * @param {number|null} id the expense to change, or null to add one
+     * @param {number|null} returnToContact reopen this contact's details afterwards
+     */
+    async showPaidExpenseModal(id = null, returnToContact = null) {
+        if (!await this._readyToSplit()) return;
 
+        let expense = null;
+        let shares = [];
+        if (id !== null) {
+            try {
+                ({ expense, shares } = await apiFetch(`/apps/budget/api/shared/expenses/${id}`));
+            } catch (error) {
+                console.error('Failed to load shared expense:', error);
+                showError(t('budget', 'Failed to load the expense'));
+                return;
+            }
+        }
+
+        const currencySelect = document.getElementById('share-expense-currency');
+        const currencies = this.app.options?.currencies || [];
+        currencySelect.innerHTML = currencies.map(c =>
+            `<option value="${dom.escapeHtml(c.code)}">${dom.escapeHtml(`${c.code} - ${c.name}`)}</option>`
+        ).join('');
+        currencySelect.value = expense?.currency || formatters.getPrimaryCurrency(this.app.accounts || [], this.settings);
+
+        this._startShare({
+            expenseId: id,
+            isExpense: true,
+            currency: currencySelect.value,
+            amount: expense?.amount ?? null,
+            shares,
+            returnToContact,
+        });
+        const s = this._share;
+
+        document.getElementById('share-expense-description').value = expense?.description || '';
+        setDateValue('share-expense-date', expense?.date || formatters.getTodayDateString());
+        const amountInput = document.getElementById('share-expense-amount');
+        amountInput.value = expense ? this._unitsText(s.totalUnits) : '';
+        // What was fronted is fixed once it has been paid back, and the
+        // currency once any part of it has
+        amountInput.disabled = !!s.settledPayer;
+        currencySelect.disabled = s.settled.length > 0;
+        document.getElementById('share-notes').value = expense?.notes || '';
+        this._openShareModal(id === null
+            ? t('budget', 'Expense paid by someone else')
+            : t('budget', 'Edit expense paid by someone else'));
+    }
+
+    /** The dialog's listeners and the contacts it lists; false when there is nobody to split with */
+    async _readyToSplit() {
+        // Ensure form listeners are attached (may not be if user hasn't visited Shared Expenses page)
+        this._ensureShareFormListeners();
+
+        // Load contacts if not already loaded
+        if (!this.contacts || this.contacts.length === 0) {
+            await this.loadContacts();
+        }
+
+        // Check if there are any contacts
+        if (!this.contacts || this.contacts.length === 0) {
+            showWarning(t('budget', 'Please add contacts first in Shared Expenses'));
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * The dialog's state for a transaction or an expense, from the splits it
+     * already has. Money is held in whole smallest units of the currency.
+     *
+     * A contact who paid has `payerShare`, their own part, on their split,
+     * whose amount is what you owe them for the rest.
+     */
+    _startShare({ transactionId = null, expenseId = null, isExpense = false, currency, isCredit = false, amount, shares, returnToContact = null }) {
+        const decimals = this._splitDecimals(currency);
+        const partOf = (share) => Math.abs(toUnits(share.payerShare ?? share.amount, decimals));
+        const settled = shares.filter(s => s.isSettled);
+        const open = shares.filter(s => !s.isSettled);
+        const parts = open.filter(s => partOf(s) > 0);
+        const payer = shares.find(s => (s.payerShare ?? null) !== null);
+
+        this._share = {
+            transactionId,
+            expenseId,
+            isExpense,
+            returnToContact,
+            currency,
+            decimals,
+            isCredit,
+            totalUnits: amount === null ? 0 : Math.abs(toUnits(amount, decimals)),
+            settled,
+            settledUnits: settled.reduce((sum, s) => sum + partOf(s), 0),
+            settledPayer: settled.find(s => (s.payerShare ?? null) !== null) || null,
+            payerId: payer?.contactId ?? null,
+            hadOpen: open.length > 0,
+            // An existing split reopens as the amounts it was saved as
+            method: open.length > 0 ? 'amount' : 'equal',
+            includeMe: true,
+            ticked: new Set(parts.map(s => s.contactId)),
+            values: {
+                percent: new Map(),
+                amount: new Map(),
+            },
+            // Until a percentage is typed, ticking someone re-spreads them evenly
+            percentTyped: false,
+        };
+        parts.forEach(s => this._share.values.amount.set(s.contactId, this._unitsText(partOf(s))));
+    }
+
+    _openShareModal(title) {
+        const s = this._share;
+        const modal = document.getElementById('share-expense-modal');
+        document.getElementById('share-expense-modal-title').textContent = title;
+        document.getElementById('share-transaction-info').style.display = s.isExpense ? 'none' : '';
+        document.getElementById('share-expense-fields').style.display = s.isExpense ? '' : 'none';
+        document.getElementById('share-split-type').value = s.method;
+        const remove = document.getElementById('share-remove-btn');
+        remove.style.display = (s.isExpense ? s.expenseId !== null : s.hadOpen) ? '' : 'none';
+        remove.textContent = s.isExpense ? t('budget', 'Delete expense') : t('budget', 'Remove split');
+
+        this._renderSharePayer();
         this._renderSharePeople();
         modal.style.display = 'flex';
         modal.setAttribute('aria-hidden', 'false');
+    }
+
+    /** Pennies, or finer for a currency that has finer: the server works to the same */
+    _splitDecimals(currency) {
+        return Math.max(2, formatters.currencyDecimals(currency, {}));
+    }
+
+    _unitsText(units) {
+        return (units / 10 ** this._share.decimals).toFixed(this._share.decimals);
+    }
+
+    _unitsMoney(units) {
+        return this.formatCurrency(units / 10 ** this._share.decimals, this._share.currency);
+    }
+
+    /** What is left to split once the settled splits have had theirs */
+    _availableUnits() {
+        return Math.max(0, this._share.totalUnits - this._share.settledUnits);
+    }
+
+    _contactName(id) {
+        return (this.contacts || []).find(c => c.id === id)?.name || t('budget', 'Unknown');
+    }
+
+    /**
+     * Who paid. You, unless the expense has no transaction of yours. Not
+     * offered for money coming in, which is already yours to pass on, nor
+     * anyone whose split is settled, as that can't change any more.
+     */
+    _renderSharePayer() {
+        const s = this._share;
+        const group = document.getElementById('share-paid-by-group');
+        const select = document.getElementById('share-paid-by');
+        group.style.display = s.isCredit ? 'none' : '';
+
+        const locked = new Set(s.settled.map(share => share.contactId));
+        const people = (this.contacts || []).filter(c => c.id === s.payerId || !locked.has(c.id));
+        select.innerHTML = [
+            `<option value="">${s.isExpense ? t('budget', 'Choose who paid') : t('budget', 'You')}</option>`,
+            ...people.map(c => `<option value="${c.id}">${dom.escapeHtml(c.name)}</option>`),
+        ].join('');
+        select.value = s.payerId === null ? '' : String(s.payerId);
+        select.disabled = !!s.settledPayer;
+        this._updatePayerHint();
+    }
+
+    _updatePayerHint() {
+        const s = this._share;
+        const hint = document.getElementById('share-paid-by-hint');
+        const payer = (this.contacts || []).find(c => c.id === s.payerId);
+        const lines = [];
+        if (payer) {
+            lines.push(s.isExpense
+                ? t('budget', 'This only changes what you and your contacts owe each other. No account, report or budget is touched.')
+                : t('budget', 'The transaction stays in its account. This only changes what you and your contacts owe each other.'));
+            if (payer.nextcloudUserId) {
+                lines.push(t('budget', '{name} will see this in their own Budget as money you owe them. Record each expense once: if {name} has already split it with you, leave it out here, or it counts twice.', { name: payer.name }, undefined, AS_TEXT));
+            }
+        }
+        hint.textContent = lines.join(' ');
+        hint.style.display = lines.length > 0 ? 'block' : 'none';
+    }
+
+    _setSharePayer(id) {
+        const s = this._share;
+        if (!s) return;
+        s.payerId = id;
+        this._updatePayerHint();
+        this._renderSharePeople();
+    }
+
+    /** The typed amount and currency of an expense without a transaction. The currency is fixed once anything is settled. */
+    _readExpenseTotal() {
+        const s = this._share;
+        if (!s?.isExpense) return;
+        const currency = document.getElementById('share-expense-currency').value;
+        const decimals = this._splitDecimals(currency);
+        s.currency = currency;
+        s.decimals = decimals;
+        const units = toUnits(document.getElementById('share-expense-amount').value, decimals);
+        s.totalUnits = units > 0 ? units : 0;
     }
 
     /** Ticked contacts in the order they are listed, which is who gets a spare penny first */
@@ -729,15 +985,38 @@ export default class SharedExpensesModule {
         ids.forEach((id, i) => s.values.percent.set(id, ((each + (i === 0 ? spare : 0)) / 100).toFixed(2)));
     }
 
+    /**
+     * Who takes how much. With a contact as payer, `frontedCents` is what you
+     * owe them: everything but their own part.
+     */
     _computeShare() {
         const s = this._share;
-        return computeSplit({
-            totalCents: s.availableCents,
+        if (s.isExpense && s.totalUnits === 0) {
+            return { shares: [], mineCents: 0, error: { code: 'no-amount' } };
+        }
+        const result = computeSplit({
+            totalCents: this._availableUnits(),
             method: s.method,
             includeMe: s.includeMe,
             myValue: s.values.percent.get('me') ?? null,
             people: this._tickedContactIds().map(id => ({ id, value: s.values[s.method]?.get(id) ?? null })),
+            allowOnlyMe: s.payerId !== null || s.isExpense,
+            decimals: s.decimals,
         });
+        if (result.error) {
+            return result;
+        }
+        if (s.payerId === null) {
+            return s.isExpense ? { ...result, error: { code: 'no-payer' } } : result;
+        }
+        if (s.settledPayer) {
+            return result;
+        }
+        const own = result.shares.find(x => x.id === s.payerId)?.cents ?? 0;
+        const frontedCents = s.totalUnits - own;
+        return frontedCents > 0
+            ? { ...result, frontedCents }
+            : { shares: [], mineCents: 0, error: { code: 'payer-only' } };
     }
 
     /** Your row, a row per contact, then any settled splits, locked */
@@ -768,7 +1047,7 @@ export default class SharedExpensesModule {
             <div class="share-person-row${cls}" data-person="${id}">
                 <label class="share-person-name">
                     <input type="checkbox" class="share-person-check"${checked ? ' checked' : ''}${checkDisabled ? ' disabled' : ''}>
-                    <span>${dom.escapeHtml(name)}</span>
+                    <span>${dom.escapeHtml(name)}${id === s.payerId ? ` <span class="share-person-paid">· ${t('budget', 'paid')}</span>` : ''}</span>
                 </label>
                 ${value}
                 <span class="share-person-amount">${amount}</span>
@@ -790,9 +1069,8 @@ export default class SharedExpensesModule {
                 return row(c.id, c.name, { checked: ticked, value: valueCell(c.id, c.name, ticked) });
             }),
             ...s.settled.map(share => {
-                const contact = (this.contacts || []).find(c => c.id === share.contactId);
-                const amount = this.formatCurrency(Math.abs(share.amount), this._share.currency);
-                return row(share.contactId, contact?.name || t('budget', 'Unknown'), {
+                const amount = this.formatCurrency(Math.abs(share.amount), s.currency);
+                return row(share.contactId, this._contactName(share.contactId), {
                     checked: true,
                     checkDisabled: true,
                     amount: `${dom.escapeHtml(amount)} · ${t('budget', 'Settled')}`,
@@ -819,30 +1097,57 @@ export default class SharedExpensesModule {
                 cents = id === 'me' ? (meIn ? result.mineCents : null) : (byId.get(id) ?? null);
             }
             rowEl.querySelector('.share-person-amount').textContent =
-                cents === null ? '' : this.formatCurrency(cents / 100, s.currency);
+                cents === null ? '' : this._unitsMoney(cents);
         });
 
-        const removing = result.error?.code === 'nobody' && s.hadOpen;
+        const settledNote = document.getElementById('share-settled-note');
+        settledNote.textContent = s.settledUnits > 0
+            ? t('budget', '{amount} of this has already been settled, so it is left out of the split.', { amount: this._unitsMoney(s.settledUnits) })
+            : '';
+        settledNote.style.display = s.settledUnits > 0 ? 'block' : 'none';
+
+        const removing = this._isRemoving(result);
         const summary = document.getElementById('share-summary');
-        summary.classList.toggle('error', !!result.error && !removing);
+        // An expense not filled in yet is not a mistake
+        const waiting = result.error?.code === 'no-amount' || result.error?.code === 'no-payer';
+        summary.classList.toggle('error', !!result.error && !removing && !waiting);
         summary.textContent = this._shareSummaryText(result, removing);
+    }
+
+    /** Saving a transaction's split with nobody in it takes the split away */
+    _isRemoving(result) {
+        return result.error?.code === 'nobody' && this._share.hadOpen && !this._share.isExpense;
     }
 
     _shareSummaryText(result, removing) {
         const s = this._share;
-        const money = (cents) => this.formatCurrency(cents / 100, s.currency);
+        const money = (cents) => this._unitsMoney(cents);
 
         if (removing) {
             return t('budget', 'Nobody is ticked, so saving removes this split.');
         }
         switch (result.error?.code) {
         case undefined: {
-            const owed = money(result.shares.reduce((sum, x) => sum + x.cents, 0));
+            const others = result.shares.filter(x => x.id !== s.payerId).reduce((sum, x) => sum + x.cents, 0);
+            const owed = money(others);
             const mine = money(result.mineCents);
+            if (result.frontedCents !== undefined) {
+                const name = this._contactName(s.payerId);
+                const fronted = money(result.frontedCents);
+                return others > 0
+                    ? t('budget', 'You owe {name} {fronted}, and the others owe you {owed}. Your share is {mine}.', { name, fronted, owed, mine }, undefined, AS_TEXT)
+                    : t('budget', 'You owe {name} {fronted}. Your share is {mine}.', { name, fronted, mine }, undefined, AS_TEXT);
+            }
             return s.isCredit
                 ? t('budget', 'You owe the others {owed}. Your part is {mine}.', { owed, mine })
                 : t('budget', 'The others owe you {owed}. Your share is {mine}.', { owed, mine });
         }
+        case 'no-amount':
+            return t('budget', 'Enter the amount to see who owes what.');
+        case 'no-payer':
+            return t('budget', 'Choose who paid');
+        case 'payer-only':
+            return t('budget', 'Tick someone besides {name}, or nobody owes anything.', { name: this._contactName(s.payerId) }, undefined, AS_TEXT);
         case 'nobody':
             return t('budget', 'Tick at least one person to split with.');
         case 'too-small':
@@ -872,7 +1177,7 @@ export default class SharedExpensesModule {
         if (method === 'amount' && !before.error) {
             before.shares.forEach(x => {
                 if (!s.values.amount.get(x.id)) {
-                    s.values.amount.set(x.id, (x.cents / 100).toFixed(2));
+                    s.values.amount.set(x.id, this._unitsText(x.cents));
                 }
             });
         }
@@ -888,49 +1193,144 @@ export default class SharedExpensesModule {
     async _saveShareExpense() {
         const s = this._share;
         if (!s) return;
+        this._readExpenseTotal();
 
         const result = this._computeShare();
-        const removing = result.error?.code === 'nobody' && s.hadOpen;
-        if (result.error && !removing) {
-            showWarning(this._shareSummaryText(result, false));
-            return;
-        }
-        if (removing && !await confirmDialog(t('budget', 'Remove this split? Nobody will owe anything for this transaction.'))) {
+        const removing = this._isRemoving(result);
+        if (removing) {
+            await this._removeTransactionSplit();
             return;
         }
 
-        // Money in is split the other way round: you owe them
-        const sign = s.isCredit ? -1 : 1;
-        const splits = removing ? [] : result.shares.map(x => ({
-            contactId: x.id,
-            amount: (sign * x.cents / 100).toFixed(2),
-        }));
-        const notes = document.getElementById('share-notes').value.trim();
-
-        try {
-            try {
-                await apiFetch(`/apps/budget/api/shared/transactions/${s.transactionId}/shares`, {
-                    method: 'PUT',
-                    body: { splits, notes: notes || null },
-                    errorMessage: t('budget', 'Failed to save the split'),
-                });
-            } catch (error) {
-                if (!(error instanceof ApiError)) throw error;
-                showError(error.message);
+        const notes = document.getElementById('share-notes').value.trim() || null;
+        let expense = null;
+        if (s.isExpense) {
+            expense = {
+                description: document.getElementById('share-expense-description').value.trim(),
+                date: document.getElementById('share-expense-date').value,
+                amount: this._unitsText(s.totalUnits),
+                currency: s.currency,
+            };
+            if (!expense.description) {
+                showWarning(t('budget', 'Description is required'));
                 return;
             }
+            if (!expense.date) {
+                showWarning(t('budget', 'Date is required'));
+                return;
+            }
+        }
+        if (result.error) {
+            showWarning(result.error.code === 'no-amount'
+                ? t('budget', 'Enter an amount above zero')
+                : this._shareSummaryText(result, false));
+            return;
+        }
 
-            this.closeModal(document.getElementById('share-expense-modal'));
-            showSuccess(removing ? t('budget', 'Split removed') : t('budget', 'Split saved'));
-            await this.app.loadSharedTransactionIds();
-            // Refresh transaction table if visible to show shared badge
-            const tbody = document.querySelector('#transactions-table tbody');
-            if (tbody) {
-                this.app.renderEnhancedTransactionsTable();
+        // Money in is split the other way round: you owe them. When a contact
+        // paid, these are the parts everyone took and the server works out
+        // what you owe the payer.
+        const sign = s.isCredit ? -1 : 1;
+        const splits = result.shares.map(x => ({
+            contactId: x.id,
+            amount: this._unitsText(sign * x.cents),
+        }));
+        const body = { ...expense, splits, notes };
+        if (s.payerId !== null) {
+            body.payerContactId = s.payerId;
+        }
+
+        await this._sendSplit(
+            s.isExpense ? `/apps/budget/api/shared/expenses${s.expenseId === null ? '' : `/${s.expenseId}`}` : `/apps/budget/api/shared/transactions/${s.transactionId}/shares`,
+            { method: s.isExpense && s.expenseId === null ? 'POST' : 'PUT', body },
+            s.isExpense ? t('budget', 'Expense saved') : t('budget', 'Split saved')
+        );
+    }
+
+    /**
+     * Send a split, asking first when the server says a linked contact seems
+     * to have recorded the same expense already.
+     */
+    async _sendSplit(path, options, saved) {
+        const errorMessage = t('budget', 'Failed to save the split');
+        try {
+            try {
+                await apiFetch(path, { ...options, errorMessage });
+            } catch (error) {
+                const duplicate = error instanceof ApiError ? error.data?.duplicate : null;
+                if (!duplicate) throw error;
+                if (!await this._confirmDuplicate(duplicate)) return;
+                await apiFetch(path, { ...options, body: { ...options.body, allowDuplicate: true }, errorMessage });
             }
         } catch (error) {
             console.error('Failed to save split:', error);
-            showError(t('budget', 'Failed to save the split'));
+            showError(error instanceof ApiError ? error.message : errorMessage);
+            return;
+        }
+        await this._afterSplitChange(saved);
+    }
+
+    _confirmDuplicate({ name, description, date }) {
+        const expense = date ? `${description} (${formatters.formatDate(date, this.settings)})` : description;
+        return confirmDialog(t('budget', '{name} has already recorded what looks like the same expense with you: {expense}. Saving it here as well would count it twice. Save it anyway?', { name, expense }, undefined, AS_TEXT));
+    }
+
+    /** Remove a transaction's open splits, after asking */
+    async _removeTransactionSplit() {
+        if (!await confirmDialog(t('budget', 'Remove this split? Nobody will owe anything for this transaction.'))) {
+            return;
+        }
+        await this._sendSplit(
+            `/apps/budget/api/shared/transactions/${this._share.transactionId}/shares`,
+            { method: 'PUT', body: { splits: [], notes: document.getElementById('share-notes').value.trim() || null } },
+            t('budget', 'Split removed')
+        );
+    }
+
+    /** The dialog's remove button: the split of a transaction, or the whole expense */
+    removeShareExpense() {
+        return once('share-expense-remove', document.getElementById('share-remove-btn'), async () => {
+            const s = this._share;
+            if (!s) return;
+            if (!s.isExpense) {
+                await this._removeTransactionSplit();
+            } else {
+                await this.deletePaidExpense(s.expenseId);
+            }
+        });
+    }
+
+    async deletePaidExpense(id) {
+        const question = t('budget', 'Delete this expense and every split of it? What people owe for it goes too. Payments already recorded stay in the history.');
+        if (!await confirmDialog(question, { destructive: true })) {
+            return;
+        }
+        try {
+            await apiFetch(`/apps/budget/api/shared/expenses/${id}`, { method: 'DELETE' });
+        } catch (error) {
+            console.error('Failed to delete shared expense:', error);
+            showError(t('budget', 'Failed to delete the expense'));
+            return;
+        }
+        await this._afterSplitChange(t('budget', 'Expense deleted'));
+    }
+
+    async _afterSplitChange(message) {
+        const { isExpense, returnToContact } = this._share;
+        this.closeModal(document.getElementById('share-expense-modal'));
+        showSuccess(message);
+        if (isExpense) {
+            await this.loadBalanceSummary();
+            if (returnToContact !== null) {
+                await this.showContactDetails(returnToContact);
+            }
+            return;
+        }
+        await this.app.loadSharedTransactionIds();
+        // Refresh transaction table if visible to show shared badge
+        const tbody = document.querySelector('#transactions-table tbody');
+        if (tbody) {
+            this.app.renderEnhancedTransactionsTable();
         }
     }
 
@@ -949,6 +1349,23 @@ export default class SharedExpensesModule {
         if (splitType) {
             splitType.addEventListener('change', () => this._setShareMethod(splitType.value));
         }
+
+        const payer = document.getElementById('share-paid-by');
+        if (payer) {
+            payer.addEventListener('change', () => this._setSharePayer(payer.value === '' ? null : Number(payer.value)));
+        }
+
+        const amount = document.getElementById('share-expense-amount');
+        const currency = document.getElementById('share-expense-currency');
+        [[amount, 'input'], [currency, 'change']].forEach(([field, event]) => {
+            field?.addEventListener(event, () => {
+                if (!this._share) return;
+                this._readExpenseTotal();
+                this._updateShareSummary();
+            });
+        });
+
+        document.getElementById('share-remove-btn')?.addEventListener('click', () => this.removeShareExpense());
 
         const people = document.getElementById('share-people');
         if (people) {
@@ -986,6 +1403,28 @@ export default class SharedExpensesModule {
         }
 
         this._shareFormListenersAttached = true;
+    }
+
+    /**
+     * One line per currency, each coloured by its own direction: a contact can
+     * owe you in one currency while you owe them in another.
+     */
+    _balanceLinesHtml(entries) {
+        return entries.map(([currency, amount]) => {
+            const money = this.formatCurrency(Math.abs(amount), currency);
+            return amount > 0
+                ? `<span class="owed">${t('budget', 'Owes you {amount}', { amount: money })}</span>`
+                : `<span class="owing">${t('budget', 'You owe {amount}', { amount: money })}</span>`;
+        }).join('<br>');
+    }
+
+    /**
+     * An amount for innerHTML outside a t() placeholder (t() escapes those).
+     * An unknown currency's code is shown as its symbol, and the row it is on
+     * can be another user's.
+     */
+    _moneyHtml(amount, currency) {
+        return dom.escapeHtml(this.formatCurrency(amount, currency));
     }
 
     // Delegate helper methods to app
