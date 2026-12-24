@@ -1829,6 +1829,11 @@ export default class TransactionsModule {
             </div>
         `;
         document.body.appendChild(bar);
+        this.reserveReconcileBarRoom();
+        if (!this._reconBarResize) {
+            this._reconBarResize = () => this.reserveReconcileBarRoom();
+            window.addEventListener('resize', this._reconBarResize);
+        }
 
         document.getElementById('finish-reconcile-btn').addEventListener('click', () => this.finishReconciliation());
         document.getElementById('adjust-reconcile-btn')?.addEventListener('click', () =>
@@ -1836,6 +1841,17 @@ export default class TransactionsModule {
         document.getElementById('tick-all-reconcile-btn')?.addEventListener('click', () => this.tickAllUpToStatementDate());
         document.getElementById('leave-reconcile-btn').addEventListener('click', () => this.exitReconcileMode());
         document.getElementById('cancel-reconcile-session-btn').addEventListener('click', () => this.cancelReconcileSession());
+    }
+
+    /**
+     * The bar is fixed over the foot of the window and wraps onto a second
+     * line in a narrower one, so keep that much room under the list
+     * (#app-content-wrapper's padding in style.css): without it the last
+     * rows stayed under the bar and could not be ticked (#516).
+     */
+    reserveReconcileBarRoom() {
+        const bar = document.getElementById('reconcile-session-bar');
+        if (bar) document.body.style.setProperty('--reconcile-bar-height', `${bar.offsetHeight}px`);
     }
 
     /**
@@ -2001,6 +2017,9 @@ export default class TransactionsModule {
         clearTimeout(this._reconFlushTimer);
 
         document.getElementById('reconcile-session-bar')?.remove();
+        window.removeEventListener('resize', this._reconBarResize);
+        this._reconBarResize = null;
+        document.body.style.removeProperty('--reconcile-bar-height');
         document.getElementById('reconcile-panel').style.display = 'none';
         document.getElementById('reconcile-mode-btn')?.classList.remove('active');
 
