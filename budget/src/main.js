@@ -4090,8 +4090,8 @@ class BudgetApp {
         return this.tagSetsModule.renderCategoryTagSetsUI(categoryId);
     }
 
-    async renderTransactionTagSelectors(categoryId, transactionId) {
-        return this.tagSetsModule.renderTransactionTagSelectors(categoryId, transactionId);
+    async renderTransactionTagSelectors(categoryId, transactionId, options) {
+        return this.tagSetsModule.renderTransactionTagSelectors(categoryId, transactionId, options);
     }
 
     async loadAndDisplayTransactionTags() {

@@ -574,10 +574,22 @@ export default class TagSetsModule {
 
     /**
      * Render transaction tag selectors
+     *
+     * @param {number|string|null} categoryId
+     * @param {number|string|null} transactionId - Null for a new transaction
+     * @param {object} [options]
+     * @param {boolean} [options.shared] - The tags go on a row in an account
+     *   someone shared with you. Its owner can't see your own global tags,
+     *   so the server refuses them there.
+     * @param {boolean} [options.keepTicked] - The same form as before, with
+     *   another account, type or category: what is ticked stays ticked
      */
-    async renderTransactionTagSelectors(categoryId, transactionId) {
+    async renderTransactionTagSelectors(categoryId, transactionId, { shared = false, keepTicked = false } = {}) {
         const container = document.getElementById('transaction-tags-container');
         if (!container) return;
+        // The boxes of the form opened before this one are not to be kept
+        if (!keepTicked) container.innerHTML = '';
+        const run = this._tagSelectorsRun = (this._tagSelectorsRun || 0) + 1;
 
         // Load global tags and category tag sets in parallel. Not for a
         // category you can't see (a shared row's category its owner didn't
@@ -590,10 +602,19 @@ export default class TagSetsModule {
         const currentTags = await this.loadTransactionTags(transactionId);
         const currentTagIds = currentTags.map(tg => tg.id);
 
+        // The form was changed again meanwhile: that answer counts
+        if (run !== this._tagSelectorsRun) return;
+
+        // A saved row's boxes are what is stored; a new one's only live here
+        const tickedIds = transactionId
+            ? currentTagIds
+            : Array.from(container.querySelectorAll('input[type="checkbox"]:checked')).map(cb => parseInt(cb.value));
+
         // Hidden tags are not offered, except ones already on this
         // transaction (#373) — the change handler below saves every checked
         // box, so an unlisted tag would be stripped on the next change.
-        const globalTags = offerableTags(this.globalTags, currentTagIds);
+        const globalTags = offerableTags(this.globalTags, currentTagIds)
+            .filter(tag => !shared || currentTagIds.includes(tag.id));
         const offeredTagSets = offerableTagSets(tagSets, currentTagIds);
 
         const hasGlobalTags = globalTags.length > 0;
@@ -617,7 +638,7 @@ export default class TagSetsModule {
                                 <input type="checkbox"
                                        value="${tag.id}"
                                        data-transaction-id="${transactionId}"
-                                       ${currentTagIds.includes(tag.id) ? 'checked' : ''}>
+                                       ${tickedIds.includes(tag.id) ? 'checked' : ''}>
                                 <span class="tag-badge" style="background-color: ${tag.color || '#666'}">
                                     ${dom.escapeHtml(tag.name)}
                                 </span>
@@ -639,7 +660,7 @@ export default class TagSetsModule {
                                 <input type="checkbox"
                                        value="${tag.id}"
                                        data-transaction-id="${transactionId}"
-                                       ${currentTagIds.includes(tag.id) ? 'checked' : ''}>
+                                       ${tickedIds.includes(tag.id) ? 'checked' : ''}>
                                 <span class="tag-badge" style="background-color: ${tag.color || '#666'}">
                                     ${dom.escapeHtml(tag.name)}
                                 </span>
@@ -672,7 +693,7 @@ export default class TagSetsModule {
         const categoryId = document.getElementById('transaction-category').value;
 
         if (transactionId && categoryId) {
-            await this.renderTransactionTagSelectors(parseInt(categoryId), parseInt(transactionId));
+            await this.app.transactionsModule._renderFormTags();
         }
     }
 

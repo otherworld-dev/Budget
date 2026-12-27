@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - **Bitcoin and other crypto amounts keep their decimals in Assets and reconciliation.** An asset's current value, purchase price and value history were saved to two decimal places, so 0.07500000 BTC came back as 0.08, and so was the statement balance of a reconciliation. Both now keep up to eight decimal places. Reconciling a crypto account also works at its currency's decimals: the amounts on the reconciliation bar and in the account's reconciliation history are shown in the account's currency, and Finish waits for the difference to be zero to the last decimal, where before anything under 0.005 counted as balanced. Accounts in ordinary currencies reconcile to the penny as before. Reported by @OrionOrb ([#511](https://github.com/otherworld-dev/Budget/issues/511))
+- **Your own tags are no longer offered in an account someone shared with you.** The transaction form listed them, but the account's owner can't see them, so the transaction was saved without the tag and an error appeared. It now lists only the tags that can go there, and updates when you change the account or type. Tags you have already ticked stay ticked if they still fit.
 - **Split rows fit on a phone.** The category box was squeezed to a few letters.
 - **A transaction with two of the tags you filter by is exported once** in the CSV, not twice.
 - **Shared expenses in crypto keep their decimals.** Splits and settlements were rounded to two decimal places.
