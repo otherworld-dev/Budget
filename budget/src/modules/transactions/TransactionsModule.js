@@ -2233,7 +2233,7 @@ export default class TransactionsModule {
                 this.setupReceiptScan(false);
 
                 // Load tag selectors for this transaction
-                this.app.renderTransactionTagSelectors(transaction.categoryId, transaction.id);
+                this._renderFormTags({ categoryId: transaction.categoryId });
             } else {
                 // Clear form (new transaction mode)
                 document.getElementById('transaction-form').reset();
@@ -2270,19 +2270,13 @@ export default class TransactionsModule {
                 }
 
                 // Clear tag selectors
-                this.app.renderTransactionTagSelectors(null, null);
+                this._renderFormTags({ categoryId: null });
             }
 
             // Set up category change listener to update tag selectors
             const categorySelect = document.getElementById('transaction-category');
             if (categorySelect) {
-                // Remove old listener if exists
-                const oldListener = categorySelect.onchange;
-                categorySelect.onchange = () => {
-                    if (oldListener) oldListener();
-                    const transactionId = document.getElementById('transaction-id').value;
-                    this.app.renderTransactionTagSelectors(categorySelect.value || null, transactionId || null);
-                };
+                categorySelect.onchange = () => this._renderFormTags({ keepTicked: true });
             }
 
             // Set up transaction type change listener to show/hide transfer fields
@@ -2304,6 +2298,7 @@ export default class TransactionsModule {
                 typeSelect.onchange = () => {
                     handleTypeChange();
                     this._refreshFormCategoryOptions();
+                    this._renderFormTags({ keepTicked: true });
                 };
                 handleTypeChange();
             }
@@ -2321,7 +2316,12 @@ export default class TransactionsModule {
             const accountPicker = document.getElementById('transaction-account');
             if (accountPicker && !this._categoryScopeBound) {
                 this._categoryScopeBound = true;
-                accountPicker.addEventListener('change', () => this._refreshFormCategoryOptions());
+                accountPicker.addEventListener('change', () => {
+                    this._refreshFormCategoryOptions();
+                    this._renderFormTags({ keepTicked: true });
+                });
+                document.getElementById('transfer-to-account')
+                    ?.addEventListener('change', () => this._renderFormTags({ keepTicked: true }));
             }
 
             // Set up inline split toggle
@@ -2379,6 +2379,28 @@ export default class TransactionsModule {
     _formAccount() {
         const id = document.getElementById('transaction-account')?.value;
         return id ? (this.accounts || []).find(a => String(a.id) === String(id)) || null : null;
+    }
+
+    /**
+     * Offer the tags the form's transaction can take. Your own can't go on a
+     * row in an account someone shared with you. A saved row's boxes save at
+     * once, so the account it is stored in counts, not the one picked; a new
+     * transfer tags both its sides, so either account counts.
+     *
+     * @param {object} [options]
+     * @param {number|string|null} [options.categoryId] - The one picked, if omitted
+     * @param {boolean} [options.keepTicked] - See renderTransactionTagSelectors()
+     */
+    _renderFormTags({ categoryId = document.getElementById('transaction-category')?.value, keepTicked = false } = {}) {
+        const id = document.getElementById('transaction-id')?.value || null;
+        const accountIds = id
+            ? [this._formTransaction?.accountId]
+            : [document.getElementById('transaction-account')?.value];
+        if (!id && document.getElementById('transaction-type')?.value === 'transfer') {
+            accountIds.push(document.getElementById('transfer-to-account')?.value);
+        }
+        const shared = (this.accounts || []).some(a => a._shared && accountIds.some(accountId => String(accountId) === String(a.id)));
+        return this.app.renderTransactionTagSelectors(categoryId || null, id, { shared, keepTicked });
     }
 
     /**
