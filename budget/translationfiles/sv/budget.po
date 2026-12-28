@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:47+0000\n"
+"PO-Revision-Date: 2026-12-28 15:48+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -11217,11 +11217,11 @@ msgstr "Mappa de obligatoriska kolumnerna innan du sparar en mall"
 
 #: /w/src/modules/import/ImportModule.js:624
 msgid "Map at least one account before saving a template"
-msgstr ""
+msgstr "Mappa minst ett konto innan du sparar en mall"
 
 #: /w/src/modules/import/ImportModule.js:644
 msgid "Please enter a template name"
-msgstr ""
+msgstr "Ange ett namn för mallen"
 
 #: /w/src/modules/import/ImportModule.js:676
 #: /w/src/modules/import/ImportModule.js:699
@@ -11230,7 +11230,7 @@ msgstr "Det gick inte att spara importmall"
 
 #: /w/src/modules/import/ImportModule.js:678
 msgid "Import template saved"
-msgstr ""
+msgstr "Importmallen sparades"
 
 #: /w/src/modules/import/ImportModule.js:715
 msgid ""
@@ -11254,11 +11254,11 @@ msgstr[1] "%n konton tilldelade"
 
 #: /w/src/modules/import/ImportModule.js:742
 msgid "Rename"
-msgstr ""
+msgstr "Byt namn"
 
 #: /w/src/modules/import/ImportModule.js:752
 msgid "New template name"
-msgstr ""
+msgstr "Nytt mallnamn"
 
 #: /w/src/modules/import/ImportModule.js:761
 #: /w/src/modules/import/ImportModule.js:773
@@ -11267,11 +11267,11 @@ msgstr "Det gick inte att byta namn på importmallen"
 
 #: /w/src/modules/import/ImportModule.js:763
 msgid "Import template renamed"
-msgstr ""
+msgstr "Importmallen bytte namn"
 
 #: /w/src/modules/import/ImportModule.js:778
 msgid "Are you sure you want to delete this import template?"
-msgstr ""
+msgstr "Vill du ta bort importmallen?"
 
 #: /w/src/modules/import/ImportModule.js:782
 msgid "Import template deleted"
@@ -11283,29 +11283,31 @@ msgstr "Det gick inte att ta bort importmall"
 
 #: /w/src/modules/import/ImportModule.js:831
 msgid "Saved Account Routing"
-msgstr ""
+msgstr "Sparad kontoroutning"
 
 #: /w/src/modules/import/ImportModule.js:833
 msgid "Manual (set below)"
-msgstr ""
+msgstr "Manuellt (anges nedan)"
 
 #: /w/src/modules/import/ImportModule.js:837
 msgid "Save routing as template…"
-msgstr ""
+msgstr "Spara kontoroutning som mall …"
 
 #: /w/src/modules/import/ImportModule.js:885
 msgid "This template’s accounts don’t match the uploaded file"
-msgstr ""
+msgstr "Mallens konton matchar inte den uppladdade filen"
 
 #: /w/src/modules/import/ImportModule.js:1021
 msgid "Now choose your {app} export file."
-msgstr ""
+msgstr "Välj nu din exportfil från {app}."
 
 #: /w/src/modules/import/ImportModule.js:1050
 msgid ""
 "This file looks like a {app} export, so that format has been selected. "
 "Choose Custom CSV to map the columns yourself."
 msgstr ""
+"Filen ser ut som en export från {app}, så det formatet har valts. Välj "
+"Anpassad CSV för att själv mappa kolumnerna."
 
 #: /w/src/modules/import/ImportModule.js:1096
 msgid "%n record"
@@ -11315,11 +11317,11 @@ msgstr[1] "%n poster"
 
 #: /w/src/modules/import/ImportModule.js:1201 /w/templates/index.php:2530
 msgid "Detect automatically"
-msgstr ""
+msgstr "Identifiera automatiskt"
 
 #: /w/src/modules/import/ImportModule.js:1213
 msgid "Reading this file as {encoding}."
-msgstr ""
+msgstr "Läser filen som {encoding}."
 
 #: /w/src/modules/import/ImportModule.js:1215
 msgid "Unicode (UTF-8)"
@@ -11330,27 +11332,29 @@ msgid ""
 "Detected {encoding}. Change this if accented or non-Latin characters look "
 "wrong in the preview below."
 msgstr ""
+"Identifierade {encoding}. Ändra detta om tecken med accenter eller andra "
+"skriftsystem ser fel ut i förhandsvisningen nedan."
 
 #: /w/src/modules/import/ImportModule.js:1637
 msgid "Please select a file first"
-msgstr ""
+msgstr "Välj en fil först"
 
 #: /w/src/modules/import/ImportModule.js:1756
 msgid "Processing file, please wait..."
-msgstr ""
+msgstr "Bearbetar filen, vänta …"
 
 #: /w/src/modules/import/ImportModule.js:1794
 #: /w/src/modules/import/ImportModule.js:2630
 msgid "Please map at least one account"
-msgstr ""
+msgstr "Mappa minst ett konto"
 
 #: /w/src/modules/import/ImportModule.js:1801
 msgid "Please select an account first"
-msgstr ""
+msgstr "Välj ett konto först"
 
 #: /w/src/modules/import/ImportModule.js:1816
 msgid "Processing failed"
-msgstr ""
+msgstr "Bearbetningen misslyckades"
 
 #: /w/src/modules/import/ImportModule.js:1830
 msgid "Failed to process import data: {message}"
@@ -11376,25 +11380,27 @@ msgstr[1] ""
 
 #: /w/src/modules/import/ImportModule.js:1917
 msgid "Accounts to create:"
-msgstr ""
+msgstr "Konton att skapa:"
 
 #: /w/src/modules/import/ImportModule.js:1921
 msgid "Existing accounts matched:"
-msgstr ""
+msgstr "Befintliga konton som matchar:"
 
 #: /w/src/modules/import/ImportModule.js:1944
 msgid "Categories to create:"
-msgstr ""
+msgstr "Kategorier att skapa:"
 
 #: /w/src/modules/import/ImportModule.js:1947
 msgid "{count} transfer rows will be skipped"
-msgstr ""
+msgstr "{count} överföringsrader hoppas över"
 
 #: /w/src/modules/import/ImportModule.js:1948
 msgid ""
 "{count} split total rows will be skipped; the parts of each split are "
 "imported instead"
 msgstr ""
+"{count} summeringsrader hoppas över. Delposterna i varje uppdelning "
+"importeras i stället."
 
 #: /w/src/modules/import/ImportModule.js:2012
 msgid "This import will create %n new account"
@@ -11408,6 +11414,9 @@ msgid ""
 "Account. Go back and check the column mapping - importing now would leave "
 "you an account per date to clean up."
 msgstr ""
+"Namnen ser ut som datum, så datumkolumnen har troligen mappats till Konto. "
+"Gå tillbaka och kontrollera mappningen. Om du importerar nu skapas ett konto "
+"per datum som du sedan måste städa bort."
 
 #: /w/src/modules/import/ImportModule.js:2022
 msgid ""
@@ -11415,14 +11424,16 @@ msgid ""
 "Account. If that is more than you expected, go back and check the column "
 "mapping before importing."
 msgstr ""
+"Ett konto skapas för varje unikt värde i kolumnen som mappats till Konto. Om "
+"det är fler än väntat, gå tillbaka och kontrollera mappningen före importen."
 
 #: /w/src/modules/import/ImportModule.js:2053
 msgid "this account"
-msgstr ""
+msgstr "det här kontot"
 
 #: /w/src/modules/import/ImportModule.js:2058
 msgid "{matching} of {total} rows have no usable transaction type"
-msgstr ""
+msgstr "{matching} av {total} rader saknar användbar transaktionstyp"
 
 #: /w/src/modules/import/ImportModule.js:2062
 msgid ""
@@ -11430,10 +11441,13 @@ msgid ""
 "added based on whether the amount is negative. Fill the type in, or check "
 "the mapping, if that is not what you want."
 msgstr ""
+"Typkolumnen är tom eller okänd på dessa rader, så de läggs till utifrån om "
+"beloppet är negativt. Fyll i typen eller kontrollera mappningen om du vill "
+"ändra det."
 
 #: /w/src/modules/import/ImportModule.js:2064
 msgid "{matching} of {total} rows would be added as income"
-msgstr ""
+msgstr "{matching} av {total} rader skulle läggas till som inkomster"
 
 #: /w/src/modules/import/ImportModule.js:2068
 #, no-javascript-format
@@ -11442,10 +11456,12 @@ msgid ""
 "wrong, go back and map the column holding the transaction type before "
 "importing."
 msgstr ""
+"men {percent}% av det som redan finns på {account} är utgifter. Om det ser "
+"fel ut, gå tillbaka och mappa kolumnen med transaktionstyp före importen."
 
 #: /w/src/modules/import/ImportModule.js:2073
 msgid "{matching} of {total} rows would be added as an expense"
-msgstr ""
+msgstr "{matching} av {total} rader skulle läggas till som utgifter"
 
 #: /w/src/modules/import/ImportModule.js:2077
 #, no-javascript-format
@@ -11454,6 +11470,8 @@ msgid ""
 "wrong, go back and map the column holding the transaction type before "
 "importing."
 msgstr ""
+"men {percent}% av det som redan finns på {account} är inkomster. Om det ser "
+"fel ut, gå tillbaka och mappa kolumnen med transaktionstyp före importen."
 
 #: /w/src/modules/import/ImportModule.js:2140
 msgid "No transactions to import"
@@ -11461,60 +11479,60 @@ msgstr "Inga transaktioner att importera"
 
 #: /w/src/modules/import/ImportModule.js:2161
 msgid "Could be the payment of more than one bill"
-msgstr ""
+msgstr "Kan vara betalningen av flera räkningar"
 
 #: /w/src/modules/import/ImportModule.js:2161
 msgid "Check bill"
-msgstr ""
+msgstr "Kontrollera räkning"
 
 #: /w/src/modules/import/ImportModule.js:2162
 msgid "Bill: {name}"
-msgstr ""
+msgstr "Räkning: {name}"
 
 #: /w/src/modules/import/ImportModule.js:2186
 #: /w/src/modules/import/ImportModule.js:2239
 msgid "Showing {shown} of {total}"
-msgstr ""
+msgstr "Visar {shown} av {total}"
 
 #: /w/src/modules/import/ImportModule.js:2238
 msgid "Showing {shown} of the first {sample} of {total} rows"
-msgstr ""
+msgstr "Visar {shown} av de första {sample} av totalt {total} rader"
 
 #: /w/src/modules/import/ImportModule.js:2254
 msgid "Skip rows without an account"
-msgstr ""
+msgstr "Hoppa över rader utan konto"
 
 #: /w/src/modules/import/ImportModule.js:2254
 msgid "Select account…"
-msgstr ""
+msgstr "Välj konto …"
 
 #: /w/src/modules/import/ImportModule.js:2271
 msgid "Account for rows without one:"
-msgstr ""
+msgstr "Konto för rader som saknar ett:"
 
 #: /w/src/modules/import/ImportModule.js:2272 /w/templates/index.php:2679
 msgid "Import to Account:"
-msgstr ""
+msgstr "Importera till konto:"
 
 #: /w/src/modules/import/ImportModule.js:2359
 msgid "Balance: {balance}"
-msgstr ""
+msgstr "Saldo: {balance}"
 
 #: /w/src/modules/import/ImportModule.js:2366
 msgid "Skip this account"
-msgstr ""
+msgstr "Hoppa över det här kontot"
 
 #: /w/src/modules/import/ImportModule.js:2430
 msgid "Rows {rows} and {count} more"
-msgstr ""
+msgstr "Rader {rows} och {count} till"
 
 #: /w/src/modules/import/ImportModule.js:2431
 msgid "Rows {rows}"
-msgstr ""
+msgstr "Rader {rows}"
 
 #: /w/src/modules/import/ImportModule.js:2466
 msgid "{skipped} of {total} rows will not be imported"
-msgstr ""
+msgstr "{skipped} av {total} rader importeras inte"
 
 #: /w/src/modules/import/ImportModule.js:2470
 msgid "%n row will not be imported"
@@ -11527,10 +11545,12 @@ msgid ""
 "Those rows have no account of their own. Pick one under \"Account for rows "
 "without one\" below and they will be imported into it."
 msgstr ""
+"Raderna saknar eget konto. Välj ett under ”Konto för rader som saknar ett” "
+"nedan så importeras de dit."
 
 #: /w/src/modules/import/ImportModule.js:2523
 msgid "{blank} of {total} rows have no description"
-msgstr ""
+msgstr "{blank} av {total} rader saknar beskrivning"
 
 #: /w/src/modules/import/ImportModule.js:2524
 msgid "%n row has no description"
@@ -11545,6 +11565,9 @@ msgid ""
 "categorize them. If the cells should not be empty, check the file before "
 "importing."
 msgstr ""
+"Kolumnen som mappats till Beskrivning är tom på dessa rader. De importeras "
+"ändå, men importregler som matchar beskrivningen kan inte kategorisera dem. "
+"Kontrollera filen före importen om cellerna inte borde vara tomma."
 
 #: /w/src/modules/import/ImportModule.js:2558
 msgid "%n row was not imported"
@@ -11558,11 +11581,11 @@ msgstr "Inga fildata tillgängliga"
 
 #: /w/src/modules/import/ImportModule.js:2651
 msgid "Importing…"
-msgstr ""
+msgstr "Importerar …"
 
 #: /w/src/modules/import/ImportModule.js:2667
 msgid "Server error ({status}): Invalid response"
-msgstr ""
+msgstr "Serverfel ({status}): ogiltigt svar"
 
 #: /w/src/modules/import/ImportModule.js:2674
 msgid "%n bill was automatically marked as paid from matching transactions"
@@ -11615,52 +11638,53 @@ msgstr "Det gick inte att importera transaktionerna: {message}"
 
 #: /w/src/modules/import/ImportModule.js:2745
 msgid "Auto-linked {count} transfer pairs"
-msgstr ""
+msgstr "{count} överföringspar länkades automatiskt"
 
 #: /w/src/modules/import/ImportModule.js:2861
 #: /w/src/modules/projects/ProjectsModule.js:96
 msgid "{start} to {end}"
-msgstr ""
+msgstr "{start} till {end}"
 
 #: /w/src/modules/import/ImportModule.js:2875
 msgid "0 Bytes"
-msgstr ""
+msgstr "0 byte"
 
 #: /w/src/modules/import/ImportModule.js:2877
 msgid "Bytes"
-msgstr ""
+msgstr "Byte"
 
 #: /w/src/modules/import/ImportModule.js:2877
 msgid "KB"
-msgstr ""
+msgstr "KB"
 
 #: /w/src/modules/import/ImportModule.js:2877
 msgid "MB"
-msgstr ""
+msgstr "MB"
 
 #: /w/src/modules/import/ImportModule.js:2877
 msgid "GB"
-msgstr ""
+msgstr "GB"
 
 #: /w/src/modules/import/ReviewQueue.js:61
 msgid "{folder}, into {account}"
-msgstr ""
+msgstr "{folder}, till {account}"
 
 #: /w/src/modules/import/ReviewQueue.js:76
 msgid "Review"
-msgstr ""
+msgstr "Granska"
 
 #: /w/src/modules/import/ReviewQueue.js:77
 msgid "Review {file}"
-msgstr ""
+msgstr "Granska {file}"
 
 #: /w/src/modules/import/ReviewQueue.js:84
 msgid "Skip {file}"
-msgstr ""
+msgstr "Hoppa över {file}"
 
 #: /w/src/modules/import/ReviewQueue.js:126
 msgid "Skip {file}? It is moved to the Skipped folder and not imported."
 msgstr ""
+"Hoppa över {file}? Den flyttas till mappen Överhoppade och importeras inte."
 
 #: /w/src/modules/income/IncomeModule.js:59
 #: /w/src/modules/income/IncomeModule.js:62
@@ -11669,63 +11693,63 @@ msgstr "Det gick inte att läsa in återkommande inkomst"
 
 #: /w/src/modules/income/IncomeModule.js:133
 msgid "Auto-create enabled"
-msgstr ""
+msgstr "Automatiskt skapande aktiverat"
 
 #: /w/src/modules/income/IncomeModule.js:133
 msgid "Auto-create"
-msgstr ""
+msgstr "Skapa automatiskt"
 
 #: /w/src/modules/income/IncomeModule.js:139
 msgid "Mark as received"
-msgstr ""
+msgstr "Markera som mottagen"
 
 #: /w/src/modules/income/IncomeModule.js:141
 msgid "Mark Received"
-msgstr ""
+msgstr "Markera som mottagen"
 
 #: /w/src/modules/income/IncomeModule.js:150
 msgid "Edit income"
-msgstr ""
+msgstr "Redigera inkomst"
 
 #: /w/src/modules/income/IncomeModule.js:153
 msgid "Delete income"
-msgstr ""
+msgstr "Ta bort inkomst"
 
 #: /w/src/modules/income/IncomeModule.js:344
 msgid "Edit Recurring Income"
-msgstr ""
+msgstr "Redigera återkommande inkomst"
 
 #: /w/src/modules/income/IncomeModule.js:378
 msgid "Add Recurring Income"
-msgstr ""
+msgstr "Lägg till återkommande inkomst"
 
 #: /w/src/modules/income/IncomeModule.js:480 /w/templates/index.php:7508
 msgid "First payment date"
-msgstr ""
+msgstr "Första betalningsdatum"
 
 #: /w/src/modules/income/IncomeModule.js:483
 msgid "The date this income is expected. It can be in the past."
-msgstr ""
+msgstr "Datumet då inkomsten förväntas. Det kan ligga i det förflutna."
 
 #: /w/src/modules/income/IncomeModule.js:484 /w/templates/index.php:7510
 msgid "Payments repeat from this date (optional)"
-msgstr ""
+msgstr "Betalningarna upprepas från det här datumet (valfritt)"
 
 #: /w/src/modules/income/IncomeModule.js:509
 msgid "Expected Day (1-7)"
-msgstr ""
+msgstr "Förväntad dag (1–7)"
 
 #: /w/src/modules/income/IncomeModule.js:513 /w/templates/index.php:7502
 msgid "Expected Day"
-msgstr ""
+msgstr "Förväntad dag"
 
 #: /w/src/modules/income/IncomeModule.js:514 /w/templates/index.php:7504
 msgid "Day of the month when income is expected"
-msgstr ""
+msgstr "Dagen i månaden då inkomsten förväntas"
 
 #: /w/src/modules/income/IncomeModule.js:575
 msgid "Choose the date this income is expected"
-msgstr ""
+msgstr "Välj datumet då inkomsten förväntas"
 
 #: /w/src/modules/income/IncomeModule.js:612
 msgid "Income source created successfully"
@@ -11741,7 +11765,7 @@ msgstr "Det gick inte att spara inkomst"
 
 #: /w/src/modules/income/IncomeModule.js:621
 msgid "Are you sure you want to delete this recurring income?"
-msgstr ""
+msgstr "Vill du ta bort den återkommande inkomsten?"
 
 #: /w/src/modules/income/IncomeModule.js:628
 msgid "Income source deleted successfully"
@@ -11753,15 +11777,15 @@ msgstr "Det gick inte att ta bort inkomst"
 
 #: /w/src/modules/income/IncomeModule.js:689
 msgid "Marked as received with the payment of {date}"
-msgstr ""
+msgstr "Markerad som mottagen med betalningen {date}"
 
 #: /w/src/modules/income/IncomeModule.js:692
 msgid "Income marked as received. Transaction created."
-msgstr ""
+msgstr "Inkomsten markerades som mottagen. En transaktion skapades."
 
 #: /w/src/modules/income/IncomeModule.js:693
 msgid "Income marked as received."
-msgstr ""
+msgstr "Inkomsten markerades som mottagen."
 
 #: /w/src/modules/income/IncomeModule.js:704
 msgid "Failed to mark income as received"
@@ -11769,7 +11793,7 @@ msgstr "Det gick inte att markera inkomsten som mottagen"
 
 #: /w/src/modules/income/IncomeModule.js:781
 msgid "Skip this payment and advance to the next expected date?"
-msgstr ""
+msgstr "Hoppa över betalningen och gå vidare till nästa förväntade datum?"
 
 #: /w/src/modules/income/IncomeModule.js:791
 #: /w/src/modules/income/IncomeModule.js:817
@@ -11778,7 +11802,7 @@ msgstr "Det gick inte att hoppa över inkomsten"
 
 #: /w/src/modules/income/IncomeModule.js:807
 msgid "Payment skipped. Advanced to next expected date."
-msgstr ""
+msgstr "Betalningen hoppades över. Nästa förväntade datum valdes."
 
 #: /w/src/modules/income/IncomeModule.js:859
 msgid "No recurring income patterns found in your transactions"
@@ -11786,7 +11810,7 @@ msgstr "Inga mönster för återkommande inkomster hittades i dina transaktioner
 
 #: /w/src/modules/income/IncomeModule.js:871 /w/templates/index.php:3007
 msgid "Detect Income"
-msgstr ""
+msgstr "Hitta inkomster"
 
 #: /w/src/modules/income/IncomeModule.js:893
 msgid "%n occurrence"
@@ -11796,11 +11820,11 @@ msgstr[1] "%n förekomster"
 
 #: /w/src/modules/income/IncomeModule.js:894
 msgid "Source: {source}"
-msgstr ""
+msgstr "Källa: {source}"
 
 #: /w/src/modules/income/IncomeModule.js:916
 msgid "Please select at least one income source to add"
-msgstr ""
+msgstr "Välj minst en inkomstkälla att lägga till"
 
 #: /w/src/modules/income/IncomeModule.js:929
 msgid "%n income source added successfully"
@@ -11817,6 +11841,8 @@ msgid ""
 "Portfolios in {currencies} are not in these totals because there is no "
 "exchange rate for them. Add one under Exchange Rates."
 msgstr ""
+"Portföljer i {currencies} ingår inte i summorna eftersom växelkurs saknas. "
+"Lägg till en under Växelkurser."
 
 #: /w/src/modules/investments/InvestmentsModule.js:155
 msgid "%n holding has no price yet and counts at what it cost."
@@ -11833,26 +11859,26 @@ msgstr[1] "%n innehav"
 #: /w/src/modules/investments/InvestmentsModule.js:176
 #: /w/src/modules/investments/InvestmentsModule.js:231
 msgid "Not in net worth"
-msgstr ""
+msgstr "Ingår inte i nettoförmögenheten"
 
 #: /w/src/modules/investments/InvestmentsModule.js:199
 #: /w/src/modules/investments/InvestmentsModule.js:223
 #: /w/src/modules/investments/InvestmentsModule.js:268
 #: /w/templates/index.php:4315
 msgid "Unrealised gain"
-msgstr ""
+msgstr "Orealiserad vinst"
 
 #: /w/src/modules/investments/InvestmentsModule.js:200
 #: /w/src/modules/investments/InvestmentsModule.js:241
 #: /w/src/modules/investments/InvestmentsModule.js:359
 #: /w/templates/index.php:4321
 msgid "Total return"
-msgstr ""
+msgstr "Total avkastning"
 
 #: /w/src/modules/investments/InvestmentsModule.js:222
 #: /w/src/modules/investments/InvestmentsModule.js:443
 msgid "Paid for holdings"
-msgstr ""
+msgstr "Inköpt för innehav"
 
 #: /w/src/modules/investments/InvestmentsModule.js:224
 #: /w/src/modules/investments/InvestmentsModule.js:337
