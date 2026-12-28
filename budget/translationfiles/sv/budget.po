@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 14:32+0000\n"
+"PO-Revision-Date: 2026-12-28 14:34+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -93,11 +93,11 @@ msgstr ""
 #: /w/src/modules/accounts/AccountsModule.js:30 /w/templates/index.php:1176
 #: /w/templates/index.php:6803
 msgid "Institution"
-msgstr ""
+msgstr "Institution"
 
 #: /w/lib/Controller/AccountController.php:157
 msgid "Account holder name"
-msgstr ""
+msgstr "Kontoinnehavarens namn"
 
 #: /w/lib/Controller/AccountController.php:208
 #: /w/lib/Controller/AccountController.php:464
@@ -222,7 +222,7 @@ msgstr "Det gick inte att lägga till räntesats"
 #: /w/lib/Controller/AccountController.php:961 /w/src/main.js:2973
 #: /w/src/main.js:3073
 msgid "Interest Rate"
-msgstr ""
+msgstr "Räntesats"
 
 #: /w/lib/Controller/AccountController.php:970
 msgid "Failed to delete interest rate"
@@ -846,7 +846,7 @@ msgstr "Det gick inte att hämta räkningar"
 #: /w/lib/Service/TransactionService.php:1345 /w/templates/index.php:3830
 #: /w/templates/index.php:6967
 msgid "Bill"
-msgstr ""
+msgstr "Räkning"
 
 #: /w/lib/Controller/BillController.php:150
 #: /w/lib/Controller/CategoryController.php:482
@@ -919,7 +919,7 @@ msgstr ""
 
 #: /w/lib/Controller/BillController.php:391
 msgid "Transaction date"
-msgstr ""
+msgstr "Transaktionsdatum"
 
 #: /w/lib/Controller/BillController.php:399
 #: /w/lib/Controller/BillController.php:625
@@ -929,12 +929,12 @@ msgstr ""
 #: /w/lib/Controller/RecurringIncomeController.php:682
 #: /w/templates/index.php:3380 /w/templates/index.php:5683
 msgid "Start date"
-msgstr ""
+msgstr "Startdatum"
 
 #: /w/lib/Controller/BillController.php:409
 #: /w/lib/Controller/BillController.php:636 /w/templates/index.php:3382
 msgid "End date"
-msgstr ""
+msgstr "Slutdatum"
 
 #: /w/lib/Controller/BillController.php:419
 msgid "Start date must be before the end date"
@@ -1134,7 +1134,7 @@ msgstr "Det gick inte att exportera räkningskalender"
 #: /w/templates/index.php:7322 /w/templates/index.php:7936
 #: /w/templates/index.php:8138 /w/templates/quick-add.php:57
 msgid "Amount"
-msgstr ""
+msgstr "Belopp"
 
 #: /w/lib/Controller/BillController.php:1534
 #: /w/src/modules/transfers/TransfersModule.js:488 /w/templates/index.php:6042
@@ -1158,7 +1158,7 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:2700
 #: /w/src/modules/reports/ReportsModule.js:1954 /w/templates/index.php:8211
 msgid "Total"
-msgstr ""
+msgstr "Totalt"
 
 #. TRANSLATORS: %s is a category name. The row is the category's budget, shown in the bills calendar as estimated spending.
 #: /w/lib/Controller/BillController.php:1601
@@ -1180,7 +1180,7 @@ msgstr ""
 
 #: /w/lib/Controller/BillController.php:1723
 msgid "Annual"
-msgstr ""
+msgstr "Årlig"
 
 #: /w/lib/Controller/BillController.php:1807
 msgid ""
@@ -1334,7 +1334,7 @@ msgstr "Det gick inte att hämta antal transaktioner"
 #: /w/templates/index.php:7935 /w/templates/index.php:7976
 #: /w/templates/quick-add.php:72
 msgid "Category"
-msgstr ""
+msgstr "Kategori"
 
 #: /w/lib/Controller/CategoryController.php:307
 msgid "Invalid budget period. Must be monthly, weekly, yearly, or quarterly"
@@ -1667,7 +1667,7 @@ msgstr "Det gick inte att hämta mål"
 #: /w/lib/Controller/GoalsController.php:428 /w/src/utils/categoryIcons.js:89
 #: /w/templates/index.php:5721 /w/templates/index.php:5796
 msgid "Goal"
-msgstr ""
+msgstr "Mål"
 
 #: /w/lib/Controller/GoalsController.php:143
 #: /w/lib/Controller/GoalsController.php:272
@@ -2623,7 +2623,7 @@ msgstr ""
 #: /w/templates/index.php:4976 /w/templates/index.php:5601
 #: /w/templates/index.php:6989 /w/templates/index.php:7489
 msgid "Weekly"
-msgstr ""
+msgstr "Veckovis"
 
 #: /w/lib/Controller/SettingController.php:611
 #: /w/src/modules/accounts/AccountsModule.js:1387
@@ -2639,7 +2639,7 @@ msgstr ""
 #: /w/templates/index.php:6044 /w/templates/index.php:6871
 #: /w/templates/index.php:6992 /w/templates/index.php:7492
 msgid "Monthly"
-msgstr ""
+msgstr "Månatligen"
 
 #: /w/lib/Controller/SettingController.php:612
 #: /w/src/modules/bills/BillsModule.js:419
@@ -2669,7 +2669,7 @@ msgstr ""
 #: /w/templates/index.php:6872 /w/templates/index.php:6995
 #: /w/templates/index.php:7495
 msgid "Yearly"
-msgstr ""
+msgstr "Årligen"
 
 #: /w/lib/Controller/SetupController.php:66
 msgid "Budget app initialized successfully"
@@ -3106,7 +3106,7 @@ msgstr "Det gick inte att exportera transaktioner"
 #: /w/src/modules/dashboard/DashboardModule.js:1471 /w/templates/index.php:6336
 #: /w/templates/index.php:6586
 msgid "Transaction"
-msgstr ""
+msgstr "Transaktion"
 
 #: /w/lib/Controller/TransactionController.php:621
 msgid "Failed to search transactions"
@@ -3217,7 +3217,7 @@ msgstr ""
 #: /w/src/modules/transactions/transactionRow.js:324
 #: /w/templates/index.php:1549 /w/templates/index.php:1715
 msgid "Split"
-msgstr ""
+msgstr "Uppdelning"
 
 #: /w/lib/Controller/TransactionController.php:1495
 msgid "Failed to set transaction tags"
@@ -3260,7 +3260,7 @@ msgstr ""
 #: /w/lib/Service/Report/ReportExporter.php:557 /w/src/main.js:2813
 #: /w/templates/index.php:3660 /w/templates/index.php:3709
 msgid "Month"
-msgstr ""
+msgstr "Månad"
 
 #: /w/lib/Controller/YearOverYearController.php:239
 #, php-format
@@ -3271,7 +3271,7 @@ msgstr ""
 #: /w/src/modules/categories/yearPlan.js:112 /w/templates/index.php:2321
 #: /w/templates/index.php:3769
 msgid "Year"
-msgstr ""
+msgstr "År"
 
 #: /w/lib/Controller/YearOverYearController.php:248
 #: /w/lib/Service/Export/TransactionCsvExporter.php:177
@@ -3308,7 +3308,7 @@ msgstr ""
 #: /w/templates/index.php:6600 /w/templates/index.php:7624
 #: /w/templates/quick-add.php:52
 msgid "Income"
-msgstr ""
+msgstr "Inkomst"
 
 #: /w/lib/Controller/YearOverYearController.php:249
 #: /w/lib/Service/Report/ReportExporter.php:198
@@ -3330,7 +3330,7 @@ msgstr ""
 #: /w/templates/index.php:2306 /w/templates/index.php:3498
 #: /w/templates/index.php:3533 /w/templates/index.php:3662
 msgid "Expenses"
-msgstr ""
+msgstr "Utgifter"
 
 #: /w/lib/Controller/YearOverYearController.php:250
 #: /w/src/modules/dashboard/DashboardModule.js:1179
@@ -3338,7 +3338,7 @@ msgstr ""
 #: /w/src/modules/reports/ReportsModule.js:1539
 #: /w/src/utils/categoryIcons.js:84 /w/src/utils/formatters.js:295
 msgid "Savings"
-msgstr ""
+msgstr "Sparande"
 
 #: /w/lib/Controller/YearOverYearController.php:251
 #: /w/lib/Service/Report/ReportExporter.php:294
@@ -3356,7 +3356,7 @@ msgstr ""
 #: /w/templates/index.php:3587 /w/templates/index.php:3607
 #: /w/templates/index.php:4381 /w/templates/index.php:5189
 msgid "Transactions"
-msgstr ""
+msgstr "Transaktioner"
 
 #: /w/lib/Controller/YearOverYearController.php:252
 #, php-format
@@ -3497,7 +3497,7 @@ msgstr[1] ""
 #: /w/templates/index.php:2367 /w/templates/index.php:5569
 #: /w/templates/index.php:5595
 msgid "Budget"
-msgstr ""
+msgstr "Budget"
 
 #: /w/lib/Notification/Notifier.php:68
 msgid "Bill reminder: {bill}"
@@ -3848,13 +3848,13 @@ msgstr ""
 #: /w/templates/index.php:113 /w/templates/index.php:2773
 #: /w/templates/index.php:5193
 msgid "Bills"
-msgstr ""
+msgstr "Räkningar"
 
 #: /w/lib/Service/AccountClosureService.php:94
 #: /w/src/core/KeyboardShortcuts.js:357 /w/src/modules/help/HelpModule.js:35
 #: /w/templates/index.php:123
 msgid "Transfers"
-msgstr ""
+msgstr "Överföringar"
 
 #: /w/lib/Service/AccountClosureService.php:96
 msgid "Pension contributions"
@@ -4396,7 +4396,7 @@ msgstr "Typ"
 #: /w/templates/index.php:6191 /w/templates/index.php:6796
 #: /w/templates/index.php:8142
 msgid "Currency"
-msgstr ""
+msgstr "Valuta"
 
 #: /w/lib/Service/Export/TransactionCsvExporter.php:38
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:171
@@ -4407,7 +4407,7 @@ msgstr ""
 #: /w/src/modules/rules/components/CriteriaBuilder.js:192
 #: /w/templates/index.php:7239 /w/templates/index.php:7990
 msgid "Reference"
-msgstr ""
+msgstr "Referens"
 
 #: /w/lib/Service/Export/TransactionCsvExporter.php:39
 #: /w/src/modules/rules/components/ActionBuilder.js:203
@@ -4423,7 +4423,7 @@ msgstr ""
 #: /w/templates/index.php:7996 /w/templates/index.php:8170
 #: /w/templates/index.php:8222 /w/templates/quick-add.php:82
 msgid "Notes"
-msgstr ""
+msgstr "Anteckningar"
 
 #: /w/lib/Service/Export/TransactionCsvExporter.php:40
 #: /w/lib/Service/Report/ReportExporter.php:419
@@ -4453,7 +4453,7 @@ msgstr ""
 #: /w/templates/index.php:6599 /w/templates/index.php:7623
 #: /w/templates/quick-add.php:51
 msgid "Expense"
-msgstr ""
+msgstr "Utgift"
 
 #: /w/lib/Service/GranularShareService.php:472
 #, php-format
@@ -4753,7 +4753,7 @@ msgstr ""
 #: /w/lib/Service/Investment/InvestmentService.php:417
 #: /w/templates/index.php:6392
 msgid "Fees"
-msgstr ""
+msgstr "Avgifter"
 
 #: /w/lib/Service/Investment/InvestmentService.php:418
 #: /w/templates/index.php:6396
@@ -5276,7 +5276,7 @@ msgstr ""
 #: /w/templates/index.php:1539 /w/templates/index.php:1705
 #: /w/templates/quick-add.php:74
 msgid "Uncategorized"
-msgstr ""
+msgstr "Okategoriserad"
 
 #: /w/lib/Service/Report/ReportExporter.php:250
 #: /w/src/modules/assets/AssetsModule.js:558
@@ -5317,7 +5317,7 @@ msgstr ""
 #: /w/templates/index.php:3233 /w/templates/index.php:4007
 #: /w/templates/index.php:5871 /w/templates/index.php:5941
 msgid "Current Balance"
-msgstr ""
+msgstr "Aktuellt saldo"
 
 #: /w/lib/Service/Report/ReportExporter.php:260
 #: /w/lib/Service/Report/ReportExporter.php:465
@@ -5336,7 +5336,7 @@ msgstr ""
 #: /w/templates/index.php:1875 /w/templates/index.php:1928
 #: /w/templates/index.php:3500
 msgid "Balance"
-msgstr ""
+msgstr "Saldo"
 
 #: /w/lib/Service/Report/ReportExporter.php:273
 #: /w/lib/Service/Report/ReportExporter.php:323
@@ -5382,7 +5382,7 @@ msgstr ""
 #: /w/lib/Service/Report/ReportExporter.php:351
 #: /w/lib/Service/Report/ReportExporter.php:585 /w/templates/index.php:7481
 msgid "Source"
-msgstr ""
+msgstr "Källa"
 
 #: /w/lib/Service/Report/ReportExporter.php:371
 #: /w/src/modules/categories/CategoriesModule.js:2769
@@ -5391,11 +5391,11 @@ msgstr ""
 #: /w/templates/index.php:2368 /w/templates/index.php:3367
 #: /w/templates/index.php:5599
 msgid "Period"
-msgstr ""
+msgstr "Period"
 
 #: /w/lib/Service/Report/ReportExporter.php:380 /w/templates/index.php:3552
 msgid "Summary"
-msgstr ""
+msgstr "Sammanfattning"
 
 #: /w/lib/Service/Report/ReportExporter.php:415
 #: /w/lib/Service/Report/ReportExporter.php:654
@@ -5421,7 +5421,7 @@ msgstr ""
 #: /w/templates/index.php:2337 /w/templates/index.php:2370
 #: /w/templates/index.php:5571
 msgid "Remaining"
-msgstr ""
+msgstr "Återstår"
 
 #: /w/lib/Service/Report/ReportExporter.php:446
 msgid "Financial Summary"
@@ -5807,7 +5807,7 @@ msgstr ""
 #: /w/src/modules/dashboard/DashboardModule.js:3293 /w/templates/index.php:381
 #: /w/templates/index.php:1227
 msgid "Net Worth"
-msgstr ""
+msgstr "Nettoförmögenhet"
 
 #: /w/src/config/dashboardWidgets.js:9 /w/templates/index.php:394
 msgid "Income This Month"
@@ -5841,7 +5841,7 @@ msgstr ""
 #: /w/src/config/dashboardWidgets.js:17 /w/src/modules/reports/moneyFlow.js:83
 #: /w/templates/index.php:476 /w/templates/index.php:3358
 msgid "Cash Flow"
-msgstr ""
+msgstr "Kassaflöde"
 
 #: /w/src/config/dashboardWidgets.js:18 /w/templates/index.php:489
 msgid "Budget Remaining"
@@ -5969,7 +5969,7 @@ msgstr ""
 #: /w/templates/index.php:922 /w/templates/index.php:4297
 #: /w/templates/index.php:4351
 msgid "Investments"
-msgstr ""
+msgstr "Investeringar"
 
 #: /w/src/config/dashboardWidgets.js:75 /w/templates/index.php:913
 msgid "Pension Projection"
@@ -6070,7 +6070,7 @@ msgstr ""
 #: /w/src/core/KeyboardShortcuts.js:349 /w/src/modules/help/HelpModule.js:27
 #: /w/templates/index.php:43 /w/templates/index.php:336
 msgid "Dashboard"
-msgstr ""
+msgstr "Instrumentpanel"
 
 #: /w/src/core/KeyboardShortcuts.js:352
 #: /w/src/modules/dashboard/DashboardModule.js:5640
@@ -6079,7 +6079,7 @@ msgstr ""
 #: /w/templates/index.php:1951 /w/templates/index.php:5181
 #: /w/templates/index.php:5609
 msgid "Categories"
-msgstr ""
+msgstr "Kategorier"
 
 #: /w/src/core/KeyboardShortcuts.js:353
 #: /w/src/modules/accounts/AccountsModule.js:1972
@@ -6099,7 +6099,7 @@ msgstr ""
 #: /w/templates/index.php:1867 /w/templates/index.php:1922
 #: /w/templates/index.php:2176
 msgid "Tags"
-msgstr ""
+msgstr "Etiketter"
 
 #: /w/src/core/KeyboardShortcuts.js:360 /w/src/modules/help/HelpModule.js:39
 #: /w/templates/index.php:163 /w/templates/index.php:3890
@@ -6112,7 +6112,7 @@ msgstr ""
 #: /w/templates/index.php:1254 /w/templates/index.php:4103
 #: /w/templates/index.php:4186
 msgid "Assets"
-msgstr ""
+msgstr "Tillgångar"
 
 #: /w/src/core/KeyboardShortcuts.js:363 /w/src/modules/help/HelpModule.js:41
 #: /w/templates/index.php:193 /w/templates/index.php:4473
@@ -6123,34 +6123,34 @@ msgstr ""
 #: /w/src/core/KeyboardShortcuts.js:364 /w/src/modules/help/HelpModule.js:42
 #: /w/templates/index.php:203 /w/templates/index.php:8002
 msgid "Forecast"
-msgstr ""
+msgstr "Prognos"
 
 #: /w/src/core/KeyboardShortcuts.js:365 /w/src/modules/help/HelpModule.js:44
 #: /w/templates/index.php:213
 msgid "Reports"
-msgstr ""
+msgstr "Rapporter"
 
 #: /w/src/core/KeyboardShortcuts.js:366 /w/src/modules/help/HelpModule.js:45
 #: /w/src/modules/rules/RulesModule.js:156 /w/templates/index.php:237
 #: /w/templates/index.php:1517 /w/templates/index.php:1972
 #: /w/templates/index.php:2923 /w/templates/index.php:7597
 msgid "Import"
-msgstr ""
+msgstr "Importera"
 
 #: /w/src/core/KeyboardShortcuts.js:367 /w/src/modules/help/HelpModule.js:46
 #: /w/templates/index.php:247 /w/templates/index.php:2911
 msgid "Rules"
-msgstr ""
+msgstr "Regler"
 
 #: /w/src/core/KeyboardShortcuts.js:368 /w/src/modules/help/HelpModule.js:47
 #: /w/templates/index.php:257 /w/templates/index.php:4524
 msgid "Exchange Rates"
-msgstr ""
+msgstr "Växelkurser"
 
 #: /w/src/core/KeyboardShortcuts.js:369 /w/src/modules/help/HelpModule.js:48
 #: /w/templates/index.php:267
 msgid "Sharing"
-msgstr ""
+msgstr "Delning"
 
 #: /w/src/core/KeyboardShortcuts.js:370 /w/src/modules/help/HelpModule.js:49
 #: /w/templates/index.php:277 /w/templates/index.php:4614
@@ -6641,27 +6641,27 @@ msgstr ""
 
 #: /w/src/main.js:2461
 msgid "categories"
-msgstr ""
+msgstr "kategorier"
 
 #: /w/src/main.js:2462
 msgid "accounts"
-msgstr ""
+msgstr "konton"
 
 #: /w/src/main.js:2463
 msgid "transactions"
-msgstr ""
+msgstr "transaktioner"
 
 #: /w/src/main.js:2464
 msgid "bills"
-msgstr ""
+msgstr "räkningar"
 
 #: /w/src/main.js:2465
 msgid "import rules"
-msgstr ""
+msgstr "importregler"
 
 #: /w/src/main.js:2466
 msgid "settings"
-msgstr ""
+msgstr "inställningar"
 
 #: /w/src/main.js:2478
 msgid "Import completed successfully"
@@ -6929,7 +6929,7 @@ msgstr "Det gick inte att spara kolumninställningar"
 
 #: /w/src/modules/accounts/AccountsModule.js:29 /w/templates/index.php:1175
 msgid "Account type"
-msgstr ""
+msgstr "Kontotyp"
 
 #: /w/src/modules/accounts/AccountsModule.js:31
 msgid "Account number"
@@ -6980,7 +6980,7 @@ msgstr ""
 
 #: /w/src/modules/accounts/AccountsModule.js:517
 msgid "Credit"
-msgstr ""
+msgstr "Kredit"
 
 #: /w/src/modules/accounts/AccountsModule.js:538
 msgid "Closed: history kept, no new activity"
@@ -7116,7 +7116,7 @@ msgstr ""
 #: /w/src/modules/accounts/AccountsModule.js:1386
 #: /w/src/modules/transfers/TransfersModule.js:491 /w/templates/index.php:6870
 msgid "Daily"
-msgstr ""
+msgstr "Dagligen"
 
 #: /w/src/modules/accounts/AccountsModule.js:1389
 msgid "Simple"
@@ -7385,7 +7385,7 @@ msgstr ""
 
 #: /w/src/modules/accounts/AccountsModule.js:3109 /w/templates/index.php:6775
 msgid "Opening Balance"
-msgstr ""
+msgstr "Ingående saldo"
 
 #: /w/src/modules/accounts/AccountsModule.js:3114
 msgid ""
@@ -7621,7 +7621,7 @@ msgstr ""
 #: /w/src/modules/sharing/SharingModule.js:152 /w/templates/index.php:2950
 #: /w/templates/index.php:2963 /w/templates/index.php:7284
 msgid "Active"
-msgstr ""
+msgstr "Aktiv"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:193
 msgid "Awaiting Authorization"
@@ -7862,7 +7862,7 @@ msgstr ""
 #: /w/src/modules/bank-sync/BankSyncModule.js:1051 /w/templates/index.php:1296
 #: /w/templates/index.php:1670
 msgid "Reconcile"
-msgstr ""
+msgstr "Stäm av"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1062
 msgid "Balance matched to the bank"
@@ -8133,13 +8133,13 @@ msgstr ""
 #: /w/src/modules/bills/BillsModule.js:975
 #: /w/src/modules/transfers/TransfersModule.js:786
 msgid "Due Date"
-msgstr ""
+msgstr "Förfallodatum"
 
 #: /w/src/modules/bills/BillsModule.js:975
 #: /w/src/modules/transfers/TransfersModule.js:544
 #: /w/src/modules/transfers/TransfersModule.js:786 /w/templates/index.php:7099
 msgid "Start Date"
-msgstr ""
+msgstr "Startdatum"
 
 #: /w/src/modules/bills/BillsModule.js:979
 msgid ""
@@ -8443,7 +8443,7 @@ msgstr ""
 #: /w/src/modules/savings/SavingsModule.js:132
 #: /w/src/modules/transactions/transactionRow.js:111
 msgid "Shared"
-msgstr ""
+msgstr "Delad"
 
 #: /w/src/modules/categories/CategoriesModule.js:418
 msgid "Hidden from your reports — the owner and other viewers are unaffected"
@@ -8559,7 +8559,7 @@ msgstr ""
 
 #: /w/src/modules/categories/CategoriesModule.js:1056
 msgid "Spending"
-msgstr ""
+msgstr "Utgifter"
 
 #: /w/src/modules/categories/CategoriesModule.js:1202
 msgid "Root"
@@ -8760,7 +8760,7 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:2215
 #: /w/src/utils/dialogs.js:264 /w/src/utils/matchingDialog.js:104
 msgid "Confirm"
-msgstr ""
+msgstr "Bekräfta"
 
 #: /w/src/modules/categories/CategoriesModule.js:2216
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:89
@@ -8828,7 +8828,7 @@ msgstr "Det gick inte att ta bort budgetjustering"
 
 #: /w/src/modules/categories/CategoriesModule.js:2576
 msgid "Recurring"
-msgstr ""
+msgstr "Återkommande"
 
 #: /w/src/modules/categories/CategoriesModule.js:2693
 #: /w/src/modules/categories/combinedBudgets.js:85
@@ -8917,7 +8917,7 @@ msgstr ""
 #: /w/src/modules/categories/combinedBudgets.js:93 /w/templates/index.php:2338
 #: /w/templates/index.php:2371 /w/templates/index.php:5572
 msgid "Progress"
-msgstr ""
+msgstr "Förlopp"
 
 #: /w/src/modules/categories/CategoriesModule.js:2792
 msgid "No budget set"
@@ -9172,7 +9172,7 @@ msgstr ""
 #: /w/templates/index.php:5981 /w/templates/index.php:6017
 #: /w/templates/index.php:6064
 msgid "Note"
-msgstr ""
+msgstr "Anteckning"
 
 #: /w/src/modules/categories/envelopeMoves.js:251
 msgid "Shared by {name}"
@@ -9404,7 +9404,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:1881
 msgid "remaining"
-msgstr ""
+msgstr "återstår"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1884
 msgid "paid off"
@@ -9652,7 +9652,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:3307 /w/templates/index.php:1263
 msgid "Liabilities"
-msgstr ""
+msgstr "Skulder"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3400
 msgid "Asset Value"
@@ -9678,7 +9678,7 @@ msgstr[1] ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:3646
 msgid "yesterday"
-msgstr ""
+msgstr "i går"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3648
 msgid "%n day ago"
@@ -9936,7 +9936,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:6031
 msgid "Goals"
-msgstr ""
+msgstr "Mål"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6033
 msgid "Alerts"
@@ -9973,7 +9973,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/runway/RunwayChart.js:41
 msgid "Today"
-msgstr ""
+msgstr "I dag"
 
 #: /w/src/modules/dashboard/runway/RunwayChart.js:75
 msgid "Nothing to draw yet"
@@ -11591,7 +11591,7 @@ msgstr ""
 #: /w/src/modules/investments/InvestmentsModule.js:778
 #: /w/src/modules/investments/investmentMath.js:16 /w/templates/index.php:6339
 msgid "Fee"
-msgstr ""
+msgstr "Avgift"
 
 #: /w/src/modules/investments/InvestmentsModule.js:791
 msgid ""
@@ -12350,7 +12350,7 @@ msgstr[1] ""
 #: /w/src/modules/transfers/TransfersModule.js:462 /w/templates/index.php:6595
 #: /w/templates/index.php:6601
 msgid "Transfer"
-msgstr ""
+msgstr "Överföring"
 
 #: /w/src/modules/reports/ReportsModule.js:2040
 msgid "Monthly Totals"
@@ -12558,16 +12558,16 @@ msgstr ""
 #: /w/src/modules/rules/RulesModule.js:440
 #: /w/src/modules/rules/RulesModule.js:459
 msgid "rule"
-msgstr ""
+msgstr "regel"
 
 #: /w/src/modules/rules/RulesModule.js:440
 #: /w/src/modules/rules/RulesModule.js:459
 msgid "rules"
-msgstr ""
+msgstr "regler"
 
 #: /w/src/modules/rules/RulesModule.js:440
 msgid "active"
-msgstr ""
+msgstr "aktiv"
 
 #: /w/src/modules/rules/RulesModule.js:441
 msgid "Run all rules in this group"
@@ -13246,12 +13246,12 @@ msgstr ""
 #: /w/src/modules/rules/components/CriteriaBuilder.js:191
 #: /w/templates/index.php:2589
 msgid "Transaction Type"
-msgstr ""
+msgstr "Transaktionstyp"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:196
 #: /w/templates/index.php:1317 /w/templates/index.php:6759
 msgid "Account Type"
-msgstr ""
+msgstr "Kontotyp"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:197
 msgid "Import Source"
@@ -13990,7 +13990,7 @@ msgstr ""
 #: /w/src/modules/transactions/transactionRow.js:75 /w/templates/index.php:1558
 #: /w/templates/index.php:1724
 msgid "Pending"
-msgstr ""
+msgstr "Väntande"
 
 #: /w/src/modules/sharing/SharingModule.js:82
 msgid "Accept"
@@ -14082,7 +14082,7 @@ msgstr ""
 #: /w/src/modules/sharing/SharingModule.js:298
 #: /w/src/modules/sharing/SharingModule.js:345 /w/templates/index.php:2002
 msgid "Select All"
-msgstr ""
+msgstr "Markera alla"
 
 #: /w/src/modules/sharing/SharingModule.js:300
 msgid "Read only"
@@ -14606,7 +14606,7 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:1824
 msgid "Finish"
-msgstr ""
+msgstr "Slutför"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1825
 msgid "Tick %n transaction up to {date}"
@@ -14716,7 +14716,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:2196
 #: /w/templates/index.php:6577
 msgid "New transaction"
-msgstr ""
+msgstr "Ny transaktion"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2543
 #: /w/src/modules/transactions/TransactionsModule.js:2565
@@ -14732,17 +14732,17 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:2710
 #: /w/templates/quick-add.php:112
 msgid "date"
-msgstr ""
+msgstr "datum"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2714
 #: /w/templates/quick-add.php:113
 msgid "amount"
-msgstr ""
+msgstr "belopp"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2717
 #: /w/templates/quick-add.php:114
 msgid "description"
-msgstr ""
+msgstr "beskrivning"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2718
 #: /w/templates/quick-add.php:115
@@ -14752,7 +14752,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:2724
 #: /w/templates/quick-add.php:116
 msgid "category"
-msgstr ""
+msgstr "kategori"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2824
 msgid "Savings / discount"
@@ -15181,12 +15181,12 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:5980
 #: /w/src/modules/transactions/TransactionsModule.js:6086
 msgid "scheduled"
-msgstr ""
+msgstr "schemalagd"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5981
 #: /w/src/modules/transactions/TransactionsModule.js:6087
 msgid "pending"
-msgstr ""
+msgstr "väntande"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5994
 msgid "Bill payments with a bank row beside them"
@@ -15239,7 +15239,7 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:6084
 msgid "bill"
-msgstr ""
+msgstr "räkning"
 
 #: /w/src/modules/transactions/TransactionsModule.js:6148
 msgid "Delete %n suspected duplicate transaction? This cannot be undone."
@@ -15279,7 +15279,7 @@ msgstr ""
 #: /w/src/modules/transactions/transactionRow.js:72 /w/templates/index.php:1559
 #: /w/templates/index.php:1725
 msgid "Scheduled"
-msgstr ""
+msgstr "Schemalagd"
 
 #: /w/src/modules/transactions/transactionRow.js:75
 msgid "Not yet posted by your bank"
@@ -15471,7 +15471,7 @@ msgstr ""
 
 #: /w/src/modules/transfers/TransfersModule.js:481
 msgid "Current balance"
-msgstr ""
+msgstr "Aktuellt saldo"
 
 #: /w/src/modules/transfers/TransfersModule.js:482
 msgid "Minimum payment"
@@ -15537,7 +15537,7 @@ msgstr ""
 
 #: /w/src/modules/transfers/TransfersModule.js:589 /w/templates/index.php:7141
 msgid "Transaction Date"
-msgstr ""
+msgstr "Transaktionsdatum"
 
 #: /w/src/modules/transfers/TransfersModule.js:591 /w/templates/index.php:7143
 msgid "Leave empty to use next due date"
@@ -15674,7 +15674,7 @@ msgstr ""
 
 #: /w/src/modules/transfers/TransfersModule.js:1248
 msgid "Minimum"
-msgstr ""
+msgstr "Minimum"
 
 #: /w/src/modules/transfers/TransfersModule.js:1251
 msgid "Amount is resolved from the card at each payment"
@@ -15734,7 +15734,7 @@ msgstr ""
 #: /w/src/utils/billLinkDialog.js:97 /w/src/utils/incomeStatus.js:55
 #: /w/templates/index.php:2964
 msgid "Inactive"
-msgstr ""
+msgstr "Inaktiv"
 
 #: /w/src/utils/billLinkDialog.js:109 /w/src/utils/matchingDialog.js:34
 msgid "Exact amount"
@@ -15797,7 +15797,7 @@ msgstr ""
 
 #: /w/src/utils/categoryIcons.js:32
 msgid "Tag"
-msgstr ""
+msgstr "Etikett"
 
 #: /w/src/utils/categoryIcons.js:33
 msgid "Home"
@@ -15985,7 +15985,7 @@ msgstr ""
 
 #: /w/src/utils/categoryIcons.js:80
 msgid "Interest"
-msgstr ""
+msgstr "Ränta"
 
 #: /w/src/utils/categoryIcons.js:81
 msgid "Card"
@@ -16561,11 +16561,11 @@ msgstr ""
 
 #: /w/templates/index.php:1314 /w/templates/index.php:6754
 msgid "Account Name"
-msgstr ""
+msgstr "Kontonamn"
 
 #: /w/templates/index.php:1333
 msgid "Available Balance"
-msgstr ""
+msgstr "Disponibelt saldo"
 
 #: /w/templates/index.php:1341 /w/templates/index.php:6889
 msgid "Credit Limit"
@@ -16625,7 +16625,7 @@ msgstr ""
 
 #: /w/templates/index.php:1434 /w/templates/index.php:6830
 msgid "Routing Number"
-msgstr ""
+msgstr "Clearingnummer"
 
 #: /w/templates/index.php:1438 /w/templates/index.php:6840
 msgid "IBAN"
@@ -16633,7 +16633,7 @@ msgstr ""
 
 #: /w/templates/index.php:1442 /w/templates/index.php:6835
 msgid "Sort Code"
-msgstr ""
+msgstr "Sorteringskod"
 
 #: /w/templates/index.php:1446
 msgid "SWIFT/BIC"
@@ -16686,7 +16686,7 @@ msgstr ""
 #: /w/templates/index.php:1521 /w/templates/index.php:1682
 #: /w/templates/index.php:1968 /w/templates/index.php:2919
 msgid "Export"
-msgstr ""
+msgstr "Exportera"
 
 #: /w/templates/index.php:1523 /w/templates/index.php:1651
 msgid "Toggle advanced filters"
@@ -16707,7 +16707,7 @@ msgstr ""
 
 #: /w/templates/index.php:1557 /w/templates/index.php:1723
 msgid "Cleared"
-msgstr ""
+msgstr "Avstämd"
 
 #: /w/templates/index.php:1564 /w/templates/index.php:1739
 #: /w/templates/index.php:7378
@@ -16741,7 +16741,7 @@ msgstr ""
 
 #: /w/templates/index.php:1596 /w/templates/index.php:1781
 msgid "Clear All"
-msgstr ""
+msgstr "Rensa alla"
 
 #: /w/templates/index.php:1597 /w/templates/index.php:1782
 msgid "Save Preset"
@@ -16938,7 +16938,7 @@ msgstr ""
 
 #: /w/templates/index.php:2088
 msgid "Average"
-msgstr ""
+msgstr "Genomsnitt"
 
 #: /w/templates/index.php:2094
 msgid "Trend"
@@ -17349,7 +17349,7 @@ msgstr ""
 
 #: /w/templates/index.php:2777
 msgid "Calendar"
-msgstr ""
+msgstr "Kalender"
 
 #: /w/templates/index.php:2779
 msgid "Auto-detect recurring bills from transactions"
@@ -17723,7 +17723,7 @@ msgstr ""
 
 #: /w/templates/index.php:3353
 msgid "Report Type"
-msgstr ""
+msgstr "Rapporttyp"
 
 #: /w/templates/index.php:3355
 msgid "Summary Dashboard"
@@ -18663,7 +18663,7 @@ msgstr ""
 
 #: /w/templates/index.php:5036
 msgid "On"
-msgstr ""
+msgstr "På"
 
 #: /w/templates/index.php:5042
 msgid "No subfolders yet. Add the first one below."
@@ -19171,7 +19171,7 @@ msgstr ""
 
 #: /w/templates/index.php:5568
 msgid "Subcategory"
-msgstr ""
+msgstr "Underkategori"
 
 #: /w/templates/index.php:5576
 msgid "View transactions"
@@ -19529,7 +19529,7 @@ msgstr ""
 
 #: /w/templates/index.php:6213
 msgid "Net worth"
-msgstr ""
+msgstr "Nettoförmögenhet"
 
 #: /w/templates/index.php:6215
 msgid "Count in net worth"
@@ -19672,7 +19672,7 @@ msgstr ""
 
 #: /w/templates/index.php:6497
 msgid "Payments"
-msgstr ""
+msgstr "Betalningar"
 
 #: /w/templates/index.php:6499
 msgid "Extra Monthly Payment"
@@ -19857,7 +19857,7 @@ msgstr ""
 
 #: /w/templates/index.php:6815
 msgid "Account Holder Name"
-msgstr ""
+msgstr "Kontoinnehavarens namn"
 
 #: /w/templates/index.php:6825
 msgid "Opening Date"
@@ -20038,7 +20038,7 @@ msgstr ""
 
 #: /w/templates/index.php:7052
 msgid "Payment"
-msgstr ""
+msgstr "Betalning"
 
 #: /w/templates/index.php:7058
 msgid "Categorize this bill (optional)"
@@ -20084,7 +20084,7 @@ msgstr ""
 
 #: /w/templates/index.php:7106
 msgid "End Date"
-msgstr ""
+msgstr "Slutdatum"
 
 #: /w/templates/index.php:7108
 msgid "Bill will automatically stop after this date (optional)"
@@ -20466,11 +20466,11 @@ msgstr ""
 
 #: /w/templates/index.php:7616
 msgid "Category Name"
-msgstr ""
+msgstr "Kategorinamn"
 
 #: /w/templates/index.php:7629
 msgid "Parent Category"
-msgstr ""
+msgstr "Överordnad kategori"
 
 #: /w/templates/index.php:7633
 msgid "Make this a subcategory (optional)"
