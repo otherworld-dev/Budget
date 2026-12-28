@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:58+0000\n"
+"PO-Revision-Date: 2026-12-28 16:01+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -18049,119 +18049,123 @@ msgstr "Ändra detta om kolumnerna inte identifieras korrekt"
 #: /w/templates/index.php:2605 /w/templates/index.php:2611
 #: /w/templates/index.php:2617
 msgid "Select column..."
-msgstr ""
+msgstr "Välj kolumn ..."
 
 #: /w/templates/index.php:2561
 msgid "Or use separate income/expense columns below"
-msgstr ""
+msgstr "Eller använd separata inkomst- och utgiftskolumner nedan"
 
 #: /w/templates/index.php:2565
 msgid "Income Column"
-msgstr ""
+msgstr "Inkomstkolumn"
 
 #: /w/templates/index.php:2571
 msgid "Expense Column"
-msgstr ""
+msgstr "Utgiftskolumn"
 
 #: /w/templates/index.php:2576
 msgid "For files with separate income and expense columns"
-msgstr ""
+msgstr "För filer med separata inkomst- och utgiftskolumner"
 
 #: /w/templates/index.php:2581
 msgid ""
 "Tick more than one column to join them with a comma, in the order they "
 "appear in the file"
 msgstr ""
+"Markera flera kolumner för att sammanfoga dem med kommatecken i den ordning "
+"de förekommer i filen"
 
 #: /w/templates/index.php:2586
 msgid "Column stored in the transaction's notes field"
-msgstr ""
+msgstr "Kolumn som sparas i transaktionens anteckningsfält"
 
 #: /w/templates/index.php:2591
 msgid "Auto-detect from amount"
-msgstr ""
+msgstr "Identifiera automatiskt från beloppet"
 
 #: /w/templates/index.php:2595 /w/templates/index.php:2722
 msgid "Vendor/Payee"
-msgstr ""
+msgstr "Leverantör/betalningsmottagare"
 
 #: /w/templates/index.php:2599
 msgid "Reference/Check Number"
-msgstr ""
+msgstr "Referens-/checknummer"
 
 #: /w/templates/index.php:2623
 msgid "Data Preview"
-msgstr ""
+msgstr "Dataförhandsvisning"
 
 #: /w/templates/index.php:2636
 msgid "Skip first row (headers)"
-msgstr ""
+msgstr "Hoppa över första raden (rubriker)"
 
 #: /w/templates/index.php:2640
 msgid "Apply import rules for categorization"
-msgstr ""
+msgstr "Tillämpa importregler för kategorisering"
 
 #: /w/templates/index.php:2648
 msgid "Step 3: Review & Import"
-msgstr ""
+msgstr "Steg 3: Granska och importera"
 
 #: /w/templates/index.php:2649
 msgid "Review mapped transactions before importing"
-msgstr ""
+msgstr "Granska kopplade transaktioner före import"
 
 #: /w/templates/index.php:2655
 msgid "Total Transactions:"
-msgstr ""
+msgstr "Totalt antal transaktioner:"
 
 #: /w/templates/index.php:2659
 msgid "New Transactions:"
-msgstr ""
+msgstr "Nya transaktioner:"
 
 #: /w/templates/index.php:2663
 msgid "Duplicates Found:"
-msgstr ""
+msgstr "Dubbletter hittades:"
 
 #: /w/templates/index.php:2667
 msgid "Auto-categorized:"
-msgstr ""
+msgstr "Automatiskt kategoriserade:"
 
 #: /w/templates/index.php:2671
 msgid "Matched to bills:"
-msgstr ""
+msgstr "Matchade med räkningar:"
 
 #: /w/templates/index.php:2687
 msgid "Map Source Accounts to Destination Accounts"
-msgstr ""
+msgstr "Koppla källkonton till målkonton"
 
 #: /w/templates/index.php:2688
 msgid ""
 "Your file contains multiple accounts. Map each source account to a "
 "destination account in your budget."
 msgstr ""
+"Filen innehåller flera konton. Koppla varje källkonto till ett målkonto i "
+"din budget."
 
 #: /w/templates/index.php:2700
 msgid "Show duplicates"
-msgstr ""
+msgstr "Visa dubbletter"
 
 #: /w/templates/index.php:2704
 msgid "Show uncategorized"
-msgstr ""
+msgstr "Visa okategoriserade"
 
 #: /w/templates/index.php:2708
 msgid "Import flagged duplicates too"
-msgstr ""
+msgstr "Importera även flaggade dubbletter"
 
 #: /w/templates/index.php:2712
 msgid "Showing 0 of 0"
-msgstr ""
+msgstr "Visar 0 av 0"
 
 #: /w/templates/index.php:2749
 msgid "View and manage previous imports"
-msgstr ""
+msgstr "Visa och hantera tidigare importer"
 
 #: /w/templates/index.php:2775
 msgid "Subscribe to your bills as a calendar"
-msgstr ""
+msgstr "Prenumerera på dina räkningar som en kalender"
 
 #: /w/templates/index.php:2777
 msgid "Calendar"
@@ -18169,15 +18173,15 @@ msgstr "Kalender"
 
 #: /w/templates/index.php:2779
 msgid "Auto-detect recurring bills from transactions"
-msgstr ""
+msgstr "Upptäck återkommande räkningar automatiskt från transaktioner"
 
 #: /w/templates/index.php:2783
 msgid "Add new bill"
-msgstr ""
+msgstr "Lägg till ny räkning"
 
 #: /w/templates/index.php:2793
 msgid "Bill payments the bank hasn't shown"
-msgstr ""
+msgstr "Betalningar av räkningar som banken inte visar"
 
 #: /w/templates/index.php:2795
 msgid ""
@@ -18185,36 +18189,42 @@ msgid ""
 "overdue may have stopped or moved to another account; an auto-paid payment "
 "may have gone out for a different amount."
 msgstr ""
+"Efter mer än en vecka finns ingen matchande bankrad. En försenad räkning kan "
+"ha upphört eller flyttats till ett annat konto. En automatisk betalning kan "
+"ha gjorts med ett annat belopp."
 
 #: /w/templates/index.php:2802
 msgid "Payments without a recorded transaction"
-msgstr ""
+msgstr "Betalningar utan registrerad transaktion"
 
 #: /w/templates/index.php:2804
 msgid ""
 "These bills were marked as paid, but no transaction was recorded — your "
 "account balance does not reflect these payments."
 msgstr ""
+"Dessa räkningar markerades som betalda, men ingen transaktion registrerades. "
+"Kontosaldot återspeglar inte betalningarna."
 
 #: /w/templates/index.php:2810
 msgid "Suggested recurring bills"
-msgstr ""
+msgstr "Föreslagna återkommande räkningar"
 
 #: /w/templates/index.php:2811
 msgid "Dismiss all"
-msgstr ""
+msgstr "Avfärda alla"
 
 #: /w/templates/index.php:2813
 msgid "These payments look recurring but are not tracked as bills yet."
 msgstr ""
+"Dessa betalningar verkar återkommande men spåras ännu inte som räkningar."
 
 #: /w/templates/index.php:2852
 msgid "Paid This Month"
-msgstr ""
+msgstr "Betalda denna månad"
 
 #: /w/templates/index.php:2859 /w/templates/index.php:3779
 msgid "All Bills"
-msgstr ""
+msgstr "Alla räkningar"
 
 #: /w/templates/index.php:2874
 msgid "No bills yet"
@@ -18223,34 +18233,37 @@ msgstr "Inga räkningar ännu"
 #: /w/templates/index.php:2875
 msgid "Add your recurring bills to track due dates and never miss a payment."
 msgstr ""
+"Lägg till återkommande räkningar för att hålla reda på förfallodatum och "
+"aldrig missa en betalning."
 
 #: /w/templates/index.php:2878
 msgid "Add Your First Bill"
-msgstr ""
+msgstr "Lägg till din första räkning"
 
 #: /w/templates/index.php:2887
 msgid "Detected Recurring Transactions"
-msgstr ""
+msgstr "Upptäckta återkommande transaktioner"
 
 #: /w/templates/index.php:2888
 msgid "We found these potential recurring bills in your transaction history"
 msgstr ""
+"Vi hittade dessa möjliga återkommande räkningar i transaktionshistoriken"
 
 #: /w/templates/index.php:2897
 msgid "Add Selected Bills"
-msgstr ""
+msgstr "Lägg till valda räkningar"
 
 #: /w/templates/index.php:2913
 msgid "Apply rules to transactions"
-msgstr ""
+msgstr "Tillämpa regler på transaktioner"
 
 #: /w/templates/index.php:2917
 msgid "Export all rules as JSON"
-msgstr ""
+msgstr "Exportera alla regler som JSON"
 
 #: /w/templates/index.php:2921
 msgid "Import rules from a JSON file"
-msgstr ""
+msgstr "Importera regler från en JSON-fil"
 
 #: /w/templates/index.php:2926
 msgid "Add new rule"
@@ -18258,23 +18271,23 @@ msgstr "Lägg till ny regel"
 
 #: /w/templates/index.php:2941
 msgid "Total Rules"
-msgstr ""
+msgstr "Totalt antal regler"
 
 #: /w/templates/index.php:2959
 msgid "Search rules..."
-msgstr ""
+msgstr "Sök efter regler ..."
 
 #: /w/templates/index.php:2959
 msgid "Search rules"
-msgstr ""
+msgstr "Sök efter regler"
 
 #: /w/templates/index.php:2973
 msgid "Pri"
-msgstr ""
+msgstr "Prio"
 
 #: /w/templates/index.php:2976
 msgid "Criteria"
-msgstr ""
+msgstr "Villkor"
 
 #: /w/templates/index.php:2989
 msgid "No rules yet"
@@ -18285,38 +18298,40 @@ msgid ""
 "Create rules to automatically categorize your transactions based on "
 "description, vendor, or other fields."
 msgstr ""
+"Skapa regler som automatiskt kategoriserar transaktioner utifrån "
+"beskrivning, leverantör eller andra fält."
 
 #: /w/templates/index.php:2993
 msgid "Create Your First Rule"
-msgstr ""
+msgstr "Skapa din första regel"
 
 #: /w/templates/index.php:3005
 msgid "Auto-detect recurring income from transactions"
-msgstr ""
+msgstr "Upptäck återkommande inkomster automatiskt från transaktioner"
 
 #: /w/templates/index.php:3009
 msgid "Add recurring income"
-msgstr ""
+msgstr "Lägg till återkommande inkomst"
 
 #: /w/templates/index.php:3011
 msgid "Add Income"
-msgstr ""
+msgstr "Lägg till inkomst"
 
 #: /w/templates/index.php:3024
 msgid "Expected This Month"
-msgstr ""
+msgstr "Förväntat denna månad"
 
 #: /w/templates/index.php:3042
 msgid "Received This Month"
-msgstr ""
+msgstr "Mottaget denna månad"
 
 #: /w/templates/index.php:3051
 msgid "Active Sources"
-msgstr ""
+msgstr "Aktiva källor"
 
 #: /w/templates/index.php:3058
 msgid "All Income"
-msgstr ""
+msgstr "Alla inkomster"
 
 #: /w/templates/index.php:3072
 msgid "No recurring income yet"
@@ -18325,54 +18340,57 @@ msgstr "Ingen återkommande inkomst ännu"
 #: /w/templates/index.php:3073
 msgid ""
 "Track your expected income sources like salary, dividends, or rental income."
-msgstr ""
+msgstr "Spåra förväntade inkomstkällor som lön, utdelning eller hyresinkomster."
 
 #: /w/templates/index.php:3076
 msgid "Add Your First Income Source"
-msgstr ""
+msgstr "Lägg till din första inkomstkälla"
 
 #: /w/templates/index.php:3085
 msgid "Detected Recurring Income"
-msgstr ""
+msgstr "Upptäckta återkommande inkomster"
 
 #: /w/templates/index.php:3086
 msgid ""
 "We found these potential recurring income sources in your transaction history"
 msgstr ""
+"Vi hittade dessa möjliga återkommande inkomstkällor i transaktionshistoriken"
 
 #: /w/templates/index.php:3095
 msgid "Add Selected Income"
-msgstr ""
+msgstr "Lägg till valda inkomster"
 
 #: /w/templates/index.php:3105
 msgid "Add new savings goal"
-msgstr ""
+msgstr "Lägg till nytt sparmål"
 
 #: /w/templates/index.php:3107
 msgid "Add Goal"
-msgstr ""
+msgstr "Lägg till mål"
 
 #: /w/templates/index.php:3119
 msgid "Active Goals"
-msgstr ""
+msgstr "Aktiva mål"
 
 #: /w/templates/index.php:3128
 msgid "Total Saved"
-msgstr ""
+msgstr "Totalt sparat"
 
 #: /w/templates/index.php:3137
 msgid "Total Target"
-msgstr ""
+msgstr "Totalt målbelopp"
 
 #: /w/templates/index.php:3161
 msgid ""
 "Set up savings goals to track your progress towards financial milestones "
 "like an emergency fund, vacation, or new car."
 msgstr ""
+"Skapa sparmål för att följa dina framsteg mot ekonomiska mål som en buffert, "
+"en semester eller en ny bil."
 
 #: /w/templates/index.php:3164
 msgid "Create Your First Goal"
-msgstr ""
+msgstr "Skapa ditt första mål"
 
 #: /w/templates/index.php:3190
 msgid "No projects yet"
@@ -18384,68 +18402,79 @@ msgid ""
 "renovation, a wedding or a long trip. It covers a category and everything "
 "under it from a start date to an end date, and it does not reset each month."
 msgstr ""
+"Ett projekt är en budget för ett arbete som pågår i flera månader, till "
+"exempel en renovering, ett bröllop eller en lång resa. Det omfattar en "
+"kategori och allt under den från ett startdatum till ett slutdatum och "
+"nollställs inte varje månad."
 
 #: /w/templates/index.php:3203
 msgid "Financial Forecast"
-msgstr ""
+msgstr "Ekonomisk prognos"
 
 #: /w/templates/index.php:3205
 msgid "Forecast Period:"
-msgstr ""
+msgstr "Prognosperiod:"
 
 #: /w/templates/index.php:3207
 msgid "3 months"
-msgstr ""
+msgstr "3 månader"
 
 #: /w/templates/index.php:3208
 msgid "6 months"
-msgstr ""
+msgstr "6 månader"
 
 #: /w/templates/index.php:3209
 msgid "12 months"
-msgstr ""
+msgstr "12 månader"
 
 #: /w/templates/index.php:3210
 msgid "24 months"
-msgstr ""
+msgstr "24 månader"
 
 #: /w/templates/index.php:3218
 msgid "Calculating forecast..."
-msgstr ""
+msgstr "Beräknar prognos ..."
 
 #: /w/templates/index.php:3224
 msgid "Not Enough Data"
-msgstr ""
+msgstr "Otillräckliga data"
 
 #: /w/templates/index.php:3225
 msgid ""
 "Add more transactions to generate an accurate forecast. We need at least 1 "
 "month of transaction history."
 msgstr ""
+"Lägg till fler transaktioner för att skapa en tillförlitlig prognos. Vi "
+"behöver minst en månads transaktionshistorik."
 
 #: /w/templates/index.php:3226
 msgid ""
 "Only complete months count: a month your accounts' history only partly "
 "covers, such as the first month a bank sync fetched, is left out."
 msgstr ""
+"Endast hela månader räknas. En månad som bara delvis täcks av "
+"kontohistoriken, till exempel den första månaden som hämtades vid "
+"banksynkronisering, utelämnas."
 
 #: /w/templates/index.php:3242
 msgid "Forecast Confidence"
-msgstr ""
+msgstr "Prognosens tillförlitlighet"
 
 #: /w/templates/index.php:3251
 msgid "Balance Projection"
-msgstr ""
+msgstr "Beräknat saldo"
 
 #: /w/templates/index.php:3255
 msgid ""
 "Estimated from your past income and spending. Use it as a guide, not a "
 "guarantee."
 msgstr ""
+"Beräknat utifrån tidigare inkomster och utgifter. Se det som vägledning utan "
+"garanti."
 
 #: /w/templates/index.php:3261
 msgid "What If?"
-msgstr ""
+msgstr "Tänk om?"
 
 #: /w/templates/index.php:3262
 msgid "Reset"
@@ -18456,46 +18485,48 @@ msgid ""
 "Change your income or spending to see how the balance projection above would "
 "move. Nothing is saved."
 msgstr ""
+"Ändra inkomster eller utgifter för att se hur saldoprognosen ovan skulle "
+"förändras. Inget sparas."
 
 #: /w/templates/index.php:3267
 #, php-format
 msgid "Income change (%%)"
-msgstr ""
+msgstr "Inkomstförändring (%%)"
 
 #: /w/templates/index.php:3269
 #, php-format
 msgid "-10 for a 10%% pay cut"
-msgstr ""
+msgstr "-10 för en lönesänkning på 10%%"
 
 #: /w/templates/index.php:3272
 #, php-format
 msgid "Spending change (%%)"
-msgstr ""
+msgstr "Förändring av utgifter (%%)"
 
 #: /w/templates/index.php:3274
 #, php-format
 msgid "-5 to spend 5%% less"
-msgstr ""
+msgstr "-5 för att spendera 5%% mindre"
 
 #: /w/templates/index.php:3277
 msgid "Every month"
-msgstr ""
+msgstr "Varje månad"
 
 #: /w/templates/index.php:3279
 msgid "-200 for a new bill, 200 for extra income"
-msgstr ""
+msgstr "-200 för en ny räkning, 200 för extra inkomst"
 
 #: /w/templates/index.php:3282
 msgid "One-off amount"
-msgstr ""
+msgstr "Engångsbelopp"
 
 #: /w/templates/index.php:3284
 msgid "-1500 for a big purchase"
-msgstr ""
+msgstr "-1500 för ett större inköp"
 
 #: /w/templates/index.php:3287
 msgid "One-off in"
-msgstr ""
+msgstr "Engångsbelopp i"
 
 #: /w/templates/index.php:3297
 msgid "Monthly Trends"
