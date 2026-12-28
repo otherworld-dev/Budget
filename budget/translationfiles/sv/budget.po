@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:35+0000\n"
+"PO-Revision-Date: 2026-12-28 15:38+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -4616,7 +4616,7 @@ msgstr "Filen är för stor. Maximal storlek är 10 MB."
 #: /w/lib/Service/Import/FileValidator.php:90
 #, php-format
 msgid "Unsupported file format. Supported formats: %1$s"
-msgstr ""
+msgstr "Filformatet stöds inte. Format som stöds: %1$s"
 
 #: /w/lib/Service/Import/FileValidator.php:108
 #, php-format
@@ -4625,125 +4625,144 @@ msgstr "Ogiltig filtyp. Förväntade %1$s för filen .%2$s, fick: %3$s"
 
 #: /w/lib/Service/Import/FileValidator.php:120
 msgid "File is empty or unreadable."
-msgstr ""
+msgstr "Filen är tom eller oläslig."
 
 #: /w/lib/Service/Import/FileValidator.php:132
 msgid ""
 "File appears to be binary. Only text-based financial files are supported."
-msgstr ""
+msgstr "Filen verkar vara binär. Bara textbaserade ekonomifiler stöds."
 
 #: /w/lib/Service/Import/FileValidator.php:189
 msgid "CSV file must contain at least a header row and one data row."
-msgstr ""
+msgstr "CSV-filen måste innehålla minst en rubrikrad och en datarad."
 
 #: /w/lib/Service/Import/FileValidator.php:198
 msgid ""
 "CSV file does not appear to have valid delimiters (comma, semicolon, or tab)."
 msgstr ""
+"CSV-filen verkar sakna giltiga avgränsare (komma, semikolon eller tabb)."
 
 #: /w/lib/Service/Import/FileValidator.php:211
 msgid ""
 "File does not appear to be a valid OFX file. Missing OFX header or tags."
 msgstr ""
+"Filen verkar inte vara en giltig OFX-fil. OFX-huvud eller taggar saknas."
 
 #: /w/lib/Service/Import/FileValidator.php:224
 msgid ""
 "File does not appear to be a valid QIF file. Missing !Type: or !Account "
 "header."
 msgstr ""
+"Filen verkar inte vara en giltig QIF-fil. Huvudet !Type: eller !Account "
+"saknas."
 
 #: /w/lib/Service/Import/FileValidator.php:228
 msgid ""
 "File does not appear to be a valid QIF file. Missing transaction end markers "
 "(^)."
 msgstr ""
+"Filen verkar inte vara en giltig QIF-fil. Transaktionernas slutmarkörer (^) "
+"saknas."
 
 #: /w/lib/Service/Import/FileValidator.php:243
 msgid ""
 "File does not appear to be a camt.053 bank statement. Only ISO 20022 "
 "camt.053/camt.052 XML is supported."
 msgstr ""
+"Filen verkar inte vara ett camt.053-kontoutdrag. Endast ISO 20022 camt.053/"
+"camt.052 XML stöds."
 
 #: /w/lib/Service/Import/Spreadsheet/SpreadsheetConverter.php:83
 msgid ""
 "This spreadsheet is too big to import in one go. Split it into smaller files "
 "and import them one at a time."
 msgstr ""
+"Kalkylbladet är för stort för att importeras på en gång. Dela upp det i "
+"mindre filer och importera dem en i taget."
 
 #: /w/lib/Service/Import/Spreadsheet/SpreadsheetConverter.php:88
 msgid ""
 "This spreadsheet could not be read. If it is password-protected, remove the "
 "password, or save it as CSV and import that."
 msgstr ""
+"Kalkylbladet kunde inte läsas. Ta bort lösenordet om det är skyddat eller "
+"spara det som CSV och importera det."
 
 #: /w/lib/Service/Import/Spreadsheet/SpreadsheetConverter.php:93
 msgid "This spreadsheet has no table of transactions to import."
-msgstr ""
+msgstr "Kalkylbladet saknar en tabell med transaktioner att importera."
 
 #: /w/lib/Service/ImportFolderService.php:177
 #, php-format
 msgid "You already have an import folder called %1$s."
-msgstr ""
+msgstr "Du har redan en importmapp som heter %1$s."
 
 #: /w/lib/Service/ImportFolderService.php:193
 msgid "The folder could not be created in your Files. Try another name."
-msgstr ""
+msgstr "Mappen kunde inte skapas i dina filer. Prova ett annat namn."
 
 #: /w/lib/Service/ImportFolderService.php:760
 msgid ""
 "Budget stopped while reading this file last time, so it has been moved to "
 "the Failed folder. Try downloading the statement from your bank again."
 msgstr ""
+"Budget stannade när filen senast lästes, så den flyttades till mappen "
+"Misslyckade. Hämta kontoutdraget från banken igen."
 
 #: /w/lib/Service/ImportFolderService.php:761
 msgid ""
 "Budget stopped while reading this file last time. Move it out of the Review "
 "folder, and try downloading the statement from your bank again."
 msgstr ""
+"Budget stannade när filen senast lästes. Flytta den från mappen Granska och "
+"hämta kontoutdraget från banken igen."
 
 #: /w/lib/Service/ImportFolderService.php:773
 msgid "The file could not be read."
-msgstr ""
+msgstr "Filen kunde inte läsas."
 
 #: /w/lib/Service/ImportFolderService.php:803
 msgid "A waiting file is either imported or skipped."
-msgstr ""
+msgstr "En väntande fil importeras eller hoppas över."
 
 #: /w/lib/Service/ImportFolderService.php:808
 msgid "The file could not be moved. Move it out of the Review folder yourself."
-msgstr ""
+msgstr "Filen kunde inte flyttas. Flytta den själv från mappen Granska."
 
 #: /w/lib/Service/ImportFolderService.php:1227
 #: /w/src/modules/import/ImportModule.js:50
 msgid "Column: {number}"
-msgstr ""
+msgstr "Kolumn: {number}"
 
 #: /w/lib/Service/ImportFolderService.php:1342
 msgid "A folder's files are either imported automatically or held for review."
-msgstr ""
+msgstr "En mapps filer importeras automatiskt eller väntar på granskning."
 
 #: /w/lib/Service/ImportFolderService.php:1350
 msgid "The folder name must be 1 to 100 characters, with no slashes."
 msgstr ""
+"Mappnamnet måste vara 1–100 tecken långt och får inte innehålla snedstreck."
 
 #: /w/lib/Service/ImportFolderService.php:1357
 msgid "An import folder needs one of your own open accounts."
-msgstr ""
+msgstr "En importmapp behöver ett av dina egna öppna konton."
 
 #: /w/lib/Service/ImportFolderService.php:1372
 msgid "That import template no longer exists."
-msgstr ""
+msgstr "Importmallen finns inte längre."
 
 #: /w/lib/Service/ImportFolderService.php:1414
 msgid ""
 "The import folder has to be in your own Files, not in a folder someone "
 "shared with you."
 msgstr ""
+"Importmappen måste finnas bland dina egna filer, inte i en mapp som någon "
+"annan har delat med dig."
 
 #: /w/lib/Service/ImportFolderService.php:1455
 #, php-format
 msgid "%1$s is a file, so it cannot be used as a folder."
-msgstr ""
+msgstr "%1$s är en fil och kan därför inte användas som mapp."
 
 #: /w/lib/Service/ImportService.php:159
 #, php-format
@@ -4756,11 +4775,11 @@ msgstr ""
 
 #: /w/lib/Service/ImportService.php:1570 /w/lib/Service/ImportService.php:2211
 msgid "Account ID is required for single-account imports"
-msgstr ""
+msgstr "Konto-ID krävs vid import till ett enda konto"
 
 #: /w/lib/Service/ImportService.php:1674 /w/lib/Service/ImportService.php:2316
 msgid "This row has no account, and no account was chosen for the import"
-msgstr ""
+msgstr "Raden saknar konto och inget konto har valts för importen"
 
 #: /w/lib/Service/ImportService.php:2031
 #, php-format
@@ -4780,110 +4799,116 @@ msgstr "Det gick inte att hitta kontot: %1$s"
 #: /w/lib/Service/ImportService.php:3226
 #, php-format
 msgid "The %1$s format reads CSV files only"
-msgstr ""
+msgstr "Formatet %1$s läser bara CSV-filer"
 
 #: /w/lib/Service/ImportService.php:3250
 #, php-format
 msgid "This file does not look like a %1$s export. Columns missing: %2$s"
-msgstr ""
+msgstr "Filen liknar inte en export från %1$s. Kolumner saknas: %2$s"
 
 #: /w/lib/Service/Investment/InvestmentCashService.php:84
 msgid "The cash account no longer exists or is no longer shared with you"
-msgstr ""
+msgstr "Kontantkontot finns inte längre eller delas inte längre med dig"
 
 #: /w/lib/Service/Investment/InvestmentCashService.php:87
 #, php-format
 msgid ""
 "%1$s is shared with you read-only, so it cannot be used as the cash account"
 msgstr ""
+"%1$s delas med dig med enbart läsbehörighet och kan därför inte användas som "
+"kontantkonto"
 
 #: /w/lib/Service/Investment/InvestmentCashService.php:90
 #, php-format
 msgid "The cash account must use the same currency as the portfolio (%1$s)"
-msgstr ""
+msgstr "Kontantkontot måste ha samma valuta som portföljen (%1$s)"
 
 #: /w/lib/Service/Investment/InvestmentCashService.php:123
 msgid "This moves no money, so it has no cash transaction"
-msgstr ""
+msgstr "Inga pengar flyttas här, så någon kontanttransaktion finns inte"
 
 #: /w/lib/Service/Investment/InvestmentCashService.php:130
 msgid "Choose the transaction to link"
-msgstr ""
+msgstr "Välj transaktionen att länka"
 
 #: /w/lib/Service/Investment/InvestmentCashService.php:147
 #: /w/lib/Service/Investment/InvestmentCashService.php:371
 msgid "Choose a cash account for this portfolio first"
-msgstr ""
+msgstr "Välj först ett kontantkonto för portföljen"
 
 #: /w/lib/Service/Investment/InvestmentCashService.php:151
 msgid "The cash account is closed. Reopen it first"
-msgstr ""
+msgstr "Kontantkontot är stängt. Öppna det först"
 
 #: /w/lib/Service/Investment/InvestmentCashService.php:342
 msgid ""
 "The cash transaction is in an account you can no longer change. Remove the "
 "link to save this"
 msgstr ""
+"Kontanttransaktionen finns på ett konto som du inte längre kan ändra. Ta "
+"bort länken för att spara detta"
 
 #: /w/lib/Service/Investment/InvestmentCashService.php:376
 msgid "That transaction is not in the portfolio's cash account"
-msgstr ""
+msgstr "Transaktionen finns inte på portföljens kontantkonto"
 
 #: /w/lib/Service/Investment/InvestmentCashService.php:379
 msgid "That transaction moves money the other way"
-msgstr ""
+msgstr "Transaktionen flyttar pengar åt andra hållet"
 
 #: /w/lib/Service/Investment/InvestmentCashService.php:383
 msgid ""
 "That transaction already belongs to a bill, a transfer, a pension or another "
 "investment"
 msgstr ""
+"Transaktionen tillhör redan en räkning, en överföring, en pension eller en "
+"annan investering"
 
 #: /w/lib/Service/Investment/InvestmentService.php:128
 msgid ""
 "The currency cannot change once the portfolio has transactions or prices"
-msgstr ""
+msgstr "Valutan kan inte ändras när portföljen har transaktioner eller priser"
 
 #: /w/lib/Service/Investment/InvestmentService.php:218
 #, php-format
 msgid "%1$s is not a valid ISIN. Check it for a typing mistake"
-msgstr ""
+msgstr "%1$s är inte ett giltigt ISIN. Kontrollera om det finns ett skrivfel"
 
 #: /w/lib/Service/Investment/InvestmentService.php:222
 #, php-format
 msgid "This portfolio already has a security with that ISIN: %1$s"
-msgstr ""
+msgstr "Portföljen har redan ett värdepapper med det ISIN-numret: %1$s"
 
 #: /w/lib/Service/Investment/InvestmentService.php:243
 msgid "This security has transactions. Delete those first"
-msgstr ""
+msgstr "Värdepapperet har transaktioner. Ta bort dem först"
 
 #: /w/lib/Service/Investment/InvestmentService.php:262
 #: /w/lib/Service/Investment/InvestmentService.php:416
 #: /w/templates/index.php:6302
 msgid "Price"
-msgstr ""
+msgstr "Pris"
 
 #: /w/lib/Service/Investment/InvestmentService.php:319
 msgid "Unknown choice for the cash transaction"
-msgstr ""
+msgstr "Okänt val för kontanttransaktionen"
 
 #: /w/lib/Service/Investment/InvestmentService.php:390
 msgid "Unknown type of transaction"
-msgstr ""
+msgstr "Okänd transaktionstyp"
 
 #: /w/lib/Service/Investment/InvestmentService.php:404
 #: /w/src/modules/investments/InvestmentsModule.js:754
 #: /w/src/modules/investments/InvestmentsModule.js:767
 msgid "Choose a security"
-msgstr ""
+msgstr "Välj ett värdepapper"
 
 #: /w/lib/Service/Investment/InvestmentService.php:415
 #: /w/src/modules/investments/InvestmentsModule.js:266
 #: /w/src/modules/investments/InvestmentsModule.js:337
 #: /w/templates/index.php:6379
 msgid "Quantity"
-msgstr ""
+msgstr "Antal"
 
 #: /w/lib/Service/Investment/InvestmentService.php:417
 #: /w/templates/index.php:6392
@@ -4893,47 +4918,47 @@ msgstr "Avgifter"
 #: /w/lib/Service/Investment/InvestmentService.php:418
 #: /w/templates/index.php:6396
 msgid "Tax"
-msgstr ""
+msgstr "Skatt"
 
 #: /w/lib/Service/Investment/InvestmentService.php:420
 #: /w/lib/Service/Investment/InvestmentService.php:421
 msgid "Split ratio"
-msgstr ""
+msgstr "Delningsförhållande"
 
 #: /w/lib/Service/Investment/InvestmentService.php:423
 msgid "The tax cannot be more than the dividend"
-msgstr ""
+msgstr "Skatten får inte överstiga utdelningen"
 
 #: /w/lib/Service/Investment/InvestmentService.php:445
 #: /w/lib/Service/ValidationService.php:212
 #, php-format
 msgid "%1$s must be a number"
-msgstr ""
+msgstr "%1$s måste vara ett tal"
 
 #: /w/lib/Service/Investment/InvestmentService.php:450
 #, php-format
 msgid "%1$s can have at most %2$s decimal places"
-msgstr ""
+msgstr "%1$s får ha högst %2$s decimaler"
 
 #: /w/lib/Service/Investment/InvestmentService.php:453
 #, php-format
 msgid "%1$s must be more than zero"
-msgstr ""
+msgstr "%1$s måste vara större än noll"
 
 #: /w/lib/Service/Investment/InvestmentService.php:456
 #, php-format
 msgid "%1$s is too large"
-msgstr ""
+msgstr "%1$s är för stort"
 
 #: /w/lib/Service/Investment/InvestmentService.php:464
 #: /w/lib/Service/ValidationService.php:194
 #, php-format
 msgid "%1$s must be in YYYY-MM-DD format"
-msgstr ""
+msgstr "%1$s måste ha formatet ÅÅÅÅ-MM-DD"
 
 #: /w/lib/Service/Investment/InvestmentService.php:467
 msgid "The date cannot be in the future"
-msgstr ""
+msgstr "Datumet får inte ligga i framtiden"
 
 #. TRANSLATORS: %1$s a date, %2$s and %4$s numbers of shares, %3$s the security's name
 #: /w/lib/Service/Investment/InvestmentService.php:489
@@ -4942,6 +4967,8 @@ msgid ""
 "On %1$s you held %2$s of %3$s, so the sale of %4$s that day would not be "
 "covered"
 msgstr ""
+"Den %1$s hade du %2$s av %3$s, så det skulle inte räcka för försäljningen av "
+"%4$s den dagen"
 
 #: /w/lib/Service/ManualExchangeRateService.php:62
 #, php-format
@@ -4959,7 +4986,7 @@ msgstr "Det går inte att ange en manuell kurs för din basvaluta"
 #: /w/lib/Service/ManualExchangeRateService.php:78
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:302
 msgid "Rate must be a positive number"
-msgstr ""
+msgstr "Kursen måste vara ett positivt tal"
 
 #: /w/lib/Service/ManualExchangeRateService.php:127
 #, php-format
@@ -4973,6 +5000,8 @@ msgid ""
 "switched off. When you switch one back on, the files already in it will be "
 "imported."
 msgstr ""
+"Dina importmappar kunde inte läsas efter återställningen och stängdes därför "
+"av. När du aktiverar en igen importeras filerna som redan finns där."
 
 #: /w/lib/Service/MigrationService.php:704
 msgid ""
@@ -5086,12 +5115,17 @@ msgid ""
 "server reads up to %2$s). Some of its data may not be restored. Update "
 "Budget first if you can."
 msgstr ""
+"Säkerhetskopian skapades av en nyare version av Budget (format %1$s, den här "
+"servern läser upp till %2$s). Vissa data kanske inte kan återställas. "
+"Uppdatera Budget först om du kan."
 
 #: /w/lib/Service/MigrationService.php:1159
 #, php-format
 msgid ""
 "This backup cannot be imported: %1$s is larger than %2$s MB when unpacked"
 msgstr ""
+"Säkerhetskopian kan inte importeras: %1$s är större än %2$s MB när den "
+"packats upp"
 
 #: /w/lib/Service/MigrationService.php:1160
 #, php-format
@@ -5099,54 +5133,66 @@ msgid ""
 "This backup cannot be imported: its files add up to more than %1$s MB when "
 "unpacked"
 msgstr ""
+"Säkerhetskopian kan inte importeras: filerna är sammanlagt större än %1$s MB "
+"när de packats upp"
 
 #: /w/lib/Service/MigrationService.php:1249
 #, php-format
 msgid "This backup cannot be imported: %1$s is not in the expected format"
 msgstr ""
+"Säkerhetskopian kan inte importeras: %1$s har inte det förväntade formatet"
 
 #: /w/lib/Service/PensionRecurringService.php:239
 msgid "This scheduled contribution is paused"
-msgstr ""
+msgstr "Den schemalagda inbetalningen är pausad"
 
 #: /w/lib/Service/PensionRecurringService.php:242
 msgid ""
 "This contribution was already posted. Reload the page to see the next one."
-msgstr ""
+msgstr "Inbetalningen har redan bokförts. Läs in sidan igen för att se nästa."
 
 #: /w/lib/Service/PensionRecurringService.php:274
 msgid "This scheduled contribution has no post to undo"
-msgstr ""
+msgstr "Den schemalagda inbetalningen har ingen bokföring att ångra"
 
 #: /w/lib/Service/PensionRecurringService.php:292
 msgid ""
 "This post can no longer be undone, as the contribution it recorded was not "
 "found. Check the pension's contributions."
 msgstr ""
+"Bokföringen kan inte längre ångras eftersom den registrerade inbetalningen "
+"inte hittades. Kontrollera pensionens inbetalningar."
 
 #: /w/lib/Service/PensionRecurringService.php:395
 #, php-format
 msgid ""
 "%1$s is a defined benefit or state pension, which takes no contributions"
 msgstr ""
+"%1$s är en förmånsbestämd eller statlig pension som inte tar emot "
+"inbetalningar"
 
 #: /w/lib/Service/PensionRecurringService.php:404
 msgid ""
 "Choose how often the contribution is made: weekly, every two weeks, monthly, "
 "quarterly, every six months or yearly"
 msgstr ""
+"Välj hur ofta inbetalningen görs: varje vecka, varannan vecka, varje månad, "
+"kvartalsvis, var sjätte månad eller årligen"
 
 #: /w/lib/Service/PensionService.php:155
 msgid ""
 "Delete this pension's scheduled contributions before making it a defined "
 "benefit or state pension"
 msgstr ""
+"Ta bort pensionens schemalagda inbetalningar innan du gör den förmånsbestämd "
+"eller statlig"
 
 #: /w/lib/Service/PensionService.php:438
 msgid ""
 "The account for this contribution no longer exists or is no longer shared "
 "with you"
 msgstr ""
+"Kontot för inbetalningen finns inte längre eller delas inte längre med dig"
 
 #: /w/lib/Service/PensionService.php:441
 #, php-format
@@ -5154,31 +5200,33 @@ msgid ""
 "%1$s is shared with you read-only, so pension money cannot be paid into or "
 "out of it"
 msgstr ""
+"%1$s delas med dig med enbart läsbehörighet, så pensionspengar kan inte "
+"flyttas till eller från det"
 
 #: /w/lib/Service/PromoRate.php:52
 msgid "A promotional rate is needed along with its dates."
-msgstr ""
+msgstr "En kampanjränta måste anges tillsammans med sina datum."
 
 #: /w/lib/Service/PromoRate.php:55
 msgid "The promotional rate must be between 0 and 999.9999."
-msgstr ""
+msgstr "Kampanjräntan måste vara mellan 0 och 999,9999."
 
 #: /w/lib/Service/PromoRate.php:58
 msgid "A promotional rate needs a start date."
-msgstr ""
+msgstr "En kampanjränta behöver ett startdatum."
 
 #: /w/lib/Service/PromoRate.php:61
 msgid "A promotional rate needs an end date."
-msgstr ""
+msgstr "En kampanjränta behöver ett slutdatum."
 
 #: /w/lib/Service/PromoRate.php:65
 msgid "Promotional dates must be in YYYY-MM-DD format."
-msgstr ""
+msgstr "Kampanjdatumen måste ha formatet ÅÅÅÅ-MM-DD."
 
 #: /w/lib/Service/PromoRate.php:69
 #: /w/src/modules/accounts/AccountsModule.js:2745
 msgid "The promotional rate must start before it ends."
-msgstr ""
+msgstr "Kampanjräntan måste börja innan den slutar."
 
 #: /w/lib/Service/ReconciliationService.php:72
 #: /w/lib/Service/ReconciliationService.php:104
@@ -5187,12 +5235,12 @@ msgstr "Ogiltigt kontoutdragsdatum"
 
 #: /w/lib/Service/ReconciliationService.php:127
 msgid "Too many transactions in one request (max 500)"
-msgstr ""
+msgstr "För många transaktioner i en begäran (högst 500)"
 
 #: /w/lib/Service/ReconciliationService.php:167
 #, php-format
 msgid "The difference must be zero before finishing — %1$s left to resolve"
-msgstr ""
+msgstr "Skillnaden måste vara noll innan du slutför – %1$s återstår att reda ut"
 
 #: /w/lib/Service/ReconciliationService.php:314
 msgid "No reconciliation in progress for this account"
@@ -5204,28 +5252,30 @@ msgstr "Inget konto har angetts för inkomsten"
 
 #: /w/lib/Service/RecurringIncomeService.php:302
 msgid "This income has no payment to receive"
-msgstr ""
+msgstr "Inkomsten har ingen betalning att ta emot"
 
 #: /w/lib/Service/RecurringIncomeService.php:424
 msgid "This income has no recorded receipt to undo"
-msgstr ""
+msgstr "Inkomsten har ingen registrerad mottagning att ångra"
 
 #: /w/lib/Service/RecurringIncomeService.php:429
 msgid "Undo the skip first: a later date has been skipped since this receipt."
 msgstr ""
+"Ångra först överhoppningen. Ett senare datum har hoppats över sedan "
+"mottagningen."
 
 #: /w/lib/Service/RecurringIncomeService.php:703
 #: /w/lib/Service/RecurringIncomeService.php:712
 msgid "The amounts by month are not valid"
-msgstr ""
+msgstr "Månadsbeloppen är ogiltiga"
 
 #: /w/lib/Service/RecurringIncomeService.php:728
 msgid "Recurring income cannot use a custom schedule"
-msgstr ""
+msgstr "Återkommande inkomster kan inte använda ett anpassat schema"
 
 #: /w/lib/Service/RecurringIncomeService.php:731
 msgid "A one-time income needs the date it is expected"
-msgstr ""
+msgstr "En engångsinkomst behöver ett förväntat datum"
 
 #: /w/lib/Service/RecurringIncomeService.php:744
 #: /w/src/utils/incomeStatus.js:90
@@ -5233,6 +5283,8 @@ msgid ""
 "This income uses an account you can no longer change. Edit it and choose "
 "another account."
 msgstr ""
+"Inkomsten använder ett konto som du inte längre kan ändra. Redigera "
+"inkomsten och välj ett annat konto."
 
 #: /w/lib/Service/RecurringIncomeService.php:789
 msgid "Cannot skip a one-time income"
@@ -5244,44 +5296,44 @@ msgstr "Det går inte att hoppa över en inaktiv inkomst"
 
 #: /w/lib/Service/RecurringIncomeService.php:797
 msgid "This income has no expected date to skip"
-msgstr ""
+msgstr "Inkomsten har inget förväntat datum att hoppa över"
 
 #: /w/lib/Service/Report/MonthNames.php:21 /w/templates/index.php:3831
 #: /w/templates/index.php:7005
 msgid "Jan"
-msgstr ""
+msgstr "Jan"
 
 #: /w/lib/Service/Report/MonthNames.php:22 /w/templates/index.php:3832
 #: /w/templates/index.php:7006
 msgid "Feb"
-msgstr ""
+msgstr "Feb"
 
 #: /w/lib/Service/Report/MonthNames.php:23 /w/templates/index.php:3833
 #: /w/templates/index.php:7007
 msgid "Mar"
-msgstr ""
+msgstr "Mar"
 
 #: /w/lib/Service/Report/MonthNames.php:24 /w/templates/index.php:3834
 #: /w/templates/index.php:7008
 msgid "Apr"
-msgstr ""
+msgstr "Apr"
 
 #: /w/lib/Service/Report/MonthNames.php:25
 #: /w/lib/Service/Report/MonthNames.php:46 /w/templates/index.php:3715
 #: /w/templates/index.php:3835 /w/templates/index.php:7009
 #: /w/templates/index.php:7035 /w/templates/index.php:7521
 msgid "May"
-msgstr ""
+msgstr "Maj"
 
 #: /w/lib/Service/Report/MonthNames.php:26 /w/templates/index.php:3836
 #: /w/templates/index.php:7010
 msgid "Jun"
-msgstr ""
+msgstr "Jun"
 
 #: /w/lib/Service/Report/MonthNames.php:27 /w/templates/index.php:3837
 #: /w/templates/index.php:7011
 msgid "Jul"
-msgstr ""
+msgstr "Jul"
 
 #: /w/lib/Service/Report/MonthNames.php:28 /w/templates/index.php:3838
 #: /w/templates/index.php:7012
