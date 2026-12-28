@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud Budget\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-07 08:51+0000\n"
+"PO-Revision-Date: 2026-12-28 14:32+0000\n"
 "Last-Translator: Christophe <capersys@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/nextcloud-budget/"
 "budget/fr/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.2.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: /w/lib/Controller/AccountController.php:80
 #: /w/lib/Controller/ApiV1AccountController.php:57
@@ -252,6 +252,8 @@ msgstr "Le portail de paiement n'a pas pu être ouvert. Réessayez plus tard."
 #, php-format
 msgid "\"%1$s\" is not a public host name. Enter names such as example.org."
 msgstr ""
+"« %1$s » n'est pas un nom d'hôte public. Saisissez des noms tels que "
+"example.org."
 
 #: /w/lib/Controller/AlertController.php:51
 msgid "Failed to retrieve budget alerts"
@@ -1332,17 +1334,13 @@ msgid "No transaction IDs provided"
 msgstr "Aucun identifiant d'opération fourni"
 
 #: /w/lib/Controller/BulkTransferController.php:55
-#, fuzzy
-#| msgid "Too many transactions in one request (max 500)"
 msgid "Too many transactions in one request"
-msgstr "Trop d'opérations dans une seule requête (maximum 500)"
+msgstr "Trop d'opérations dans une seule requête"
 
 #: /w/lib/Controller/BulkTransferController.php:73
 #: /w/src/modules/transactions/TransactionsModule.js:1394
-#, fuzzy
-#| msgid "Failed to link transactions"
 msgid "Failed to link the transactions"
-msgstr "Échec de la liaison des opérations"
+msgstr "Impossible de lier les opérations"
 
 #: /w/lib/Controller/CalendarFeedController.php:97
 #: /w/src/modules/bills/BillsModule.js:1298
@@ -1527,33 +1525,25 @@ msgid "Failed to import categories"
 msgstr "Échec de l'importation des catégories"
 
 #: /w/lib/Controller/CombinedBudgetController.php:47
-#, fuzzy
-#| msgid "Failed to load contact details"
 msgid "Failed to load combined budgets"
-msgstr "Échec du chargement des détails du contact"
+msgstr "Échec du chargement des budgets consolidés"
 
 #: /w/lib/Controller/CombinedBudgetController.php:76
 #: /w/lib/Controller/CombinedBudgetController.php:88
-#, fuzzy
-#| msgid "Contact not found"
 msgid "Combined budget not found"
-msgstr "Contact introuvable"
+msgstr "Budget consolidé introuvable"
 
 #: /w/lib/Controller/CombinedBudgetController.php:78
 #: /w/src/modules/categories/combinedBudgets.js:266
 #: /w/src/modules/categories/combinedBudgets.js:272
-#, fuzzy
-#| msgid "Failed to delete the project"
 msgid "Failed to delete the combined budget"
-msgstr "Échec de la suppression du projet"
+msgstr "Échec de la suppression du budget consolidé"
 
 #: /w/lib/Controller/CombinedBudgetController.php:90
 #: /w/src/modules/categories/combinedBudgets.js:244
 #: /w/src/modules/categories/combinedBudgets.js:251
-#, fuzzy
-#| msgid "Failed to save the project"
 msgid "Failed to save the combined budget"
-msgstr "Échec de l'enregistrement du projet"
+msgstr "Échec de l'enregistrement du budget consolidé"
 
 #: /w/lib/Controller/DebtController.php:58
 msgid "Failed to retrieve debts"
