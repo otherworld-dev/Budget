@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:55+0000\n"
+"PO-Revision-Date: 2026-12-28 15:56+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -16088,22 +16088,23 @@ msgstr "av {total}"
 
 #: /w/src/modules/transactions/transactionRow.js:314
 msgid "Delete transaction"
-msgstr ""
+msgstr "Ta bort transaktion"
 
 #: /w/src/modules/transactions/transactionRow.js:331
 msgid "Select {description}"
-msgstr ""
+msgstr "Välj {description}"
 
 #: /w/src/modules/transactions/transactionRow.js:378
 msgid ""
 "This amount is set by the transaction split. Open the split to change it."
 msgstr ""
+"Beloppet anges av transaktionens uppdelning. Öppna den för att ändra det."
 
 #: /w/src/modules/transactions/transactionRow.js:399
 #: /w/src/modules/transactions/transactionRow.js:400
 #: /w/templates/index.php:1664
 msgid "More actions"
-msgstr ""
+msgstr "Fler åtgärder"
 
 #: /w/src/modules/transfers/TransfersModule.js:63
 #: /w/src/modules/transfers/TransfersModule.js:78
@@ -16112,58 +16113,58 @@ msgstr "Det gick inte att läsa in överföringar"
 
 #: /w/src/modules/transfers/TransfersModule.js:92
 msgid "Recurring Transfers"
-msgstr ""
+msgstr "Återkommande överföringar"
 
 #: /w/src/modules/transfers/TransfersModule.js:94
 msgid "Detect recurring transfers"
-msgstr ""
+msgstr "Hitta återkommande överföringar"
 
 #: /w/src/modules/transfers/TransfersModule.js:96
 #: /w/src/modules/transfers/TransfersModule.js:1397
 msgid "Find Transfers"
-msgstr ""
+msgstr "Hitta överföringar"
 
 #: /w/src/modules/transfers/TransfersModule.js:98
 msgid "Add new transfer"
-msgstr ""
+msgstr "Lägg till ny överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:100
 #: /w/src/modules/transfers/TransfersModule.js:448
 #: /w/src/modules/transfers/TransfersModule.js:608
 msgid "Add Transfer"
-msgstr ""
+msgstr "Lägg till överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:113
 msgid "Active Transfers"
-msgstr ""
+msgstr "Aktiva överföringar"
 
 #: /w/src/modules/transfers/TransfersModule.js:122 /w/templates/index.php:2825
 msgid "Due This Month"
-msgstr ""
+msgstr "Förfaller den här månaden"
 
 #: /w/src/modules/transfers/TransfersModule.js:131 /w/templates/index.php:2843
 #: /w/templates/index.php:3033
 msgid "Monthly Total"
-msgstr ""
+msgstr "Månadssumma"
 
 #: /w/src/modules/transfers/TransfersModule.js:140
 msgid "Completed This Month"
-msgstr ""
+msgstr "Slutförda den här månaden"
 
 #: /w/src/modules/transfers/TransfersModule.js:147
 msgid "All Transfers"
-msgstr ""
+msgstr "Alla överföringar"
 
 #: /w/src/modules/transfers/TransfersModule.js:148 /w/src/utils/billDates.js:50
 #: /w/templates/index.php:2860
 msgid "Due Soon"
-msgstr ""
+msgstr "Förfaller snart"
 
 #: /w/src/modules/transfers/TransfersModule.js:150
 #: /w/src/utils/incomeStatus.js:55 /w/templates/index.php:1496
 #: /w/templates/index.php:3146
 msgid "Completed"
-msgstr ""
+msgstr "Slutförda"
 
 #: /w/src/modules/transfers/TransfersModule.js:162
 msgid "No recurring transfers yet"
@@ -16174,48 +16175,52 @@ msgid ""
 "Set up automatic transfers between your accounts to automate savings or bill "
 "payments."
 msgstr ""
+"Skapa automatiska överföringar mellan dina konton för att automatisera "
+"sparande eller betalning av räkningar."
 
 #: /w/src/modules/transfers/TransfersModule.js:166
 msgid "Add Your First Transfer"
-msgstr ""
+msgstr "Lägg till din första överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:174
 msgid "Detected Recurring Transfers"
-msgstr ""
+msgstr "Upptäckta återkommande överföringar"
 
 #: /w/src/modules/transfers/TransfersModule.js:177
 msgid ""
 "These recurring transactions may be transfers between your accounts. Select "
 "the ones to add and choose the destination account."
 msgstr ""
+"Dessa återkommande transaktioner kan vara överföringar mellan dina konton. "
+"Välj vilka du vill lägga till och välj mottagarkonto."
 
 #: /w/src/modules/transfers/TransfersModule.js:180
 msgid "Add Selected as Transfers"
-msgstr ""
+msgstr "Lägg till markerade som överföringar"
 
 #: /w/src/modules/transfers/TransfersModule.js:383
 msgid "Edit transfer"
-msgstr ""
+msgstr "Redigera överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:386
 msgid "Delete transfer"
-msgstr ""
+msgstr "Ta bort överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:448
 msgid "Edit Transfer"
-msgstr ""
+msgstr "Redigera överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:466
 msgid "e.g., Monthly Savings"
-msgstr ""
+msgstr "t.ex. månadssparande"
 
 #: /w/src/modules/transfers/TransfersModule.js:477
 msgid "Amount type"
-msgstr ""
+msgstr "Beloppstyp"
 
 #: /w/src/modules/transfers/TransfersModule.js:479
 msgid "Fixed amount"
-msgstr ""
+msgstr "Fast belopp"
 
 #: /w/src/modules/transfers/TransfersModule.js:481
 msgid "Current balance"
@@ -16223,65 +16228,65 @@ msgstr "Aktuellt saldo"
 
 #: /w/src/modules/transfers/TransfersModule.js:482
 msgid "Minimum payment"
-msgstr ""
+msgstr "Minimibetalning"
 
 #: /w/src/modules/transfers/TransfersModule.js:499 /w/templates/index.php:4876
 #: /w/templates/index.php:6997
 msgid "Custom"
-msgstr ""
+msgstr "Anpassad"
 
 #: /w/src/modules/transfers/TransfersModule.js:504
 msgid "From Account"
-msgstr ""
+msgstr "Från konto"
 
 #: /w/src/modules/transfers/TransfersModule.js:516 /w/templates/index.php:6620
 msgid "To Account"
-msgstr ""
+msgstr "Till konto"
 
 #: /w/src/modules/transfers/TransfersModule.js:528
 #: /w/src/modules/transfers/TransfersModule.js:802
 msgid "Day of Month (1-31)"
-msgstr ""
+msgstr "Dag i månaden (1–31)"
 
 #: /w/src/modules/transfers/TransfersModule.js:530
 msgid "e.g., 15"
-msgstr ""
+msgstr "t.ex. 15"
 
 #: /w/src/modules/transfers/TransfersModule.js:536 /w/templates/index.php:7028
 msgid "Due Month"
-msgstr ""
+msgstr "Förfallomånad"
 
 #: /w/src/modules/transfers/TransfersModule.js:540
 msgid "The month the cycle starts from"
-msgstr ""
+msgstr "Månaden då cykeln börjar"
 
 #: /w/src/modules/transfers/TransfersModule.js:555
 msgid "Transaction Description Pattern (Optional)"
-msgstr ""
+msgstr "Mönster för transaktionsbeskrivning (valfritt)"
 
 #: /w/src/modules/transfers/TransfersModule.js:557
 msgid "e.g., Savings Transfer"
-msgstr ""
+msgstr "t.ex. sparöverföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:559
 msgid "Used to match imported transactions"
-msgstr ""
+msgstr "Används för att matcha importerade transaktioner"
 
 #: /w/src/modules/transfers/TransfersModule.js:568
 msgid "Category for created transactions (optional)"
-msgstr ""
+msgstr "Kategori för skapade transaktioner (valfritt)"
 
 #: /w/src/modules/transfers/TransfersModule.js:576
 msgid "Optional notes..."
-msgstr ""
+msgstr "Valfria anteckningar …"
 
 #: /w/src/modules/transfers/TransfersModule.js:583
 msgid "Also create transactions now"
-msgstr ""
+msgstr "Skapa även transaktioner nu"
 
 #: /w/src/modules/transfers/TransfersModule.js:585
 msgid "Creates paired debit/credit transactions immediately"
-msgstr ""
+msgstr "Skapar omedelbart parade debet- och kredittransaktioner"
 
 #: /w/src/modules/transfers/TransfersModule.js:589 /w/templates/index.php:7141
 msgid "Transaction Date"
@@ -16289,60 +16294,64 @@ msgstr "Transaktionsdatum"
 
 #: /w/src/modules/transfers/TransfersModule.js:591 /w/templates/index.php:7143
 msgid "Leave empty to use next due date"
-msgstr ""
+msgstr "Lämna tomt för att använda nästa förfallodatum"
 
 #: /w/src/modules/transfers/TransfersModule.js:598
 msgid "Enable auto-pay (automatically create transactions when due)"
 msgstr ""
+"Aktivera automatisk betalning (skapar transaktioner automatiskt när de "
+"förfaller)"
 
 #: /w/src/modules/transfers/TransfersModule.js:608
 msgid "Update Transfer"
-msgstr ""
+msgstr "Uppdatera överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:679
 msgid ""
 "Pays what was owed at the due date. Later charges roll to the next payment"
 msgstr ""
+"Betalar det som var skyldigt på förfallodatumet. Senare debiteringar förs "
+"till nästa betalning"
 
 #: /w/src/modules/transfers/TransfersModule.js:680
 msgid "Pays everything owed on the card at payment time"
-msgstr ""
+msgstr "Betalar allt som är skyldigt på kortet vid betalningstillfället"
 
 #: /w/src/modules/transfers/TransfersModule.js:681
 msgid "Pays the card's minimum payment, never more than is owed"
-msgstr ""
+msgstr "Betalar kortets minimibelopp, aldrig mer än skulden"
 
 #: /w/src/modules/transfers/TransfersModule.js:700
 msgid "Resolved from the card at each payment"
-msgstr ""
+msgstr "Hämtas från kortet vid varje betalning"
 
 #: /w/src/modules/transfers/TransfersModule.js:791
 msgid "The date this transfer is due. It can be in the past."
-msgstr ""
+msgstr "Datumet då överföringen förfaller. Det kan ligga i det förflutna."
 
 #: /w/src/modules/transfers/TransfersModule.js:803
 msgid "Day of the month when the transfer is due"
-msgstr ""
+msgstr "Dagen i månaden då överföringen förfaller"
 
 #: /w/src/modules/transfers/TransfersModule.js:821
 msgid "The transfer repeats from this date (optional)"
-msgstr ""
+msgstr "Överföringen upprepas från det här datumet (valfritt)"
 
 #: /w/src/modules/transfers/TransfersModule.js:822
 msgid "Transfer only occurs on or after this date (optional)"
-msgstr ""
+msgstr "Överföringen sker bara på eller efter det här datumet (valfritt)"
 
 #: /w/src/modules/transfers/TransfersModule.js:849
 msgid "Please enter the date the transfer is due"
-msgstr ""
+msgstr "Ange datumet då överföringen förfaller"
 
 #: /w/src/modules/transfers/TransfersModule.js:871
 msgid "Please select a source account"
-msgstr ""
+msgstr "Välj ett avsändarkonto"
 
 #: /w/src/modules/transfers/TransfersModule.js:876
 msgid "Please select a destination account"
-msgstr ""
+msgstr "Välj ett mottagarkonto"
 
 #: /w/src/modules/transfers/TransfersModule.js:920
 #: /w/src/modules/transfers/TransfersModule.js:933
@@ -16355,11 +16364,11 @@ msgstr "Överföringen har uppdaterats"
 
 #: /w/src/modules/transfers/TransfersModule.js:924
 msgid "Transfer added"
-msgstr ""
+msgstr "Överföringen lades till"
 
 #: /w/src/modules/transfers/TransfersModule.js:939
 msgid "Are you sure you want to delete this transfer?"
-msgstr ""
+msgstr "Vill du ta bort överföringen?"
 
 #: /w/src/modules/transfers/TransfersModule.js:946
 #: /w/src/modules/transfers/TransfersModule.js:956
@@ -16377,11 +16386,11 @@ msgstr "Det gick inte att uppdatera överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:974
 msgid "Transfer deactivated"
-msgstr ""
+msgstr "Överföringen inaktiverades"
 
 #: /w/src/modules/transfers/TransfersModule.js:974
 msgid "Transfer activated"
-msgstr ""
+msgstr "Överföringen aktiverades"
 
 #: /w/src/modules/transfers/TransfersModule.js:1057
 #: /w/src/modules/transfers/TransfersModule.js:1080
@@ -16393,10 +16402,12 @@ msgid ""
 "The transfer was marked as paid, but no transactions were recorded. Check "
 "both accounts, or add the transfer manually."
 msgstr ""
+"Överföringen markerades som betald men inga transaktioner registrerades. "
+"Kontrollera båda kontona eller lägg till överföringen manuellt."
 
 #: /w/src/modules/transfers/TransfersModule.js:1072
 msgid "Transfer marked as paid"
-msgstr ""
+msgstr "Överföringen markerades som betald"
 
 #: /w/src/modules/transfers/TransfersModule.js:1130
 #: /w/src/modules/transfers/TransfersModule.js:1155
@@ -16410,15 +16421,15 @@ msgstr "Det gick inte att markera överföringen som obetald"
 
 #: /w/src/modules/transfers/TransfersModule.js:1235
 msgid "Payment reverted — the transfer is marked as unpaid."
-msgstr ""
+msgstr "Betalningen återställdes – överföringen är markerad som obetald."
 
 #: /w/src/modules/transfers/TransfersModule.js:1246
 msgid "Statement"
-msgstr ""
+msgstr "Kontoutdrag"
 
 #: /w/src/modules/transfers/TransfersModule.js:1247
 msgid "Full balance"
-msgstr ""
+msgstr "Hela saldot"
 
 #: /w/src/modules/transfers/TransfersModule.js:1248
 msgid "Minimum"
@@ -16426,7 +16437,7 @@ msgstr "Minimum"
 
 #: /w/src/modules/transfers/TransfersModule.js:1251
 msgid "Amount is resolved from the card at each payment"
-msgstr ""
+msgstr "Beloppet hämtas från kortet vid varje betalning"
 
 #: /w/src/modules/transfers/TransfersModule.js:1394
 msgid "Failed to detect recurring transfers"
@@ -16434,28 +16445,28 @@ msgstr "Det gick inte att upptäcka återkommande överföringar"
 
 #: /w/src/modules/transfers/TransfersModule.js:1427
 msgid "From: {account}"
-msgstr ""
+msgstr "Från: {account}"
 
 #: /w/src/modules/transfers/TransfersModule.js:1430
 #: /w/src/modules/transfers/TransfersModule.js:1431
 msgid "To:"
-msgstr ""
+msgstr "Till:"
 
 #: /w/src/modules/transfers/TransfersModule.js:1432
 msgid "— Select destination —"
-msgstr ""
+msgstr "– Välj mottagare –"
 
 #: /w/src/modules/transfers/TransfersModule.js:1463
 msgid "Please select at least one transfer to add"
-msgstr ""
+msgstr "Välj minst en överföring att lägga till"
 
 #: /w/src/modules/transfers/TransfersModule.js:1474
 msgid "Please select a destination account for all selected transfers"
-msgstr ""
+msgstr "Välj ett mottagarkonto för alla markerade överföringar"
 
 #: /w/src/modules/transfers/TransfersModule.js:1480
 msgid "Source and destination accounts must be different"
-msgstr ""
+msgstr "Avsändar- och mottagarkontona måste vara olika"
 
 #: /w/src/modules/transfers/TransfersModule.js:1497
 msgid "%n transfer added successfully"
@@ -16469,15 +16480,15 @@ msgstr "Det gick inte att lägga till valda överföringar"
 
 #: /w/src/utils/accounts.js:229
 msgid "{name} (closed)"
-msgstr ""
+msgstr "{name} (stängt)"
 
 #: /w/src/utils/billDates.js:124
 msgid "Paid {paidDate}, next due {dueDate}"
-msgstr ""
+msgstr "Betald {paidDate}, nästa förfallodatum {dueDate}"
 
 #: /w/src/utils/billDates.js:129 /w/src/utils/billLinkDialog.js:96
 msgid "Paid {date}"
-msgstr ""
+msgstr "Betald {date}"
 
 #: /w/src/utils/billLinkDialog.js:97 /w/src/utils/incomeStatus.js:55
 #: /w/templates/index.php:2964
@@ -16486,27 +16497,32 @@ msgstr "Inaktiv"
 
 #: /w/src/utils/billLinkDialog.js:109 /w/src/utils/matchingDialog.js:34
 msgid "Exact amount"
-msgstr ""
+msgstr "Exakt belopp"
 
 #: /w/src/utils/billLinkDialog.js:116
 msgid ""
 "Choose the bill this transaction paid. It then counts as one of the bill's "
 "payments, in the Bills Calendar too. The bill's due date doesn't change."
 msgstr ""
+"Välj räkningen som transaktionen betalade. Den räknas då som en av "
+"räkningens betalningar, även i Räkningskalendern. Förfallodatumet ändras "
+"inte."
 
 #: /w/src/utils/billLinkDialog.js:118
 msgid ""
 "There are no bills on this account yet. Add the bill first, then link this "
 "payment to it."
 msgstr ""
+"Det finns inga räkningar på kontot ännu. Lägg först till räkningen och länka "
+"sedan betalningen till den."
 
 #: /w/src/utils/billLinkDialog.js:126
 msgid "Link to bill"
-msgstr ""
+msgstr "Länka till räkning"
 
 #: /w/src/utils/billLinkDialog.js:134
 msgid "Link"
-msgstr ""
+msgstr "Länka"
 
 #: /w/src/utils/billUnpaid.js:26
 msgid ""
@@ -16514,6 +16530,10 @@ msgid ""
 "transaction created for the payment deleted. The transaction the payment "
 "used was already in the account: it stays there, still filed under the bill."
 msgstr ""
+"Markera räkningen som obetald? Räkningsschemat återställs och eventuella "
+"transaktioner som skapats för betalningen tas bort. Transaktionen som "
+"användes fanns redan på kontot och stannar där, fortfarande registrerad "
+"under räkningen."
 
 #: /w/src/utils/billUnpaid.js:28
 msgid ""
@@ -16521,23 +16541,26 @@ msgid ""
 "deleted, a linked imported transaction will be unlinked, and the bill "
 "schedule rolled back."
 msgstr ""
+"Markera räkningen som obetald? Transaktioner som skapats för betalningen tas "
+"bort, en länkad importerad transaktion kopplas loss och räkningsschemat "
+"återställs."
 
 #. TRANSLATORS: {amount}, {date} and {due} are placeholders, do NOT translate them. {due} is the date the bill was due that the payment was for.
 #: /w/src/utils/billsCalendarCell.js:64
 msgid "Paid {amount} on {date} for {due}"
-msgstr ""
+msgstr "Betalat {amount} den {date} för {due}"
 
 #: /w/src/utils/billsCalendarCell.js:66
 msgid "Paid {amount} on {date}"
-msgstr ""
+msgstr "Betalat {amount} den {date}"
 
 #: /w/src/utils/billsCalendarCell.js:83 /w/src/utils/billsCalendarCell.js:97
 msgid "Due"
-msgstr ""
+msgstr "Förfaller"
 
 #: /w/src/utils/billsCalendarCell.js:86
 msgid "{amount} still due"
-msgstr ""
+msgstr "{amount} återstår att betala"
 
 #: /w/src/utils/billsCalendarCell.js:95
 msgid "No payment recorded - the bill has moved on from this date"
@@ -16554,51 +16577,51 @@ msgstr "Hem"
 
 #: /w/src/utils/categoryIcons.js:34
 msgid "Electricity"
-msgstr ""
+msgstr "El"
 
 #: /w/src/utils/categoryIcons.js:35
 msgid "Water"
-msgstr ""
+msgstr "Vatten"
 
 #: /w/src/utils/categoryIcons.js:36
 msgid "Heating"
-msgstr ""
+msgstr "Uppvärmning"
 
 #: /w/src/utils/categoryIcons.js:37
 msgid "Internet"
-msgstr ""
+msgstr "Internet"
 
 #: /w/src/utils/categoryIcons.js:38
 msgid "Phone"
-msgstr ""
+msgstr "Telefon"
 
 #: /w/src/utils/categoryIcons.js:39
 msgid "TV"
-msgstr ""
+msgstr "TV"
 
 #: /w/src/utils/categoryIcons.js:40
 msgid "Groceries"
-msgstr ""
+msgstr "Dagligvaror"
 
 #: /w/src/utils/categoryIcons.js:41
 msgid "Food"
-msgstr ""
+msgstr "Mat"
 
 #: /w/src/utils/categoryIcons.js:42
 msgid "Restaurant"
-msgstr ""
+msgstr "Restaurang"
 
 #: /w/src/utils/categoryIcons.js:43
 msgid "Coffee"
-msgstr ""
+msgstr "Kaffe"
 
 #: /w/src/utils/categoryIcons.js:44
 msgid "Drinks"
-msgstr ""
+msgstr "Drycker"
 
 #: /w/src/utils/categoryIcons.js:45
 msgid "Shopping"
-msgstr ""
+msgstr "Shopping"
 
 #: /w/src/utils/categoryIcons.js:46
 msgid "Clothing"
