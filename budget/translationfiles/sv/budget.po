@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:43+0000\n"
+"PO-Revision-Date: 2026-12-28 15:44+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -8593,47 +8593,50 @@ msgstr ""
 
 #: /w/src/modules/bills/BillsModule.js:1314
 msgid "Subscription URL"
-msgstr ""
+msgstr "Prenumerationsadress"
 
 #: /w/src/modules/bills/BillsModule.js:1317
 msgid ""
 "Anyone with this URL can read your bill names and amounts. Regenerate the "
 "link if it leaks."
 msgstr ""
+"Alla med den här adressen kan läsa räkningarnas namn och belopp. Skapa en ny "
+"länk om den läcker."
 
 #: /w/src/modules/bills/BillsModule.js:1319
 msgid "Copy link"
-msgstr ""
+msgstr "Kopiera länk"
 
 #: /w/src/modules/bills/BillsModule.js:1320
 msgid "Regenerate link"
-msgstr ""
+msgstr "Skapa ny länk"
 
 #: /w/src/modules/bills/BillsModule.js:1330
 msgid "Link copied to clipboard"
-msgstr ""
+msgstr "Länken kopierades till urklipp"
 
 #: /w/src/modules/bills/BillsModule.js:1333
 msgid "Press Ctrl+C to copy the selected link"
-msgstr ""
+msgstr "Tryck på Ctrl+C för att kopiera den markerade länken"
 
 #: /w/src/modules/bills/BillsModule.js:1338
 msgid ""
 "Regenerate the link? Existing calendar subscriptions will stop updating."
-msgstr ""
+msgstr "Skapa en ny länk? Befintliga kalenderprenumerationer slutar uppdateras."
 
 #: /w/src/modules/bills/BillsModule.js:1342
 msgid "New link generated"
-msgstr ""
+msgstr "Ny länk skapad"
 
 #: /w/src/modules/bills/BillsModule.js:1487
 #: /w/src/modules/transfers/TransfersModule.js:1066
 msgid "Marked as paid with the payment of {date}"
-msgstr ""
+msgstr "Markerad som betald med betalningen {date}"
 
 #: /w/src/modules/bills/BillsModule.js:1489
 msgid "Bill marked as paid. Linked to existing transaction."
 msgstr ""
+"Räkningen markerades som betald och länkades till en befintlig transaktion."
 
 #: /w/src/modules/bills/BillsModule.js:1493
 msgid ""
@@ -8645,13 +8648,15 @@ msgstr ""
 
 #: /w/src/modules/bills/BillsModule.js:1494
 msgid "Bill marked as paid. No transaction created."
-msgstr ""
+msgstr "Räkningen markerades som betald. Ingen transaktion skapades."
 
 #: /w/src/modules/bills/BillsModule.js:1503
 msgid ""
 "The bill was marked as paid, but linking the selected transaction failed. "
 "You can link it manually from the transaction."
 msgstr ""
+"Räkningen markerades som betald men den valda transaktionen kunde inte "
+"länkas. Du kan länka den manuellt från transaktionen."
 
 #: /w/src/modules/bills/BillsModule.js:1505
 msgid ""
@@ -8664,15 +8669,15 @@ msgstr ""
 
 #: /w/src/modules/bills/BillsModule.js:1507
 msgid "Bill marked as paid — without a transaction."
-msgstr ""
+msgstr "Räkningen markerades som betald utan transaktion."
 
 #: /w/src/modules/bills/BillsModule.js:1517
 msgid "Bill marked as paid. Future transaction created."
-msgstr ""
+msgstr "Räkningen markerades som betald. En framtida transaktion skapades."
 
 #: /w/src/modules/bills/BillsModule.js:1518
 msgid "Bill marked as paid. Transaction created."
-msgstr ""
+msgstr "Räkningen markerades som betald. En transaktion skapades."
 
 #: /w/src/modules/bills/BillsModule.js:1562
 #: /w/src/modules/bills/BillsModule.js:1689
@@ -8680,7 +8685,7 @@ msgstr ""
 #: /w/src/modules/income/IncomeModule.js:842
 #: /w/src/modules/transfers/TransfersModule.js:1194
 msgid "Action undone"
-msgstr ""
+msgstr "Åtgärden ångrades"
 
 #: /w/src/modules/bills/BillsModule.js:1565
 #: /w/src/modules/bills/BillsModule.js:1693
@@ -8696,26 +8701,28 @@ msgid ""
 "Auto-pay is on for this bill — it may pay it again on the next run. Disable "
 "auto-pay first if the payment should not recur."
 msgstr ""
+"Automatisk betalning är aktiverad för räkningen – den kan betalas igen vid "
+"nästa körning. Stäng först av automatisk betalning om den inte ska upprepas."
 
 #: /w/src/modules/bills/BillsModule.js:1606
 msgid "Payment reverted — the bill is marked as unpaid."
-msgstr ""
+msgstr "Betalningen återställdes – räkningen är markerad som obetald."
 
 #: /w/src/modules/bills/BillsModule.js:1630
 #: /w/src/modules/transfers/TransfersModule.js:1120
 msgid "Skip this payment and advance to the next due date?"
-msgstr ""
+msgstr "Hoppa över betalningen och gå vidare till nästa förfallodatum?"
 
 #: /w/src/modules/bills/BillsModule.js:1653
 #: /w/src/modules/transfers/TransfersModule.js:1145
 msgid "Payment skipped. Advanced to next due date."
-msgstr ""
+msgstr "Betalningen hoppades över. Nästa förfallodatum valdes."
 
 #: /w/src/modules/bills/BillsModule.js:1700
 #: /w/src/modules/income/IncomeModule.js:853
 #: /w/src/modules/transfers/TransfersModule.js:1379
 msgid "Detecting..."
-msgstr ""
+msgstr "Söker …"
 
 #: /w/src/modules/bills/BillsModule.js:1706
 #: /w/src/modules/transfers/TransfersModule.js:1387
@@ -8724,11 +8731,11 @@ msgstr "Inga återkommande transaktioner upptäcktes"
 
 #: /w/src/modules/bills/BillsModule.js:1717 /w/templates/index.php:2781
 msgid "Detect Bills"
-msgstr ""
+msgstr "Hitta räkningar"
 
 #: /w/src/modules/bills/BillsModule.js:1759
 msgid "Please select at least one bill to add"
-msgstr ""
+msgstr "Välj minst en räkning att lägga till"
 
 #: /w/src/modules/bills/BillsModule.js:1771
 msgid "%n bill added successfully"
@@ -8753,34 +8760,34 @@ msgstr "Det gick inte att läsa in kategorier"
 
 #: /w/src/modules/categories/CategoriesModule.js:399
 msgid "Collapse"
-msgstr ""
+msgstr "Fäll ihop"
 
 #: /w/src/modules/categories/CategoriesModule.js:399
 msgid "Expand"
-msgstr ""
+msgstr "Fäll ut"
 
 #: /w/src/modules/categories/CategoriesModule.js:412
 msgid "Shared by {owner} — you have full control"
-msgstr ""
+msgstr "Delad av {owner} – du har fullständig kontroll"
 
 #: /w/src/modules/categories/CategoriesModule.js:412
 msgid "Shared (full control)"
-msgstr ""
+msgstr "Delad (fullständig kontroll)"
 
 #: /w/src/modules/categories/CategoriesModule.js:414
 msgid "Shared by {owner} — you can edit"
-msgstr ""
+msgstr "Delad av {owner} – du kan redigera"
 
 #: /w/src/modules/categories/CategoriesModule.js:414
 msgid "Shared (editable)"
-msgstr ""
+msgstr "Delad (redigerbar)"
 
 #: /w/src/modules/categories/CategoriesModule.js:416
 #: /w/src/modules/projects/ProjectsModule.js:58
 #: /w/src/modules/rules/RulesModule.js:144
 #: /w/src/modules/savings/SavingsModule.js:132
 msgid "Shared by {owner}"
-msgstr ""
+msgstr "Delad av {owner}"
 
 #: /w/src/modules/categories/CategoriesModule.js:416
 #: /w/src/modules/projects/ProjectsModule.js:58
@@ -8792,36 +8799,36 @@ msgstr "Delad"
 
 #: /w/src/modules/categories/CategoriesModule.js:418
 msgid "Hidden from your reports — the owner and other viewers are unaffected"
-msgstr ""
+msgstr "Dold från dina rapporter – ägaren och andra läsare påverkas inte"
 
 #: /w/src/modules/categories/CategoriesModule.js:418
 msgid "Hidden from my reports"
-msgstr ""
+msgstr "Dold från mina rapporter"
 
 #: /w/src/modules/categories/CategoriesModule.js:426
 msgid "Show in my reports"
-msgstr ""
+msgstr "Visa i mina rapporter"
 
 #: /w/src/modules/categories/CategoriesModule.js:426
 msgid "Hide from my reports"
-msgstr ""
+msgstr "Dölj från mina rapporter"
 
 #: /w/src/modules/categories/CategoriesModule.js:430
 #: /w/src/modules/categories/combinedBudgets.js:105
 msgid "Delete {name}"
-msgstr ""
+msgstr "Ta bort {name}"
 
 #: /w/src/modules/categories/CategoriesModule.js:516
 msgid "Category hidden from your reports"
-msgstr ""
+msgstr "Kategorin dold från dina rapporter"
 
 #: /w/src/modules/categories/CategoriesModule.js:517
 msgid "Category shown in your reports again"
-msgstr ""
+msgstr "Kategorin visas i dina rapporter igen"
 
 #: /w/src/modules/categories/CategoriesModule.js:700
 msgid "Shared categories can only be reordered among themselves"
-msgstr ""
+msgstr "Delade kategorier kan bara ordnas om sinsemellan"
 
 #: /w/src/modules/categories/CategoriesModule.js:716
 msgid "Category reordered successfully"
@@ -8839,42 +8846,42 @@ msgstr "Kategorin har fått ändrad ordning"
 #: /w/templates/index.php:1697 /w/templates/index.php:2112
 #: /w/templates/index.php:3797 /w/templates/index.php:7373
 msgid "All Accounts"
-msgstr ""
+msgstr "Alla konton"
 
 #: /w/src/modules/categories/CategoriesModule.js:893
 #: /w/templates/index.php:2070 /w/templates/index.php:2278
 msgid "Total Spent"
-msgstr ""
+msgstr "Totalt förbrukat"
 
 #: /w/src/modules/categories/CategoriesModule.js:895
 msgid "Monthly Income"
-msgstr ""
+msgstr "Månadsinkomst"
 
 #: /w/src/modules/categories/CategoriesModule.js:895
 #: /w/templates/index.php:2109
 msgid "Monthly Spending"
-msgstr ""
+msgstr "Månadsutgifter"
 
 #: /w/src/modules/categories/CategoriesModule.js:913
 msgid "Increasing"
-msgstr ""
+msgstr "Ökar"
 
 #: /w/src/modules/categories/CategoriesModule.js:914
 msgid "Decreasing"
-msgstr ""
+msgstr "Minskar"
 
 #: /w/src/modules/categories/CategoriesModule.js:915
 msgid "Stable"
-msgstr ""
+msgstr "Stabil"
 
 #: /w/src/modules/categories/CategoriesModule.js:930
 msgid "This Period"
-msgstr ""
+msgstr "Den här perioden"
 
 #: /w/src/modules/categories/CategoriesModule.js:931
 #: /w/templates/index.php:2100 /w/templates/index.php:3369
 msgid "This Month"
-msgstr ""
+msgstr "Den här månaden"
 
 #: /w/src/modules/categories/CategoriesModule.js:940
 #: /w/templates/index.php:2137
@@ -8885,22 +8892,26 @@ msgstr "Inga transaktioner i denna kategori ännu."
 msgid ""
 "Part of a split transaction. The amount shown is the part in this category."
 msgstr ""
+"Del av en uppdelad transaktion. Beloppet som visas gäller delen i den här "
+"kategorin."
 
 #: /w/src/modules/categories/CategoriesModule.js:969
 #: /w/src/modules/rules/RulesModule.js:1040
 #: /w/src/modules/transactions/transactionRow.js:108
 msgid "Split part"
-msgstr ""
+msgstr "Delpost"
 
 #: /w/src/modules/categories/CategoriesModule.js:970
 msgid "Split part of {total}"
-msgstr ""
+msgstr "Delpost av {total}"
 
 #: /w/src/modules/categories/CategoriesModule.js:1046
 msgid ""
 "Each bar is a budget month starting on day {day}, your Budget Cycle Start "
 "Day in Settings."
 msgstr ""
+"Varje stapel är en budgetmånad som börjar dag {day}, din startdag för "
+"budgetcykeln i Inställningar."
 
 #: /w/src/modules/categories/CategoriesModule.js:1056
 msgid "Spending"
@@ -8908,31 +8919,31 @@ msgstr "Utgifter"
 
 #: /w/src/modules/categories/CategoriesModule.js:1202
 msgid "Root"
-msgstr ""
+msgstr "Rotnivå"
 
 #: /w/src/modules/categories/CategoriesModule.js:1226
 #: /w/templates/index.php:1964 /w/templates/index.php:2028
 msgid "Add Category"
-msgstr ""
+msgstr "Lägg till kategori"
 
 #: /w/src/modules/categories/CategoriesModule.js:1281
 msgid "Edit Shared Category"
-msgstr ""
+msgstr "Redigera delad kategori"
 
 #: /w/src/modules/categories/CategoriesModule.js:1282
 msgid "Edit Category"
-msgstr ""
+msgstr "Redigera kategori"
 
 #: /w/src/modules/categories/CategoriesModule.js:1328
 msgid ""
 "Are you sure you want to delete the category \"{name}\"? This action cannot "
 "be undone."
-msgstr ""
+msgstr "Vill du ta bort kategorin ”{name}”? Det går inte att ångra."
 
 #: /w/src/modules/categories/CategoriesModule.js:1341
 #: /w/src/modules/categories/CategoriesModule.js:1370
 msgid "Category deleted; its transactions are now Uncategorized"
-msgstr ""
+msgstr "Kategorin togs bort. Dess transaktioner saknar nu kategori."
 
 #: /w/src/modules/categories/CategoriesModule.js:1342
 #: /w/src/modules/categories/CategoriesModule.js:1371
@@ -8947,18 +8958,20 @@ msgstr "Det gick inte att ta bort kategori"
 
 #: /w/src/modules/categories/CategoriesModule.js:1359
 msgid "this category"
-msgstr ""
+msgstr "den här kategorin"
 
 #: /w/src/modules/categories/CategoriesModule.js:1361
 msgid ""
 "Are you sure you want to delete \"{name}\"? This action cannot be undone."
-msgstr ""
+msgstr "Vill du ta bort ”{name}”? Det går inte att ångra."
 
 #: /w/src/modules/categories/CategoriesModule.js:1408
 msgid ""
 "This category still has transactions assigned to it. Move them to "
 "Uncategorized and delete \"{name}\"?"
 msgstr ""
+"Kategorin har fortfarande transaktioner. Flytta dem till Utan kategori och "
+"ta bort ”{name}”?"
 
 #: /w/src/modules/categories/CategoriesModule.js:1488
 msgid ""
@@ -9000,7 +9013,7 @@ msgstr "Det gick inte att ändra färg: {errors}"
 #: /w/src/modules/categories/CategoriesModule.js:1658
 #: /w/templates/index.php:7631
 msgid "None (Top Level)"
-msgstr ""
+msgstr "Ingen (översta nivån)"
 
 #: /w/src/modules/categories/CategoriesModule.js:1693
 msgid "Category name is required"
@@ -9038,6 +9051,7 @@ msgid ""
 "{create} new categories will be created. {exists} already exist and will be "
 "left unchanged."
 msgstr ""
+"{create} nya kategorier skapas. {exists} finns redan och lämnas oförändrade."
 
 #: /w/src/modules/categories/CategoriesModule.js:1839
 msgid "%n new category will be created."
@@ -9054,16 +9068,16 @@ msgstr[1] "Importera %n kategorier"
 #: /w/src/modules/categories/CategoriesModule.js:1859
 #: /w/src/modules/settings/ImportFolders.js:296
 msgid "Nothing to import"
-msgstr ""
+msgstr "Inget att importera"
 
 #: /w/src/modules/categories/CategoriesModule.js:1869
 msgid "Exists"
-msgstr ""
+msgstr "Finns redan"
 
 #: /w/src/modules/categories/CategoriesModule.js:1870
 #: /w/src/modules/import/ImportModule.js:2157
 msgid "New"
-msgstr ""
+msgstr "Ny"
 
 #: /w/src/modules/categories/CategoriesModule.js:1897
 msgid "Imported %n category"
@@ -9073,23 +9087,23 @@ msgstr[1] "%n kategorier importerade"
 
 #: /w/src/modules/categories/CategoriesModule.js:2161
 msgid "({amount} of it moved in this month)"
-msgstr ""
+msgstr "({amount} av detta flyttades in den här månaden)"
 
 #: /w/src/modules/categories/CategoriesModule.js:2162
 msgid "({amount} moved out this month)"
-msgstr ""
+msgstr "({amount} flyttades ut den här månaden)"
 
 #: /w/src/modules/categories/CategoriesModule.js:2182
 msgid "Budgets adjusted from {month}"
-msgstr ""
+msgstr "Budgetar justerade från {month}"
 
 #: /w/src/modules/categories/CategoriesModule.js:2183
 msgid "Remove adjustment"
-msgstr ""
+msgstr "Ta bort justering"
 
 #: /w/src/modules/categories/CategoriesModule.js:2196
 msgid "Adjust budgets from this month"
-msgstr ""
+msgstr "Justera budgetar från den här månaden"
 
 #: /w/src/modules/categories/CategoriesModule.js:2212
 msgid ""
@@ -9097,10 +9111,13 @@ msgid ""
 "onwards. Previous months will keep their existing values. You can edit the "
 "new values after confirming."
 msgstr ""
+"Detta sparar de aktuella budgetvärdena som ny grund från {month} och framåt. "
+"Tidigare månader behåller sina värden. Du kan redigera de nya värdena efter "
+"bekräftelsen."
 
 #: /w/src/modules/categories/CategoriesModule.js:2214
 msgid "Adjust budgets from {month}?"
-msgstr ""
+msgstr "Justera budgetar från {month}?"
 
 #: /w/src/modules/categories/CategoriesModule.js:2215
 #: /w/src/utils/dialogs.js:264 /w/src/utils/matchingDialog.js:104
@@ -9151,10 +9168,12 @@ msgstr "Det gick inte att skapa budgetjustering"
 msgid ""
 "Budget adjusted from {month}. You can now edit values for this month onwards."
 msgstr ""
+"Budgeten justerades från {month}. Du kan nu redigera värden från den här "
+"månaden och framåt."
 
 #: /w/src/modules/categories/CategoriesModule.js:2256
 msgid "Budget adjustment created."
-msgstr ""
+msgstr "Budgetjustering skapad."
 
 #: /w/src/modules/categories/CategoriesModule.js:2257
 #: /w/src/modules/transactions/TransactionsModule.js:4811
@@ -9178,85 +9197,90 @@ msgstr "Återkommande"
 #: /w/src/modules/categories/CategoriesModule.js:2693
 #: /w/src/modules/categories/combinedBudgets.js:85
 msgid "{amount} a month"
-msgstr ""
+msgstr "{amount} per månad"
 
 #: /w/src/modules/categories/CategoriesModule.js:2710
 #: /w/src/modules/categories/combinedBudgets.js:82
 msgid "{spent} of {budget} this year"
-msgstr ""
+msgstr "{spent} av {budget} i år"
 
 #: /w/src/modules/categories/CategoriesModule.js:2711
 #: /w/src/modules/categories/combinedBudgets.js:83
 msgid "{spent} of {budget} this quarter"
-msgstr ""
+msgstr "{spent} av {budget} det här kvartalet"
 
 #: /w/src/modules/categories/CategoriesModule.js:2719
 msgid "Go back"
-msgstr ""
+msgstr "Gå tillbaka"
 
 #: /w/src/modules/categories/CategoriesModule.js:2719
 msgid "to the normal budget for {category}"
-msgstr ""
+msgstr "till den vanliga budgeten för {category}"
 
 #: /w/src/modules/categories/CategoriesModule.js:2738
 msgid ""
 "Envelope budgeting on: unspent budget carries to next month. Click to turn "
 "off."
 msgstr ""
+"Kuvertbudgetering är på: oförbrukad budget förs över till nästa månad. "
+"Klicka för att stänga av."
 
 #: /w/src/modules/categories/CategoriesModule.js:2738
 msgid "Turn on envelope budgeting: unspent budget carries to next month"
 msgstr ""
+"Aktivera kuvertbudgetering: oförbrukad budget förs över till nästa månad"
 
 #: /w/src/modules/categories/CategoriesModule.js:2739
 msgid "Envelope budgeting"
-msgstr ""
+msgstr "Kuvertbudgetering"
 
 #: /w/src/modules/categories/CategoriesModule.js:2746
 msgid "Shown in the Bills Calendar as estimated spending. Click to hide it."
-msgstr ""
+msgstr "Visas som beräknade utgifter i Räkningskalendern. Klicka för att dölja."
 
 #: /w/src/modules/categories/CategoriesModule.js:2746
 #: /w/src/modules/categories/CategoriesModule.js:2747
 msgid "Show in Bills Calendar"
-msgstr ""
+msgstr "Visa i Räkningskalendern"
 
 #: /w/src/modules/categories/CategoriesModule.js:2755
 msgid "Budget for {category}"
-msgstr ""
+msgstr "Budget för {category}"
 
 #: /w/src/modules/categories/CategoriesModule.js:2761
 msgid "Auto-calculated from recurring bills/income. Enter a value to override."
 msgstr ""
+"Beräknas automatiskt från återkommande räkningar och inkomster. Ange ett "
+"värde för att ersätta beräkningen."
 
 #: /w/src/modules/categories/CategoriesModule.js:2761
 #: /w/src/modules/pensions/PensionsModule.js:1109
 msgid "auto"
-msgstr ""
+msgstr "auto"
 
 #: /w/src/modules/categories/CategoriesModule.js:2763
 msgid "{base} − {over} overspent = {available} available"
-msgstr ""
+msgstr "{base} − {over} över budget = {available} tillgängligt"
 
 #: /w/src/modules/categories/CategoriesModule.js:2764
 msgid "{base} + {carried} carried = {available} available"
-msgstr ""
+msgstr "{base} + {carried} överfört = {available} tillgängligt"
 
 #: /w/src/modules/categories/CategoriesModule.js:2765
 msgid "(projected)"
-msgstr ""
+msgstr "(prognos)"
 
 #: /w/src/modules/categories/CategoriesModule.js:2770
 msgid "Budget period for {category}"
-msgstr ""
+msgstr "Budgetperiod för {category}"
 
 #: /w/src/modules/categories/CategoriesModule.js:2775
 msgid "A budget for this month only. The normal one applies again after it."
-msgstr ""
+msgstr "En budget bara för den här månaden. Därefter gäller den vanliga igen."
 
 #: /w/src/modules/categories/CategoriesModule.js:2775
 msgid "This month"
-msgstr ""
+msgstr "Den här månaden"
 
 #: /w/src/modules/categories/CategoriesModule.js:2784
 #: /w/src/modules/categories/combinedBudgets.js:93 /w/templates/index.php:2338
