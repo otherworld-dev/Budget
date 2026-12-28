@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:46+0000\n"
+"PO-Revision-Date: 2026-12-28 15:47+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -10473,18 +10473,20 @@ msgid ""
 "Using the default accounts: your current, savings and cash accounts and "
 "credit cards. Change a tick to choose your own."
 msgstr ""
+"Standardkontona används: dina transaktionskonton, sparkonton, kontantkonton "
+"och kreditkort. Ändra markeringarna för att välja egna."
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:97
 msgid "Use the default accounts"
-msgstr ""
+msgstr "Använd standardkontona"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:111
 msgid "Money you have"
-msgstr ""
+msgstr "Pengar du har"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:112
 msgid "Cards and loans"
-msgstr ""
+msgstr "Kort och lån"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:122
 msgid "No accounts yet."
@@ -10493,11 +10495,11 @@ msgstr "Inga konton ännu."
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:125
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:233
 msgid "{name} is left out: there is no exchange rate for its currency yet."
-msgstr ""
+msgstr "{name} utelämnas eftersom växelkurs saknas för dess valuta."
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:130
 msgid "Months to average"
-msgstr ""
+msgstr "Månader för genomsnitt"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:131
 msgid "Last {count} full month"
@@ -10507,11 +10509,11 @@ msgstr[1] "Senaste {count} hela månaderna"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:138
 msgid "Include scheduled payments"
-msgstr ""
+msgstr "Inkludera schemalagda betalningar"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:142
 msgid "Notify me if the runway drops by"
-msgstr ""
+msgstr "Meddela mig om den ekonomiska uthålligheten minskar med"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:143
 msgid "{count} month or more"
@@ -10521,7 +10523,7 @@ msgstr[1] "{count} månader eller mer"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:171
 msgid "Tick at least one account."
-msgstr ""
+msgstr "Markera minst ett konto."
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:58
 msgid "Monthly drain {amount} · last {count} month"
@@ -10537,27 +10539,27 @@ msgstr[1] "Månadsöverskott {amount} · senaste {count} månaderna"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:68
 msgid "On budget: {months}, {until}"
-msgstr ""
+msgstr "Enligt budget: {months}, {until}"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:69
 msgid "On budget: {months}"
-msgstr ""
+msgstr "Enligt budget: {months}"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:74
 msgid "More is coming in than going out"
-msgstr ""
+msgstr "Mer kommer in än går ut"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:75
 msgid "It needs at least one full month of transactions"
-msgstr ""
+msgstr "Det krävs minst en hel månad med transaktioner"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:84
 msgid "{amount} a month going out"
-msgstr ""
+msgstr "{amount} per månad går ut"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:85
 msgid "{amount} a month more coming in"
-msgstr ""
+msgstr "{amount} mer per månad kommer in"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:93
 msgid ""
@@ -10569,11 +10571,11 @@ msgstr ""
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:129 /w/src/utils/runway.js:96
 msgid "At current spending"
-msgstr ""
+msgstr "Med nuvarande utgifter"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:130 /w/src/utils/runway.js:99
 msgid "On budget"
-msgstr ""
+msgstr "Enligt budget"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:148
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:396
@@ -10598,13 +10600,13 @@ msgstr "Läser in …"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:161
 msgid "Open transaction"
-msgstr ""
+msgstr "Öppna transaktion"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:164
 #: /w/src/modules/transactions/TransactionsModule.js:6072
 #: /w/src/utils/matchingDialog.js:49
 msgid "(no description)"
-msgstr ""
+msgstr "(ingen beskrivning)"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:172
 msgid ""
@@ -10631,14 +10633,16 @@ msgid ""
 "Not enough history yet: the average needs at least one full month of "
 "transactions."
 msgstr ""
+"Historik saknas ännu. Genomsnittet kräver minst en hel månad med "
+"transaktioner."
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:199
 msgid "Net drain"
-msgstr ""
+msgstr "Nettoutflöde"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:199
 msgid "Net surplus"
-msgstr ""
+msgstr "Nettoöverskott"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:204
 msgid ""
@@ -10666,14 +10670,14 @@ msgstr[1] "Utelämnade ur genomsnittet: {count} transaktioner, {amount}"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:214
 msgid "These are marked \"Exclude from forecast\". Open one to change that."
-msgstr ""
+msgstr "Dessa är markerade ”Uteslut från prognos”. Öppna en för att ändra det."
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:251
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:350
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:374
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:410
 msgid "The runway could not be loaded"
-msgstr ""
+msgstr "Den ekonomiska uthålligheten kunde inte läsas in"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:258
 msgid "No accounts are counted"
@@ -10685,7 +10689,7 @@ msgstr "Det gick inte att spara inställningarna för ekonomisk uthållighet"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:424
 msgid "Runway settings saved"
-msgstr ""
+msgstr "Inställningarna för ekonomisk uthållighet sparades"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:115
 msgid "No rate available"
@@ -10693,19 +10697,19 @@ msgstr "Ingen kurs tillgänglig"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:125
 msgid "Edit manual rate"
-msgstr ""
+msgstr "Redigera manuell kurs"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:128
 msgid "Remove manual rate"
-msgstr ""
+msgstr "Ta bort manuell kurs"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:132
 msgid "Set manual rate"
-msgstr ""
+msgstr "Ange manuell kurs"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:172
 msgid "Manual"
-msgstr ""
+msgstr "Manuell"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:173
 #: /w/src/modules/investments/InvestmentsModule.js:592
@@ -10716,20 +10720,20 @@ msgstr "Ingen"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:268
 msgid "Edit Manual Rate"
-msgstr ""
+msgstr "Redigera manuell kurs"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:268
 #: /w/templates/index.php:6553
 msgid "Set Manual Rate"
-msgstr ""
+msgstr "Ange manuell kurs"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:297
 msgid "Please enter a rate value"
-msgstr ""
+msgstr "Ange en kurs"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:312
 msgid "Manual rate set for {currency}"
-msgstr ""
+msgstr "Manuell kurs angiven för {currency}"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:317
 msgid "Failed to save manual rate"
@@ -10739,23 +10743,25 @@ msgstr "Det gick inte att spara manuell kurs"
 msgid ""
 "Remove manual rate for {currency}? It will revert to the automatic rate."
 msgstr ""
+"Ta bort den manuella kursen för {currency}? Den automatiska kursen börjar "
+"gälla igen."
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:330
 msgid "Manual rate removed for {currency}"
-msgstr ""
+msgstr "Manuell kurs borttagen för {currency}"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:342
 msgid "Refreshing…"
-msgstr ""
+msgstr "Uppdaterar …"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:347
 msgid "Exchange rates refreshed"
-msgstr ""
+msgstr "Växelkurserna uppdaterades"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:355
 #: /w/templates/index.php:4528
 msgid "Refresh Rates"
-msgstr ""
+msgstr "Uppdatera växelkurser"
 
 #: /w/src/modules/forecast/ForecastModule.js:107
 msgid "Failed to load forecast data"
@@ -10763,40 +10769,40 @@ msgstr "Det gick inte att läsa in prognosdata"
 
 #: /w/src/modules/forecast/ForecastModule.js:204
 msgid "What if"
-msgstr ""
+msgstr "Tänk om"
 
 #: /w/src/modules/forecast/ForecastModule.js:239
 msgid "By {month} your balance would be {amount}."
-msgstr ""
+msgstr "I {month} skulle ditt saldo vara {amount}."
 
 #: /w/src/modules/forecast/ForecastModule.js:247
 msgid "{change} compared with the forecast"
-msgstr ""
+msgstr "{change} jämfört med prognosen"
 
 #: /w/src/modules/forecast/ForecastModule.js:254
 msgid "Your balance would go below zero in {month}."
-msgstr ""
+msgstr "Ditt saldo skulle gå under noll i {month}."
 
 #: /w/src/modules/forecast/ForecastModule.js:258
 msgid "Lowest point: {amount} in {month}."
-msgstr ""
+msgstr "Lägsta punkt: {amount} i {month}."
 
 #: /w/src/modules/forecast/ForecastModule.js:309
 msgid "{rate} of income saved"
-msgstr ""
+msgstr "{rate} av inkomsten sparad"
 
 #: /w/src/modules/forecast/ForecastModule.js:360 /w/templates/index.php:1337
 #: /w/templates/index.php:3237
 msgid "Projected Balance"
-msgstr ""
+msgstr "Beräknat saldo"
 
 #: /w/src/modules/forecast/ForecastModule.js:408
 msgid "Projected Income"
-msgstr ""
+msgstr "Beräknad inkomst"
 
 #: /w/src/modules/forecast/ForecastModule.js:409
 msgid "Projected Expenses"
-msgstr ""
+msgstr "Beräknade utgifter"
 
 #: /w/src/modules/forecast/ForecastModule.js:427
 msgid "No category data available"
@@ -10804,11 +10810,11 @@ msgstr "Inga kategoridata tillgängliga"
 
 #: /w/src/modules/forecast/ForecastModule.js:443
 msgid "{amount}/mo"
-msgstr ""
+msgstr "{amount}/mån"
 
 #: /w/src/modules/forecast/ForecastModule.js:476
 msgid "Based on {months} month(s) of data ({count} transactions)"
-msgstr ""
+msgstr "Baserat på {months} månaders data ({count} transaktioner)"
 
 #: /w/src/modules/help/HelpModule.js:27
 msgid ""
@@ -10816,30 +10822,43 @@ msgid ""
 "rearrange, add, or remove tiles. Click the gear icon on the Accounts tile to "
 "reorder or hide accounts."
 msgstr ""
+"Din ekonomiska översikt med anpassningsbara rutor. Lås upp instrumentpanelen "
+"för att flytta, lägga till eller ta bort rutor. Klicka på kugghjulet i "
+"kontorutan för att ordna om eller dölja konton."
 
 #: /w/src/modules/help/HelpModule.js:28
 msgid ""
 "Manage bank accounts, credit cards, cash, and crypto across 45+ currencies. "
 "Click an account to see its transaction history and balance details."
 msgstr ""
+"Hantera bankkonton, kreditkort, kontanter och kryptovalutor i över 45 "
+"valutor. Klicka på ett konto för att se transaktionshistorik och "
+"saldoinformation."
 
 #: /w/src/modules/help/HelpModule.js:29
 msgid ""
 "Add, edit, filter, and bulk-manage transactions. Use the Filters button for "
 "advanced search. Split transactions across categories."
 msgstr ""
+"Lägg till, redigera, filtrera och hantera flera transaktioner samtidigt. "
+"Använd knappen Filter för avancerad sökning. Dela upp transaktioner mellan "
+"kategorier."
 
 #: /w/src/modules/help/HelpModule.js:30
 msgid ""
 "Organise transactions with a hierarchical category tree. Drag to reorder. "
 "Click a category to see spending analytics."
 msgstr ""
+"Ordna transaktioner i ett kategoriträd. Dra för att ändra ordningen. Klicka "
+"på en kategori för att analysera utgifterna."
 
 #: /w/src/modules/help/HelpModule.js:31
 msgid ""
 "Create tag sets per category for multi-dimensional tracking (e.g. store, "
 "project, payment method)."
 msgstr ""
+"Skapa etikettuppsättningar per kategori för flerdimensionell uppföljning, "
+"t.ex. butik, projekt och betalningsmetod."
 
 #: /w/src/modules/help/HelpModule.js:32
 msgid ""
@@ -10847,30 +10866,42 @@ msgid ""
 "and yearly periods. Use \"Adjust budgets from this month\" to set different "
 "values for future months."
 msgstr ""
+"Ange utgiftsgränser per kategori. Växla mellan vecko-, månads-, kvartals- "
+"och årsperioder. Använd ”Justera budgetar från den här månaden” för att ange "
+"andra värden för kommande månader."
 
 #: /w/src/modules/help/HelpModule.js:33
 msgid ""
 "Track recurring income sources. Use \"Detect Income\" to auto-find patterns. "
 "Mark income as received to create transactions."
 msgstr ""
+"Följ återkommande inkomstkällor. Använd ”Upptäck inkomster” för att hitta "
+"mönster automatiskt. Markera inkomster som mottagna för att skapa "
+"transaktioner."
 
 #: /w/src/modules/help/HelpModule.js:34
 msgid ""
 "Track recurring payments with auto-pay, custom frequencies, and "
 "notifications. View the bills calendar in Reports."
 msgstr ""
+"Följ återkommande betalningar med automatisk betalning, anpassade intervall "
+"och aviseringar. Visa räkningskalendern i Rapporter."
 
 #: /w/src/modules/help/HelpModule.js:35
 msgid ""
 "Set up recurring or one-time transfers between your accounts with auto-pay "
 "support."
 msgstr ""
+"Skapa återkommande överföringar eller engångsöverföringar mellan dina konton "
+"med stöd för automatisk betalning."
 
 #: /w/src/modules/help/HelpModule.js:36
 msgid ""
 "Set financial targets and track progress. Link goals to tags for automatic "
 "amount calculation."
 msgstr ""
+"Ange ekonomiska mål och följ utvecklingen. Länka mål till etiketter för "
+"automatisk beloppsberäkning."
 
 #: /w/src/modules/help/HelpModule.js:37
 msgid ""
@@ -10878,34 +10909,45 @@ msgid ""
 "a category and its subcategories between two dates, can give its "
 "subcategories amounts of their own, and does not reset each month."
 msgstr ""
+"En budget för ett arbete som pågår i flera månader, t.ex. en renovering. Den "
+"omfattar en kategori och dess underkategorier mellan två datum, kan ge "
+"underkategorierna egna belopp och börjar inte om varje månad."
 
 #: /w/src/modules/help/HelpModule.js:38
 msgid ""
 "Plan debt repayment using avalanche (highest interest first) or snowball "
 "(smallest balance first) strategies."
 msgstr ""
+"Planera skuldåterbetalning med lavinmetoden (högsta räntan först) eller "
+"snöbollsmetoden (lägsta saldot först)."
 
 #: /w/src/modules/help/HelpModule.js:39
 msgid "Track retirement accounts with contributions and growth projections."
-msgstr ""
+msgstr "Följ pensionskonton med inbetalningar och tillväxtprognoser."
 
 #: /w/src/modules/help/HelpModule.js:40
 msgid ""
 "Track non-liquid assets like property, vehicles, and collectibles with value "
 "snapshots over time."
 msgstr ""
+"Följ mindre likvida tillgångar som fastigheter, fordon och samlarföremål med "
+"ögonblicksbilder av värdet över tid."
 
 #: /w/src/modules/help/HelpModule.js:41
 msgid ""
 "Split expenses with contacts and track who owes whom. Record settlements to "
 "clear debts."
 msgstr ""
+"Dela utgifter med kontakter och följ vem som är skyldig vem pengar. "
+"Registrera regleringar för att kvitta skulder."
 
 #: /w/src/modules/help/HelpModule.js:42
 msgid ""
 "Predict future account balances using historical spending patterns and "
 "scenario modeling."
 msgstr ""
+"Förutsäg framtida kontosaldon med historiska utgiftsmönster och "
+"scenariomodeller."
 
 #: /w/src/modules/help/HelpModule.js:43
 msgid ""
@@ -10913,46 +10955,61 @@ msgid ""
 "Add the runway tiles from the dashboard, choose which accounts count, and "
 "list planned one-off amounts."
 msgstr ""
+"Se hur länge pengarna räcker med nuvarande utgifter och enligt budget. Lägg "
+"till rutorna för ekonomisk uthållighet på instrumentpanelen, välj vilka "
+"konton som ska räknas med och ange planerade engångsbelopp."
 
 #: /w/src/modules/help/HelpModule.js:44
 msgid ""
 "Six report types: budget analysis, spending by category, income vs expenses, "
 "year-over-year, bills calendar, and net worth history."
 msgstr ""
+"Sex rapporttyper: budgetanalys, utgifter per kategori, inkomster jämfört med "
+"utgifter, årsjämförelse, räkningskalender och historik över nettoförmögenhet."
 
 #: /w/src/modules/help/HelpModule.js:45
 msgid ""
 "Import bank statements from CSV, OFX, or QIF files. Auto-detects delimiters "
 "and supports European number formats."
 msgstr ""
+"Importera kontoutdrag från CSV-, OFX- eller QIF-filer. Avgränsare upptäcks "
+"automatiskt och europeiska talformat stöds."
 
 #: /w/src/modules/help/HelpModule.js:46
 msgid ""
 "Auto-categorise transactions with pattern-based rules. Build complex "
 "criteria with AND/OR/NOT logic and preview matches."
 msgstr ""
+"Kategorisera transaktioner automatiskt med mönsterbaserade regler. Skapa "
+"komplexa villkor med OCH/ELLER/INTE och förhandsvisa träffar."
 
 #: /w/src/modules/help/HelpModule.js:47
 msgid ""
 "View and manage currency exchange rates. ECB rates for fiat, CoinGecko for "
 "crypto. Add manual overrides."
 msgstr ""
+"Visa och hantera växelkurser. ECB:s kurser används för vanliga valutor och "
+"CoinGecko för kryptovalutor. Ange manuella kurser vid behov."
 
 #: /w/src/modules/help/HelpModule.js:48
 msgid ""
 "Share your budget data with other Nextcloud users for household or team "
 "financial management."
 msgstr ""
+"Dela dina budgetdata med andra Nextcloud-användare för att hantera "
+"hushållets eller teamets ekonomi."
 
 #: /w/src/modules/help/HelpModule.js:49
 msgid ""
 "Connect external bank accounts for automatic transaction imports via "
 "GoCardless (UK/EU) or SimpleFIN (US). Beta feature."
 msgstr ""
+"Anslut externa bankkonton för automatisk import av transaktioner via "
+"GoCardless (Storbritannien/EU) eller SimpleFIN (USA). Betafunktion."
 
 #: /w/src/modules/help/HelpModule.js:50
 msgid "Receipt Scanning"
-msgstr ""
+msgstr "Kvittoskanning"
 
 #: /w/src/modules/help/HelpModule.js:50
 msgid ""
@@ -10960,10 +11017,13 @@ msgid ""
 "provider, or a hosted service. Off by default; the scan buttons themselves "
 "arrive in the next release."
 msgstr ""
+"Välj vem som läser fotograferade kvitton: en lokal modell, serverns AI-"
+"leverantör eller en värdtjänst. Avstängt som standard. Själva "
+"skanningsknapparna kommer i nästa version."
 
 #: /w/src/modules/help/HelpModule.js:51
 msgid "REST API"
-msgstr ""
+msgstr "REST-API"
 
 #: /w/src/modules/help/HelpModule.js:51
 msgid ""
@@ -10971,35 +11031,42 @@ msgid ""
 "app, a script, or an automation workflow. Authenticates with a Nextcloud app "
 "password."
 msgstr ""
+"Läs din budget och registrera transaktioner utanför webbgränssnittet via en "
+"telefonapp, ett skript eller ett automatiseringsflöde. Autentisering sker "
+"med ett Nextcloud-applösenord."
 
 #: /w/src/modules/help/HelpModule.js:52
 msgid ""
 "Configure currency, date format, number format, notifications, import "
 "preferences, security, and data migration."
 msgstr ""
+"Konfigurera valuta, datumformat, talformat, aviseringar, "
+"importinställningar, säkerhet och datamigrering."
 
 #: /w/src/modules/help/HelpModule.js:53 /w/templates/index.php:297
 #: /w/templates/index.php:5393 /w/templates/index.php:8479
 msgid "Help & Docs"
-msgstr ""
+msgstr "Hjälp och dokumentation"
 
 #: /w/src/modules/help/HelpModule.js:53
 msgid ""
 "Every guide, the Quick Add page URL, and the system information to paste "
 "into a bug report."
 msgstr ""
+"Alla guider, webbadressen till Snabblägg till och systeminformationen att "
+"klistra in i en felrapport."
 
 #: /w/src/modules/help/HelpModule.js:189 /w/src/modules/help/HelpModule.js:193
 msgid "URL copied to clipboard"
-msgstr ""
+msgstr "Webbadressen kopierades till urklipp"
 
 #: /w/src/modules/help/HelpModule.js:232
 msgid "Failed API Requests"
-msgstr ""
+msgstr "Misslyckade API-anrop"
 
 #: /w/src/modules/help/HelpModule.js:240
 msgid "JavaScript Errors"
-msgstr ""
+msgstr "JavaScript-fel"
 
 #: /w/src/modules/help/HelpModule.js:247
 msgid "No failed API requests this session"
@@ -11011,7 +11078,7 @@ msgstr "Inga JavaScript-fel under denna session"
 
 #: /w/src/modules/help/HelpModule.js:256
 msgid "Server Logs (Budget)"
-msgstr ""
+msgstr "Serverloggar (Budget)"
 
 #: /w/src/modules/help/HelpModule.js:261
 msgid "No server errors logged"
@@ -11019,7 +11086,7 @@ msgstr "Inga serverfel har loggats"
 
 #: /w/src/modules/help/HelpModule.js:296 /w/src/modules/help/HelpModule.js:305
 msgid "Copied to clipboard"
-msgstr ""
+msgstr "Kopierat till urklipp"
 
 #: /w/src/modules/help/HelpModule.js:310
 msgid "Failed to load system info"
@@ -11031,6 +11098,9 @@ msgid ""
 "created, categories and tags are created as needed, and transfer rows are "
 "skipped."
 msgstr ""
+"Läser en export från Toshl Finance. Varje konto i filen matchas efter namn "
+"eller skapas, kategorier och etiketter skapas vid behov och överföringsrader "
+"hoppas över."
 
 #: /w/src/modules/import/ImportModule.js:103
 msgid ""
@@ -11038,6 +11108,9 @@ msgid ""
 "created in its own currency, categories and tags are created as needed, and "
 "each transfer is imported into both accounts and linked."
 msgstr ""
+"Läser en export från Firefly III. Varje konto matchas efter namn eller "
+"skapas i sin egen valuta, kategorier och etiketter skapas vid behov och "
+"varje överföring importeras till båda kontona och länkas."
 
 #: /w/src/modules/import/ImportModule.js:104
 msgid ""
@@ -11045,6 +11118,9 @@ msgid ""
 "category groups become parent categories, and transfers are linked. Income "
 "assigned to \"Ready to Assign\" is left uncategorized."
 msgstr ""
+"Läser en registerexport från YNAB. Varje konto matchas efter namn eller "
+"skapas, kategorigrupper blir överordnade kategorier och överföringar länkas. "
+"Inkomst tilldelad ”Ready to Assign” lämnas utan kategori."
 
 #: /w/src/modules/import/ImportModule.js:105
 msgid ""
@@ -11052,6 +11128,9 @@ msgid ""
 "category groups become parent categories, split transactions are imported as "
 "their parts, and transfers are linked."
 msgstr ""
+"Läser en export från Actual Budget. Varje konto matchas efter namn eller "
+"skapas, kategorigrupper blir överordnade kategorier, uppdelade transaktioner "
+"importeras som delposter och överföringar länkas."
 
 #: /w/src/modules/import/ImportModule.js:106
 msgid ""
@@ -11059,16 +11138,22 @@ msgid ""
 "categories are created as needed, labels become tags, and transfers and card "
 "payments are linked."
 msgstr ""
+"Läser en transactions.csv från Mint. Varje konto matchas efter namn eller "
+"skapas, kategorier skapas vid behov, etiketter blir taggar och överföringar "
+"och kortbetalningar länkas."
 
 #: /w/src/modules/import/ImportModule.js:107
 msgid ""
 "Reads a Monarch Money download: each account is matched by name or created, "
 "categories are created as needed, and transfers and card payments are linked."
 msgstr ""
+"Läser en nedladdning från Monarch Money. Varje konto matchas efter namn "
+"eller skapas, kategorier skapas vid behov och överföringar och "
+"kortbetalningar länkas."
 
 #: /w/src/modules/import/ImportModule.js:198
 msgid "Rule: {name}"
-msgstr ""
+msgstr "Regel: {name}"
 
 #: /w/src/modules/import/ImportModule.js:220
 msgid "Successfully imported %n transaction"
@@ -11092,42 +11177,43 @@ msgstr[1] "%n transaktioner importerade ({skipped})"
 
 #: /w/src/modules/import/ImportModule.js:281
 msgid "Upload failed"
-msgstr ""
+msgstr "Uppladdningen misslyckades"
 
 #: /w/src/modules/import/ImportModule.js:356
 msgid "Import Format"
-msgstr ""
+msgstr "Importformat"
 
 #: /w/src/modules/import/ImportModule.js:358
 msgid "Custom CSV (manual mapping)"
-msgstr ""
+msgstr "Anpassad CSV (manuell mappning)"
 
 #: /w/src/modules/import/ImportModule.js:359
 #: /w/src/modules/import/ImportModule.js:834
 msgid "My Templates"
-msgstr ""
+msgstr "Mina mallar"
 
 #: /w/src/modules/import/ImportModule.js:360
 msgid "Other apps"
-msgstr ""
+msgstr "Andra appar"
 
 #: /w/src/modules/import/ImportModule.js:363
 msgid "Save mapping as template…"
-msgstr ""
+msgstr "Spara mappning som mall …"
 
 #: /w/src/modules/import/ImportModule.js:364
 #: /w/src/modules/import/ImportModule.js:838
 msgid "Manage templates"
-msgstr ""
+msgstr "Hantera mallar"
 
 #: /w/src/modules/import/ImportModule.js:411
 msgid ""
 "Using saved template. Adjust any column to switch back to a custom mapping."
 msgstr ""
+"Sparad mall används. Justera en kolumn för att återgå till anpassad mappning."
 
 #: /w/src/modules/import/ImportModule.js:620
 msgid "Map the required columns before saving a template"
-msgstr ""
+msgstr "Mappa de obligatoriska kolumnerna innan du sparar en mall"
 
 #: /w/src/modules/import/ImportModule.js:624
 msgid "Map at least one account before saving a template"
