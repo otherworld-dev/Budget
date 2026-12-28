@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 16:03+0000\n"
+"PO-Revision-Date: 2026-12-28 16:04+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -19982,10 +19982,12 @@ msgid ""
 "Put every setting on this page back to its default. Your accounts, "
 "transactions and other data are not touched."
 msgstr ""
+"Återställ alla inställningar på sidan till standardvärdena. Dina konton, "
+"transaktioner och andra data påverkas inte."
 
 #: /w/templates/index.php:5377 /w/templates/index.php:5382
 msgid "Factory Reset"
-msgstr ""
+msgstr "Fabriksåterställning"
 
 #: /w/templates/index.php:5378
 msgid ""
@@ -19993,14 +19995,17 @@ msgid ""
 "categories, settings, and more. Only audit logs will be preserved for "
 "compliance. This action cannot be undone."
 msgstr ""
+"Radera permanent ALLA dina data, inklusive konton, transaktioner, räkningar, "
+"kategorier och inställningar. Endast granskningsloggar sparas för "
+"regelefterlevnad. Åtgärden kan inte ångras."
 
 #: /w/templates/index.php:5398
 msgid "What's new"
-msgstr ""
+msgstr "Nyheter"
 
 #: /w/templates/index.php:5402
 msgid "Open docs site"
-msgstr ""
+msgstr "Öppna dokumentationswebbplatsen"
 
 #: /w/templates/index.php:5406 /w/templates/index.php:8480
 msgid "Report an Issue"
@@ -20008,31 +20013,36 @@ msgstr "Rapportera ett problem"
 
 #: /w/templates/index.php:5414
 msgid "Documentation"
-msgstr ""
+msgstr "Dokumentation"
 
 #: /w/templates/index.php:5415
 msgid ""
 "A guide for every part of the app. Each one opens the full page on the "
 "documentation site."
 msgstr ""
+"En guide för varje del av appen. Varje guide öppnar hela sidan på "
+"dokumentationswebbplatsen."
 
 #: /w/templates/index.php:5426
 msgid "Enjoying the app?"
-msgstr ""
+msgstr "Gillar du appen?"
 
 #: /w/templates/index.php:5427
 msgid ""
 "Budget is free and open source. If it helps you keep your finances straight, "
 "a donation helps keep it maintained — everything works fully without one."
 msgstr ""
+"Budget är gratis och har öppen källkod. Om den hjälper dig att hålla ordning "
+"på ekonomin kan en donation bidra till underhållet. Alla funktioner fungerar "
+"även utan donation."
 
 #: /w/templates/index.php:5444
 msgid "Keyboard Shortcuts"
-msgstr ""
+msgstr "Kortkommandon"
 
 #: /w/templates/index.php:5448
 msgid "Drive Budget from the keyboard"
-msgstr ""
+msgstr "Använd Budget med tangentbordet"
 
 #: /w/templates/index.php:5449
 msgid ""
@@ -20040,36 +20050,41 @@ msgid ""
 "with g followed by a letter, focus search with /, and edit or select rows in "
 "the transaction list without reaching for the mouse."
 msgstr ""
+"Tryck på ? var som helst i appen för att visa alla kortkommandon. Gå mellan "
+"sidor med g följt av en bokstav, aktivera sökning med / och redigera eller "
+"välj rader i transaktionslistan utan mus."
 
 #: /w/templates/index.php:5453
 msgid "Show shortcuts"
-msgstr ""
+msgstr "Visa kortkommandon"
 
 #: /w/templates/index.php:5461
 msgid "Quick Add Page"
-msgstr ""
+msgstr "Sida för snabbtillägg"
 
 #: /w/templates/index.php:5462
 msgid ""
 "A minimal page for adding transactions on mobile. Bookmark this URL or add "
 "it to your home screen."
 msgstr ""
+"En enkel sida för att lägga till transaktioner på mobilen. Bokmärk denna URL "
+"eller lägg till den på hemskärmen."
 
 #: /w/templates/index.php:5464
 msgid "Quick Add Page URL"
-msgstr ""
+msgstr "URL för snabbtillägg"
 
 #: /w/templates/index.php:5467
 msgid "Copy URL"
-msgstr ""
+msgstr "Kopiera URL"
 
 #: /w/templates/index.php:5474
 msgid "System Info"
-msgstr ""
+msgstr "Systeminformation"
 
 #: /w/templates/index.php:5475
 msgid "Copy this information when reporting issues."
-msgstr ""
+msgstr "Kopiera dessa uppgifter när du rapporterar problem."
 
 #: /w/templates/index.php:5481
 msgid "Copy to Clipboard"
@@ -20078,49 +20093,53 @@ msgstr "Kopiera till urklipp"
 #: /w/templates/index.php:5498 /w/templates/index.php:7728
 #: /w/templates/index.php:7760
 msgid "Tag Name"
-msgstr ""
+msgstr "Etikettens namn"
 
 #: /w/templates/index.php:5499
 msgid "e.g., Business, Vacation, Groceries"
-msgstr ""
+msgstr "t.ex. Företag, Semester, Matvaror"
 
 #: /w/templates/index.php:5502 /w/templates/index.php:5769
 #: /w/templates/index.php:7637 /w/templates/index.php:7732
 #: /w/templates/index.php:7764
 msgid "Color"
-msgstr ""
+msgstr "Färg"
 
 #: /w/templates/index.php:5505
 msgid "Color (hex code)"
-msgstr ""
+msgstr "Färg (hexkod)"
 
 #: /w/templates/index.php:5513 /w/templates/index.php:7772
 msgid ""
 "Stop offering this tag when tagging new transactions. Transactions that "
 "already have it keep it."
 msgstr ""
+"Sluta erbjuda etiketten när nya transaktioner märks. Transaktioner som redan "
+"har etiketten behåller den."
 
 #: /w/templates/index.php:5527
 msgid "Save Import Template"
-msgstr ""
+msgstr "Spara importmall"
 
 #: /w/templates/index.php:5532
 msgid "Template Name"
-msgstr ""
+msgstr "Mallens namn"
 
 #: /w/templates/index.php:5533
 msgid "e.g., My Bank Checking"
-msgstr ""
+msgstr "t.ex. Mitt bankkonto"
 
 #: /w/templates/index.php:5534
 msgid ""
 "Saves the current import settings (column mapping or account routing, plus "
 "options) so you can reuse them for future imports."
 msgstr ""
+"Sparar aktuella importinställningar (kolumnkoppling eller kontofördelning "
+"samt alternativ) så att du kan återanvända dem vid framtida importer."
 
 #: /w/templates/index.php:5548
 msgid "Manage Import Templates"
-msgstr ""
+msgstr "Hantera importmallar"
 
 #: /w/templates/index.php:5566
 msgid ""
@@ -20128,6 +20147,9 @@ msgid ""
 "by people you share them with. View transactions only lists the ones in "
 "accounts you can see."
 msgstr ""
+"Beloppen omfattar allt som bokförts i projektets kategorier, även av "
+"personer du delar dem med. Visa transaktioner listar bara dem på konton du "
+"kan se."
 
 #: /w/templates/index.php:5568
 msgid "Subcategory"
@@ -20135,61 +20157,65 @@ msgstr "Underkategori"
 
 #: /w/templates/index.php:5576
 msgid "View transactions"
-msgstr ""
+msgstr "Visa transaktioner"
 
 #: /w/templates/index.php:5591
 msgid "e.g., Going out"
-msgstr ""
+msgstr "t.ex. Nöjen"
 
 #: /w/templates/index.php:5611
 msgid "A category brings its subcategories with it. Each is counted once."
 msgstr ""
+"När du väljer en kategori ingår dess underkategorier. Varje kategori räknas "
+"en gång."
 
 #: /w/templates/index.php:5617
 msgid "Count only some accounts"
-msgstr ""
+msgstr "Räkna bara vissa konton"
 
 #: /w/templates/index.php:5620
 msgid "Otherwise every account counts, except those left out of budgets."
-msgstr ""
+msgstr "Annars räknas alla konton utom de som undantagits från budgetar."
 
 #: /w/templates/index.php:5633 /w/templates/index.php:5656
 msgid "Move money"
-msgstr ""
+msgstr "Flytta pengar"
 
 #: /w/templates/index.php:5651
 msgid "Note (optional)"
-msgstr ""
+msgstr "Anteckning (valfritt)"
 
 #: /w/templates/index.php:5667
 msgid "Project form"
-msgstr ""
+msgstr "Projektformulär"
 
 #: /w/templates/index.php:5670
 msgid "e.g., House renovation"
-msgstr ""
+msgstr "t.ex. Husrenovering"
 
 #: /w/templates/index.php:5675
 msgid ""
 "Everything filed under this category and its subcategories counts towards "
 "the project."
 msgstr ""
+"Allt som bokförs i denna kategori och dess underkategorier räknas till "
+"projektet."
 
 #: /w/templates/index.php:5678
 msgid "Total budget"
-msgstr ""
+msgstr "Total budget"
 
 #: /w/templates/index.php:5687
 msgid "End date (optional)"
-msgstr ""
+msgstr "Slutdatum (valfritt)"
 
 #: /w/templates/index.php:5692
 msgid "Subcategory amounts (optional)"
-msgstr ""
+msgstr "Belopp för underkategorier (valfritt)"
 
 #: /w/templates/index.php:5699
 msgid "Leave these categories out of monthly budgets"
-msgstr ""
+msgstr "Uteslut dessa kategorier från månadsbudgetar"
 
 #: /w/templates/index.php:5701
 msgid ""
@@ -20197,34 +20223,37 @@ msgid ""
 "show as over budget on the Budget page. The spending still counts in reports "
 "and on the dashboard."
 msgstr ""
+"Markerar Undanta från budgetering för kategorin, så att en stor "
+"projekträkning inte visas som överskriden budget på budgetsidan. Utgiften "
+"räknas fortfarande i rapporter och på instrumentpanelen."
 
 #: /w/templates/index.php:5723
 msgid "Goal Name"
-msgstr ""
+msgstr "Målets namn"
 
 #: /w/templates/index.php:5724
 msgid "e.g., Emergency Fund, Vacation, New Car"
-msgstr ""
+msgstr "t.ex. Buffert, Semester, Ny bil"
 
 #: /w/templates/index.php:5728
 msgid "Target Amount"
-msgstr ""
+msgstr "Målbelopp"
 
 #: /w/templates/index.php:5733
 msgid "Current Amount"
-msgstr ""
+msgstr "Aktuellt belopp"
 
 #: /w/templates/index.php:5738
 msgid "Target Date (optional)"
-msgstr ""
+msgstr "Måldatum (valfritt)"
 
 #: /w/templates/index.php:5747
 msgid "Linked Account (optional)"
-msgstr ""
+msgstr "Kopplat konto (valfritt)"
 
 #: /w/templates/index.php:5755
 msgid "Linked Tag (optional)"
-msgstr ""
+msgstr "Kopplad etikett (valfritt)"
 
 #: /w/templates/index.php:5761
 msgid ""
@@ -20233,190 +20262,200 @@ msgid ""
 "counts once, on the savings side. With a linked account, only transactions "
 "in that account count."
 msgstr ""
+"Inkommande pengar med denna etikett läggs till målet och utgående dras av, "
+"även räkningar och överföringar. En märkt överföring mellan dina konton "
+"räknas en gång på sparandesidan. Med ett kopplat konto räknas bara "
+"transaktioner på det kontot."
 
 #: /w/templates/index.php:5764
 msgid ""
 "Current amount will be automatically calculated from tagged transactions."
-msgstr ""
+msgstr "Aktuellt belopp beräknas automatiskt från märkta transaktioner."
 
 #: /w/templates/index.php:5778
 msgid "Any notes about this goal..."
-msgstr ""
+msgstr "Eventuella anteckningar om målet ..."
 
 #: /w/templates/index.php:5785
 msgid "Save Goal"
-msgstr ""
+msgstr "Spara mål"
 
 #: /w/templates/index.php:5796
 msgid "Add to"
-msgstr ""
+msgstr "Lägg till i"
 
 #: /w/templates/index.php:5801
 msgid "Amount to Add"
-msgstr ""
+msgstr "Belopp att lägga till"
 
 #: /w/templates/index.php:5833
 msgid "Basic Information"
-msgstr ""
+msgstr "Grunduppgifter"
 
 #: /w/templates/index.php:5835
 msgid "Pension Name"
-msgstr ""
+msgstr "Pensionens namn"
 
 #: /w/templates/index.php:5836
 msgid "e.g., Company Pension, Vanguard SIPP"
-msgstr ""
+msgstr "t.ex. Tjänstepension, Vanguard SIPP"
 
 #: /w/templates/index.php:5837
 msgid "A descriptive name for this pension"
-msgstr ""
+msgstr "Ett beskrivande namn för pensionen"
 
 #: /w/templates/index.php:5841
 msgid "Pension Type"
-msgstr ""
+msgstr "Pensionstyp"
 
 #: /w/templates/index.php:5843
 msgid "Workplace Pension"
-msgstr ""
+msgstr "Tjänstepension"
 
 #: /w/templates/index.php:5844
 msgid "Personal Pension"
-msgstr ""
+msgstr "Privat pension"
 
 #: /w/templates/index.php:5849
 msgid "Determines which fields are available below"
-msgstr ""
+msgstr "Avgör vilka fält som är tillgängliga nedan"
 
 #: /w/templates/index.php:5854
 msgid "e.g., Scottish Widows, Aviva"
-msgstr ""
+msgstr "t.ex. Scottish Widows, Aviva"
 
 #: /w/templates/index.php:5855
 msgid "Pension provider or scheme administrator"
-msgstr ""
+msgstr "Pensionsbolag eller förvaltare"
 
 #: /w/templates/index.php:5868
 msgid "Financial Details"
-msgstr ""
+msgstr "Ekonomiska uppgifter"
 
 #: /w/templates/index.php:5873
 msgid "Current total value of the pension pot"
-msgstr ""
+msgstr "Pensionskapitalets aktuella totalvärde"
 
 #: /w/templates/index.php:5879
 msgid "Combined employee and employer contribution"
-msgstr ""
+msgstr "Sammanlagd inbetalning från arbetstagare och arbetsgivare"
 
 #: /w/templates/index.php:5883
 #, php-format
 msgid "Expected Annual Return (%%)"
-msgstr ""
+msgstr "Förväntad årlig avkastning (%%)"
 
 #: /w/templates/index.php:5885
 msgid "Estimated yearly growth rate for projections"
-msgstr ""
+msgstr "Beräknad årlig tillväxttakt för prognoser"
 
 #: /w/templates/index.php:5891
 msgid "Age you plan to start drawing this pension"
-msgstr ""
+msgstr "Ålder då du planerar att börja ta ut pensionen"
 
 #: /w/templates/index.php:5895
 msgid "Target Pot at Retirement"
-msgstr ""
+msgstr "Målsatt pensionskapital vid pensionering"
 
 #: /w/templates/index.php:5897
 msgid ""
 "Goal pot value used for the projection progress bar (leave blank for the "
 "default)"
 msgstr ""
+"Målvärde för pensionskapitalet i prognosens förloppsindikator (lämna tomt "
+"för standardvärdet)"
 
 #: /w/templates/index.php:5901
 msgid "Income Details"
-msgstr ""
+msgstr "Inkomstuppgifter"
 
 #: /w/templates/index.php:5904
 msgid "Projected Annual Income"
-msgstr ""
+msgstr "Beräknad årsinkomst"
 
 #: /w/templates/index.php:5906
 msgid "Expected yearly income at retirement"
-msgstr ""
+msgstr "Förväntad årsinkomst vid pensionering"
 
 #: /w/templates/index.php:5910
 msgid "Transfer Value"
-msgstr ""
+msgstr "Överföringsvärde"
 
 #: /w/templates/index.php:5912
 msgid "Cash equivalent transfer value (CETV) if known"
-msgstr ""
+msgstr "Kontant motsvarande överföringsvärde (CETV), om känt"
 
 #: /w/templates/index.php:5918
 msgid "Normal retirement age for this scheme"
-msgstr ""
+msgstr "Normal pensionsålder för denna pensionsplan"
 
 #: /w/templates/index.php:5925
 msgid "Save Pension"
-msgstr ""
+msgstr "Spara pension"
 
 #: /w/templates/index.php:5951
 msgid "Update"
-msgstr ""
+msgstr "Uppdatera"
 
 #: /w/templates/index.php:5974
 msgid "Came from account"
-msgstr ""
+msgstr "Från konto"
 
 #: /w/templates/index.php:5978
 msgid ""
 "Optional: records a matching withdrawal in that account and keeps it out of "
 "your spending"
 msgstr ""
+"Valfritt. Registrerar ett motsvarande uttag på kontot och undantar det från "
+"dina utgifter."
 
 #: /w/templates/index.php:5982
 msgid "e.g., Bonus top-up"
-msgstr ""
+msgstr "t.ex. Extra bonusinbetalning"
 
 #: /w/templates/index.php:5987
 msgid "Log"
-msgstr ""
+msgstr "Registrera"
 
 #: /w/templates/index.php:6010
 msgid "Paid into account"
-msgstr ""
+msgstr "Insatt på konto"
 
 #: /w/templates/index.php:6014
 msgid "Optional: records a matching deposit in that account"
-msgstr ""
+msgstr "Valfritt. Registrerar en motsvarande insättning på kontot."
 
 #: /w/templates/index.php:6018
 msgid "e.g., Tax-free lump sum"
-msgstr ""
+msgstr "t.ex. Skattefritt engångsbelopp"
 
 #: /w/templates/index.php:6023
 msgid "Record"
-msgstr ""
+msgstr "Registrera"
 
 #: /w/templates/index.php:6033
 msgid "Scheduled Contribution"
-msgstr ""
+msgstr "Schemalagd inbetalning"
 
 #: /w/templates/index.php:6050
 msgid "Next Date"
-msgstr ""
+msgstr "Nästa datum"
 
 #: /w/templates/index.php:6054
 msgid "From account"
-msgstr ""
+msgstr "Från konto"
 
 #: /w/templates/index.php:6060
 msgid "Auto-post when due"
-msgstr ""
+msgstr "Bokför automatiskt på förfallodagen"
 
 #: /w/templates/index.php:6061
 msgid ""
 "Automatically record the contribution (and transfer, if an account is set) "
 "on the due date"
 msgstr ""
+"Registrera automatiskt inbetalningen (och överföringen om ett konto angetts) "
+"på förfallodagen"
 
 #: /w/templates/index.php:6099
 msgid "e.g., 42 Maple Street, Tesla Model 3"
