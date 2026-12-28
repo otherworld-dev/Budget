@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:28+0000\n"
+"PO-Revision-Date: 2026-12-28 15:30+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -32,7 +32,7 @@ msgstr "Det gick inte att hämta konton"
 #: /w/lib/Controller/CategoryController.php:714
 #: /w/lib/Controller/TransactionController.php:555
 msgid "Account not found"
-msgstr ""
+msgstr "Kontot hittades inte"
 
 #: /w/lib/Controller/AccountController.php:103
 #: /w/lib/Controller/AccountController.php:692
@@ -513,7 +513,7 @@ msgstr "Det gick inte att läsa in bilagor"
 #: /w/lib/Controller/ApiV1TransactionController.php:1322
 #: /w/lib/Controller/AttachmentController.php:114
 msgid "Attachment not found"
-msgstr ""
+msgstr "Bilagan hittades inte"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1378
 #: /w/lib/Controller/AttachmentController.php:101
@@ -590,7 +590,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:4249
 #: /w/src/modules/transactions/TransactionsModule.js:4332
 msgid "Transaction not found"
-msgstr ""
+msgstr "Transaktionen hittades inte"
 
 #: /w/lib/Controller/AssetController.php:78
 msgid "Failed to retrieve assets"
@@ -660,7 +660,7 @@ msgstr "Det gick inte att uppdatera tillgång"
 
 #: /w/lib/Controller/AssetController.php:279
 msgid "Asset deleted successfully"
-msgstr ""
+msgstr "Tillgången har tagits bort"
 
 #: /w/lib/Controller/AssetController.php:281
 #: /w/src/modules/assets/AssetsModule.js:410
@@ -688,7 +688,7 @@ msgstr "Det gick inte att skapa ögonblicksbild"
 #: /w/lib/Controller/AssetController.php:345
 #: /w/lib/Controller/PensionController.php:377
 msgid "Snapshot deleted successfully"
-msgstr ""
+msgstr "Ögonblicksbilden har tagits bort"
 
 #: /w/lib/Controller/AssetController.php:347
 #: /w/lib/Controller/PensionController.php:379
@@ -723,7 +723,7 @@ msgstr "Det gick inte att bifoga filen"
 
 #: /w/lib/Controller/AttachmentController.php:112
 msgid "Attachment removed"
-msgstr ""
+msgstr "Bilagan har tagits bort"
 
 #: /w/lib/Controller/AttachmentController.php:118
 #: /w/src/modules/transactions/TransactionsModule.js:3222
@@ -794,7 +794,7 @@ msgstr "Det gick inte att synkronisera bankdata"
 
 #: /w/lib/Controller/BankSyncController.php:291
 msgid "Connection not found"
-msgstr ""
+msgstr "Anslutningen hittades inte"
 
 #: /w/lib/Controller/BankSyncController.php:300
 msgid "Failed to fetch mappings"
@@ -816,7 +816,7 @@ msgstr "Det gick inte att uppdatera kontona"
 
 #: /w/lib/Controller/BankSyncController.php:395
 msgid "Institution ID is required"
-msgstr ""
+msgstr "Institutions-ID:t måste anges"
 
 #: /w/lib/Controller/BankSyncController.php:426
 msgid "Failed to re-authorize"
@@ -1410,7 +1410,7 @@ msgstr "Det gick inte att läsa in rapportinställningar"
 #: /w/lib/Service/GranularShareService.php:151
 #: /w/lib/Service/GranularShareService.php:179
 msgid "Category not found"
-msgstr ""
+msgstr "Kategorin hittades inte"
 
 #: /w/lib/Controller/CategoryController.php:659
 #: /w/src/modules/categories/CategoriesModule.js:522
@@ -1459,7 +1459,7 @@ msgstr "Det gick inte att läsa in samlade budgetar"
 #: /w/lib/Controller/CombinedBudgetController.php:76
 #: /w/lib/Controller/CombinedBudgetController.php:88
 msgid "Combined budget not found"
-msgstr ""
+msgstr "Den samlade budgeten hittades inte"
 
 #: /w/lib/Controller/CombinedBudgetController.php:78
 #: /w/src/modules/categories/combinedBudgets.js:266
@@ -1537,7 +1537,7 @@ msgstr "Det gick inte att skapa skuldscenario"
 #: /w/lib/Controller/DebtScenarioController.php:228
 #: /w/lib/Controller/DebtScenarioController.php:256
 msgid "Scenario not found"
-msgstr ""
+msgstr "Scenariot hittades inte"
 
 #: /w/lib/Controller/DebtScenarioController.php:184
 msgid "Failed to update debt scenario"
@@ -1565,7 +1565,7 @@ msgstr "Det gick inte att jämföra skuldscenarier"
 
 #: /w/lib/Controller/EnableBankingController.php:83
 msgid "Application ID is required"
-msgstr ""
+msgstr "App-ID:t måste anges"
 
 #: /w/lib/Controller/EnableBankingController.php:84
 msgid "Invalid private key"
@@ -1592,7 +1592,7 @@ msgstr "Det gick inte att flytta pengarna"
 
 #: /w/lib/Controller/EnvelopeMoveController.php:78
 msgid "Envelope transfer not found"
-msgstr ""
+msgstr "Kuvertöverföringen hittades inte"
 
 #: /w/lib/Controller/EnvelopeMoveController.php:80
 #: /w/src/modules/categories/envelopeMoves.js:195
@@ -1715,7 +1715,7 @@ msgstr "Det gick inte att uppdatera mål"
 
 #: /w/lib/Controller/GoalsController.php:395
 msgid "Goal deleted successfully"
-msgstr ""
+msgstr "Målet har tagits bort"
 
 #: /w/lib/Controller/GoalsController.php:397
 #: /w/src/modules/savings/SavingsModule.js:471
@@ -2027,7 +2027,7 @@ msgstr "Det gick inte att skapa ögonblicksbild av nettoförmögenheten"
 
 #: /w/lib/Controller/NetWorthController.php:112
 msgid "Snapshot deleted"
-msgstr ""
+msgstr "Ögonblicksbilden har tagits bort"
 
 #: /w/lib/Controller/NetWorthController.php:114
 msgid "Snapshot"
@@ -2139,7 +2139,7 @@ msgstr "Det gick inte att uppdatera pension"
 
 #: /w/lib/Controller/PensionController.php:310
 msgid "Pension deleted successfully"
-msgstr ""
+msgstr "Pensionen har tagits bort"
 
 #: /w/lib/Controller/PensionController.php:312
 #: /w/src/modules/pensions/PensionsModule.js:538
@@ -2180,7 +2180,7 @@ msgstr "Det gick inte att registrera uttaget"
 
 #: /w/lib/Controller/PensionController.php:514
 msgid "Contribution deleted successfully"
-msgstr ""
+msgstr "Inbetalningen har tagits bort"
 
 #: /w/lib/Controller/PensionController.php:516
 msgid "Failed to delete contribution"
@@ -2216,7 +2216,7 @@ msgstr "Det gick inte att uppdatera återkommande inbetalning"
 
 #: /w/lib/Controller/PensionController.php:646
 msgid "Recurring contribution deleted"
-msgstr ""
+msgstr "Den återkommande inbetalningen har tagits bort"
 
 #: /w/lib/Controller/PensionController.php:648
 msgid "Failed to delete recurring contribution"
@@ -2401,7 +2401,7 @@ msgstr "Inga data angivna"
 
 #: /w/lib/Controller/RecurringIncomeController.php:437
 msgid "Recurring income deleted"
-msgstr ""
+msgstr "Den återkommande inkomsten har tagits bort"
 
 #: /w/lib/Controller/RecurringIncomeController.php:452
 msgid "Failed to retrieve upcoming income"
@@ -2546,7 +2546,7 @@ msgstr "Det gick inte att hämta inställningar"
 #: /w/lib/Controller/SettingController.php:213
 #: /w/lib/Controller/SettingController.php:545
 msgid "Setting not found"
-msgstr ""
+msgstr "Inställningen hittades inte"
 
 #: /w/lib/Controller/SettingController.php:217
 msgid "Failed to retrieve setting"
@@ -2566,7 +2566,7 @@ msgstr "Ogiltig importmapp: %1$s"
 
 #: /w/lib/Controller/SettingController.php:290
 msgid "Settings updated successfully"
-msgstr ""
+msgstr "Inställningarna har uppdaterats"
 
 #: /w/lib/Controller/SettingController.php:300
 msgid "Failed to update settings"
@@ -2578,7 +2578,7 @@ msgstr ""
 
 #: /w/lib/Controller/SettingController.php:358
 msgid "Setting updated successfully"
-msgstr ""
+msgstr "Inställningen har uppdaterats"
 
 #: /w/lib/Controller/SettingController.php:363
 msgid "Failed to update setting"
@@ -2920,13 +2920,13 @@ msgstr ""
 #: /w/lib/Controller/SharedExpenseController.php:460
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1215
 msgid "Description is required"
-msgstr ""
+msgstr "Beskrivningen måste anges"
 
 #: /w/lib/Controller/SharedExpenseController.php:461
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:683
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1219
 msgid "Date is required"
-msgstr ""
+msgstr "Datumet måste anges"
 
 #: /w/lib/Controller/SharedExpenseController.php:463
 #: /w/lib/Service/CombinedBudgetService.php:164
@@ -3052,7 +3052,7 @@ msgstr "Det gick inte att ta bort etikettuppsättning"
 #: /w/lib/Controller/TagSetController.php:358
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:327
 msgid "Name is required"
-msgstr ""
+msgstr "Namnet måste anges"
 
 #: /w/lib/Controller/TagSetController.php:267
 #: /w/src/modules/tagsets/TagSetsModule.js:488
@@ -7335,7 +7335,7 @@ msgstr "Det gick inte att spara transaktion"
 
 #: /w/src/modules/accounts/AccountsModule.js:2338
 msgid "Transaction saved successfully"
-msgstr ""
+msgstr "Transaktionen har sparats"
 
 #: /w/src/modules/accounts/AccountsModule.js:2426
 #: /w/src/modules/accounts/AccountsModule.js:2441
@@ -7410,7 +7410,7 @@ msgstr ""
 
 #: /w/src/modules/accounts/AccountsModule.js:2766
 msgid "Account saved successfully"
-msgstr ""
+msgstr "Kontot har sparats"
 
 #: /w/src/modules/accounts/AccountsModule.js:2789
 msgid "Unknown error occurred"
@@ -7508,7 +7508,7 @@ msgstr ""
 
 #: /w/src/modules/accounts/AccountsModule.js:3258
 msgid "Account deleted successfully"
-msgstr ""
+msgstr "Kontot har tagits bort"
 
 #: /w/src/modules/accounts/AccountsModule.js:3268
 msgid "Failed to delete account: {error}"
@@ -7648,7 +7648,7 @@ msgstr "Det gick inte att spara tillgång"
 
 #: /w/src/modules/assets/AssetsModule.js:396
 msgid "Asset updated"
-msgstr ""
+msgstr "Tillgången har uppdaterats"
 
 #: /w/src/modules/assets/AssetsModule.js:396
 msgid "Asset added"
@@ -7661,7 +7661,7 @@ msgstr ""
 
 #: /w/src/modules/assets/AssetsModule.js:416
 msgid "Asset deleted"
-msgstr ""
+msgstr "Tillgången har tagits bort"
 
 #: /w/src/modules/assets/AssetsModule.js:627
 msgid "Projected Appreciation"
@@ -7677,7 +7677,7 @@ msgstr "Det gick inte att uppdatera värdet"
 
 #: /w/src/modules/assets/AssetsModule.js:702
 msgid "Value updated"
-msgstr ""
+msgstr "Värdet har uppdaterats"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:185 /w/templates/index.php:4649
 msgid "No bank connections yet. Click \"Add Connection\" to get started."
@@ -7940,7 +7940,7 @@ msgstr ""
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1079
 msgid "Mapping updated"
-msgstr ""
+msgstr "Mappningen har uppdaterats"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1098
 msgid "Accounts refreshed"
@@ -8284,11 +8284,11 @@ msgstr ""
 
 #: /w/src/modules/bills/BillsModule.js:1254
 msgid "Bill created successfully"
-msgstr ""
+msgstr "Räkningen har skapats"
 
 #: /w/src/modules/bills/BillsModule.js:1254
 msgid "Bill updated successfully"
-msgstr ""
+msgstr "Räkningen har uppdaterats"
 
 #: /w/src/modules/bills/BillsModule.js:1258
 msgid "Failed to save bill"
@@ -8304,7 +8304,7 @@ msgstr ""
 
 #: /w/src/modules/bills/BillsModule.js:1280
 msgid "Bill deleted successfully"
-msgstr ""
+msgstr "Räkningen har tagits bort"
 
 #: /w/src/modules/bills/BillsModule.js:1284
 msgid "Failed to delete bill"
@@ -8555,7 +8555,7 @@ msgstr ""
 
 #: /w/src/modules/categories/CategoriesModule.js:716
 msgid "Category reordered successfully"
-msgstr ""
+msgstr "Kategorin har fått ändrad ordning"
 
 #: /w/src/modules/categories/CategoriesModule.js:794
 #: /w/src/modules/dashboard/DashboardModule.js:5584
@@ -8667,7 +8667,7 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:1342
 #: /w/src/modules/categories/CategoriesModule.js:1371
 msgid "Category deleted successfully"
-msgstr ""
+msgstr "Kategorin har tagits bort"
 
 #: /w/src/modules/categories/CategoriesModule.js:1348
 #: /w/src/modules/categories/CategoriesModule.js:1380
@@ -8734,7 +8734,7 @@ msgstr ""
 
 #: /w/src/modules/categories/CategoriesModule.js:1693
 msgid "Category name is required"
-msgstr ""
+msgstr "Kategorinamnet måste anges"
 
 #: /w/src/modules/categories/CategoriesModule.js:1731
 #: /w/src/modules/categories/CategoriesModule.js:1746
@@ -8743,11 +8743,11 @@ msgstr "Det gick inte att spara kategori"
 
 #: /w/src/modules/categories/CategoriesModule.js:1734
 msgid "Category updated successfully"
-msgstr ""
+msgstr "Kategorin har uppdaterats"
 
 #: /w/src/modules/categories/CategoriesModule.js:1734
 msgid "Category created successfully"
-msgstr ""
+msgstr "Kategorin har skapats"
 
 #: /w/src/modules/categories/CategoriesModule.js:1761
 #: /w/src/modules/categories/CategoriesModule.js:1769
@@ -8895,7 +8895,7 @@ msgstr "Ångra"
 
 #: /w/src/modules/categories/CategoriesModule.js:2290
 msgid "Budget adjustment removed"
-msgstr ""
+msgstr "Budgetjusteringen har tagits bort"
 
 #: /w/src/modules/categories/CategoriesModule.js:2293
 msgid "Failed to remove budget adjustment"
@@ -9057,7 +9057,7 @@ msgstr "Det gick inte att uppdatera budgeten: {message}"
 
 #: /w/src/modules/categories/CategoriesModule.js:3061
 msgid "Budget updated"
-msgstr ""
+msgstr "Budgeten har uppdaterats"
 
 #: /w/src/modules/categories/CategoriesModule.js:3160
 msgid "Over-assigned: {income} in, {budgeted} budgeted"
@@ -9136,7 +9136,7 @@ msgstr ""
 
 #: /w/src/modules/categories/combinedBudgets.js:269
 msgid "Combined budget deleted"
-msgstr ""
+msgstr "Den samlade budgeten har tagits bort"
 
 #: /w/src/modules/categories/envelopeMoves.js:59
 msgid "Move money from this envelope to another"
@@ -9186,7 +9186,7 @@ msgstr ""
 
 #: /w/src/modules/categories/envelopeMoves.js:198
 msgid "Envelope transfer deleted"
-msgstr ""
+msgstr "Kuvertöverföringen har tagits bort"
 
 #: /w/src/modules/categories/envelopeMoves.js:218
 msgid ""
@@ -10048,7 +10048,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:6269
 msgid "Tile removed"
-msgstr ""
+msgstr "Rutan har tagits bort"
 
 #: /w/src/modules/dashboard/runway/RunwayChart.js:41
 msgid "Today"
@@ -10874,7 +10874,7 @@ msgstr ""
 
 #: /w/src/modules/import/ImportModule.js:782
 msgid "Import template deleted"
-msgstr ""
+msgstr "Importmallen har tagits bort"
 
 #: /w/src/modules/import/ImportModule.js:791
 msgid "Failed to delete import template"
@@ -11328,11 +11328,11 @@ msgstr ""
 
 #: /w/src/modules/income/IncomeModule.js:612
 msgid "Income source created successfully"
-msgstr ""
+msgstr "Inkomstkällan har skapats"
 
 #: /w/src/modules/income/IncomeModule.js:612
 msgid "Income source updated successfully"
-msgstr ""
+msgstr "Inkomstkällan har uppdaterats"
 
 #: /w/src/modules/income/IncomeModule.js:616
 msgid "Failed to save income"
@@ -11344,7 +11344,7 @@ msgstr ""
 
 #: /w/src/modules/income/IncomeModule.js:628
 msgid "Income source deleted successfully"
-msgstr ""
+msgstr "Inkomstkällan har tagits bort"
 
 #: /w/src/modules/income/IncomeModule.js:632
 msgid "Failed to delete income"
@@ -11635,7 +11635,7 @@ msgstr ""
 
 #: /w/src/modules/investments/InvestmentsModule.js:614
 msgid "Portfolio updated"
-msgstr ""
+msgstr "Portföljen har uppdaterats"
 
 #: /w/src/modules/investments/InvestmentsModule.js:614
 msgid "Portfolio added"
@@ -11653,11 +11653,11 @@ msgstr ""
 
 #: /w/src/modules/investments/InvestmentsModule.js:630
 msgid "Portfolio deleted"
-msgstr ""
+msgstr "Portföljen har tagits bort"
 
 #: /w/src/modules/investments/InvestmentsModule.js:662
 msgid "Security updated"
-msgstr ""
+msgstr "Värdepapperet har uppdaterats"
 
 #: /w/src/modules/investments/InvestmentsModule.js:670
 msgid "Delete {name} and its prices?"
@@ -11665,7 +11665,7 @@ msgstr ""
 
 #: /w/src/modules/investments/InvestmentsModule.js:675
 msgid "Security deleted"
-msgstr ""
+msgstr "Värdepapperet har tagits bort"
 
 #: /w/src/modules/investments/InvestmentsModule.js:685
 msgid "Price of one ({currency})"
@@ -11756,7 +11756,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:3449
 #: /w/src/modules/transactions/TransactionsModule.js:5843
 msgid "Transaction updated"
-msgstr ""
+msgstr "Transaktionen har uppdaterats"
 
 #: /w/src/modules/investments/InvestmentsModule.js:894
 msgid "Transaction added"
@@ -11786,7 +11786,7 @@ msgstr ""
 #: /w/src/modules/investments/InvestmentsModule.js:914
 #: /w/src/modules/transactions/TransactionsModule.js:3955
 msgid "Transaction deleted"
-msgstr ""
+msgstr "Transaktionen har tagits bort"
 
 #: /w/src/modules/investments/investmentMath.js:13 /w/templates/index.php:6339
 msgid "Buy"
@@ -12068,7 +12068,7 @@ msgstr "Det gick inte att spara pension"
 
 #: /w/src/modules/pensions/PensionsModule.js:522
 msgid "Pension updated"
-msgstr ""
+msgstr "Pensionen har uppdaterats"
 
 #: /w/src/modules/pensions/PensionsModule.js:522
 msgid "Pension added"
@@ -12089,7 +12089,7 @@ msgstr ""
 
 #: /w/src/modules/pensions/PensionsModule.js:544
 msgid "Pension deleted"
-msgstr ""
+msgstr "Pensionen har tagits bort"
 
 #: /w/src/modules/pensions/PensionsModule.js:628
 msgid "Balance history is unavailable."
@@ -12193,7 +12193,7 @@ msgstr "Det gick inte att uppdatera saldo"
 
 #: /w/src/modules/pensions/PensionsModule.js:940
 msgid "Balance updated"
-msgstr ""
+msgstr "Saldot har uppdaterats"
 
 #: /w/src/modules/pensions/PensionsModule.js:970
 #: /w/src/modules/pensions/PensionsModule.js:1141 /w/templates/index.php:5976
@@ -12315,7 +12315,7 @@ msgstr ""
 
 #: /w/src/modules/projects/ProjectsModule.js:206
 msgid "Project deleted"
-msgstr ""
+msgstr "Projektet har tagits bort"
 
 #: /w/src/modules/projects/ProjectsModule.js:259
 msgid "Edit Project"
@@ -12352,7 +12352,7 @@ msgstr ""
 
 #: /w/src/modules/projects/ProjectsModule.js:362
 msgid "Project created"
-msgstr ""
+msgstr "Projektet har skapats"
 
 #: /w/src/modules/reports/ReportsModule.js:268
 msgid "1 account"
@@ -12380,7 +12380,7 @@ msgstr ""
 
 #: /w/src/modules/reports/ReportsModule.js:463
 msgid "Saved report deleted"
-msgstr ""
+msgstr "Den sparade rapporten har tagits bort"
 
 #: /w/src/modules/reports/ReportsModule.js:737
 msgid "Failed to generate report"
@@ -12805,11 +12805,11 @@ msgstr ""
 
 #: /w/src/modules/rules/RulesModule.js:1274
 msgid "Rule updated successfully"
-msgstr ""
+msgstr "Regeln har uppdaterats"
 
 #: /w/src/modules/rules/RulesModule.js:1274
 msgid "Rule created successfully"
-msgstr ""
+msgstr "Regeln har skapats"
 
 #: /w/src/modules/rules/RulesModule.js:1283
 msgid "Failed to save rule: {error}"
@@ -12886,7 +12886,7 @@ msgstr ""
 
 #: /w/src/modules/rules/RulesModule.js:1686
 msgid "Rule deleted successfully"
-msgstr ""
+msgstr "Regeln har tagits bort"
 
 #: /w/src/modules/rules/RulesModule.js:1690
 msgid "Failed to delete rule"
@@ -13548,11 +13548,11 @@ msgstr "Det gick inte att spara mål"
 
 #: /w/src/modules/savings/SavingsModule.js:444
 msgid "Goal updated"
-msgstr ""
+msgstr "Målet har uppdaterats"
 
 #: /w/src/modules/savings/SavingsModule.js:444
 msgid "Goal created"
-msgstr ""
+msgstr "Målet har skapats"
 
 #: /w/src/modules/savings/SavingsModule.js:460
 msgid "Are you sure you want to delete this savings goal?"
@@ -13560,7 +13560,7 @@ msgstr ""
 
 #: /w/src/modules/savings/SavingsModule.js:467
 msgid "Goal deleted"
-msgstr ""
+msgstr "Målet har tagits bort"
 
 #: /w/src/modules/savings/SavingsModule.js:481
 #: /w/src/modules/savings/SavingsModule.js:512
@@ -13763,7 +13763,7 @@ msgstr ""
 
 #: /w/src/modules/settings/SettingsModule.js:556
 msgid "Settings saved successfully"
-msgstr ""
+msgstr "Inställningarna har sparats"
 
 #: /w/src/modules/settings/SettingsModule.js:595
 msgid ""
@@ -13819,7 +13819,7 @@ msgstr ""
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:342
 msgid "Contact updated"
-msgstr ""
+msgstr "Kontakten har uppdaterats"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:342
 msgid "Contact added"
@@ -13838,7 +13838,7 @@ msgstr ""
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:368
 msgid "Contact deleted"
-msgstr ""
+msgstr "Kontakten har tagits bort"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:438
 msgid "Failed to load contact details"
@@ -14070,7 +14070,7 @@ msgstr ""
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1286
 msgid "Split removed"
-msgstr ""
+msgstr "Delposten har tagits bort"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1304
 msgid ""
@@ -14080,7 +14080,7 @@ msgstr ""
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1315
 msgid "Expense deleted"
-msgstr ""
+msgstr "Utgiften har tagits bort"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1417
 msgid "You owe {amount}"
@@ -14321,11 +14321,11 @@ msgstr "Det gick inte att spara etikett"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:257
 msgid "Tag updated"
-msgstr ""
+msgstr "Etiketten har uppdaterats"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:257
 msgid "Tag created"
-msgstr ""
+msgstr "Etiketten har skapats"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:264
 #: /w/src/modules/tagsets/TagSetsModule.js:508
@@ -14337,7 +14337,7 @@ msgstr ""
 #: /w/src/modules/tagsets/TagSetsModule.js:513
 #: /w/src/modules/tagsets/TagSetsModule.js:849
 msgid "Tag deleted"
-msgstr ""
+msgstr "Etiketten har tagits bort"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:317
 #: /w/src/modules/tagsets/TagSetsModule.js:326
@@ -14404,7 +14404,7 @@ msgstr ""
 #: /w/src/modules/tagsets/TagSetsModule.js:436
 #: /w/src/modules/tagsets/TagSetsModule.js:888
 msgid "Tag set created successfully"
-msgstr ""
+msgstr "Etikettuppsättningen har skapats"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:448
 msgid ""
@@ -14414,7 +14414,7 @@ msgstr ""
 #: /w/src/modules/tagsets/TagSetsModule.js:453
 #: /w/src/modules/tagsets/TagSetsModule.js:816
 msgid "Tag set deleted"
-msgstr ""
+msgstr "Etikettuppsättningen har tagits bort"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:465
 msgid "Enter tag name:"
@@ -14433,7 +14433,7 @@ msgstr ""
 #: /w/src/modules/tagsets/TagSetsModule.js:485
 #: /w/src/modules/tagsets/TagSetsModule.js:1090
 msgid "Tag created successfully"
-msgstr ""
+msgstr "Etiketten har skapats"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:688
 msgid "Select a category to manage tag sets"
@@ -14461,11 +14461,11 @@ msgstr ""
 
 #: /w/src/modules/tagsets/TagSetsModule.js:962
 msgid "Tag set updated successfully"
-msgstr ""
+msgstr "Etikettuppsättningen har uppdaterats"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:1172
 msgid "Tag updated successfully"
-msgstr ""
+msgstr "Etiketten har uppdaterats"
 
 #: /w/src/modules/transactions/TransactionsModule.js:390
 msgid ""
@@ -15047,7 +15047,7 @@ msgstr "Det går inte att överföra till samma konto"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3341
 msgid "Transfer created successfully"
-msgstr ""
+msgstr "Överföringen har skapats"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3445
 msgid "The transaction was saved, but {count} receipt(s) could not be attached"
@@ -15055,7 +15055,7 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:3449
 msgid "Transaction created"
-msgstr ""
+msgstr "Transaktionen har skapats"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3727
 msgid "Fully allocated"
@@ -15755,7 +15755,7 @@ msgstr "Det gick inte att spara överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:924
 msgid "Transfer updated"
-msgstr ""
+msgstr "Överföringen har uppdaterats"
 
 #: /w/src/modules/transfers/TransfersModule.js:924
 msgid "Transfer added"
@@ -15772,7 +15772,7 @@ msgstr "Det gick inte att ta bort överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:949
 msgid "Transfer deleted"
-msgstr ""
+msgstr "Överföringen har tagits bort"
 
 #: /w/src/modules/transfers/TransfersModule.js:970
 #: /w/src/modules/transfers/TransfersModule.js:982
