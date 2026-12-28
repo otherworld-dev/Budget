@@ -8,19 +8,22 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-28 14:32+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
+"budget/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: /w/lib/Controller/AccountController.php:80
 #: /w/lib/Controller/ApiV1AccountController.php:57
 msgid "Failed to retrieve accounts"
-msgstr ""
+msgstr "Det gick inte att hämta konton"
 
 #: /w/lib/Controller/AccountController.php:90
 #: /w/lib/Controller/AccountController.php:711
@@ -64,7 +67,7 @@ msgstr ""
 #: /w/templates/index.php:5045 /w/templates/index.php:6614
 #: /w/templates/index.php:7371 /w/templates/quick-add.php:39
 msgid "Account"
-msgstr ""
+msgstr "Konto"
 
 #: /w/lib/Controller/AccountController.php:117
 msgid "Invalid JSON data or empty request"
@@ -127,7 +130,7 @@ msgstr ""
 
 #: /w/lib/Controller/AccountController.php:292
 msgid "Failed to create account"
-msgstr ""
+msgstr "Det gick inte att skapa konto"
 
 #: /w/lib/Controller/AccountController.php:308
 #: /w/lib/Controller/BillController.php:1347
@@ -157,7 +160,7 @@ msgstr ""
 
 #: /w/lib/Controller/AccountController.php:543
 msgid "Failed to update account"
-msgstr ""
+msgstr "Det gick inte att uppdatera konto"
 
 #: /w/lib/Controller/AccountController.php:562
 msgid "No account IDs provided"
@@ -166,7 +169,7 @@ msgstr ""
 #: /w/lib/Controller/AccountController.php:597
 #: /w/src/modules/accounts/AccountsModule.js:707
 msgid "Failed to delete accounts"
-msgstr ""
+msgstr "Det gick inte att ta bort konton"
 
 #: /w/lib/Controller/AccountController.php:632
 msgid "Only the account owner can delete an account"
@@ -175,7 +178,7 @@ msgstr ""
 #: /w/lib/Controller/AccountController.php:694
 #: /w/src/modules/accounts/AccountsModule.js:3222
 msgid "Failed to delete account"
-msgstr ""
+msgstr "Det gick inte att ta bort konto"
 
 #: /w/lib/Controller/AccountController.php:718
 msgid "This account has no sensitive banking data to reveal"
@@ -183,11 +186,11 @@ msgstr ""
 
 #: /w/lib/Controller/AccountController.php:744
 msgid "Failed to retrieve account summary"
-msgstr ""
+msgstr "Det gick inte att hämta kontosammanfattning"
 
 #: /w/lib/Controller/AccountController.php:851
 msgid "Failed to reconcile account"
-msgstr ""
+msgstr "Det gick inte att stämma av konto"
 
 #: /w/lib/Controller/AccountController.php:866
 msgid "Too many transactions (max 500)"
@@ -197,7 +200,7 @@ msgstr ""
 #: /w/lib/Controller/ReconciliationController.php:169
 #: /w/src/modules/transactions/TransactionsModule.js:2056
 msgid "Failed to complete reconciliation"
-msgstr ""
+msgstr "Det gick inte att slutföra avstämning"
 
 #: /w/lib/Controller/AccountController.php:925
 msgid "Interest rate must be between 0 and 999.9999"
@@ -214,7 +217,7 @@ msgstr ""
 
 #: /w/lib/Controller/AccountController.php:942
 msgid "Failed to add interest rate"
-msgstr ""
+msgstr "Det gick inte att lägga till räntesats"
 
 #: /w/lib/Controller/AccountController.php:961 /w/src/main.js:2973
 #: /w/src/main.js:3073
@@ -223,7 +226,7 @@ msgstr ""
 
 #: /w/lib/Controller/AccountController.php:970
 msgid "Failed to delete interest rate"
-msgstr ""
+msgstr "Det gick inte att ta bort räntesats"
 
 #: /w/lib/Controller/AdminSettingController.php:45
 msgid "Receipt scanning is not using the Otherworld relay."
@@ -251,20 +254,20 @@ msgstr ""
 
 #: /w/lib/Controller/AlertController.php:51
 msgid "Failed to retrieve budget alerts"
-msgstr ""
+msgstr "Det gick inte att hämta budgetaviseringar"
 
 #: /w/lib/Controller/AlertController.php:64
 msgid "Failed to retrieve budget status"
-msgstr ""
+msgstr "Det gick inte att hämta budgetstatus"
 
 #: /w/lib/Controller/AlertController.php:77
 msgid "Failed to retrieve budget summary"
-msgstr ""
+msgstr "Det gick inte att hämta budgetsammanfattning"
 
 #: /w/lib/Controller/ApiV1BillController.php:62
 #: /w/lib/Controller/BillController.php:1235
 msgid "Failed to retrieve upcoming bills"
-msgstr ""
+msgstr "Det gick inte att hämta kommande räkningar"
 
 #: /w/lib/Controller/ApiV1BudgetController.php:59
 #: /w/lib/Controller/BillController.php:1297
@@ -283,7 +286,7 @@ msgstr ""
 #: /w/lib/Controller/ApiV1BudgetController.php:71
 #: /w/lib/Controller/CategoryController.php:830
 msgid "Failed to retrieve effective budgets"
-msgstr ""
+msgstr "Det gick inte att hämta gällande budgetar"
 
 #: /w/lib/Controller/ApiV1CategoryController.php:62
 #: /w/lib/Controller/CategoryController.php:188
@@ -294,7 +297,7 @@ msgstr ""
 #: /w/lib/Controller/ApiV1CategoryController.php:81
 #: /w/lib/Controller/CategoryController.php:97
 msgid "Failed to retrieve categories"
-msgstr ""
+msgstr "Det gick inte att hämta kategorier"
 
 #: /w/lib/Controller/ApiV1ReceiptController.php:73
 #: /w/lib/Controller/ApiV1TransactionController.php:1358
@@ -328,12 +331,12 @@ msgstr ""
 
 #: /w/lib/Controller/ApiV1RunwayController.php:51
 msgid "Failed to retrieve the runway"
-msgstr ""
+msgstr "Det gick inte att hämta den ekonomiska uthålligheten"
 
 #: /w/lib/Controller/ApiV1TagController.php:58
 #: /w/lib/Controller/TagSetController.php:220
 msgid "Failed to retrieve tags"
-msgstr ""
+msgstr "Det gick inte att hämta etiketter"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:115
 msgid "Invalid date. Use the YYYY-MM-DD format"
@@ -344,7 +347,7 @@ msgstr ""
 #: /w/lib/Controller/TransactionController.php:139
 #: /w/lib/Controller/TransactionController.php:194
 msgid "Failed to retrieve transactions"
-msgstr ""
+msgstr "Det gick inte att hämta transaktioner"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:205
 #: /w/lib/Controller/ApiV1TransactionController.php:618
@@ -387,7 +390,7 @@ msgstr ""
 #: /w/lib/Controller/ApiV1TransactionController.php:387
 #: /w/lib/Controller/ApiV1TransactionController.php:407
 msgid "Failed to retrieve transaction"
-msgstr ""
+msgstr "Det gick inte att hämta transaktion"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:583
 #: /w/lib/Controller/ApiV1TransactionController.php:1669
@@ -431,7 +434,7 @@ msgstr ""
 #: /w/templates/index.php:8134 /w/templates/index.php:8217
 #: /w/templates/quick-add.php:34
 msgid "Date"
-msgstr ""
+msgstr "Datum"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:630
 msgid "Idempotency key too long (64 characters maximum)"
@@ -449,7 +452,7 @@ msgstr ""
 #: /w/lib/Controller/ApiV1TransactionController.php:909
 #: /w/lib/Controller/TransactionController.php:403
 msgid "Failed to create transaction"
-msgstr ""
+msgstr "Det gick inte att skapa transaktion"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:868
 msgid "A transfer needs two different accounts"
@@ -503,7 +506,7 @@ msgstr ""
 #: /w/lib/Controller/AttachmentController.php:59
 #: /w/src/modules/transactions/TransactionsModule.js:3181
 msgid "Failed to load attachments"
-msgstr ""
+msgstr "Det gick inte att läsa in bilagor"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1322
 #: /w/lib/Controller/AttachmentController.php:114
@@ -524,13 +527,13 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:5833
 #: /w/src/modules/transactions/TransactionsModule.js:5847
 msgid "Failed to update transaction"
-msgstr ""
+msgstr "Det gick inte att uppdatera transaktion"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1488
 #: /w/src/modules/transactions/TransactionsModule.js:3945
 #: /w/src/modules/transactions/TransactionsModule.js:3968
 msgid "Failed to delete transaction"
-msgstr ""
+msgstr "Det gick inte att ta bort transaktion"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1556
 msgid ""
@@ -589,7 +592,7 @@ msgstr ""
 
 #: /w/lib/Controller/AssetController.php:78
 msgid "Failed to retrieve assets"
-msgstr ""
+msgstr "Det gick inte att hämta tillgångar"
 
 #: /w/lib/Controller/AssetController.php:90
 msgid "Asset"
@@ -647,11 +650,11 @@ msgstr ""
 
 #: /w/lib/Controller/AssetController.php:180
 msgid "Failed to create asset"
-msgstr ""
+msgstr "Det gick inte att skapa tillgång"
 
 #: /w/lib/Controller/AssetController.php:268
 msgid "Failed to update asset"
-msgstr ""
+msgstr "Det gick inte att uppdatera tillgång"
 
 #: /w/lib/Controller/AssetController.php:279
 msgid "Asset deleted successfully"
@@ -660,12 +663,12 @@ msgstr ""
 #: /w/lib/Controller/AssetController.php:281
 #: /w/src/modules/assets/AssetsModule.js:410
 msgid "Failed to delete asset"
-msgstr ""
+msgstr "Det gick inte att ta bort tillgång"
 
 #: /w/lib/Controller/AssetController.php:297
 #: /w/lib/Controller/PensionController.php:328
 msgid "Failed to retrieve snapshots"
-msgstr ""
+msgstr "Det gick inte att hämta ögonblicksbilder"
 
 #: /w/lib/Controller/AssetController.php:317
 msgid "Value and date are required"
@@ -678,7 +681,7 @@ msgstr ""
 #: /w/lib/Controller/AssetController.php:334
 #: /w/lib/Controller/PensionController.php:366
 msgid "Failed to create snapshot"
-msgstr ""
+msgstr "Det gick inte att skapa ögonblicksbild"
 
 #: /w/lib/Controller/AssetController.php:345
 #: /w/lib/Controller/PensionController.php:377
@@ -688,27 +691,27 @@ msgstr ""
 #: /w/lib/Controller/AssetController.php:347
 #: /w/lib/Controller/PensionController.php:379
 msgid "Failed to delete snapshot"
-msgstr ""
+msgstr "Det gick inte att ta bort ögonblicksbild"
 
 #: /w/lib/Controller/AssetController.php:363
 msgid "Failed to retrieve asset summary"
-msgstr ""
+msgstr "Det gick inte att hämta tillgångssammanfattning"
 
 #: /w/lib/Controller/AssetController.php:375
 msgid "Failed to retrieve asset projection"
-msgstr ""
+msgstr "Det gick inte att hämta tillgångsprognos"
 
 #: /w/lib/Controller/AssetController.php:387
 msgid "Failed to retrieve combined asset projection"
-msgstr ""
+msgstr "Det gick inte att hämta samlad tillgångsprognos"
 
 #: /w/lib/Controller/AssetController.php:407
 msgid "Failed to retrieve asset value history"
-msgstr ""
+msgstr "Det gick inte att hämta historik över tillgångsvärden"
 
 #: /w/lib/Controller/AttachmentController.php:76
 msgid "File not found"
-msgstr ""
+msgstr "Filen hittades inte"
 
 #: /w/lib/Controller/AttachmentController.php:78
 #: /w/src/modules/transactions/TransactionsModule.js:3207
@@ -723,7 +726,7 @@ msgstr ""
 #: /w/lib/Controller/AttachmentController.php:118
 #: /w/src/modules/transactions/TransactionsModule.js:3222
 msgid "Failed to remove attachment"
-msgstr ""
+msgstr "Det gick inte att ta bort bilaga"
 
 #: /w/lib/Controller/BankSyncCallbackController.php:90
 msgid ""
@@ -756,7 +759,7 @@ msgstr ""
 
 #: /w/lib/Controller/BankSyncController.php:122
 msgid "Failed to fetch institutions"
-msgstr ""
+msgstr "Det gick inte att hämta institutioner"
 
 #: /w/lib/Controller/BankSyncController.php:153
 msgid "Provider and name are required"
@@ -772,7 +775,7 @@ msgstr ""
 
 #: /w/lib/Controller/BankSyncController.php:197
 msgid "Failed to connect bank"
-msgstr ""
+msgstr "Det gick inte att ansluta till bank"
 
 #: /w/lib/Controller/BankSyncController.php:215
 #: /w/src/modules/bank-sync/BankSyncModule.js:927
@@ -781,7 +784,7 @@ msgstr ""
 
 #: /w/lib/Controller/BankSyncController.php:246
 msgid "Failed to update connection"
-msgstr ""
+msgstr "Det gick inte att uppdatera anslutning"
 
 #: /w/lib/Controller/BankSyncController.php:264
 msgid "Failed to sync bank data"
@@ -793,17 +796,17 @@ msgstr ""
 
 #: /w/lib/Controller/BankSyncController.php:300
 msgid "Failed to fetch mappings"
-msgstr ""
+msgstr "Det gick inte att hämta mappningar"
 
 #: /w/lib/Controller/BankSyncController.php:334
 #: /w/src/modules/bank-sync/BankSyncModule.js:1064
 msgid "Failed to reconcile the balance"
-msgstr ""
+msgstr "Det gick inte att stämma av saldot"
 
 #: /w/lib/Controller/BankSyncController.php:358
 #: /w/src/modules/bank-sync/BankSyncModule.js:1081
 msgid "Failed to update mapping"
-msgstr ""
+msgstr "Det gick inte att uppdatera mappning"
 
 #: /w/lib/Controller/BankSyncController.php:376
 msgid "Failed to refresh accounts"
@@ -832,7 +835,7 @@ msgstr ""
 
 #: /w/lib/Controller/BillController.php:109
 msgid "Failed to retrieve bills"
-msgstr ""
+msgstr "Det gick inte att hämta räkningar"
 
 #: /w/lib/Controller/BillController.php:150
 #: /w/lib/Controller/BillController.php:168
@@ -945,7 +948,7 @@ msgstr ""
 #: /w/lib/Controller/BillController.php:477
 #: /w/src/modules/bills/BillsModule.js:339
 msgid "Failed to create bill"
-msgstr ""
+msgstr "Det gick inte att skapa räkning"
 
 #: /w/lib/Controller/BillController.php:688
 msgid ""
@@ -961,7 +964,7 @@ msgstr ""
 
 #: /w/lib/Controller/BillController.php:878
 msgid "Failed to update bill"
-msgstr ""
+msgstr "Det gick inte att uppdatera räkning"
 
 #: /w/lib/Controller/BillController.php:892
 #: /w/lib/Controller/GoalsController.php:389
@@ -1047,19 +1050,19 @@ msgstr ""
 
 #: /w/lib/Controller/BillController.php:1249
 msgid "Failed to retrieve bills due this month"
-msgstr ""
+msgstr "Det gick inte att hämta räkningar som förfaller den här månaden"
 
 #: /w/lib/Controller/BillController.php:1263
 msgid "Failed to retrieve overdue bills"
-msgstr ""
+msgstr "Det gick inte att hämta förfallna räkningar"
 
 #: /w/lib/Controller/BillController.php:1282
 msgid "Failed to retrieve bill summary"
-msgstr ""
+msgstr "Det gick inte att hämta räkningssammanfattning"
 
 #: /w/lib/Controller/BillController.php:1306
 msgid "Failed to retrieve bill status"
-msgstr ""
+msgstr "Det gick inte att hämta räkningsstatus"
 
 #: /w/lib/Controller/BillController.php:1321
 #: /w/src/modules/bills/BillsModule.js:1714
@@ -1068,7 +1071,7 @@ msgstr ""
 
 #: /w/lib/Controller/BillController.php:1335
 msgid "Failed to load bill suggestions"
-msgstr ""
+msgstr "Det gick inte att läsa in räkningsförslag"
 
 #: /w/lib/Controller/BillController.php:1352
 #: /w/src/modules/bills/BillsModule.js:358
@@ -1077,7 +1080,7 @@ msgstr ""
 
 #: /w/lib/Controller/BillController.php:1401
 msgid "Failed to create bills from detected patterns"
-msgstr ""
+msgstr "Det gick inte att skapa räkningar från upptäckta mönster"
 
 #: /w/lib/Controller/BillController.php:1468
 #: /w/lib/Controller/BillController.php:1502
@@ -1087,11 +1090,11 @@ msgstr ""
 
 #: /w/lib/Controller/BillController.php:1483
 msgid "Failed to generate annual overview"
-msgstr ""
+msgstr "Det gick inte att generera årsöversikt"
 
 #: /w/lib/Controller/BillController.php:1525
 msgid "Failed to export bills calendar"
-msgstr ""
+msgstr "Det gick inte att exportera räkningskalender"
 
 #: /w/lib/Controller/BillController.php:1534
 #: /w/lib/Controller/BillController.php:1719
@@ -1271,7 +1274,7 @@ msgstr ""
 #: /w/lib/Controller/BulkTransferController.php:73
 #: /w/src/modules/transactions/TransactionsModule.js:1394
 msgid "Failed to link the transactions"
-msgstr ""
+msgstr "Det gick inte att länka transaktionerna"
 
 #: /w/lib/Controller/CalendarFeedController.php:97
 #: /w/src/modules/bills/BillsModule.js:1298
@@ -1285,11 +1288,11 @@ msgstr ""
 
 #: /w/lib/Controller/CategoryController.php:134
 msgid "Failed to retrieve category tree"
-msgstr ""
+msgstr "Det gick inte att hämta kategoriträdet"
 
 #: /w/lib/Controller/CategoryController.php:146
 msgid "Failed to retrieve transaction counts"
-msgstr ""
+msgstr "Det gick inte att hämta antal transaktioner"
 
 #: /w/lib/Controller/CategoryController.php:158
 #: /w/lib/Controller/CategoryController.php:482
@@ -1340,12 +1343,12 @@ msgstr ""
 #: /w/lib/Controller/CategoryController.php:363
 #: /w/src/modules/categories/CategoriesModule.js:1554
 msgid "Failed to update category"
-msgstr ""
+msgstr "Det gick inte att uppdatera kategori"
 
 #: /w/lib/Controller/CategoryController.php:385
 #: /w/lib/Service/CategoryService.php:243
 msgid "Parent category not found"
-msgstr ""
+msgstr "Den överordnade kategorin hittades inte."
 
 #: /w/lib/Controller/CategoryController.php:393
 msgid "A category can only be moved under another category with the same owner"
@@ -1396,7 +1399,7 @@ msgstr ""
 
 #: /w/lib/Controller/CategoryController.php:638
 msgid "Failed to load report preferences"
-msgstr ""
+msgstr "Det gick inte att läsa in rapportinställningar"
 
 #: /w/lib/Controller/CategoryController.php:654
 #: /w/lib/Service/EnvelopeMoveService.php:95
@@ -1408,46 +1411,46 @@ msgstr ""
 #: /w/lib/Controller/CategoryController.php:659
 #: /w/src/modules/categories/CategoriesModule.js:522
 msgid "Failed to update report preference"
-msgstr ""
+msgstr "Det gick inte att uppdatera rapportinställning"
 
 #: /w/lib/Controller/CategoryController.php:676
 #: /w/lib/Controller/CategoryController.php:694
 msgid "Failed to retrieve category spending"
-msgstr ""
+msgstr "Det gick inte att hämta utgifter per kategori"
 
 #: /w/lib/Controller/CategoryController.php:782
 msgid "Failed to delete budget snapshot"
-msgstr ""
+msgstr "Det gick inte att ta bort budgetögonblicksbild"
 
 #: /w/lib/Controller/CategoryController.php:795
 msgid "Failed to retrieve snapshot months"
-msgstr ""
+msgstr "Det gick inte att hämta månader för ögonblicksbilder"
 
 #: /w/lib/Controller/CategoryController.php:850
 msgid "Failed to retrieve recurring budgets"
-msgstr ""
+msgstr "Det gick inte att hämta återkommande budgetar"
 
 #: /w/lib/Controller/CategoryTransferController.php:64
 #: /w/src/modules/categories/CategoriesModule.js:1784
 #: /w/src/modules/categories/CategoriesModule.js:1796
 msgid "Failed to export categories"
-msgstr ""
+msgstr "Det gick inte att exportera kategorier"
 
 #: /w/lib/Controller/CategoryTransferController.php:89
 #: /w/src/modules/categories/CategoriesModule.js:1820
 #: /w/src/modules/categories/CategoriesModule.js:1826
 msgid "Failed to read the category file"
-msgstr ""
+msgstr "Det gick inte att läsa kategorifilen"
 
 #: /w/lib/Controller/CategoryTransferController.php:109
 #: /w/src/modules/categories/CategoriesModule.js:1894
 #: /w/src/modules/categories/CategoriesModule.js:1902
 msgid "Failed to import categories"
-msgstr ""
+msgstr "Det gick inte att importera kategorier"
 
 #: /w/lib/Controller/CombinedBudgetController.php:47
 msgid "Failed to load combined budgets"
-msgstr ""
+msgstr "Det gick inte att läsa in samlade budgetar"
 
 #: /w/lib/Controller/CombinedBudgetController.php:76
 #: /w/lib/Controller/CombinedBudgetController.php:88
@@ -1458,21 +1461,21 @@ msgstr ""
 #: /w/src/modules/categories/combinedBudgets.js:266
 #: /w/src/modules/categories/combinedBudgets.js:272
 msgid "Failed to delete the combined budget"
-msgstr ""
+msgstr "Det gick inte att ta bort den samlade budgeten"
 
 #: /w/lib/Controller/CombinedBudgetController.php:90
 #: /w/src/modules/categories/combinedBudgets.js:244
 #: /w/src/modules/categories/combinedBudgets.js:251
 msgid "Failed to save the combined budget"
-msgstr ""
+msgstr "Det gick inte att spara den samlade budgeten"
 
 #: /w/lib/Controller/DebtController.php:58
 msgid "Failed to retrieve debts"
-msgstr ""
+msgstr "Det gick inte att hämta skulder"
 
 #: /w/lib/Controller/DebtController.php:79
 msgid "Failed to retrieve debt summary"
-msgstr ""
+msgstr "Det gick inte att hämta skuldsammanfattning"
 
 #: /w/lib/Controller/DebtController.php:96
 msgid "Invalid strategy. Must be \"avalanche\" or \"snowball\""
@@ -1485,7 +1488,7 @@ msgstr ""
 
 #: /w/lib/Controller/DebtController.php:118
 msgid "Failed to calculate payoff plan"
-msgstr ""
+msgstr "Det gick inte att beräkna återbetalningsplan"
 
 #: /w/lib/Controller/DebtController.php:136
 msgid "Failed to get debt progress"
@@ -1498,7 +1501,7 @@ msgstr ""
 
 #: /w/lib/Controller/DebtScenarioController.php:59
 msgid "Failed to retrieve debt scenarios"
-msgstr ""
+msgstr "Det gick inte att hämta skuldscenarier"
 
 #: /w/lib/Controller/DebtScenarioController.php:80
 #: /w/lib/Controller/DebtScenarioController.php:131
@@ -1523,7 +1526,7 @@ msgstr ""
 
 #: /w/lib/Controller/DebtScenarioController.php:109
 msgid "Failed to create debt scenario"
-msgstr ""
+msgstr "Det gick inte att skapa skuldscenario"
 
 #: /w/lib/Controller/DebtScenarioController.php:174
 #: /w/lib/Controller/DebtScenarioController.php:201
@@ -1534,11 +1537,11 @@ msgstr ""
 
 #: /w/lib/Controller/DebtScenarioController.php:184
 msgid "Failed to update debt scenario"
-msgstr ""
+msgstr "Det gick inte att uppdatera skuldscenario"
 
 #: /w/lib/Controller/DebtScenarioController.php:211
 msgid "Failed to delete debt scenario"
-msgstr ""
+msgstr "Det gick inte att ta bort skuldscenario"
 
 #: /w/lib/Controller/DebtScenarioController.php:238
 msgid "Failed to activate debt scenario"
@@ -1546,7 +1549,7 @@ msgstr ""
 
 #: /w/lib/Controller/DebtScenarioController.php:266
 msgid "Failed to calculate debt scenario plan"
-msgstr ""
+msgstr "Det gick inte att beräkna skuldscenarioplan"
 
 #: /w/lib/Controller/DebtScenarioController.php:284
 msgid "No scenario IDs provided"
@@ -1575,7 +1578,7 @@ msgstr ""
 #: /w/lib/Controller/EnvelopeMoveController.php:47
 #: /w/src/modules/categories/envelopeMoves.js:76
 msgid "Failed to load envelope transfers"
-msgstr ""
+msgstr "Det gick inte att läsa in kuvertöverföringar"
 
 #: /w/lib/Controller/EnvelopeMoveController.php:65
 #: /w/src/modules/categories/envelopeMoves.js:169
@@ -1591,13 +1594,13 @@ msgstr ""
 #: /w/src/modules/categories/envelopeMoves.js:195
 #: /w/src/modules/categories/envelopeMoves.js:201
 msgid "Failed to delete the envelope transfer"
-msgstr ""
+msgstr "Det gick inte att ta bort kuvertöverföringen"
 
 #: /w/lib/Controller/ExchangeRateController.php:112
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:38
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:39
 msgid "Failed to load exchange rates"
-msgstr ""
+msgstr "Det gick inte att läsa in växelkurser"
 
 #: /w/lib/Controller/ExchangeRateController.php:128
 msgid "Failed to get base currency"
@@ -1622,40 +1625,40 @@ msgstr ""
 
 #: /w/lib/Controller/ExchangeRateController.php:209
 msgid "Failed to set manual rate"
-msgstr ""
+msgstr "Det gick inte att ange manuell kurs"
 
 #: /w/lib/Controller/ExchangeRateController.php:223
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:334
 msgid "Failed to remove manual rate"
-msgstr ""
+msgstr "Det gick inte att ta bort manuell kurs"
 
 #: /w/lib/Controller/ForecastController.php:61
 msgid "Failed to generate forecast"
-msgstr ""
+msgstr "Det gick inte att generera prognos"
 
 #: /w/lib/Controller/ForecastController.php:90
 msgid "Failed to generate cash flow forecast"
-msgstr ""
+msgstr "Det gick inte att generera kassaflödesprognos"
 
 #: /w/lib/Controller/ForecastController.php:110
 msgid "Failed to retrieve spending trends"
-msgstr ""
+msgstr "Det gick inte att hämta utgiftstrender"
 
 #: /w/lib/Controller/ForecastController.php:134
 msgid "Failed to generate enhanced forecast"
-msgstr ""
+msgstr "Det gick inte att generera utökad prognos"
 
 #: /w/lib/Controller/ForecastController.php:151
 msgid "Failed to retrieve live forecast"
-msgstr ""
+msgstr "Det gick inte att hämta aktuell prognos"
 
 #: /w/lib/Controller/ForecastController.php:169
 msgid "Failed to export forecast"
-msgstr ""
+msgstr "Det gick inte att exportera prognos"
 
 #: /w/lib/Controller/GoalsController.php:80
 msgid "Failed to retrieve goals"
-msgstr ""
+msgstr "Det gick inte att hämta mål"
 
 #: /w/lib/Controller/GoalsController.php:92
 #: /w/lib/Controller/GoalsController.php:105
@@ -1700,11 +1703,11 @@ msgstr ""
 
 #: /w/lib/Controller/GoalsController.php:203
 msgid "Failed to create goal"
-msgstr ""
+msgstr "Det gick inte att skapa mål"
 
 #: /w/lib/Controller/GoalsController.php:367
 msgid "Failed to update goal"
-msgstr ""
+msgstr "Det gick inte att uppdatera mål"
 
 #: /w/lib/Controller/GoalsController.php:395
 msgid "Goal deleted successfully"
@@ -1713,15 +1716,15 @@ msgstr ""
 #: /w/lib/Controller/GoalsController.php:397
 #: /w/src/modules/savings/SavingsModule.js:471
 msgid "Failed to delete goal"
-msgstr ""
+msgstr "Det gick inte att ta bort mål"
 
 #: /w/lib/Controller/GoalsController.php:416
 msgid "Failed to retrieve goal progress"
-msgstr ""
+msgstr "Det gick inte att hämta måluppfyllelse"
 
 #: /w/lib/Controller/GoalsController.php:435
 msgid "Failed to retrieve goal forecast"
-msgstr ""
+msgstr "Det gick inte att hämta målprognos"
 
 #: /w/lib/Controller/ImportController.php:116
 #: /w/lib/Controller/MigrationController.php:106
@@ -1741,7 +1744,7 @@ msgstr ""
 
 #: /w/lib/Controller/ImportController.php:253
 msgid "Failed to process import"
-msgstr ""
+msgstr "Det gick inte att bearbeta import"
 
 #: /w/lib/Controller/ImportController.php:277
 msgid "CSV delimiter must be a single character"
@@ -1759,11 +1762,11 @@ msgstr ""
 #: /w/lib/Controller/ImportController.php:329
 #: /w/lib/Controller/ImportTemplateController.php:51
 msgid "Failed to retrieve import templates"
-msgstr ""
+msgstr "Det gick inte att hämta importmallar"
 
 #: /w/lib/Controller/ImportController.php:341
 msgid "Failed to retrieve import history"
-msgstr ""
+msgstr "Det gick inte att hämta importhistorik"
 
 #: /w/lib/Controller/ImportController.php:353
 msgid "Failed to validate file"
@@ -1771,13 +1774,13 @@ msgstr ""
 
 #: /w/lib/Controller/ImportFolderController.php:45
 msgid "Failed to load the import folders"
-msgstr ""
+msgstr "Det gick inte att läsa in importmapparna"
 
 #: /w/lib/Controller/ImportFolderController.php:62
 #: /w/src/modules/settings/ImportFolders.js:217
 #: /w/src/modules/settings/ImportFolders.js:227
 msgid "Failed to add the import folder"
-msgstr ""
+msgstr "Det gick inte att lägga till importmappen"
 
 #: /w/lib/Controller/ImportFolderController.php:77
 #: /w/lib/Controller/ImportFolderController.php:94 /w/templates/index.php:4682
@@ -1789,7 +1792,7 @@ msgstr ""
 #: /w/src/modules/settings/ImportFolders.js:245
 #: /w/src/modules/settings/ImportFolders.js:249
 msgid "Failed to update the import folder"
-msgstr ""
+msgstr "Det gick inte att uppdatera importmappen"
 
 #: /w/lib/Controller/ImportFolderController.php:108
 #: /w/src/modules/settings/ImportFolders.js:277
@@ -1799,7 +1802,7 @@ msgstr ""
 
 #: /w/lib/Controller/ImportFolderController.php:121
 msgid "Failed to load the files waiting for review"
-msgstr ""
+msgstr "Det gick inte att läsa in filerna som väntar på granskning"
 
 #: /w/lib/Controller/ImportFolderController.php:135
 #: /w/lib/Controller/ImportFolderController.php:154
@@ -1810,21 +1813,21 @@ msgstr ""
 #: /w/src/modules/import/ReviewQueue.js:112
 #: /w/src/modules/import/ReviewQueue.js:116
 msgid "Failed to open the file"
-msgstr ""
+msgstr "Det gick inte att öppna filen"
 
 #: /w/lib/Controller/ImportFolderController.php:158
 #: /w/src/modules/import/ReviewQueue.js:141
 #: /w/src/modules/import/ReviewQueue.js:144
 msgid "Failed to move the file"
-msgstr ""
+msgstr "Det gick inte att flytta filen"
 
 #: /w/lib/Controller/ImportRuleController.php:71
 msgid "Failed to retrieve import rules"
-msgstr ""
+msgstr "Det gick inte att hämta importregler"
 
 #: /w/lib/Controller/ImportRuleController.php:83
 msgid "Failed to retrieve rule groups"
-msgstr ""
+msgstr "Det gick inte att hämta regelgrupper"
 
 #: /w/lib/Controller/ImportRuleController.php:95
 #: /w/lib/Controller/ImportRuleController.php:108
@@ -1860,11 +1863,11 @@ msgstr ""
 
 #: /w/lib/Controller/ImportRuleController.php:219
 msgid "Failed to create import rule"
-msgstr ""
+msgstr "Det gick inte att skapa importregel"
 
 #: /w/lib/Controller/ImportRuleController.php:361
 msgid "Failed to update import rule"
-msgstr ""
+msgstr "Det gick inte att uppdatera importregel"
 
 #: /w/lib/Controller/ImportRuleController.php:483
 msgid "Only the rule owner can delete it"
@@ -1907,11 +1910,11 @@ msgstr ""
 
 #: /w/lib/Controller/ImportTemplateController.php:101
 msgid "Failed to create import template"
-msgstr ""
+msgstr "Det gick inte att skapa importmall"
 
 #: /w/lib/Controller/ImportTemplateController.php:160
 msgid "Failed to update import template"
-msgstr ""
+msgstr "Det gick inte att uppdatera importmall"
 
 #: /w/lib/Controller/InvestmentController.php:51
 #: /w/lib/Controller/InvestmentController.php:61
@@ -1921,51 +1924,51 @@ msgstr ""
 #: /w/src/modules/investments/InvestmentsModule.js:63
 #: /w/src/modules/investments/InvestmentsModule.js:72
 msgid "Failed to load investments"
-msgstr ""
+msgstr "Det gick inte att läsa in investeringar"
 
 #: /w/lib/Controller/InvestmentController.php:82
 #: /w/lib/Controller/InvestmentController.php:93
 #: /w/src/modules/investments/InvestmentsModule.js:610
 msgid "Failed to save the portfolio"
-msgstr ""
+msgstr "Det gick inte att spara portföljen"
 
 #: /w/lib/Controller/InvestmentController.php:105
 #: /w/src/modules/investments/InvestmentsModule.js:628
 msgid "Failed to delete the portfolio"
-msgstr ""
+msgstr "Det gick inte att ta bort portföljen"
 
 #: /w/lib/Controller/InvestmentController.php:117
 #: /w/lib/Controller/InvestmentController.php:128
 #: /w/src/modules/investments/InvestmentsModule.js:658
 #: /w/src/modules/investments/InvestmentsModule.js:875
 msgid "Failed to save the security"
-msgstr ""
+msgstr "Det gick inte att spara värdepapperet"
 
 #: /w/lib/Controller/InvestmentController.php:140
 #: /w/src/modules/investments/InvestmentsModule.js:672
 msgid "Failed to delete the security"
-msgstr ""
+msgstr "Det gick inte att ta bort värdepapperet"
 
 #: /w/lib/Controller/InvestmentController.php:150
 #: /w/src/modules/investments/InvestmentsModule.js:696
 msgid "Failed to save the price"
-msgstr ""
+msgstr "Det gick inte att spara priset"
 
 #: /w/lib/Controller/InvestmentController.php:161
 #: /w/src/modules/investments/InvestmentsModule.js:709
 msgid "Failed to delete the price"
-msgstr ""
+msgstr "Det gick inte att ta bort priset"
 
 #: /w/lib/Controller/InvestmentController.php:173
 #: /w/lib/Controller/InvestmentController.php:184
 #: /w/src/modules/investments/InvestmentsModule.js:887
 msgid "Failed to save the transaction"
-msgstr ""
+msgstr "Det gick inte att spara transaktionen"
 
 #: /w/lib/Controller/InvestmentController.php:196
 #: /w/src/modules/investments/InvestmentsModule.js:912
 msgid "Failed to delete the transaction"
-msgstr ""
+msgstr "Det gick inte att ta bort transaktionen"
 
 #: /w/lib/Controller/InvestmentController.php:209
 #: /w/src/modules/investments/InvestmentsModule.js:846
@@ -1994,7 +1997,7 @@ msgstr ""
 
 #: /w/lib/Controller/MigrationController.php:66
 msgid "Failed to export data"
-msgstr ""
+msgstr "Det gick inte att exportera data"
 
 #: /w/lib/Controller/MigrationController.php:152
 msgid ""
@@ -2004,19 +2007,19 @@ msgstr ""
 
 #: /w/lib/Controller/MigrationController.php:197
 msgid "Failed to import data"
-msgstr ""
+msgstr "Det gick inte att importera data"
 
 #: /w/lib/Controller/NetWorthController.php:64
 msgid "Failed to calculate net worth"
-msgstr ""
+msgstr "Det gick inte att beräkna nettoförmögenhet"
 
 #: /w/lib/Controller/NetWorthController.php:79
 msgid "Failed to retrieve net worth snapshots"
-msgstr ""
+msgstr "Det gick inte att hämta ögonblicksbilder av nettoförmögenheten"
 
 #: /w/lib/Controller/NetWorthController.php:99
 msgid "Failed to create net worth snapshot"
-msgstr ""
+msgstr "Det gick inte att skapa ögonblicksbild av nettoförmögenheten"
 
 #: /w/lib/Controller/NetWorthController.php:112
 msgid "Snapshot deleted"
@@ -2028,7 +2031,7 @@ msgstr ""
 
 #: /w/lib/Controller/OnboardingController.php:48
 msgid "Failed to load the getting started checklist"
-msgstr ""
+msgstr "Det gick inte att läsa in startchecklistan"
 
 #: /w/lib/Controller/OnboardingController.php:63
 #: /w/src/modules/onboarding/OnboardingModule.js:359
@@ -2043,7 +2046,7 @@ msgstr ""
 #: /w/src/modules/onboarding/OnboardingModule.js:371
 #: /w/src/modules/onboarding/OnboardingModule.js:377
 msgid "Failed to add the sample data"
-msgstr ""
+msgstr "Det gick inte att lägga till exempeldata"
 
 #: /w/lib/Controller/OnboardingController.php:103
 msgid ""
@@ -2073,7 +2076,7 @@ msgstr ""
 
 #: /w/lib/Controller/PensionController.php:88
 msgid "Failed to retrieve pensions"
-msgstr ""
+msgstr "Det gick inte att hämta pensioner"
 
 #: /w/lib/Controller/PensionController.php:100
 #: /w/src/modules/transactions/transactionRow.js:116
@@ -2124,11 +2127,11 @@ msgstr ""
 
 #: /w/lib/Controller/PensionController.php:201
 msgid "Failed to create pension"
-msgstr ""
+msgstr "Det gick inte att skapa pension"
 
 #: /w/lib/Controller/PensionController.php:299
 msgid "Failed to update pension"
-msgstr ""
+msgstr "Det gick inte att uppdatera pension"
 
 #: /w/lib/Controller/PensionController.php:310
 msgid "Pension deleted successfully"
@@ -2137,7 +2140,7 @@ msgstr ""
 #: /w/lib/Controller/PensionController.php:312
 #: /w/src/modules/pensions/PensionsModule.js:538
 msgid "Failed to delete pension"
-msgstr ""
+msgstr "Det gick inte att ta bort pension"
 
 #: /w/lib/Controller/PensionController.php:349
 msgid "Balance and date are required"
@@ -2149,7 +2152,7 @@ msgstr ""
 
 #: /w/lib/Controller/PensionController.php:395
 msgid "Failed to retrieve contributions"
-msgstr ""
+msgstr "Det gick inte att hämta inbetalningar"
 
 #: /w/lib/Controller/PensionController.php:421
 #: /w/lib/Controller/PensionController.php:475
@@ -2164,7 +2167,7 @@ msgstr ""
 
 #: /w/lib/Controller/PensionController.php:453
 msgid "Failed to create contribution"
-msgstr ""
+msgstr "Det gick inte att skapa inbetalning"
 
 #: /w/lib/Controller/PensionController.php:503
 #: /w/src/modules/pensions/PensionsModule.js:1047
@@ -2177,19 +2180,19 @@ msgstr ""
 
 #: /w/lib/Controller/PensionController.php:516
 msgid "Failed to delete contribution"
-msgstr ""
+msgstr "Det gick inte att ta bort inbetalning"
 
 #: /w/lib/Controller/PensionController.php:534
 msgid "Failed to retrieve balance history"
-msgstr ""
+msgstr "Det gick inte att hämta saldohistorik"
 
 #: /w/lib/Controller/PensionController.php:548
 msgid "Failed to retrieve pension activity"
-msgstr ""
+msgstr "Det gick inte att hämta pensionsaktivitet"
 
 #: /w/lib/Controller/PensionController.php:564
 msgid "Failed to retrieve recurring contributions"
-msgstr ""
+msgstr "Det gick inte att hämta återkommande inbetalningar"
 
 #: /w/lib/Controller/PensionController.php:586
 msgid "Amount, frequency and next date are required"
@@ -2201,11 +2204,11 @@ msgstr ""
 
 #: /w/lib/Controller/PensionController.php:619
 msgid "Failed to create recurring contribution"
-msgstr ""
+msgstr "Det gick inte att skapa återkommande inbetalning"
 
 #: /w/lib/Controller/PensionController.php:635
 msgid "Failed to update recurring contribution"
-msgstr ""
+msgstr "Det gick inte att uppdatera återkommande inbetalning"
 
 #: /w/lib/Controller/PensionController.php:646
 msgid "Recurring contribution deleted"
@@ -2213,7 +2216,7 @@ msgstr ""
 
 #: /w/lib/Controller/PensionController.php:648
 msgid "Failed to delete recurring contribution"
-msgstr ""
+msgstr "Det gick inte att ta bort återkommande inbetalning"
 
 #: /w/lib/Controller/PensionController.php:672
 #: /w/src/modules/pensions/PensionsModule.js:1232
@@ -2227,26 +2230,26 @@ msgstr ""
 
 #: /w/lib/Controller/PensionController.php:706
 msgid "Failed to retrieve pension summary"
-msgstr ""
+msgstr "Det gick inte att hämta pensionssammanfattning"
 
 #: /w/lib/Controller/PensionController.php:719
 msgid "Failed to retrieve pension projection"
-msgstr ""
+msgstr "Det gick inte att hämta pensionsprognos"
 
 #: /w/lib/Controller/PensionController.php:732
 msgid "Failed to retrieve combined pension projection"
-msgstr ""
+msgstr "Det gick inte att hämta samlad pensionsprognos"
 
 #: /w/lib/Controller/ProjectController.php:62
 #: /w/src/modules/projects/ProjectsModule.js:40
 #: /w/src/modules/projects/ProjectsModule.js:43
 msgid "Failed to load projects"
-msgstr ""
+msgstr "Det gick inte att läsa in projekt"
 
 #: /w/lib/Controller/ProjectController.php:81
 #: /w/src/modules/projects/ProjectsModule.js:122
 msgid "Failed to load the project"
-msgstr ""
+msgstr "Det gick inte att läsa in projektet"
 
 #: /w/lib/Controller/ProjectController.php:107
 #: /w/lib/Controller/ProjectController.php:147
@@ -2254,13 +2257,13 @@ msgstr ""
 #: /w/src/modules/projects/ProjectsModule.js:359
 #: /w/src/modules/projects/ProjectsModule.js:369
 msgid "Failed to save the project"
-msgstr ""
+msgstr "Det gick inte att spara projektet"
 
 #: /w/lib/Controller/ProjectController.php:173
 #: /w/src/modules/projects/ProjectsModule.js:203
 #: /w/src/modules/projects/ProjectsModule.js:209
 msgid "Failed to delete the project"
-msgstr ""
+msgstr "Det gick inte att ta bort projektet"
 
 #: /w/lib/Controller/ProjectController.php:188
 msgid "Project"
@@ -2327,7 +2330,7 @@ msgstr ""
 
 #: /w/lib/Controller/ReconciliationController.php:99
 msgid "Failed to load reconciliation session"
-msgstr ""
+msgstr "Det gick inte att läsa in avstämningssession"
 
 #: /w/lib/Controller/ReconciliationController.php:113
 msgid "A reconciliation is already in progress for this account"
@@ -2344,15 +2347,15 @@ msgstr ""
 #: /w/lib/Controller/ReconciliationController.php:181
 #: /w/src/modules/transactions/TransactionsModule.js:1918
 msgid "Failed to update reconciliation"
-msgstr ""
+msgstr "Det gick inte att uppdatera avstämning"
 
 #: /w/lib/Controller/ReconciliationController.php:193
 msgid "Failed to load reconciliation history"
-msgstr ""
+msgstr "Det gick inte att läsa in avstämningshistorik"
 
 #: /w/lib/Controller/RecurringIncomeController.php:80
 msgid "Failed to retrieve recurring income"
-msgstr ""
+msgstr "Det gick inte att hämta återkommande inkomst"
 
 #: /w/lib/Controller/RecurringIncomeController.php:93
 #: /w/lib/Controller/RecurringIncomeController.php:110
@@ -2384,7 +2387,7 @@ msgstr ""
 
 #: /w/lib/Controller/RecurringIncomeController.php:296
 msgid "Failed to create recurring income"
-msgstr ""
+msgstr "Det gick inte att skapa återkommande inkomst"
 
 #: /w/lib/Controller/RecurringIncomeController.php:324
 msgid "No data provided"
@@ -2396,15 +2399,15 @@ msgstr ""
 
 #: /w/lib/Controller/RecurringIncomeController.php:452
 msgid "Failed to retrieve upcoming income"
-msgstr ""
+msgstr "Det gick inte att hämta kommande inkomster"
 
 #: /w/lib/Controller/RecurringIncomeController.php:465
 msgid "Failed to retrieve expected income"
-msgstr ""
+msgstr "Det gick inte att hämta förväntad inkomst"
 
 #: /w/lib/Controller/RecurringIncomeController.php:478
 msgid "Failed to retrieve income summary"
-msgstr ""
+msgstr "Det gick inte att hämta inkomstsammanfattning"
 
 #: /w/lib/Controller/RecurringIncomeController.php:504
 #, php-format
@@ -2422,79 +2425,79 @@ msgstr ""
 
 #: /w/lib/Controller/RecurringIncomeController.php:643
 msgid "Failed to create recurring income from detected patterns"
-msgstr ""
+msgstr "Det gick inte att skapa återkommande inkomster från upptäckta mönster"
 
 #: /w/lib/Controller/ReportController.php:75
 msgid "Failed to generate summary report"
-msgstr ""
+msgstr "Det gick inte att generera sammanfattande rapport"
 
 #: /w/lib/Controller/ReportController.php:113
 msgid "Failed to generate spending report"
-msgstr ""
+msgstr "Det gick inte att generera utgiftsrapport"
 
 #: /w/lib/Controller/ReportController.php:151
 msgid "Failed to generate income report"
-msgstr ""
+msgstr "Det gick inte att generera inkomstrapport"
 
 #: /w/lib/Controller/ReportController.php:185
 msgid "Failed to generate income and expenses report"
-msgstr ""
+msgstr "Det gick inte att generera rapport över inkomster och utgifter"
 
 #: /w/lib/Controller/ReportController.php:226
 #: /w/src/modules/reports/ReportsModule.js:1676
 msgid "Failed to export report"
-msgstr ""
+msgstr "Det gick inte att exportera rapport"
 
 #: /w/lib/Controller/ReportController.php:261
 msgid "Failed to generate budget report"
-msgstr ""
+msgstr "Det gick inte att generera budgetrapport"
 
 #: /w/lib/Controller/ReportController.php:297
 msgid "Failed to generate comparison report"
-msgstr ""
+msgstr "Det gick inte att generera jämförelserapport"
 
 #: /w/lib/Controller/ReportController.php:333
 msgid "Failed to generate cash flow report"
-msgstr ""
+msgstr "Det gick inte att generera kassaflödesrapport"
 
 #: /w/lib/Controller/ReportController.php:368
 msgid "Failed to generate tag dimensions"
-msgstr ""
+msgstr "Det gick inte att generera etikettdimensioner"
 
 #: /w/lib/Controller/ReportController.php:407
 msgid "Failed to generate tag combination report"
-msgstr ""
+msgstr "Det gick inte att generera rapport över etikettkombinationer"
 
 #: /w/lib/Controller/ReportController.php:448
 msgid "Failed to generate cross-tabulation"
-msgstr ""
+msgstr "Det gick inte att generera korstabell"
 
 #: /w/lib/Controller/ReportController.php:485
 msgid "Failed to generate tag trend report"
-msgstr ""
+msgstr "Det gick inte att generera rapport över etiketttrender"
 
 #: /w/lib/Controller/ReportController.php:522
 msgid "Failed to generate tag set breakdown"
-msgstr ""
+msgstr "Det gick inte att generera fördelning per etikettuppsättning"
 
 #: /w/lib/Controller/ReportController.php:558
 msgid "Failed to generate category monthly report"
-msgstr ""
+msgstr "Det gick inte att generera månatlig kategorirapport"
 
 #: /w/lib/Controller/RunwayController.php:49
 msgid "Failed to load the runway forecast"
-msgstr ""
+msgstr "Det gick inte att läsa in prognosen för ekonomisk uthållighet"
 
 #: /w/lib/Controller/RunwayController.php:64
 #: /w/lib/Controller/RunwayController.php:74
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:139
 msgid "Failed to save the one-off"
-msgstr ""
+msgstr "Det gick inte att spara engångsposten"
 
 #: /w/lib/Controller/RunwayController.php:84
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:173
 msgid "Failed to delete the one-off"
-msgstr ""
+msgstr "Det gick inte att ta bort engångsposten"
 
 #: /w/lib/Controller/RunwayController.php:107
 #, php-format
@@ -2507,22 +2510,22 @@ msgstr ""
 
 #: /w/lib/Controller/SavedReportController.php:48
 msgid "Failed to load saved reports"
-msgstr ""
+msgstr "Det gick inte att läsa in sparade rapporter"
 
 #: /w/lib/Controller/SavedReportController.php:63
 #: /w/src/modules/reports/ReportsModule.js:436
 #: /w/src/modules/reports/ReportsModule.js:442
 msgid "Failed to save report"
-msgstr ""
+msgstr "Det gick inte att spara rapport"
 
 #: /w/lib/Controller/SavedReportController.php:79
 msgid "Failed to update saved report"
-msgstr ""
+msgstr "Det gick inte att uppdatera sparad rapport"
 
 #: /w/lib/Controller/SavedReportController.php:93
 #: /w/src/modules/reports/ReportsModule.js:466
 msgid "Failed to delete saved report"
-msgstr ""
+msgstr "Det gick inte att ta bort sparad rapport"
 
 #: /w/lib/Controller/SettingController.php:137
 #, php-format
@@ -2531,7 +2534,7 @@ msgstr ""
 
 #: /w/lib/Controller/SettingController.php:182
 msgid "Failed to retrieve settings"
-msgstr ""
+msgstr "Det gick inte att hämta inställningar"
 
 #: /w/lib/Controller/SettingController.php:194
 #: /w/lib/Controller/SettingController.php:213
@@ -2541,7 +2544,7 @@ msgstr ""
 
 #: /w/lib/Controller/SettingController.php:217
 msgid "Failed to retrieve setting"
-msgstr ""
+msgstr "Det gick inte att hämta inställning"
 
 #: /w/lib/Controller/SettingController.php:266
 #: /w/lib/Controller/SettingController.php:338
@@ -2561,7 +2564,7 @@ msgstr ""
 
 #: /w/lib/Controller/SettingController.php:300
 msgid "Failed to update settings"
-msgstr ""
+msgstr "Det gick inte att uppdatera inställningar"
 
 #: /w/lib/Controller/SettingController.php:316
 msgid "Value parameter is required"
@@ -2573,7 +2576,7 @@ msgstr ""
 
 #: /w/lib/Controller/SettingController.php:363
 msgid "Failed to update setting"
-msgstr ""
+msgstr "Det gick inte att uppdatera inställning"
 
 #: /w/lib/Controller/SettingController.php:394
 msgid "Invalid colour setting"
@@ -2687,7 +2690,7 @@ msgstr ""
 
 #: /w/lib/Controller/SetupController.php:105
 msgid "Failed to remove duplicate categories"
-msgstr ""
+msgstr "Det gick inte att ta bort dubblettkategorier"
 
 #: /w/lib/Controller/SetupController.php:120
 #, php-format
@@ -2749,15 +2752,15 @@ msgstr ""
 #: /w/lib/Controller/ShareController.php:63
 #: /w/lib/Controller/ShareController.php:77
 msgid "Failed to retrieve shares"
-msgstr ""
+msgstr "Det gick inte att hämta delningar"
 
 #: /w/lib/Controller/ShareController.php:91
 msgid "Failed to retrieve pending shares"
-msgstr ""
+msgstr "Det gick inte att hämta väntande delningar"
 
 #: /w/lib/Controller/ShareController.php:108
 msgid "Failed to create share"
-msgstr ""
+msgstr "Det gick inte att skapa delning"
 
 #: /w/lib/Controller/ShareController.php:124
 #: /w/lib/Controller/ShareController.php:142
@@ -2794,7 +2797,7 @@ msgstr ""
 
 #: /w/lib/Controller/ShareController.php:209
 msgid "Failed to retrieve share configuration"
-msgstr ""
+msgstr "Det gick inte att hämta delningskonfiguration"
 
 #: /w/lib/Controller/ShareController.php:225
 msgid "Invalid entity IDs"
@@ -2802,15 +2805,15 @@ msgstr ""
 
 #: /w/lib/Controller/ShareController.php:246
 msgid "Failed to update share configuration"
-msgstr ""
+msgstr "Det gick inte att uppdatera delningskonfiguration"
 
 #: /w/lib/Controller/ShareController.php:267
 msgid "Failed to retrieve auto-share configuration"
-msgstr ""
+msgstr "Det gick inte att hämta konfiguration för automatisk delning"
 
 #: /w/lib/Controller/ShareController.php:286
 msgid "Failed to update auto-share configuration"
-msgstr ""
+msgstr "Det gick inte att uppdatera konfiguration för automatisk delning"
 
 #: /w/lib/Controller/SharedExpenseController.php:81
 msgid "Failed to get contacts"
@@ -2823,7 +2826,7 @@ msgstr ""
 
 #: /w/lib/Controller/SharedExpenseController.php:127
 msgid "Failed to create contact"
-msgstr ""
+msgstr "Det gick inte att skapa kontakt"
 
 #: /w/lib/Controller/SharedExpenseController.php:210
 #: /w/lib/Controller/SharedExpenseController.php:234
@@ -2832,16 +2835,16 @@ msgstr ""
 #: /w/lib/Controller/SharedExpenseController.php:759
 #: /w/lib/Controller/SharedExpenseController.php:786
 msgid "Contact not found"
-msgstr ""
+msgstr "Kontakten hittades inte"
 
 #: /w/lib/Controller/SharedExpenseController.php:217
 msgid "Failed to update contact"
-msgstr ""
+msgstr "Det gick inte att uppdatera kontakt"
 
 #: /w/lib/Controller/SharedExpenseController.php:241
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:373
 msgid "Failed to delete contact"
-msgstr ""
+msgstr "Det gick inte att ta bort kontakt"
 
 #: /w/lib/Controller/SharedExpenseController.php:265
 msgid "Failed to get contact details"
@@ -2934,7 +2937,7 @@ msgstr ""
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1167
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1255
 msgid "Failed to save the split"
-msgstr ""
+msgstr "Det gick inte att spara uppdelningen"
 
 #: /w/lib/Controller/SharedExpenseController.php:469
 msgid "This expense is already recorded"
@@ -2953,12 +2956,12 @@ msgstr ""
 #: /w/lib/Controller/SharedExpenseController.php:513
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:778
 msgid "Failed to load the expense"
-msgstr ""
+msgstr "Det gick inte att läsa in utgiften"
 
 #: /w/lib/Controller/SharedExpenseController.php:598
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1312
 msgid "Failed to delete the expense"
-msgstr ""
+msgstr "Det gick inte att ta bort utgiften"
 
 #: /w/lib/Controller/SharedExpenseController.php:620
 msgid "Failed to get shares"
@@ -2966,7 +2969,7 @@ msgstr ""
 
 #: /w/lib/Controller/SharedExpenseController.php:644
 msgid "Failed to update share"
-msgstr ""
+msgstr "Det gick inte att uppdatera delning"
 
 #: /w/lib/Controller/SharedExpenseController.php:668
 msgid "Failed to mark settled"
@@ -2974,7 +2977,7 @@ msgstr ""
 
 #: /w/lib/Controller/SharedExpenseController.php:692
 msgid "Failed to delete share"
-msgstr ""
+msgstr "Det gick inte att ta bort delning"
 
 #: /w/lib/Controller/SharedExpenseController.php:710
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:678
@@ -3005,11 +3008,11 @@ msgstr ""
 
 #: /w/lib/Controller/SharedExpenseController.php:839
 msgid "Failed to delete settlement"
-msgstr ""
+msgstr "Det gick inte att ta bort reglering"
 
 #: /w/lib/Controller/TagSetController.php:101
 msgid "Failed to retrieve tag sets"
-msgstr ""
+msgstr "Det gick inte att hämta etikettuppsättningar"
 
 #: /w/lib/Controller/TagSetController.php:114
 msgid "Tag set"
@@ -3024,20 +3027,20 @@ msgstr ""
 #: /w/src/modules/tagsets/TagSetsModule.js:533
 #: /w/src/modules/tagsets/TagSetsModule.js:891
 msgid "Failed to create tag set"
-msgstr ""
+msgstr "Det gick inte att skapa etikettuppsättning"
 
 #: /w/lib/Controller/TagSetController.php:193
 #: /w/src/modules/tagsets/TagSetsModule.js:902
 #: /w/src/modules/tagsets/TagSetsModule.js:965
 msgid "Failed to update tag set"
-msgstr ""
+msgstr "Det gick inte att uppdatera etikettuppsättning"
 
 #: /w/lib/Controller/TagSetController.php:207
 #: /w/src/modules/tagsets/TagSetsModule.js:456
 #: /w/src/modules/tagsets/TagSetsModule.js:543
 #: /w/src/modules/tagsets/TagSetsModule.js:819
 msgid "Failed to delete tag set"
-msgstr ""
+msgstr "Det gick inte att ta bort etikettuppsättning"
 
 #: /w/lib/Controller/TagSetController.php:234
 #: /w/lib/Controller/TagSetController.php:358
@@ -3050,13 +3053,13 @@ msgstr ""
 #: /w/src/modules/tagsets/TagSetsModule.js:559
 #: /w/src/modules/tagsets/TagSetsModule.js:1093
 msgid "Failed to create tag"
-msgstr ""
+msgstr "Det gick inte att skapa etikett"
 
 #: /w/lib/Controller/TagSetController.php:315
 #: /w/src/modules/tagsets/TagSetsModule.js:1104
 #: /w/src/modules/tagsets/TagSetsModule.js:1175
 msgid "Failed to update tag"
-msgstr ""
+msgstr "Det gick inte att uppdatera etikett"
 
 #: /w/lib/Controller/TagSetController.php:329
 #: /w/src/modules/tagsets/TagSetsModule.js:269
@@ -3064,29 +3067,29 @@ msgstr ""
 #: /w/src/modules/tagsets/TagSetsModule.js:569
 #: /w/src/modules/tagsets/TagSetsModule.js:852
 msgid "Failed to delete tag"
-msgstr ""
+msgstr "Det gick inte att ta bort etikett"
 
 #: /w/lib/Controller/TagSetController.php:345
 msgid "Failed to retrieve global tags"
-msgstr ""
+msgstr "Det gick inte att hämta globala etiketter"
 
 #: /w/lib/Controller/TagSetController.php:378
 msgid "Failed to create global tag"
-msgstr ""
+msgstr "Det gick inte att skapa global etikett"
 
 #: /w/lib/Controller/TagSetController.php:418
 msgid "Failed to update global tag"
-msgstr ""
+msgstr "Det gick inte att uppdatera global etikett"
 
 #: /w/lib/Controller/TagSetController.php:431
 msgid "Failed to delete global tag"
-msgstr ""
+msgstr "Det gick inte att ta bort global etikett"
 
 #: /w/lib/Controller/TransactionController.php:261
 #: /w/src/modules/accounts/AccountsModule.js:3694
 #: /w/src/modules/transactions/TransactionsModule.js:1027
 msgid "Failed to export transactions"
-msgstr ""
+msgstr "Det gick inte att exportera transaktioner"
 
 #: /w/lib/Controller/TransactionController.php:299
 #: /w/lib/Controller/TransactionController.php:609
@@ -3111,7 +3114,7 @@ msgstr ""
 
 #: /w/lib/Controller/TransactionController.php:633
 msgid "Failed to retrieve uncategorized transactions"
-msgstr ""
+msgstr "Det gick inte att hämta okategoriserade transaktioner"
 
 #: /w/lib/Controller/TransactionController.php:678
 msgid "Failed to categorize transactions"
@@ -3156,7 +3159,7 @@ msgstr ""
 #: /w/lib/Controller/TransactionController.php:1112
 #: /w/src/modules/transactions/TransactionsModule.js:1167
 msgid "Failed to delete transactions"
-msgstr ""
+msgstr "Det gick inte att ta bort transaktioner"
 
 #: /w/lib/Controller/TransactionController.php:1134
 msgid "Failed to update reconcile status"
@@ -3182,11 +3185,11 @@ msgstr ""
 
 #: /w/lib/Controller/TransactionController.php:1254
 msgid "Failed to update transaction tags"
-msgstr ""
+msgstr "Det gick inte att uppdatera transaktionsetiketter"
 
 #: /w/lib/Controller/TransactionController.php:1281
 msgid "Failed to load tag options"
-msgstr ""
+msgstr "Det gick inte att läsa in etikettalternativ"
 
 #: /w/lib/Controller/TransactionController.php:1349
 msgid "Invalid splits data"
@@ -3218,7 +3221,7 @@ msgstr ""
 
 #: /w/lib/Controller/TransactionController.php:1495
 msgid "Failed to set transaction tags"
-msgstr ""
+msgstr "Det gick inte att ange transaktionsetiketter"
 
 #: /w/lib/Controller/TransactionController.php:1511
 msgid "Failed to clear transaction tags"
@@ -3246,7 +3249,7 @@ msgstr ""
 
 #: /w/lib/Controller/YearOverYearController.php:202
 msgid "Failed to export YoY data"
-msgstr ""
+msgstr "Det gick inte att exportera årsjämförelsedata"
 
 #: /w/lib/Controller/YearOverYearController.php:233
 msgid "Year Comparison"
@@ -3387,7 +3390,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:4199
 #: /w/src/modules/transfers/TransfersModule.js:1414
 msgid "Unknown"
-msgstr ""
+msgstr "Okänd"
 
 #: /w/lib/Controller/YearOverYearController.php:317
 msgid "Year-over-Year Report"
@@ -3400,7 +3403,7 @@ msgstr ""
 #: /w/lib/Controller/YearPlanController.php:45
 #: /w/src/modules/categories/yearPlan.js:43
 msgid "Failed to load the year plan"
-msgstr ""
+msgstr "Det gick inte att läsa in årsplanen"
 
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:43
 msgid "Budget: Overview"
@@ -4070,7 +4073,7 @@ msgstr ""
 #: /w/templates/index.php:6249 /w/templates/index.php:6351
 #: /w/templates/index.php:8094
 msgid "Name"
-msgstr ""
+msgstr "Namn"
 
 #: /w/lib/Service/BillService.php:2563
 #: /w/lib/Service/RecurringIncomeService.php:1036
@@ -4194,7 +4197,7 @@ msgstr ""
 
 #: /w/lib/Service/CategoryTransferService.php:127
 msgid "The file is empty"
-msgstr ""
+msgstr "Filen är tom"
 
 #: /w/lib/Service/CategoryTransferService.php:139
 #: /w/lib/Service/CategoryTransferService.php:152
@@ -4361,7 +4364,7 @@ msgstr ""
 #: /w/templates/index.php:7802 /w/templates/index.php:8130
 #: /w/templates/quick-add.php:62
 msgid "Description"
-msgstr ""
+msgstr "Beskrivning"
 
 #: /w/lib/Service/Export/TransactionCsvExporter.php:32
 #: /w/src/modules/rules/components/ActionBuilder.js:201
@@ -4385,7 +4388,7 @@ msgstr ""
 #: /w/templates/index.php:6588 /w/templates/index.php:7621
 #: /w/templates/quick-add.php:49
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
 #: /w/lib/Service/Export/TransactionCsvExporter.php:37
 #: /w/templates/index.php:1450 /w/templates/index.php:2615
@@ -4428,7 +4431,7 @@ msgstr ""
 #: /w/templates/index.php:1554 /w/templates/index.php:1720
 #: /w/templates/index.php:2726 /w/templates/index.php:2975
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 #: /w/lib/Service/Export/TransactionCsvExporter.php:43
 msgid "Split of"
@@ -5894,7 +5897,7 @@ msgstr ""
 #: /w/templates/index.php:1149 /w/templates/index.php:1284
 #: /w/templates/index.php:5185 /w/templates/index.php:5619
 msgid "Accounts"
-msgstr ""
+msgstr "Konton"
 
 #: /w/src/config/dashboardWidgets.js:42 /w/templates/index.php:725
 #: /w/templates/index.php:4924
@@ -6050,7 +6053,7 @@ msgstr ""
 
 #: /w/src/core/KeyboardShortcuts.js:340
 msgid "Show this help"
-msgstr ""
+msgstr "Visa den här hjälpen"
 
 #: /w/src/core/KeyboardShortcuts.js:341
 msgid "Close dialog / this help"
@@ -6158,7 +6161,7 @@ msgstr ""
 #: /w/templates/index.php:287 /w/templates/index.php:4669
 #: /w/templates/index.php:5201
 msgid "Settings"
-msgstr ""
+msgstr "Inställningar"
 
 #: /w/src/core/KeyboardShortcuts.js:375
 msgid "Transactions list"
@@ -6195,7 +6198,7 @@ msgstr ""
 #: /w/src/core/KeyboardShortcuts.js:398 /w/src/core/KeyboardShortcuts.js:418
 #: /w/src/main.js:1054
 msgid "Keyboard shortcuts"
-msgstr ""
+msgstr "Kortkommandon"
 
 #: /w/src/core/KeyboardShortcuts.js:419 /w/src/main.js:1987 /w/src/main.js:1994
 #: /w/src/main.js:1998 /w/src/modules/bills/BillsModule.js:1321
@@ -6222,7 +6225,7 @@ msgstr ""
 #: /w/templates/index.php:8272 /w/templates/index.php:8335
 #: /w/templates/index.php:8463 /w/templates/index.php:8473
 msgid "Close"
-msgstr ""
+msgstr "Stäng"
 
 #: /w/src/main.js:235
 msgid "This page could not be loaded. Reload the page to try again."
@@ -6277,11 +6280,11 @@ msgstr ""
 #: /w/templates/index.php:3348 /w/templates/index.php:5578
 #: /w/templates/index.php:6272
 msgid "Delete"
-msgstr ""
+msgstr "Ta bort"
 
 #: /w/src/main.js:957
 msgid "Failed to load data"
-msgstr ""
+msgstr "Det gick inte att läsa in data"
 
 #: /w/src/main.js:975
 msgid ""
@@ -6321,7 +6324,7 @@ msgstr ""
 
 #: /w/src/main.js:1056
 msgid "Show keyboard shortcuts"
-msgstr ""
+msgstr "Visa tangentbordsgenvägar"
 
 #: /w/src/main.js:1060
 msgid "Quick Links"
@@ -6365,7 +6368,7 @@ msgstr ""
 
 #: /w/src/main.js:1537 /w/src/modules/accounts/AccountsModule.js:1584
 msgid "Failed to load transactions"
-msgstr ""
+msgstr "Det gick inte att läsa in transaktioner"
 
 #: /w/src/main.js:1583
 msgid "{displayed} of {total} transactions"
@@ -6587,7 +6590,7 @@ msgstr ""
 
 #: /w/src/main.js:2341
 msgid "Failed to export data: {error}"
-msgstr ""
+msgstr "Det gick inte att exportera data: {error}"
 
 #: /w/src/main.js:2350
 msgid "Please select a ZIP file"
@@ -6607,7 +6610,7 @@ msgstr ""
 
 #: /w/src/main.js:2419
 msgid "No file selected"
-msgstr ""
+msgstr "Ingen fil har valts"
 
 #: /w/src/main.js:2424
 msgid ""
@@ -6674,7 +6677,7 @@ msgstr ""
 
 #: /w/src/main.js:2731
 msgid "Failed to calculate scenario"
-msgstr ""
+msgstr "Det gick inte att beräkna scenario"
 
 #: /w/src/main.js:2776 /w/src/modules/dashboard/DashboardModule.js:1091
 #: /w/src/modules/reports/ReportsModule.js:1635
@@ -6736,7 +6739,7 @@ msgstr ""
 #: /w/templates/index.php:2047 /w/templates/index.php:4198
 #: /w/templates/index.php:4359 /w/templates/index.php:5577
 msgid "Edit"
-msgstr ""
+msgstr "Redigera"
 
 #: /w/src/main.js:3019
 msgid "Set as active"
@@ -6757,7 +6760,7 @@ msgstr ""
 
 #: /w/src/main.js:3141
 msgid "Failed to save scenario"
-msgstr ""
+msgstr "Det gick inte att spara scenario"
 
 #: /w/src/main.js:3146
 msgid "Are you sure you want to delete this scenario?"
@@ -6765,7 +6768,7 @@ msgstr ""
 
 #: /w/src/main.js:3165
 msgid "Failed to delete scenario"
-msgstr ""
+msgstr "Det gick inte att ta bort scenario"
 
 #: /w/src/main.js:3181
 msgid "Failed to activate scenario"
@@ -6829,7 +6832,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:4982
 #: /w/src/modules/transactions/TransactionsModule.js:5054
 msgid "Failed to link transactions"
-msgstr ""
+msgstr "Det gick inte att länka transaktioner"
 
 #: /w/src/main.js:3506
 msgid "Select an account for the other side of the transfer"
@@ -6841,7 +6844,7 @@ msgstr ""
 
 #: /w/src/main.js:3517 /w/src/modules/transactions/TransactionsModule.js:3356
 msgid "Failed to create transfer"
-msgstr ""
+msgstr "Det gick inte att skapa överföring"
 
 #: /w/src/main.js:3536
 msgid "Could not navigate to linked transaction"
@@ -6896,7 +6899,7 @@ msgstr ""
 
 #: /w/src/main.js:3874 /w/src/modules/transactions/TransactionsModule.js:4528
 msgid "Failed to save splits"
-msgstr ""
+msgstr "Det gick inte att spara uppdelningar"
 
 #: /w/src/main.js:3885 /w/src/modules/transactions/TransactionsModule.js:4536
 msgid ""
@@ -6918,11 +6921,11 @@ msgstr ""
 
 #: /w/src/main.js:4038
 msgid "Failed to save column visibility"
-msgstr ""
+msgstr "Det gick inte att spara kolumnsynlighet"
 
 #: /w/src/main.js:4045
 msgid "Failed to save column preferences"
-msgstr ""
+msgstr "Det gick inte att spara kolumninställningar"
 
 #: /w/src/modules/accounts/AccountsModule.js:29 /w/templates/index.php:1175
 msgid "Account type"
@@ -7070,7 +7073,7 @@ msgstr ""
 
 #: /w/src/modules/accounts/AccountsModule.js:780
 msgid "Failed to delete accounts: {error}"
-msgstr ""
+msgstr "Det gick inte att ta bort konton: {error}"
 
 #: /w/src/modules/accounts/AccountsModule.js:898
 msgid "Always shown"
@@ -7122,7 +7125,7 @@ msgstr ""
 #: /w/src/modules/accounts/AccountsModule.js:1418
 #: /w/src/modules/accounts/AccountsModule.js:1423
 msgid "Failed to delete rate change"
-msgstr ""
+msgstr "Det gick inte att ta bort kursändring"
 
 #: /w/src/modules/accounts/AccountsModule.js:1420
 msgid "Rate change deleted"
@@ -7147,7 +7150,7 @@ msgstr ""
 #: /w/src/modules/accounts/AccountsModule.js:1463
 #: /w/src/modules/accounts/AccountsModule.js:1468
 msgid "Failed to add rate change"
-msgstr ""
+msgstr "Det gick inte att lägga till kursändring"
 
 #: /w/src/modules/accounts/AccountsModule.js:1465
 msgid "Rate change added"
@@ -7260,7 +7263,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:3463
 #: /w/templates/quick-add.php:104
 msgid "Failed to save transaction"
-msgstr ""
+msgstr "Det gick inte att spara transaktion"
 
 #: /w/src/modules/accounts/AccountsModule.js:2338
 msgid "Transaction saved successfully"
@@ -7269,7 +7272,7 @@ msgstr ""
 #: /w/src/modules/accounts/AccountsModule.js:2426
 #: /w/src/modules/accounts/AccountsModule.js:2441
 msgid "Failed to add transaction"
-msgstr ""
+msgstr "Det gick inte att lägga till transaktion"
 
 #: /w/src/modules/accounts/AccountsModule.js:2429
 msgid "Transaction added successfully!"
@@ -7347,7 +7350,7 @@ msgstr ""
 
 #: /w/src/modules/accounts/AccountsModule.js:2790
 msgid "Failed to save account: {error}"
-msgstr ""
+msgstr "Det gick inte att spara konto: {error}"
 
 #: /w/src/modules/accounts/AccountsModule.js:2820
 msgid ""
@@ -7441,7 +7444,7 @@ msgstr ""
 
 #: /w/src/modules/accounts/AccountsModule.js:3268
 msgid "Failed to delete account: {error}"
-msgstr ""
+msgstr "Det gick inte att ta bort konto: {error}"
 
 #: /w/src/modules/accounts/AccountsModule.js:3489
 msgid "Valid"
@@ -7514,7 +7517,7 @@ msgstr ""
 #: /w/src/modules/assets/AssetsModule.js:38
 #: /w/src/modules/assets/AssetsModule.js:41
 msgid "Failed to load assets"
-msgstr ""
+msgstr "Det gick inte att läsa in tillgångar"
 
 #: /w/src/modules/assets/AssetsModule.js:91 /w/templates/index.php:6106
 msgid "Real Estate"
@@ -7573,7 +7576,7 @@ msgstr ""
 
 #: /w/src/modules/assets/AssetsModule.js:390
 msgid "Failed to save asset"
-msgstr ""
+msgstr "Det gick inte att spara tillgång"
 
 #: /w/src/modules/assets/AssetsModule.js:396
 msgid "Asset updated"
@@ -7626,7 +7629,7 @@ msgstr ""
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:194
 msgid "Error"
-msgstr ""
+msgstr "Fel"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:195
 msgid "Expired"
@@ -7713,7 +7716,7 @@ msgstr ""
 #: /w/templates/index.php:1893 /w/templates/index.php:1943
 #: /w/templates/index.php:2738 /w/templates/index.php:8412
 msgid "Next"
-msgstr ""
+msgstr "Nästa"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:415
 msgid "Failed to load Enable Banking settings: {error}"
@@ -7884,7 +7887,7 @@ msgstr ""
 #: /w/src/modules/bank-sync/BankSyncModule.js:1116
 #: /w/src/modules/bank-sync/BankSyncModule.js:1128
 msgid "Failed to update connection settings"
-msgstr ""
+msgstr "Det gick inte att uppdatera anslutningsinställningar"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1126
 msgid "Pending transactions will be included during sync"
@@ -7894,7 +7897,7 @@ msgstr ""
 #: /w/src/modules/bills/BillsModule.js:80
 #: /w/src/modules/transactions/TransactionsModule.js:4256
 msgid "Failed to load bills"
-msgstr ""
+msgstr "Det gick inte att läsa in räkningar"
 
 #: /w/src/modules/bills/BillsModule.js:119
 msgid "Marked paid on {date}"
@@ -8001,7 +8004,7 @@ msgstr ""
 
 #: /w/src/modules/bills/BillsModule.js:344
 msgid "Failed to create bill: {message}"
-msgstr ""
+msgstr "Det gick inte att skapa räkning: {message}"
 
 #: /w/src/modules/bills/BillsModule.js:364
 msgid "Dismiss all suggestions? They will not be shown again."
@@ -8219,11 +8222,11 @@ msgstr ""
 
 #: /w/src/modules/bills/BillsModule.js:1258
 msgid "Failed to save bill"
-msgstr ""
+msgstr "Det gick inte att spara räkning"
 
 #: /w/src/modules/bills/BillsModule.js:1268
 msgid "Failed to load bill"
-msgstr ""
+msgstr "Det gick inte att läsa in räkning"
 
 #: /w/src/modules/bills/BillsModule.js:1273
 msgid "Are you sure you want to delete this bill?"
@@ -8235,7 +8238,7 @@ msgstr ""
 
 #: /w/src/modules/bills/BillsModule.js:1284
 msgid "Failed to delete bill"
-msgstr ""
+msgstr "Det gick inte att ta bort räkning"
 
 #: /w/src/modules/bills/BillsModule.js:1311
 msgid "Bills calendar subscription"
@@ -8390,7 +8393,7 @@ msgstr[1] ""
 
 #: /w/src/modules/bills/BillsModule.js:1775
 msgid "Failed to add selected bills"
-msgstr ""
+msgstr "Det gick inte att lägga till valda räkningar"
 
 #: /w/src/modules/bills/BillsModule.js:1870
 #: /w/src/modules/tagsets/TagSetsModule.js:647
@@ -8401,7 +8404,7 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:127
 #: /w/src/modules/categories/CategoriesModule.js:130
 msgid "Failed to load categories"
-msgstr ""
+msgstr "Det gick inte att läsa in kategorier"
 
 #: /w/src/modules/categories/CategoriesModule.js:399
 msgid "Collapse"
@@ -8595,7 +8598,7 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:1380
 #: /w/src/modules/categories/CategoriesModule.js:1392
 msgid "Failed to delete category"
-msgstr ""
+msgstr "Det gick inte att ta bort kategori"
 
 #: /w/src/modules/categories/CategoriesModule.js:1359
 msgid "this category"
@@ -8624,7 +8627,7 @@ msgstr[1] ""
 #: /w/src/modules/pensions/PensionsModule.js:885
 #: /w/src/modules/pensions/PensionsModule.js:1185
 msgid "Failed to delete"
-msgstr ""
+msgstr "Det gick inte att ta bort"
 
 #: /w/src/modules/categories/CategoriesModule.js:1512
 msgid "%n category deleted successfully"
@@ -8661,7 +8664,7 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:1731
 #: /w/src/modules/categories/CategoriesModule.js:1746
 msgid "Failed to save category"
-msgstr ""
+msgstr "Det gick inte att spara kategori"
 
 #: /w/src/modules/categories/CategoriesModule.js:1734
 msgid "Category updated successfully"
@@ -8674,7 +8677,7 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:1761
 #: /w/src/modules/categories/CategoriesModule.js:1769
 msgid "Failed to create default categories"
-msgstr ""
+msgstr "Det gick inte att skapa standardkategorier"
 
 #: /w/src/modules/categories/CategoriesModule.js:1764
 msgid "Default categories created successfully"
@@ -8792,12 +8795,12 @@ msgstr ""
 #: /w/templates/index.php:8228 /w/templates/index.php:8316
 #: /w/templates/index.php:8413
 msgid "Cancel"
-msgstr ""
+msgstr "Avbryt"
 
 #: /w/src/modules/categories/CategoriesModule.js:2227
 #: /w/src/modules/categories/CategoriesModule.js:2247
 msgid "Failed to create budget adjustment"
-msgstr ""
+msgstr "Det gick inte att skapa budgetjustering"
 
 #: /w/src/modules/categories/CategoriesModule.js:2241
 msgid ""
@@ -8813,7 +8816,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:4966
 #: /w/src/utils/notifications.js:73
 msgid "Undo"
-msgstr ""
+msgstr "Ångra"
 
 #: /w/src/modules/categories/CategoriesModule.js:2290
 msgid "Budget adjustment removed"
@@ -8821,7 +8824,7 @@ msgstr ""
 
 #: /w/src/modules/categories/CategoriesModule.js:2293
 msgid "Failed to remove budget adjustment"
-msgstr ""
+msgstr "Det gick inte att ta bort budgetjustering"
 
 #: /w/src/modules/categories/CategoriesModule.js:2576
 msgid "Recurring"
@@ -8930,7 +8933,7 @@ msgstr ""
 
 #: /w/src/modules/categories/CategoriesModule.js:2882
 msgid "Failed to update envelope setting"
-msgstr ""
+msgstr "Det gick inte att uppdatera kuvertinställning"
 
 #: /w/src/modules/categories/CategoriesModule.js:2931
 msgid "This budget now shows in the Bills Calendar"
@@ -9384,7 +9387,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:1662
 msgid "Failed to save the budget alert filter"
-msgstr ""
+msgstr "Det gick inte att spara filtret för budgetaviseringar"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1774
 msgid "Highest rate: {rate}% APR"
@@ -9528,11 +9531,11 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:2572
 msgid "Up to date"
-msgstr ""
+msgstr "Uppdaterad"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2588
 msgid "No data available"
-msgstr ""
+msgstr "Ingen data tillgänglig"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2627
 msgid "No large transactions"
@@ -9706,7 +9709,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:4205
 msgid "Failed to save dashboard layout"
-msgstr ""
+msgstr "Det gick inte att spara panelens layout"
 
 #: /w/src/modules/dashboard/DashboardModule.js:4267 /w/templates/index.php:663
 msgid "No net worth history yet"
@@ -9731,7 +9734,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:5258
 msgid "Failed to save dashboard lock state"
-msgstr ""
+msgstr "Det gick inte att spara panelens låsstatus"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5276
 #: /w/src/modules/dashboard/DashboardModule.js:5287 /w/templates/index.php:362
@@ -10008,12 +10011,12 @@ msgstr ""
 #: /w/templates/index.php:7578 /w/templates/index.php:7679
 #: /w/templates/index.php:8107
 msgid "Save"
-msgstr ""
+msgstr "Spara"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:87
 #: /w/templates/index.php:2150 /w/templates/index.php:5807
 msgid "Add"
-msgstr ""
+msgstr "Lägg till"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:94
 msgid "Direction"
@@ -10025,7 +10028,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:118
 msgid "Choose a date"
-msgstr ""
+msgstr "Välj ett datum"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:165
 msgid "Delete the one-off \"{description}\"?"
@@ -10193,7 +10196,7 @@ msgstr ""
 #: /w/templates/index.php:1078 /w/templates/index.php:1087
 #: /w/templates/index.php:5477
 msgid "Loading..."
-msgstr ""
+msgstr "Läser in …"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:161
 msgid "Open transaction"
@@ -10272,7 +10275,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:420
 msgid "Failed to save the runway settings"
-msgstr ""
+msgstr "Det gick inte att spara inställningarna för ekonomisk uthållighet"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:424
 msgid "Runway settings saved"
@@ -10303,7 +10306,7 @@ msgstr ""
 #: /w/src/modules/transactions/splitTagField.js:118 /w/templates/index.php:4852
 #: /w/templates/index.php:7214
 msgid "None"
-msgstr ""
+msgstr "Ingen"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:268
 msgid "Edit Manual Rate"
@@ -10324,7 +10327,7 @@ msgstr ""
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:317
 msgid "Failed to save manual rate"
-msgstr ""
+msgstr "Det gick inte att spara manuell kurs"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:322
 msgid ""
@@ -10350,7 +10353,7 @@ msgstr ""
 
 #: /w/src/modules/forecast/ForecastModule.js:107
 msgid "Failed to load forecast data"
-msgstr ""
+msgstr "Det gick inte att läsa in prognosdata"
 
 #: /w/src/modules/forecast/ForecastModule.js:204
 msgid "What if"
@@ -10614,7 +10617,7 @@ msgstr ""
 
 #: /w/src/modules/help/HelpModule.js:310
 msgid "Failed to load system info"
-msgstr ""
+msgstr "Det gick inte att läsa in systeminformation"
 
 #: /w/src/modules/import/ImportModule.js:102
 msgid ""
@@ -10731,7 +10734,7 @@ msgstr ""
 #: /w/src/modules/import/ImportModule.js:676
 #: /w/src/modules/import/ImportModule.js:699
 msgid "Failed to save import template"
-msgstr ""
+msgstr "Det gick inte att spara importmall"
 
 #: /w/src/modules/import/ImportModule.js:678
 msgid "Import template saved"
@@ -10782,7 +10785,7 @@ msgstr ""
 
 #: /w/src/modules/import/ImportModule.js:791
 msgid "Failed to delete import template"
-msgstr ""
+msgstr "Det gick inte att ta bort importmall"
 
 #: /w/src/modules/import/ImportModule.js:831
 msgid "Saved Account Routing"
@@ -11149,7 +11152,7 @@ msgstr ""
 #: /w/src/modules/income/IncomeModule.js:59
 #: /w/src/modules/income/IncomeModule.js:62
 msgid "Failed to load recurring income"
-msgstr ""
+msgstr "Det gick inte att läsa in återkommande inkomst"
 
 #: /w/src/modules/income/IncomeModule.js:133
 msgid "Auto-create enabled"
@@ -11221,7 +11224,7 @@ msgstr ""
 
 #: /w/src/modules/income/IncomeModule.js:616
 msgid "Failed to save income"
-msgstr ""
+msgstr "Det gick inte att spara inkomst"
 
 #: /w/src/modules/income/IncomeModule.js:621
 msgid "Are you sure you want to delete this recurring income?"
@@ -11233,7 +11236,7 @@ msgstr ""
 
 #: /w/src/modules/income/IncomeModule.js:632
 msgid "Failed to delete income"
-msgstr ""
+msgstr "Det gick inte att ta bort inkomst"
 
 #: /w/src/modules/income/IncomeModule.js:689
 msgid "Marked as received with the payment of {date}"
@@ -11294,7 +11297,7 @@ msgstr[1] ""
 
 #: /w/src/modules/income/IncomeModule.js:933
 msgid "Failed to add selected income sources"
-msgstr ""
+msgstr "Det gick inte att lägga till valda inkomstkällor"
 
 #: /w/src/modules/investments/InvestmentsModule.js:151
 msgid ""
@@ -11375,7 +11378,7 @@ msgstr ""
 #: /w/src/modules/investments/InvestmentsModule.js:371
 #: /w/templates/index.php:6346
 msgid "Security"
-msgstr ""
+msgstr "Säkerhet"
 
 #: /w/src/modules/investments/InvestmentsModule.js:267
 #: /w/src/modules/investments/InvestmentsModule.js:324
@@ -11469,7 +11472,7 @@ msgstr ""
 #: /w/templates/index.php:6635 /w/templates/index.php:6752
 #: /w/templates/index.php:7614
 msgid "Details"
-msgstr ""
+msgstr "Detaljer"
 
 #: /w/src/modules/investments/InvestmentsModule.js:376
 msgid "Has its own transaction in the cash account"
@@ -11886,7 +11889,7 @@ msgstr ""
 #: /w/src/modules/pensions/PensionsModule.js:61
 #: /w/src/modules/pensions/PensionsModule.js:64
 msgid "Failed to load pensions"
-msgstr ""
+msgstr "Det gick inte att läsa in pensioner"
 
 #: /w/src/modules/pensions/PensionsModule.js:114
 #: /w/src/modules/pensions/PensionsModule.js:564
@@ -11947,7 +11950,7 @@ msgstr ""
 
 #: /w/src/modules/pensions/PensionsModule.js:516
 msgid "Failed to save pension"
-msgstr ""
+msgstr "Det gick inte att spara pension"
 
 #: /w/src/modules/pensions/PensionsModule.js:522
 msgid "Pension updated"
@@ -12072,7 +12075,7 @@ msgstr ""
 
 #: /w/src/modules/pensions/PensionsModule.js:933
 msgid "Failed to update balance"
-msgstr ""
+msgstr "Det gick inte att uppdatera saldo"
 
 #: /w/src/modules/pensions/PensionsModule.js:940
 msgid "Balance updated"
@@ -12123,7 +12126,7 @@ msgstr ""
 
 #: /w/src/modules/pensions/PensionsModule.js:1170
 msgid "Failed to save recurring contribution"
-msgstr ""
+msgstr "Det gick inte att spara återkommande inbetalning"
 
 #: /w/src/modules/pensions/PensionsModule.js:1174
 msgid "Recurring contribution saved"
@@ -12267,7 +12270,7 @@ msgstr ""
 
 #: /w/src/modules/reports/ReportsModule.js:737
 msgid "Failed to generate report"
-msgstr ""
+msgstr "Det gick inte att generera rapport"
 
 #: /w/src/modules/reports/ReportsModule.js:784
 msgid "{percentage}% vs prior period"
@@ -12298,7 +12301,7 @@ msgstr ""
 
 #: /w/src/modules/reports/ReportsModule.js:1492
 msgid "Failed to generate comparison"
-msgstr ""
+msgstr "Det gick inte att generera jämförelse"
 
 #: /w/src/modules/reports/ReportsModule.js:1526
 msgid "YTD"
@@ -12322,7 +12325,7 @@ msgstr ""
 
 #: /w/src/modules/reports/ReportsModule.js:1879
 msgid "Failed to generate bills calendar"
-msgstr ""
+msgstr "Det gick inte att generera räkningskalender"
 
 #: /w/src/modules/reports/ReportsModule.js:1925
 msgid "Total Bills"
@@ -12410,7 +12413,7 @@ msgstr ""
 #: /w/src/modules/rules/RulesModule.js:101
 #: /w/src/modules/rules/RulesModule.js:104
 msgid "Failed to load rules"
-msgstr ""
+msgstr "Det gick inte att läsa in regler"
 
 #: /w/src/modules/rules/RulesModule.js:129
 #: /w/src/modules/rules/RulesModule.js:208
@@ -12471,7 +12474,7 @@ msgstr ""
 #: /w/templates/index.php:1732 /w/templates/index.php:2962
 #: /w/templates/index.php:4585
 msgid "All"
-msgstr ""
+msgstr "Alla"
 
 #: /w/src/modules/rules/RulesModule.js:199
 msgid "Any"
@@ -12639,7 +12642,7 @@ msgstr ""
 
 #: /w/src/modules/rules/RulesModule.js:1078
 msgid "Failed to save rule"
-msgstr ""
+msgstr "Det gick inte att spara regel"
 
 #: /w/src/modules/rules/RulesModule.js:1082
 #: /w/src/modules/rules/RulesModule.js:1754
@@ -12758,7 +12761,7 @@ msgstr ""
 
 #: /w/src/modules/rules/RulesModule.js:1676
 msgid "Failed to load rule"
-msgstr ""
+msgstr "Det gick inte att läsa in regel"
 
 #: /w/src/modules/rules/RulesModule.js:1681
 msgid "Are you sure you want to delete this rule?"
@@ -12770,7 +12773,7 @@ msgstr ""
 
 #: /w/src/modules/rules/RulesModule.js:1690
 msgid "Failed to delete rule"
-msgstr ""
+msgstr "Det gick inte att ta bort regel"
 
 #: /w/src/modules/rules/RulesModule.js:1718
 msgid "Rule enabled"
@@ -12826,7 +12829,7 @@ msgstr ""
 
 #: /w/src/modules/rules/RulesModule.js:1916
 msgid "Failed to apply rules"
-msgstr ""
+msgstr "Det gick inte att tillämpa regler"
 
 #: /w/src/modules/rules/RulesModule.js:1919 /w/templates/index.php:2915
 #: /w/templates/index.php:7422
@@ -13365,7 +13368,7 @@ msgstr ""
 #: /w/src/modules/savings/SavingsModule.js:48
 #: /w/src/modules/savings/SavingsModule.js:51
 msgid "Failed to load savings goals"
-msgstr ""
+msgstr "Det gick inte att läsa in sparmål"
 
 #: /w/src/modules/savings/SavingsModule.js:108
 msgid "Target date passed"
@@ -13424,7 +13427,7 @@ msgstr ""
 #: /w/src/modules/savings/SavingsModule.js:434
 #: /w/src/modules/savings/SavingsModule.js:448
 msgid "Failed to save goal"
-msgstr ""
+msgstr "Det gick inte att spara mål"
 
 #: /w/src/modules/savings/SavingsModule.js:444
 msgid "Goal updated"
@@ -13453,7 +13456,7 @@ msgstr ""
 
 #: /w/src/modules/savings/SavingsModule.js:530
 msgid "Failed to add money to goal"
-msgstr ""
+msgstr "Det gick inte att lägga till pengar till mål"
 
 #: /w/src/modules/settings/ImportFolders.js:32
 msgid ""
@@ -13506,7 +13509,7 @@ msgstr ""
 #: /w/src/modules/settings/ImportFolders.js:160
 #: /w/src/modules/transactions/TransactionsModule.js:3646
 msgid "Remove"
-msgstr ""
+msgstr "Ta bort"
 
 #: /w/src/modules/settings/ImportFolders.js:258
 msgid ""
@@ -13517,7 +13520,7 @@ msgstr ""
 #: /w/src/modules/settings/ImportFolders.js:263
 #: /w/src/modules/settings/ImportFolders.js:267
 msgid "Failed to remove the import folder"
-msgstr ""
+msgstr "Det gick inte att ta bort importmappen"
 
 #: /w/src/modules/settings/ImportFolders.js:275
 msgid "Checking…"
@@ -13549,7 +13552,7 @@ msgstr[1] ""
 
 #: /w/src/modules/settings/SettingsModule.js:46
 msgid "Failed to load settings"
-msgstr ""
+msgstr "Det gick inte att läsa in inställningarna"
 
 #: /w/src/modules/settings/SettingsModule.js:86
 #: /w/src/modules/settings/SettingsModule.js:124
@@ -13561,7 +13564,7 @@ msgstr ""
 #: /w/src/modules/settings/SettingsModule.js:286
 #: /w/src/modules/settings/SettingsModule.js:303
 msgid "Failed to save admin settings"
-msgstr ""
+msgstr "Det gick inte att spara administratörsinställningar"
 
 #: /w/src/modules/settings/SettingsModule.js:172
 msgid ""
@@ -13628,7 +13631,7 @@ msgstr ""
 #: /w/src/modules/settings/SettingsModule.js:508
 #: /w/src/modules/settings/SettingsModule.js:573
 msgid "Failed to save settings"
-msgstr ""
+msgstr "Det gick inte att spara inställningar"
 
 #: /w/src/modules/settings/SettingsModule.js:545
 msgid "Saved"
@@ -13700,7 +13703,7 @@ msgstr ""
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:347
 msgid "Failed to save contact"
-msgstr ""
+msgstr "Det gick inte att spara kontakt"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:359
 msgid ""
@@ -13715,7 +13718,7 @@ msgstr ""
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:438
 msgid "Failed to load contact details"
-msgstr ""
+msgstr "Det gick inte att läsa in kontaktuppgifter"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:445
 #: /w/templates/index.php:8261
@@ -13732,7 +13735,7 @@ msgstr ""
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:480
 msgid "Open"
-msgstr ""
+msgstr "Öppna"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:505
 msgid "paid by {name}"
@@ -13764,7 +13767,7 @@ msgstr ""
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:603
 msgid "Failed to load expenses"
-msgstr ""
+msgstr "Det gick inte att läsa in utgifter"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:616
 msgid "The difference, settling both ways"
@@ -13805,7 +13808,7 @@ msgstr ""
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:739
 msgid "Failed to load the split"
-msgstr ""
+msgstr "Det gick inte att läsa in uppdelningen"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:757
 #: /w/templates/index.php:8117
@@ -13961,7 +13964,7 @@ msgstr ""
 
 #: /w/src/modules/sharing/SharingModule.js:43
 msgid "Failed to load sharing data"
-msgstr ""
+msgstr "Det gick inte att läsa in delningsdata"
 
 #: /w/src/modules/sharing/SharingModule.js:67
 msgid ""
@@ -14047,7 +14050,7 @@ msgstr ""
 
 #: /w/src/modules/sharing/SharingModule.js:261
 msgid "Failed to load configuration"
-msgstr ""
+msgstr "Det gick inte att läsa in konfiguration"
 
 #: /w/src/modules/sharing/SharingModule.js:270
 msgid "Read & Write, plus deleting them."
@@ -14150,7 +14153,7 @@ msgstr ""
 #: /w/src/modules/tagsets/TagSetsModule.js:399
 #: /w/src/modules/tagsets/TagSetsModule.js:733
 msgid "No tags yet"
-msgstr ""
+msgstr "Det finns inga taggar än"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:63
 msgid "Create tags to classify your transactions across all categories."
@@ -14190,7 +14193,7 @@ msgstr ""
 
 #: /w/src/modules/tagsets/TagSetsModule.js:249
 msgid "Failed to save tag"
-msgstr ""
+msgstr "Det gick inte att spara etikett"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:257
 msgid "Tag updated"
@@ -14219,7 +14222,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:5693
 #: /w/src/modules/transactions/TransactionsModule.js:5706
 msgid "Failed to update tags"
-msgstr ""
+msgstr "Det gick inte att uppdatera etiketter"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:354
 msgid "Save category first to manage tag sets"
@@ -14324,7 +14327,7 @@ msgstr ""
 
 #: /w/src/modules/tagsets/TagSetsModule.js:762
 msgid "Failed to load tag sets"
-msgstr ""
+msgstr "Det gick inte att läsa in etikettuppsättningar"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:812
 msgid "Delete this tag set? All tags in this set will be removed."
@@ -14424,7 +14427,7 @@ msgstr[1] ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:1202
 msgid "Failed to reconcile transactions"
-msgstr ""
+msgstr "Det gick inte att stämma av transaktioner"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1211
 msgid "Are you sure you want to mark %n transaction as unreconciled?"
@@ -14477,7 +14480,7 @@ msgstr[1] ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:1335
 msgid "Failed to update transactions"
-msgstr ""
+msgstr "Det gick inte att uppdatera transaktioner"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1352
 msgid ""
@@ -14686,7 +14689,7 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:2091
 msgid "Failed to create adjustment"
-msgstr ""
+msgstr "Det gick inte att skapa justering"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2104
 msgid "Adjustment transaction created"
@@ -14694,7 +14697,7 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:2109
 msgid "Failed to create adjustment: {message}"
-msgstr ""
+msgstr "Det gick inte att skapa justering: {message}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2154
 #: /w/src/modules/transfers/TransfersModule.js:506
@@ -14718,7 +14721,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:2543
 #: /w/src/modules/transactions/TransactionsModule.js:2565
 msgid "Failed to load transaction"
-msgstr ""
+msgstr "Det gick inte att läsa in transaktion"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2669
 #: /w/src/modules/transactions/TransactionsModule.js:2680
@@ -15267,7 +15270,7 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:6198
 msgid "Failed to delete duplicates"
-msgstr ""
+msgstr "Det gick inte att ta bort dubbletter"
 
 #: /w/src/modules/transactions/transactionRow.js:72
 msgid "Future transaction — not counted in the current balance until it occurs"
@@ -15357,7 +15360,7 @@ msgstr ""
 #: /w/src/modules/transfers/TransfersModule.js:63
 #: /w/src/modules/transfers/TransfersModule.js:78
 msgid "Failed to load transfers"
-msgstr ""
+msgstr "Det gick inte att läsa in överföringar"
 
 #: /w/src/modules/transfers/TransfersModule.js:92
 msgid "Recurring Transfers"
@@ -15596,7 +15599,7 @@ msgstr ""
 #: /w/src/modules/transfers/TransfersModule.js:920
 #: /w/src/modules/transfers/TransfersModule.js:933
 msgid "Failed to save transfer"
-msgstr ""
+msgstr "Det gick inte att spara överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:924
 msgid "Transfer updated"
@@ -15613,7 +15616,7 @@ msgstr ""
 #: /w/src/modules/transfers/TransfersModule.js:946
 #: /w/src/modules/transfers/TransfersModule.js:956
 msgid "Failed to delete transfer"
-msgstr ""
+msgstr "Det gick inte att ta bort överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:949
 msgid "Transfer deleted"
@@ -15622,7 +15625,7 @@ msgstr ""
 #: /w/src/modules/transfers/TransfersModule.js:970
 #: /w/src/modules/transfers/TransfersModule.js:982
 msgid "Failed to update transfer"
-msgstr ""
+msgstr "Det gick inte att uppdatera överföring"
 
 #: /w/src/modules/transfers/TransfersModule.js:974
 msgid "Transfer deactivated"
@@ -15714,7 +15717,7 @@ msgstr[1] ""
 
 #: /w/src/modules/transfers/TransfersModule.js:1500
 msgid "Failed to add selected transfers"
-msgstr ""
+msgstr "Det gick inte att lägga till valda överföringar"
 
 #: /w/src/utils/accounts.js:229
 msgid "{name} (closed)"
@@ -15798,7 +15801,7 @@ msgstr ""
 
 #: /w/src/utils/categoryIcons.js:33
 msgid "Home"
-msgstr ""
+msgstr "Hem"
 
 #: /w/src/utils/categoryIcons.js:34
 msgid "Electricity"
@@ -16002,7 +16005,7 @@ msgstr ""
 
 #: /w/src/utils/categoryIcons.js:88
 msgid "Time"
-msgstr ""
+msgstr "Tid"
 
 #: /w/src/utils/dialogs.js:263
 msgid "Please confirm"
@@ -16010,7 +16013,7 @@ msgstr ""
 
 #: /w/src/utils/dialogs.js:287
 msgid "Enter a value"
-msgstr ""
+msgstr "Ange ett värde"
 
 #: /w/src/utils/dialogs.js:289 /w/src/utils/dialogs.js:311
 msgid "OK"
@@ -16070,7 +16073,7 @@ msgstr ""
 
 #: /w/src/utils/loading.js:84
 msgid "Retry"
-msgstr ""
+msgstr "Försök igen"
 
 #: /w/src/utils/matchingDialog.js:35
 msgid "Similar amount (±5%)"
@@ -16364,7 +16367,7 @@ msgstr ""
 
 #: /w/templates/index.php:227 /w/templates/index.php:8472
 msgid "Help"
-msgstr ""
+msgstr "Hjälp"
 
 #: /w/templates/index.php:312
 msgid "This app's update was never finished"
@@ -16474,7 +16477,7 @@ msgstr ""
 #: /w/templates/index.php:1135 /w/templates/index.php:1242
 #: /w/templates/index.php:2005 /w/templates/quick-add.php:88
 msgid "Clear"
-msgstr ""
+msgstr "Rensa"
 
 #: /w/templates/index.php:1152
 msgid "Tile view"
@@ -16522,7 +16525,7 @@ msgstr ""
 
 #: /w/templates/index.php:1189
 msgid "Add new account"
-msgstr ""
+msgstr "Lägg till nytt konto"
 
 #: /w/templates/index.php:1205 /w/templates/index.php:4150
 msgid "Total Assets"
@@ -16726,7 +16729,7 @@ msgstr ""
 
 #: /w/templates/index.php:1584 /w/templates/index.php:1769
 msgid "Search"
-msgstr ""
+msgstr "Sök"
 
 #: /w/templates/index.php:1585 /w/templates/index.php:1770
 msgid "Description, vendor, reference..."
@@ -16754,7 +16757,7 @@ msgstr ""
 #: /w/templates/index.php:1631 /w/templates/index.php:1891
 #: /w/templates/index.php:1941 /w/templates/index.php:2737
 msgid "Previous"
-msgstr ""
+msgstr "Föregående"
 
 #: /w/templates/index.php:1634 /w/templates/index.php:1892
 #: /w/templates/index.php:1942
@@ -16869,11 +16872,11 @@ msgstr ""
 
 #: /w/templates/index.php:1903 /w/templates/index.php:8205
 msgid "Select all"
-msgstr ""
+msgstr "Markera allt"
 
 #: /w/templates/index.php:1962
 msgid "Add new category"
-msgstr ""
+msgstr "Lägg till ny kategori"
 
 #: /w/templates/index.php:1966
 msgid "Export the category tree as a JSON file"
@@ -17435,7 +17438,7 @@ msgstr ""
 
 #: /w/templates/index.php:2926
 msgid "Add new rule"
-msgstr ""
+msgstr "Lägg till ny regel"
 
 #: /w/templates/index.php:2941
 msgid "Total Rules"
@@ -17630,7 +17633,7 @@ msgstr ""
 
 #: /w/templates/index.php:3262
 msgid "Reset"
-msgstr ""
+msgstr "Återställ"
 
 #: /w/templates/index.php:3264
 msgid ""
@@ -17700,11 +17703,11 @@ msgstr ""
 
 #: /w/templates/index.php:3328
 msgid "Export as CSV"
-msgstr ""
+msgstr "Exportera som CSV"
 
 #: /w/templates/index.php:3332
 msgid "Export as PDF"
-msgstr ""
+msgstr "Exportera som PDF"
 
 #: /w/templates/index.php:3342
 msgid "Saved Reports"
@@ -18193,7 +18196,7 @@ msgstr ""
 
 #: /w/templates/index.php:4515
 msgid "Shared with me"
-msgstr ""
+msgstr "Delat med mig"
 
 #: /w/templates/index.php:4516
 msgid ""
@@ -18325,7 +18328,7 @@ msgstr ""
 
 #: /w/templates/index.php:4680 /w/templates/index.php:4917
 msgid "Notifications"
-msgstr ""
+msgstr "Aviseringar"
 
 #: /w/templates/index.php:4683 /w/templates/index.php:5061
 msgid "Scheduled Reports"
@@ -18528,7 +18531,7 @@ msgstr ""
 
 #: /w/templates/index.php:4874
 msgid "Default"
-msgstr ""
+msgstr "Standard"
 
 #: /w/templates/index.php:4875
 msgid "Colour-blind friendly (blue and orange)"
@@ -19041,7 +19044,7 @@ msgstr ""
 
 #: /w/templates/index.php:5406 /w/templates/index.php:8480
 msgid "Report an Issue"
-msgstr ""
+msgstr "Rapportera ett problem"
 
 #: /w/templates/index.php:5414
 msgid "Documentation"
@@ -19110,7 +19113,7 @@ msgstr ""
 
 #: /w/templates/index.php:5481
 msgid "Copy to Clipboard"
-msgstr ""
+msgstr "Kopiera till urklipp"
 
 #: /w/templates/index.php:5498 /w/templates/index.php:7728
 #: /w/templates/index.php:7760
@@ -20483,7 +20486,7 @@ msgstr ""
 
 #: /w/templates/index.php:7653
 msgid "Options"
-msgstr ""
+msgstr "Alternativ"
 
 #: /w/templates/index.php:7657
 msgid "Exclude from reports"
@@ -20751,7 +20754,7 @@ msgstr ""
 
 #: /w/templates/index.php:8099
 msgid "Email"
-msgstr ""
+msgstr "E-post"
 
 #: /w/templates/index.php:8100
 msgid "Optional email address"
@@ -20993,7 +20996,7 @@ msgstr ""
 
 #: /w/templates/index.php:8404
 msgid "Copy"
-msgstr ""
+msgstr "Kopiera"
 
 #: /w/templates/index.php:8406
 msgid "Register an application and create its keys at"
@@ -21021,7 +21024,7 @@ msgstr ""
 
 #: /w/templates/index.php:8440
 msgid "Back"
-msgstr ""
+msgstr "Tillbaka"
 
 #: /w/templates/index.php:8446
 msgid "Authorize with Your Bank"
