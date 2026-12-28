@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:26+0000\n"
+"PO-Revision-Date: 2026-12-28 15:27+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -14444,8 +14444,8 @@ msgstr[1] ""
 #: /w/src/modules/transactions/TransactionsModule.js:6194
 msgid "Failed to delete %n transaction"
 msgid_plural "Failed to delete %n transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Det gick inte att ta bort %n transaktion"
+msgstr[1] "Det gick inte att ta bort %n transaktioner"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1176
 msgid "Are you sure you want to mark %n transaction as reconciled?"
@@ -14462,8 +14462,8 @@ msgstr[1] ""
 #: /w/src/modules/transactions/TransactionsModule.js:1198
 msgid "Failed to reconcile %n transaction"
 msgid_plural "Failed to reconcile %n transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Det gick inte att stämma av %n transaktion"
+msgstr[1] "Det gick inte att stämma av %n transaktioner"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1202
 msgid "Failed to reconcile transactions"
@@ -14484,8 +14484,8 @@ msgstr[1] ""
 #: /w/src/modules/transactions/TransactionsModule.js:1233
 msgid "Failed to unreconcile %n transaction"
 msgid_plural "Failed to unreconcile %n transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Det gick inte att ångra avstämningen av %n transaktion"
+msgstr[1] "Det gick inte att ångra avstämningen av %n transaktioner"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1237
 msgid "Failed to unreconcile transactions"
@@ -14515,8 +14515,8 @@ msgstr[1] ""
 #: /w/src/modules/transactions/TransactionsModule.js:1331
 msgid "Failed to update %n transaction"
 msgid_plural "Failed to update %n transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Det gick inte att uppdatera %n transaktion"
+msgstr[1] "Det gick inte att uppdatera %n transaktioner"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1335
 msgid "Failed to update transactions"
@@ -14586,8 +14586,8 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:1629
 msgid "Failed to update tags on %n transaction"
 msgid_plural "Failed to update tags on %n transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Det gick inte att uppdatera etiketter på %n transaktion"
+msgstr[1] "Det gick inte att uppdatera etiketter på %n transaktioner"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1647
 msgid "Updated tags on %n transaction"
