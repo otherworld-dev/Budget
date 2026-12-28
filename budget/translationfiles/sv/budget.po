@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:27+0000\n"
+"PO-Revision-Date: 2026-12-28 15:28+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -3448,14 +3448,14 @@ msgstr ""
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:147
 msgid "%n category over budget"
 msgid_plural "%n categories over budget"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n kategori över budget"
+msgstr[1] "%n kategorier över budget"
 
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:150
 msgid "%n warning"
 msgid_plural "%n warnings"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n varning"
+msgstr[1] "%n varningar"
 
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:153
 msgid "Attention"
@@ -3486,8 +3486,8 @@ msgstr ""
 #: /w/lib/Dashboard/UpcomingBillsWidget.php:126
 msgid "due in %n day"
 msgid_plural "due in %n days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "förfaller om %n dag"
+msgstr[1] "förfaller om %n dagar"
 
 #: /w/lib/Notification/Notifier.php:32 /w/lib/Service/DigestService.php:195
 #: /w/specialAppInfoFakeDummyForL10nScript.php:2
@@ -3613,22 +3613,22 @@ msgstr ""
 #: /w/lib/Notification/Notifier.php:449
 msgid "{bills} bill due soon."
 msgid_plural "{bills} bills due soon."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{bills} räkning förfaller snart."
+msgstr[1] "{bills} räkningar förfaller snart."
 
 #. TRANSLATORS: {overdue} is a placeholder (the number of bills) — do NOT translate it.
 #: /w/lib/Notification/Notifier.php:455
 msgid "{overdue} bill is overdue."
 msgid_plural "{overdue} bills are overdue."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{overdue} räkning är förfallen."
+msgstr[1] "{overdue} räkningar är förfallna."
 
 #. TRANSLATORS: {anomalies} is a placeholder (the number of categories) — do NOT translate it.
 #: /w/lib/Notification/Notifier.php:462
 msgid "One category is spending unusually."
 msgid_plural "{anomalies} categories are spending unusually."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "En kategori har ovanligt stora utgifter."
+msgstr[1] "{anomalies} kategorier har ovanligt stora utgifter."
 
 #: /w/lib/Notification/Notifier.php:481
 msgid "Unusual spending in {category}"
@@ -3702,8 +3702,8 @@ msgstr ""
 #: /w/lib/Notification/Notifier.php:674
 msgid "%n month"
 msgid_plural "%n months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n månad"
+msgstr[1] "%n månader"
 
 #: /w/lib/Notification/Notifier.php:692
 msgid "{file} imported into {account}"
@@ -3712,20 +3712,20 @@ msgstr ""
 #: /w/lib/Notification/Notifier.php:699
 msgid "%n transaction imported"
 msgid_plural "%n transactions imported"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n transaktion importerad"
+msgstr[1] "%n transaktioner importerade"
 
 #: /w/lib/Notification/Notifier.php:701
 msgid "%n already there or skipped"
 msgid_plural "%n already there or skipped"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n fanns redan eller hoppades över"
+msgstr[1] "%n fanns redan eller hoppades över"
 
 #: /w/lib/Notification/Notifier.php:704
 msgid "%n row could not be read"
 msgid_plural "%n rows could not be read"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n rad kunde inte läsas"
+msgstr[1] "%n rader kunde inte läsas"
 
 #: /w/lib/Notification/Notifier.php:723
 msgid "{file} is ready to review"
@@ -4304,14 +4304,14 @@ msgstr ""
 #: /w/lib/Service/DigestService.php:193
 msgid "%n category is over budget."
 msgid_plural "%n categories are over budget."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n kategori är över budget."
+msgstr[1] "%n kategorier är över budget."
 
 #: /w/lib/Service/DigestService.php:204
 msgid "and %n more"
 msgid_plural "and %n more"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "och %n till"
+msgstr[1] "och %n till"
 
 #: /w/lib/Service/DigestService.php:209
 msgid "Overdue bills"
@@ -4338,8 +4338,9 @@ msgstr ""
 msgid "Budget found %n possible recurring bill you are not tracking yet."
 msgid_plural ""
 "Budget found %n possible recurring bills you are not tracking yet."
-msgstr[0] ""
+msgstr[0] "Budget hittade %n möjlig återkommande räkning som du ännu inte följer."
 msgstr[1] ""
+"Budget hittade %n möjliga återkommande räkningar som du ännu inte följer."
 
 #: /w/lib/Service/EnvelopeMoveService.php:90
 msgid "Choose two different envelopes"
@@ -4861,7 +4862,11 @@ msgid_plural ""
 "%n files already in your import folders were left as they are. Only files "
 "added from now on are imported."
 msgstr[0] ""
+"%n fil som redan fanns i importmapparna lämnades orörd. Endast filer som "
+"läggs till framöver importeras."
 msgstr[1] ""
+"%n filer som redan fanns i importmapparna lämnades orörda. Endast filer som "
+"läggs till framöver importeras."
 
 #: /w/lib/Service/MigrationService.php:856
 msgid ""
@@ -4871,7 +4876,11 @@ msgid_plural ""
 "%n shared expense records in this backup had a date, currency or amount that "
 "is not valid, so they were left out."
 msgstr[0] ""
+"%n delad utgiftspost i säkerhetskopian hade ogiltigt datum, valuta eller "
+"belopp och utelämnades."
 msgstr[1] ""
+"%n delade utgiftsposter i säkerhetskopian hade ogiltigt datum, valuta eller "
+"belopp och utelämnades."
 
 #: /w/lib/Service/MigrationService.php:872
 msgid ""
@@ -4881,7 +4890,11 @@ msgid_plural ""
 "%n items you shared could not be matched to the restored data, so they are "
 "no longer shared. Share them again in Settings if you still want to."
 msgstr[0] ""
+"%n sak som du delade kunde inte matchas mot återställda data och delas "
+"därför inte längre. Dela den igen i Inställningar om du vill."
 msgstr[1] ""
+"%n saker som du delade kunde inte matchas mot återställda data och delas "
+"därför inte längre. Dela dem igen i Inställningar om du vill."
 
 #: /w/lib/Service/MigrationService.php:879
 msgid ""
@@ -4893,7 +4906,13 @@ msgid_plural ""
 "in this backup, or not shared with you any more. Their auto-pay is off; edit "
 "them to choose an account."
 msgstr[0] ""
+"%n räkning eller överföring förlorade sitt konto vid återställningen. Kontot "
+"finns inte i säkerhetskopian eller delas inte längre med dig. Automatisk "
+"betalning är avstängd. Redigera för att välja konto."
 msgstr[1] ""
+"%n räkningar eller överföringar förlorade sina konton vid återställningen. "
+"Kontona finns inte i säkerhetskopian eller delas inte längre med dig. "
+"Automatisk betalning är avstängd. Redigera för att välja konton."
 
 #: /w/lib/Service/MigrationService.php:886
 msgid ""
@@ -4903,7 +4922,11 @@ msgid_plural ""
 "%n items of people you share with used an account, category or bill that did "
 "not come back in this restore, and have been unlinked from it."
 msgstr[0] ""
+"%n post hos någon du delar med använde ett konto, en kategori eller en "
+"räkning som inte återställdes och har kopplats loss från den."
 msgstr[1] ""
+"%n poster hos personer du delar med använde ett konto, en kategori eller en "
+"räkning som inte återställdes och har kopplats loss från den."
 
 #: /w/lib/Service/MigrationService.php:893
 msgid ""
@@ -4913,7 +4936,11 @@ msgid_plural ""
 "%n contacts were linked to Nextcloud users you can't share with on this "
 "server, so the links were removed."
 msgstr[0] ""
+"%n kontakt var kopplad till en Nextcloud-användare som du inte kan dela med "
+"på den här servern. Kopplingen togs därför bort."
 msgstr[1] ""
+"%n kontakter var kopplade till Nextcloud-användare som du inte kan dela med "
+"på den här servern. Kopplingarna togs därför bort."
 
 #: /w/lib/Service/MigrationService.php:901
 msgid ""
@@ -4924,7 +4951,13 @@ msgid_plural ""
 "Bank Sync no longer imports into them. Choose the accounts again in Bank "
 "Sync."
 msgstr[0] ""
+"%n bankkontokoppling kunde inte matchas mot ett konto i säkerhetskopian. "
+"Banksynkroniseringen importerar därför inte längre till det. Välj kontot "
+"igen i Banksynkronisering."
 msgstr[1] ""
+"%n bankkontokopplingar kunde inte matchas mot konton i säkerhetskopian. "
+"Banksynkroniseringen importerar därför inte längre till dem. Välj kontona "
+"igen i Banksynkronisering."
 
 #: /w/lib/Service/MigrationService.php:923
 #, php-format
@@ -5527,7 +5560,13 @@ msgid_plural ""
 "Database updates that came with this version of Budget were never applied "
 "(%n changes are missing). Saving may fail until they are finished."
 msgstr[0] ""
+"En databasuppdatering som följde med den här versionen av Budget har inte "
+"tillämpats (%n ändring saknas). Det kan bli problem att spara tills den är "
+"klar."
 msgstr[1] ""
+"Databasuppdateringar som följde med den här versionen av Budget har inte "
+"tillämpats (%n ändringar saknas). Det kan bli problem att spara tills de är "
+"klara."
 
 #: /w/lib/Service/SchemaVersionService.php:501
 msgid ""
@@ -5537,7 +5576,11 @@ msgid_plural ""
 "The database is missing %n columns this version of Budget writes to. Saving "
 "will fail until they are added."
 msgstr[0] ""
+"Databasen saknar %n kolumn som den här versionen av Budget skriver till. Det "
+"går inte att spara förrän den har lagts till."
 msgstr[1] ""
+"Databasen saknar %n kolumner som den här versionen av Budget skriver till. "
+"Det går inte att spara förrän de har lagts till."
 
 #: /w/lib/Service/SchemaVersionService.php:507
 msgid ""
@@ -6395,8 +6438,8 @@ msgstr ""
 #: /w/src/modules/import/ImportModule.js:2357
 msgid "%n transaction"
 msgid_plural "%n transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n transaktion"
+msgstr[1] "%n transaktioner"
 
 #: /w/src/main.js:1594
 msgid "Total: {amount}"
@@ -7043,8 +7086,8 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:1480
 msgid "%n selected"
 msgid_plural "%n selected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n markerad"
+msgstr[1] "%n markerade"
 
 #: /w/src/modules/accounts/AccountsModule.js:717
 msgid ""
@@ -7054,7 +7097,11 @@ msgid_plural ""
 "Delete %n accounts? Accounts that still have transactions are kept back and "
 "asked about separately."
 msgstr[0] ""
+"Ta bort %n konto? Konton som fortfarande har transaktioner undantas och "
+"bekräftas separat."
 msgstr[1] ""
+"Ta bort %n konton? Konton som fortfarande har transaktioner undantas och "
+"bekräftas separat."
 
 #: /w/src/modules/accounts/AccountsModule.js:720
 msgid ""
@@ -7069,19 +7116,23 @@ msgid_plural ""
 "%n accounts still have transactions: {names}. Delete them along with their "
 "{rows} transaction(s)? This cannot be undone."
 msgstr[0] ""
+"%n konto har fortfarande transaktioner: {names}. Ta bort det tillsammans med "
+"dess {rows} transaktioner? Det går inte att ångra."
 msgstr[1] ""
+"%n konton har fortfarande transaktioner: {names}. Ta bort dem tillsammans "
+"med deras {rows} transaktioner? Det går inte att ångra."
 
 #: /w/src/modules/accounts/AccountsModule.js:760
 msgid "%n account and {count} transaction(s) deleted"
 msgid_plural "%n accounts and {count} transaction(s) deleted"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n konto och {count} transaktioner borttagna"
+msgstr[1] "%n konton och {count} transaktioner borttagna"
 
 #: /w/src/modules/accounts/AccountsModule.js:763
 msgid "%n account deleted"
 msgid_plural "%n accounts deleted"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n konto borttaget"
+msgstr[1] "%n konton borttagna"
 
 #: /w/src/modules/accounts/AccountsModule.js:766
 #: /w/src/modules/categories/CategoriesModule.js:1520
@@ -7573,8 +7624,8 @@ msgstr ""
 #: /w/src/modules/dashboard/DashboardModule.js:2327
 msgid "%n asset"
 msgid_plural "%n assets"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n tillgång"
+msgstr[1] "%n tillgångar"
 
 #: /w/src/modules/assets/AssetsModule.js:223
 msgid ""
@@ -8412,8 +8463,8 @@ msgstr ""
 #: /w/src/modules/bills/BillsModule.js:1771
 msgid "%n bill added successfully"
 msgid_plural "%n bills added successfully"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n räkning tillagd"
+msgstr[1] "%n räkningar tillagda"
 
 #: /w/src/modules/bills/BillsModule.js:1775
 msgid "Failed to add selected bills"
@@ -8644,8 +8695,8 @@ msgid ""
 "Are you sure you want to delete %n category? This action cannot be undone."
 msgid_plural ""
 "Are you sure you want to delete %n categories? This action cannot be undone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Vill du ta bort %n kategori? Det går inte att ångra."
+msgstr[1] "Vill du ta bort %n kategorier? Det går inte att ångra."
 
 #: /w/src/modules/categories/CategoriesModule.js:1500
 #: /w/src/modules/pensions/PensionsModule.js:885
@@ -8656,21 +8707,21 @@ msgstr "Det gick inte att ta bort"
 #: /w/src/modules/categories/CategoriesModule.js:1512
 msgid "%n category deleted successfully"
 msgid_plural "%n categories deleted successfully"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n kategori borttagen"
+msgstr[1] "%n kategorier borttagna"
 
 #: /w/src/modules/categories/CategoriesModule.js:1535
 msgid "Give %n category a new color? Its current color will be replaced."
 msgid_plural ""
 "Give %n categories new colors? Their current colors will be replaced."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ge %n kategori en ny färg? Den nuvarande färgen ersätts."
+msgstr[1] "Ge %n kategorier nya färger? De nuvarande färgerna ersätts."
 
 #: /w/src/modules/categories/CategoriesModule.js:1564
 msgid "%n category recolored"
 msgid_plural "%n categories recolored"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n kategori omfärgad"
+msgstr[1] "%n kategorier omfärgade"
 
 #: /w/src/modules/categories/CategoriesModule.js:1570
 msgid "Failed to recolor: {errors}"
@@ -8721,14 +8772,14 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:1839
 msgid "%n new category will be created."
 msgid_plural "%n new categories will be created."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n ny kategori skapas."
+msgstr[1] "%n nya kategorier skapas."
 
 #: /w/src/modules/categories/CategoriesModule.js:1858
 msgid "Import %n category"
 msgid_plural "Import %n categories"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Importera %n kategori"
+msgstr[1] "Importera %n kategorier"
 
 #: /w/src/modules/categories/CategoriesModule.js:1859
 #: /w/src/modules/settings/ImportFolders.js:296
@@ -8747,8 +8798,8 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:1897
 msgid "Imported %n category"
 msgid_plural "Imported %n categories"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n kategori importerad"
+msgstr[1] "%n kategorier importerade"
 
 #: /w/src/modules/categories/CategoriesModule.js:2161
 msgid "({amount} of it moved in this month)"
@@ -9019,8 +9070,8 @@ msgstr ""
 #: /w/src/modules/categories/combinedBudgets.js:68
 msgid "%n budget"
 msgid_plural "%n budgets"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n budget"
+msgstr[1] "%n budgetar"
 
 #: /w/src/modules/categories/combinedBudgets.js:104
 msgid "Edit {name}"
@@ -9061,7 +9112,11 @@ msgid_plural ""
 "%n more categories are chosen but left out of budgets or reports. They are "
 "kept and count nothing for now."
 msgstr[0] ""
+"Ytterligare %n vald kategori utelämnas från budgetar eller rapporter. Den "
+"sparas men räknas inte med just nu."
 msgstr[1] ""
+"Ytterligare %n valda kategorier utelämnas från budgetar eller rapporter. De "
+"sparas men räknas inte med just nu."
 
 #: /w/src/modules/categories/combinedBudgets.js:172
 msgid "not counted, left out of reports"
@@ -9164,8 +9219,8 @@ msgstr ""
 #: /w/src/modules/categories/envelopeMoves.js:237
 msgid "%n transfer"
 msgid_plural "%n transfers"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n överföring"
+msgstr[1] "%n överföringar"
 
 #: /w/src/modules/categories/envelopeMoves.js:242
 msgid ""
@@ -9330,8 +9385,8 @@ msgstr ""
 #: /w/src/modules/dashboard/DashboardModule.js:1041
 msgid "%n category under budget"
 msgid_plural "%n categories under budget"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n kategori under budget"
+msgstr[1] "%n kategorier under budget"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1074
 msgid "{onTrack}/{total} on track"
@@ -9385,8 +9440,8 @@ msgstr "Inga nya transaktioner"
 #: /w/src/modules/dashboard/DashboardModule.js:1531
 msgid "No budget alerts. %n category is muted."
 msgid_plural "No budget alerts. %n categories are muted."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Inga budgetaviseringar. %n kategori är tystad."
+msgstr[1] "Inga budgetaviseringar. %n kategorier är tystade."
 
 #: /w/src/modules/dashboard/DashboardModule.js:1532
 msgid "No budget alerts from the budgets you set."
@@ -9446,8 +9501,8 @@ msgstr ""
 #: /w/src/modules/dashboard/DashboardModule.js:2798
 msgid "Overdue by %n day"
 msgid_plural "Overdue by %n days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Försenad med %n dag"
+msgstr[1] "Försenad med %n dagar"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2001
 #: /w/src/modules/dashboard/DashboardModule.js:2801
@@ -9459,8 +9514,8 @@ msgstr ""
 #: /w/src/modules/dashboard/DashboardModule.js:2804
 msgid "Due in %n day"
 msgid_plural "Due in %n days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Förfaller om %n dag"
+msgstr[1] "Förfaller om %n dagar"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2006
 #: /w/src/utils/billLinkDialog.js:95
@@ -9499,8 +9554,8 @@ msgstr ""
 #: /w/src/modules/pensions/PensionsModule.js:190
 msgid "%n pension"
 msgid_plural "%n pensions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n pension"
+msgstr[1] "%n pensioner"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2296
 #: /w/src/modules/pensions/PensionsModule.js:193
@@ -9542,8 +9597,8 @@ msgstr ""
 #: /w/src/modules/dashboard/DashboardModule.js:2539
 msgid "%n account"
 msgid_plural "%n accounts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n konto"
+msgstr[1] "%n konton"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2551 /w/templates/index.php:907
 msgid "No accounts to reconcile"
@@ -9663,8 +9718,8 @@ msgstr ""
 #: /w/src/modules/dashboard/DashboardModule.js:3121
 msgid "%n category hidden"
 msgid_plural "%n categories hidden"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n kategori dold"
+msgstr[1] "%n kategorier dolda"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3126
 msgid "Total Spending"
@@ -9697,8 +9752,8 @@ msgstr ""
 #: /w/src/modules/dashboard/DashboardModule.js:3643
 msgid "%n hour ago"
 msgid_plural "%n hours ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "för %n timme sedan"
+msgstr[1] "för %n timmar sedan"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3646
 msgid "yesterday"
@@ -9707,8 +9762,8 @@ msgstr "i går"
 #: /w/src/modules/dashboard/DashboardModule.js:3648
 msgid "%n day ago"
 msgid_plural "%n days ago"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "för %n dag sedan"
+msgstr[1] "för %n dagar sedan"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3651
 #: /w/src/modules/dashboard/DashboardModule.js:3653
@@ -10132,8 +10187,8 @@ msgstr ""
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:131
 msgid "Last {count} full month"
 msgid_plural "Last {count} full months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Senaste {count} hela månaden"
+msgstr[1] "Senaste {count} hela månaderna"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:138
 msgid "Include scheduled payments"
@@ -10146,8 +10201,8 @@ msgstr ""
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:143
 msgid "{count} month or more"
 msgid_plural "{count} months or more"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} månad eller mer"
+msgstr[1] "{count} månader eller mer"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:171
 msgid "Tick at least one account."
@@ -10156,14 +10211,14 @@ msgstr ""
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:58
 msgid "Monthly drain {amount} · last {count} month"
 msgid_plural "Monthly drain {amount} · last {count} months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Månadsutflöde {amount} · senaste {count} månaden"
+msgstr[1] "Månadsutflöde {amount} · senaste {count} månaderna"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:59
 msgid "Monthly surplus {amount} · last {count} month"
 msgid_plural "Monthly surplus {amount} · last {count} months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Månadsöverskott {amount} · senaste {count} månaden"
+msgstr[1] "Månadsöverskott {amount} · senaste {count} månaderna"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:68
 msgid "On budget: {months}, {until}"
@@ -10244,13 +10299,17 @@ msgid_plural ""
 "{count} transactions could not be loaded. Close and open the list to try "
 "again."
 msgstr[0] ""
+"{count} transaktion kunde inte läsas in. Stäng och öppna listan för att "
+"försöka igen."
 msgstr[1] ""
+"{count} transaktioner kunde inte läsas in. Stäng och öppna listan för att "
+"försöka igen."
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:177
 msgid "and {count} more"
 msgid_plural "and {count} more"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "och {count} till"
+msgstr[1] "och {count} till"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:186
 msgid ""
@@ -10272,19 +10331,23 @@ msgid ""
 msgid_plural ""
 "A month, over the last {count} full months (that is all the history there is)"
 msgstr[0] ""
+"En månad, under den senaste {count} hela månaden (det är all historik som "
+"finns)"
 msgstr[1] ""
+"En månad, under de senaste {count} hela månaderna (det är all historik som "
+"finns)"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:205
 msgid "A month, over the last {count} full month"
 msgid_plural "A month, over the last {count} full months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "En månad, under den senaste {count} hela månaden"
+msgstr[1] "En månad, under de senaste {count} hela månaderna"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:211
 msgid "Left out of the average: {count} transaction, {amount}"
 msgid_plural "Left out of the average: {count} transactions, {amount}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Utelämnad ur genomsnittet: {count} transaktion, {amount}"
+msgstr[1] "Utelämnade ur genomsnittet: {count} transaktioner, {amount}"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:214
 msgid "These are marked \"Exclude from forecast\". Open one to change that."
@@ -10695,22 +10758,22 @@ msgstr ""
 #: /w/src/modules/import/ImportModule.js:220
 msgid "Successfully imported %n transaction"
 msgid_plural "Successfully imported %n transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n transaktion importerad"
+msgstr[1] "%n transaktioner importerade"
 
 #: /w/src/modules/import/ImportModule.js:224
 #: /w/src/modules/transactions/TransactionsModule.js:1430
 msgid "%n skipped"
 msgid_plural "%n skipped"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n överhoppad"
+msgstr[1] "%n överhoppade"
 
 #. TRANSLATORS: {skipped} is "%n skipped", translated on its own
 #: /w/src/modules/import/ImportModule.js:223
 msgid "Successfully imported %n transaction ({skipped})"
 msgid_plural "Successfully imported %n transactions ({skipped})"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n transaktion importerad ({skipped})"
+msgstr[1] "%n transaktioner importerade ({skipped})"
 
 #: /w/src/modules/import/ImportModule.js:281
 msgid "Upload failed"
@@ -10779,14 +10842,14 @@ msgstr ""
 #: /w/src/modules/import/ImportModule.js:727
 msgid "%n column mapped"
 msgid_plural "%n columns mapped"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n kolumn mappad"
+msgstr[1] "%n kolumner mappade"
 
 #: /w/src/modules/import/ImportModule.js:730
 msgid "%n account routed"
 msgid_plural "%n accounts routed"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n konto tilldelat"
+msgstr[1] "%n konton tilldelade"
 
 #: /w/src/modules/import/ImportModule.js:742
 msgid "Rename"
@@ -10846,8 +10909,8 @@ msgstr ""
 #: /w/src/modules/import/ImportModule.js:1096
 msgid "%n record"
 msgid_plural "%n records"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n post"
+msgstr[1] "%n poster"
 
 #: /w/src/modules/import/ImportModule.js:1201 /w/templates/index.php:2530
 msgid "Detect automatically"
@@ -10902,7 +10965,13 @@ msgid_plural ""
 "without one: match them from Find Duplicates on the Transactions page, or "
 "with Link to bill in their menu."
 msgstr[0] ""
+"%n rad kan vara betalningen av flera räkningar. Den importeras utan "
+"koppling. Matcha den via Hitta dubbletter på sidan Transaktioner eller med "
+"Länka till räkning i menyn."
 msgstr[1] ""
+"%n rader kan vara betalningarna av flera räkningar. De importeras utan "
+"koppling. Matcha dem via Hitta dubbletter på sidan Transaktioner eller med "
+"Länka till räkning i deras menyer."
 
 #: /w/src/modules/import/ImportModule.js:1917
 msgid "Accounts to create:"
@@ -10929,8 +10998,8 @@ msgstr ""
 #: /w/src/modules/import/ImportModule.js:2012
 msgid "This import will create %n new account"
 msgid_plural "This import will create %n new accounts"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Den här importen skapar %n nytt konto"
+msgstr[1] "Den här importen skapar %n nya konton"
 
 #: /w/src/modules/import/ImportModule.js:2021
 msgid ""
@@ -11049,8 +11118,8 @@ msgstr ""
 #: /w/src/modules/import/ImportModule.js:2470
 msgid "%n row will not be imported"
 msgid_plural "%n rows will not be imported"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n rad importeras inte"
+msgstr[1] "%n rader importeras inte"
 
 #: /w/src/modules/import/ImportModule.js:2475
 msgid ""
@@ -11065,8 +11134,8 @@ msgstr ""
 #: /w/src/modules/import/ImportModule.js:2524
 msgid "%n row has no description"
 msgid_plural "%n rows have no description"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n rad saknar beskrivning"
+msgstr[1] "%n rader saknar beskrivning"
 
 #: /w/src/modules/import/ImportModule.js:2525
 msgid ""
@@ -11079,8 +11148,8 @@ msgstr ""
 #: /w/src/modules/import/ImportModule.js:2558
 msgid "%n row was not imported"
 msgid_plural "%n rows were not imported"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n rad importerades inte"
+msgstr[1] "%n rader importerades inte"
 
 #: /w/src/modules/import/ImportModule.js:2590
 msgid "No file data available"
@@ -11099,7 +11168,10 @@ msgid "%n bill was automatically marked as paid from matching transactions"
 msgid_plural ""
 "%n bills were automatically marked as paid from matching transactions"
 msgstr[0] ""
+"%n räkning markerades automatiskt som betald utifrån matchande transaktioner"
 msgstr[1] ""
+"%n räkningar markerades automatiskt som betalda utifrån matchande "
+"transaktioner"
 
 #: /w/src/modules/import/ImportModule.js:2682
 msgid ""
@@ -11111,20 +11183,30 @@ msgid_plural ""
 "one. Match them from Find Duplicates on the Transactions page, or with Link "
 "to bill in their menu."
 msgstr[0] ""
+"%n rad kan vara betalningen av flera räkningar och importerades utan "
+"koppling. Matcha den via Hitta dubbletter på sidan Transaktioner eller med "
+"Länka till räkning i menyn."
 msgstr[1] ""
+"%n rader kan vara betalningarna av flera räkningar och importerades utan "
+"koppling. Matcha dem via Hitta dubbletter på sidan Transaktioner eller med "
+"Länka till räkning i deras menyer."
 
 #: /w/src/modules/import/ImportModule.js:2700
 msgid "%n transfer between your accounts was linked"
 msgid_plural "%n transfers between your accounts were linked"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n överföring mellan dina konton länkades"
+msgstr[1] "%n överföringar mellan dina konton länkades"
 
 #: /w/src/modules/import/ImportModule.js:2706
 msgid "Import complete. %n category created — it may take a moment to appear."
 msgid_plural ""
 "Import complete. %n categories created — they may take a moment to appear."
 msgstr[0] ""
+"Importen är klar. %n kategori skapades – den kan dröja ett ögonblick innan "
+"den visas."
 msgstr[1] ""
+"Importen är klar. %n kategorier skapades – de kan dröja ett ögonblick innan "
+"de visas."
 
 #: /w/src/modules/import/ImportModule.js:2718
 msgid "Failed to import transactions: {message}"
@@ -11308,8 +11390,8 @@ msgstr ""
 #: /w/src/modules/income/IncomeModule.js:893
 msgid "%n occurrence"
 msgid_plural "%n occurrences"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n förekomst"
+msgstr[1] "%n förekomster"
 
 #: /w/src/modules/income/IncomeModule.js:894
 msgid "Source: {source}"
@@ -11322,8 +11404,8 @@ msgstr ""
 #: /w/src/modules/income/IncomeModule.js:929
 msgid "%n income source added successfully"
 msgid_plural "%n income sources added successfully"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n inkomstkälla tillagd"
+msgstr[1] "%n inkomstkällor tillagda"
 
 #: /w/src/modules/income/IncomeModule.js:933
 msgid "Failed to add selected income sources"
@@ -11338,14 +11420,14 @@ msgstr ""
 #: /w/src/modules/investments/InvestmentsModule.js:155
 msgid "%n holding has no price yet and counts at what it cost."
 msgid_plural "%n holdings have no price yet and count at what they cost."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n innehav saknar ännu pris och räknas till inköpspriset."
+msgstr[1] "%n innehav saknar ännu pris och räknas till inköpspriset."
 
 #: /w/src/modules/investments/InvestmentsModule.js:174
 msgid "%n holding"
 msgid_plural "%n holdings"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n innehav"
+msgstr[1] "%n innehav"
 
 #: /w/src/modules/investments/InvestmentsModule.js:176
 #: /w/src/modules/investments/InvestmentsModule.js:231
@@ -12373,8 +12455,8 @@ msgstr ""
 #: /w/src/modules/reports/ReportsModule.js:2012
 msgid "Paid once, {amount} this month"
 msgid_plural "Paid %n times, {amount} this month"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Betald en gång, {amount} den här månaden"
+msgstr[1] "Betald %n gånger, {amount} den här månaden"
 
 #: /w/src/modules/reports/ReportsModule.js:2018
 #: /w/src/modules/transactions/TransactionsModule.js:2209
@@ -12431,8 +12513,8 @@ msgstr ""
 #: /w/src/modules/reports/ReportsModule.js:2152
 msgid "%n bill"
 msgid_plural "%n bills"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n räkning"
+msgstr[1] "%n räkningar"
 
 #: /w/src/modules/reports/moneyFlow.js:168
 msgid "Surplus"
@@ -12665,8 +12747,8 @@ msgstr "Ingen beskrivning"
 #: /w/src/modules/rules/RulesModule.js:1058
 msgid "%n split part changed"
 msgid_plural "%n split parts changed"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n delpost ändrad"
+msgstr[1] "%n delposter ändrade"
 
 #: /w/src/modules/rules/RulesModule.js:1070 /w/templates/quick-add.php:101
 msgid "Saving..."
@@ -12685,8 +12767,8 @@ msgstr ""
 #: /w/src/modules/rules/RulesModule.js:1769
 msgid "Rule applied: %n transaction updated"
 msgid_plural "Rule applied: %n transactions updated"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Regeln tillämpad: %n transaktion uppdaterad"
+msgstr[1] "Regeln tillämpad: %n transaktioner uppdaterade"
 
 #: /w/src/modules/rules/RulesModule.js:1102
 #: /w/src/modules/rules/RulesModule.js:1221
@@ -12744,8 +12826,8 @@ msgstr ""
 #: /w/src/modules/rules/RulesModule.js:1420
 msgid "Exported %n rule"
 msgid_plural "Exported %n rules"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n regel exporterad"
+msgstr[1] "%n regler exporterade"
 
 #: /w/src/modules/rules/RulesModule.js:1446
 msgid "No rules found in that file."
@@ -12768,8 +12850,8 @@ msgstr ""
 #: /w/src/modules/rules/RulesModule.js:1468
 msgid "Imported %n rule"
 msgid_plural "Imported %n rules"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n regel importerad"
+msgstr[1] "%n regler importerade"
 
 #: /w/src/modules/rules/RulesModule.js:1532
 msgid "Invalid JSON: {error}"
@@ -12841,8 +12923,8 @@ msgstr ""
 #: /w/src/modules/rules/RulesModule.js:1808
 msgid "Group applied: %n transaction updated"
 msgid_plural "Group applied: %n transactions updated"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Gruppen tillämpad: %n transaktion uppdaterad"
+msgstr[1] "Gruppen tillämpad: %n transaktioner uppdaterade"
 
 #: /w/src/modules/rules/RulesModule.js:1817
 msgid "Failed to run group rules: {error}"
@@ -13416,8 +13498,8 @@ msgstr ""
 #: /w/src/modules/savings/SavingsModule.js:112
 msgid "%n day left"
 msgid_plural "%n days left"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n dag kvar"
+msgstr[1] "%n dagar kvar"
 
 #: /w/src/modules/savings/SavingsModule.js:114
 msgid "Target: {date}"
@@ -13501,7 +13583,11 @@ msgid_plural ""
 "{folder} already holds %n files. They stay where they are: only files added "
 "from now on are imported."
 msgstr[0] ""
+"{folder} innehåller redan en fil. Den ligger kvar där. Endast filer som "
+"läggs till framöver importeras."
 msgstr[1] ""
+"{folder} innehåller redan %n filer. De ligger kvar där. Endast filer som "
+"läggs till framöver importeras."
 
 #: /w/src/modules/settings/ImportFolders.js:39
 msgid ""
@@ -13564,26 +13650,26 @@ msgstr ""
 #: /w/src/modules/settings/ImportFolders.js:292
 msgid "%n file imported"
 msgid_plural "%n files imported"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n fil importerad"
+msgstr[1] "%n filer importerade"
 
 #: /w/src/modules/settings/ImportFolders.js:293
 msgid "%n file ready to review"
 msgid_plural "%n files ready to review"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n fil redo för granskning"
+msgstr[1] "%n filer redo för granskning"
 
 #: /w/src/modules/settings/ImportFolders.js:294
 msgid "%n file could not be imported"
 msgid_plural "%n files could not be imported"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n fil kunde inte importeras"
+msgstr[1] "%n filer kunde inte importeras"
 
 #: /w/src/modules/settings/ImportFolders.js:295
 msgid "%n file still uploading or waiting its turn"
 msgid_plural "%n files still uploading or waiting their turn"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n fil laddas fortfarande upp eller väntar på sin tur"
+msgstr[1] "%n filer laddas fortfarande upp eller väntar på sin tur"
 
 #: /w/src/modules/settings/SettingsModule.js:46
 msgid "Failed to load settings"
@@ -14390,8 +14476,8 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:527
 msgid "{category} + {count} subcategory"
 msgid_plural "{category} + {count} subcategories"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{category} + {count} underkategori"
+msgstr[1] "{category} + {count} underkategorier"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1007
 msgid "Failed to select all matching transactions"
@@ -14408,8 +14494,8 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:1070
 msgid "All %n transaction on this page is selected."
 msgid_plural "All %n transactions on this page are selected."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Alla %n transaktioner på den här sidan är markerade."
+msgstr[1] "Alla %n transaktioner på den här sidan är markerade."
 
 #: /w/src/modules/transactions/TransactionsModule.js:1071
 msgid "Select all {total} matching transactions"
@@ -14421,8 +14507,8 @@ msgid ""
 msgid_plural ""
 "Are you sure you want to delete %n transactions? This action cannot be "
 "undone."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Vill du ta bort %n transaktion? Det går inte att ångra."
+msgstr[1] "Vill du ta bort %n transaktioner? Det går inte att ångra."
 
 #: /w/src/modules/transactions/TransactionsModule.js:1139
 msgid ""
@@ -14432,13 +14518,17 @@ msgid_plural ""
 "%n of these were auto-generated from bill payments. Deleting real payments "
 "will cause your balance to diverge from your bank statement."
 msgstr[0] ""
+"%n av dessa skapades automatiskt från räkningens betalningar. Om du tar bort "
+"verkliga betalningar kommer saldot att avvika från kontoutdraget."
 msgstr[1] ""
+"%n av dessa skapades automatiskt från räkningarnas betalningar. Om du tar "
+"bort verkliga betalningar kommer saldot att avvika från kontoutdraget."
 
 #: /w/src/modules/transactions/TransactionsModule.js:1155
 msgid "Successfully deleted %n transaction"
 msgid_plural "Successfully deleted %n transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n transaktion borttagen"
+msgstr[1] "%n transaktioner borttagna"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1163
 #: /w/src/modules/transactions/TransactionsModule.js:6194
@@ -14450,14 +14540,14 @@ msgstr[1] "Det gick inte att ta bort %n transaktioner"
 #: /w/src/modules/transactions/TransactionsModule.js:1176
 msgid "Are you sure you want to mark %n transaction as reconciled?"
 msgid_plural "Are you sure you want to mark %n transactions as reconciled?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Vill du markera %n transaktion som avstämd?"
+msgstr[1] "Vill du markera %n transaktioner som avstämda?"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1190
 msgid "Successfully reconciled %n transaction"
 msgid_plural "Successfully reconciled %n transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n transaktion avstämd"
+msgstr[1] "%n transaktioner avstämda"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1198
 msgid "Failed to reconcile %n transaction"
@@ -14472,14 +14562,14 @@ msgstr "Det gick inte att stämma av transaktioner"
 #: /w/src/modules/transactions/TransactionsModule.js:1211
 msgid "Are you sure you want to mark %n transaction as unreconciled?"
 msgid_plural "Are you sure you want to mark %n transactions as unreconciled?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Vill du markera %n transaktion som ej avstämd?"
+msgstr[1] "Vill du markera %n transaktioner som ej avstämda?"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1225
 msgid "Successfully unreconciled %n transaction"
 msgid_plural "Successfully unreconciled %n transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Avstämningen av %n transaktion ångrad"
+msgstr[1] "Avstämningen av %n transaktioner ångrad"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1233
 msgid "Failed to unreconcile %n transaction"
@@ -14503,14 +14593,14 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:1306
 msgid "Are you sure you want to update %n transaction?"
 msgid_plural "Are you sure you want to update %n transactions?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Vill du uppdatera %n transaktion?"
+msgstr[1] "Vill du uppdatera %n transaktioner?"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1320
 msgid "Successfully updated %n transaction"
 msgid_plural "Successfully updated %n transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n transaktion uppdaterad"
+msgstr[1] "%n transaktioner uppdaterade"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1331
 msgid "Failed to update %n transaction"
@@ -14530,7 +14620,11 @@ msgid_plural ""
 "Link %n selected transactions with their other side in another account, so "
 "they count as transfers and not as income or spending."
 msgstr[0] ""
+"Länka %n markerad transaktion till dess andra sida på ett annat konto, så "
+"räknas den som en överföring och inte som inkomst eller utgift."
 msgstr[1] ""
+"Länka %n markerade transaktioner till deras andra sida på ett annat konto, "
+"så räknas de som överföringar och inte som inkomster eller utgifter."
 
 #: /w/src/modules/transactions/TransactionsModule.js:1361
 #: /w/src/modules/transactions/TransactionsModule.js:2133
@@ -14545,14 +14639,14 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:1428
 msgid "%n linked to a transaction already there"
 msgid_plural "%n linked to transactions already there"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n länkad till en befintlig transaktion"
+msgstr[1] "%n länkade till befintliga transaktioner"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1429
 msgid "%n other side created"
 msgid_plural "%n other sides created"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n andra sida skapad"
+msgstr[1] "%n andra sidor skapade"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1442
 msgid "It stopped before the end: {message}"
@@ -14566,7 +14660,11 @@ msgid_plural ""
 "Add or remove tags on %n selected transactions. Tags you leave unchecked are "
 "not touched."
 msgstr[0] ""
+"Lägg till eller ta bort etiketter på %n markerad transaktion. Etiketter du "
+"inte markerar lämnas orörda."
 msgstr[1] ""
+"Lägg till eller ta bort etiketter på %n markerade transaktioner. Etiketter "
+"du inte markerar lämnas orörda."
 
 #: /w/src/modules/transactions/TransactionsModule.js:1547
 msgid "applies to {count} of {total}"
@@ -14577,7 +14675,10 @@ msgid "%n selected transaction is in a category these tags do not cover."
 msgid_plural ""
 "%n selected transactions are in categories these tags do not cover."
 msgstr[0] ""
+"%n markerad transaktion finns i en kategori som dessa etiketter inte täcker."
 msgstr[1] ""
+"%n markerade transaktioner finns i kategorier som dessa etiketter inte "
+"täcker."
 
 #: /w/src/modules/transactions/TransactionsModule.js:1595
 msgid "Please select at least one tag to add or remove"
@@ -14592,8 +14693,8 @@ msgstr[1] "Det gick inte att uppdatera etiketter på %n transaktioner"
 #: /w/src/modules/transactions/TransactionsModule.js:1647
 msgid "Updated tags on %n transaction"
 msgid_plural "Updated tags on %n transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Etiketter uppdaterade på %n transaktion"
+msgstr[1] "Etiketter uppdaterade på %n transaktioner"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1655
 msgid "{tag} applied to {count} of them"
@@ -14651,8 +14752,8 @@ msgstr "Slutför"
 #: /w/src/modules/transactions/TransactionsModule.js:1825
 msgid "Tick %n transaction up to {date}"
 msgid_plural "Tick all %n transactions up to {date}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Markera %n transaktion fram till {date}"
+msgstr[1] "Markera alla %n transaktioner fram till {date}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1826
 msgid "Create {amount} adjustment"
@@ -14713,7 +14814,10 @@ msgid "%n older uncleared transaction was not ticked and remains unreconciled"
 msgid_plural ""
 "%n older uncleared transactions were not ticked and remain unreconciled"
 msgstr[0] ""
+"%n äldre transaktion som inte var klar markerades inte och förblir ej avstämd"
 msgstr[1] ""
+"%n äldre transaktioner som inte var klara markerades inte och förblir ej "
+"avstämda"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2069
 msgid "Failed to complete reconciliation: {error}"
@@ -15111,8 +15215,8 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:4693
 msgid "Linking %n exact match pair..."
 msgid_plural "Linking %n exact match pairs..."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Länkar %n exakt matchande par ..."
+msgstr[1] "Länkar %n exakt matchande par ..."
 
 #: /w/src/modules/transactions/TransactionsModule.js:4761
 msgid "Exact Matches"
@@ -15127,8 +15231,8 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:4888
 msgid "Select a match (%n option):"
 msgid_plural "Select a match (%n options):"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Välj en matchning (%n alternativ):"
+msgstr[1] "Välj en matchning (%n alternativ):"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4892
 msgid "Link Selected"
@@ -15145,14 +15249,14 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:4934
 msgid "Linked %n pair"
 msgid_plural "Linked %n pairs"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n par länkat"
+msgstr[1] "%n par länkade"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4936
 msgid "%n failed"
 msgid_plural "%n failed"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n misslyckades"
+msgstr[1] "%n misslyckades"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4948
 msgid "Linked Pairs"
@@ -15288,7 +15392,9 @@ msgid "Delete %n suspected duplicate transaction? This cannot be undone."
 msgid_plural ""
 "Delete %n suspected duplicate transactions? This cannot be undone."
 msgstr[0] ""
+"Ta bort %n misstänkt dubblett av en transaktion? Det går inte att ångra."
 msgstr[1] ""
+"Ta bort %n misstänkta dubbletter av transaktioner? Det går inte att ångra."
 
 #: /w/src/modules/transactions/TransactionsModule.js:6150
 msgid ""
@@ -15298,13 +15404,17 @@ msgid_plural ""
 "%n of these were generated from bill payments. Make sure they are truly "
 "duplicates before deleting."
 msgstr[0] ""
+"%n av dessa skapades från betalningar av räkningar. Kontrollera att det "
+"verkligen är dubbletter innan du tar bort dem."
 msgstr[1] ""
+"%n av dessa skapades från betalningar av räkningar. Kontrollera att det "
+"verkligen är dubbletter innan du tar bort dem."
 
 #: /w/src/modules/transactions/TransactionsModule.js:6166
 msgid "Deleted %n duplicate transaction"
 msgid_plural "Deleted %n duplicate transactions"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n dubblett av en transaktion borttagen"
+msgstr[1] "%n dubbletter av transaktioner borttagna"
 
 #: /w/src/modules/transactions/TransactionsModule.js:6189
 msgid "All duplicates have been resolved."
@@ -15338,8 +15448,8 @@ msgstr "Ingen prognos"
 #: /w/src/modules/transactions/transactionRow.js:82
 msgid "%n receipt attached"
 msgid_plural "%n receipts attached"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n kvitto bifogat"
+msgstr[1] "%n kvitton bifogade"
 
 #: /w/src/modules/transactions/transactionRow.js:94
 msgid "Transfer {direction} {account}"
@@ -15754,8 +15864,8 @@ msgstr ""
 #: /w/src/modules/transfers/TransfersModule.js:1497
 msgid "%n transfer added successfully"
 msgid_plural "%n transfers added successfully"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n överföring tillagd"
+msgstr[1] "%n överföringar tillagda"
 
 #: /w/src/modules/transfers/TransfersModule.js:1500
 msgid "Failed to add selected transfers"
@@ -16251,8 +16361,8 @@ msgstr ""
 #: /w/src/utils/repairFindings.js:110
 msgid "%n ignored row"
 msgid_plural "%n ignored rows"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n överhoppad rad"
+msgstr[1] "%n överhoppade rader"
 
 #: /w/src/utils/repairFindings.js:142
 msgid ""
@@ -16299,8 +16409,8 @@ msgstr ""
 #: /w/src/utils/repairFindings.js:216
 msgid "%n income moved on to its next date"
 msgid_plural "%n incomes moved on to their next date"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n inkomst flyttades till nästa datum"
+msgstr[1] "%n inkomster flyttades till sina nästa datum"
 
 #: /w/src/utils/repairFindings.js:219
 msgid "{count} future transactions set to scheduled"
@@ -16337,8 +16447,8 @@ msgstr ""
 #: /w/src/utils/runway.js:30
 msgid "About {count} month"
 msgid_plural "About {count} months"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ungefär {count} månad"
+msgstr[1] "Ungefär {count} månader"
 
 #: /w/src/utils/runway.js:33
 msgid "Not running out"
@@ -16367,14 +16477,14 @@ msgstr ""
 #: /w/src/utils/runway.js:77
 msgid "About {count} more month on budget"
 msgid_plural "About {count} more months on budget"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ungefär {count} månad till med budget"
+msgstr[1] "Ungefär {count} månader till med budget"
 
 #: /w/src/utils/runway.js:78
 msgid "About {count} fewer month on budget"
 msgid_plural "About {count} fewer months on budget"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ungefär {count} månad mindre med budget"
+msgstr[1] "Ungefär {count} månader mindre med budget"
 
 #: /w/templates/bank-sync-callback.php:11
 msgid "Bank connected"
