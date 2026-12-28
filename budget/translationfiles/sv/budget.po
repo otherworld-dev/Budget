@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:33+0000\n"
+"PO-Revision-Date: 2026-12-28 15:34+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -2704,7 +2704,7 @@ msgstr "Månatligen"
 #: /w/templates/index.php:5603 /w/templates/index.php:6045
 #: /w/templates/index.php:6993 /w/templates/index.php:7493
 msgid "Quarterly"
-msgstr ""
+msgstr "Kvartalsvis"
 
 #: /w/lib/Controller/SettingController.php:613
 #: /w/src/modules/accounts/AccountsModule.js:1388
@@ -2737,7 +2737,7 @@ msgstr "Det gick inte att hämta installationsstatus"
 #: /w/lib/Controller/SetupController.php:102
 #, php-format
 msgid "%1$s duplicate categories removed"
-msgstr ""
+msgstr "%1$s dubblerade kategorier borttagna"
 
 #: /w/lib/Controller/SetupController.php:105
 msgid "Failed to remove duplicate categories"
@@ -2746,7 +2746,7 @@ msgstr "Det gick inte att ta bort dubblettkategorier"
 #: /w/lib/Controller/SetupController.php:120
 #, php-format
 msgid "Reset complete: deleted %1$s, created %2$s"
-msgstr ""
+msgstr "Återställning klar: %1$s borttagna, %2$s skapade"
 
 #: /w/lib/Controller/SetupController.php:123
 msgid "Failed to reset categories"
@@ -2757,24 +2757,26 @@ msgid ""
 "Factory reset requires confirmed=true parameter. This will permanently "
 "delete ALL your data."
 msgstr ""
+"Fabriksåterställning kräver parametern confirmed=true. Detta raderar ALLA "
+"dina data permanent."
 
 #: /w/lib/Controller/SetupController.php:158 /w/src/main.js:2220
 #: /w/src/modules/settings/SettingsModule.js:862
 msgid "Factory reset completed successfully. All data has been deleted."
-msgstr ""
+msgstr "Fabriksåterställningen är klar. Alla data har raderats."
 
 #: /w/lib/Controller/SetupController.php:162 /w/src/main.js:2213
 #: /w/src/modules/settings/SettingsModule.js:855
 msgid "Factory reset failed"
-msgstr ""
+msgstr "Fabriksåterställningen misslyckades"
 
 #: /w/lib/Controller/SetupController.php:186
 msgid "Balance recalculation failed"
-msgstr ""
+msgstr "Omräkningen av saldot misslyckades"
 
 #: /w/lib/Controller/SetupController.php:201 /w/src/main.js:1747
 msgid "Diagnosis failed"
-msgstr ""
+msgstr "Diagnostiken misslyckades"
 
 #: /w/lib/Controller/SetupController.php:218
 msgid "No repair categories specified"
@@ -2786,7 +2788,7 @@ msgstr "Inga giltiga reparationskategorier angivna"
 
 #: /w/lib/Controller/SetupController.php:264 /w/src/main.js:2107
 msgid "Repair failed"
-msgstr ""
+msgstr "Reparationen misslyckades"
 
 #: /w/lib/Controller/SetupController.php:282
 msgid "No transactions specified"
@@ -2820,7 +2822,7 @@ msgstr "Det gick inte att skapa delning"
 #: /w/lib/Controller/ShareController.php:207
 #: /w/lib/Controller/ShareController.php:244
 msgid "Share"
-msgstr ""
+msgstr "Delning"
 
 #: /w/lib/Controller/ShareController.php:126
 #: /w/src/modules/sharing/SharingModule.js:419
@@ -2844,7 +2846,7 @@ msgstr "Det gick inte att lämna delningen"
 
 #: /w/lib/Controller/ShareController.php:201
 msgid "Share not found"
-msgstr ""
+msgstr "Delningen hittades inte"
 
 #: /w/lib/Controller/ShareController.php:209
 msgid "Failed to retrieve share configuration"
@@ -2873,7 +2875,7 @@ msgstr "Det gick inte att hämta kontakterna"
 #: /w/lib/Controller/SharedExpenseController.php:109
 #: /w/src/utils/userPicker.js:114
 msgid "Nextcloud user not found"
-msgstr ""
+msgstr "Nextcloud-användaren hittades inte"
 
 #: /w/lib/Controller/SharedExpenseController.php:127
 msgid "Failed to create contact"
@@ -2916,13 +2918,13 @@ msgstr "Det gick inte att hämta delade transaktioner"
 #: /w/lib/Controller/SharedExpenseController.php:365
 #: /w/lib/Controller/SharedExpenseController.php:394
 msgid "This transaction is already shared with this contact"
-msgstr ""
+msgstr "Transaktionen delas redan med den här kontakten"
 
 #: /w/lib/Controller/SharedExpenseController.php:369
 #: /w/lib/Controller/SharedExpenseController.php:398
 #: /w/lib/Controller/SharedExpenseController.php:438
 msgid "Transaction or contact not found"
-msgstr ""
+msgstr "Transaktionen eller kontakten hittades inte"
 
 #: /w/lib/Controller/SharedExpenseController.php:376
 msgid "Failed to share expense"
@@ -2934,33 +2936,33 @@ msgstr "Det gick inte att dela upp utgiften"
 
 #: /w/lib/Controller/SharedExpenseController.php:453
 msgid "Each person can only be in a split once"
-msgstr ""
+msgstr "Varje person kan bara ingå en gång i en uppdelning"
 
 #: /w/lib/Controller/SharedExpenseController.php:454
 msgid "A split that has been settled cannot be changed"
-msgstr ""
+msgstr "En reglerad delpost kan inte ändras"
 
 #: /w/lib/Controller/SharedExpenseController.php:455
 msgid "Every split needs an amount"
-msgstr ""
+msgstr "Varje delpost behöver ett belopp"
 
 #: /w/lib/Controller/SharedExpenseController.php:456
 msgid "The splits add up to more than the transaction"
-msgstr ""
+msgstr "Delposternas summa överstiger transaktionen"
 
 #: /w/lib/Controller/SharedExpenseController.php:457
 msgid "Someone other than the person who paid has to take part"
-msgstr ""
+msgstr "Någon annan än den som betalade måste delta"
 
 #: /w/lib/Controller/SharedExpenseController.php:458
 msgid "Money coming in cannot be marked as paid by someone else"
-msgstr ""
+msgstr "Inkommande pengar kan inte markeras som betalda av någon annan"
 
 #: /w/lib/Controller/SharedExpenseController.php:459
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:928
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1148
 msgid "Choose who paid"
-msgstr ""
+msgstr "Välj vem som betalade"
 
 #: /w/lib/Controller/SharedExpenseController.php:460
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1215
@@ -2981,7 +2983,7 @@ msgstr "Datumet måste anges"
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:113
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1225
 msgid "Enter an amount above zero"
-msgstr ""
+msgstr "Ange ett belopp större än noll"
 
 #: /w/lib/Controller/SharedExpenseController.php:464
 #: /w/lib/Controller/SharedExpenseController.php:480
@@ -2992,7 +2994,7 @@ msgstr "Det gick inte att spara uppdelningen"
 
 #: /w/lib/Controller/SharedExpenseController.php:469
 msgid "This expense is already recorded"
-msgstr ""
+msgstr "Utgiften är redan registrerad"
 
 #: /w/lib/Controller/SharedExpenseController.php:506
 #: /w/lib/Controller/SharedExpenseController.php:577
@@ -3002,7 +3004,7 @@ msgstr ""
 #: /w/lib/Controller/SharedExpenseController.php:685
 #: /w/lib/Controller/SharedExpenseController.php:720
 msgid "Shared expense not found"
-msgstr ""
+msgstr "Den delade utgiften hittades inte"
 
 #: /w/lib/Controller/SharedExpenseController.php:513
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:778
@@ -3033,7 +3035,7 @@ msgstr "Det gick inte att ta bort delning"
 #: /w/lib/Controller/SharedExpenseController.php:710
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:678
 msgid "Please select at least one expense to settle"
-msgstr ""
+msgstr "Välj minst en utgift att reglera"
 
 #: /w/lib/Controller/SharedExpenseController.php:727
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:700
@@ -3055,7 +3057,7 @@ msgstr "Det gick inte att hämta regleringarna"
 
 #: /w/lib/Controller/SharedExpenseController.php:832
 msgid "Settlement not found"
-msgstr ""
+msgstr "Regleringen hittades inte"
 
 #: /w/lib/Controller/SharedExpenseController.php:839
 msgid "Failed to delete settlement"
@@ -3067,11 +3069,11 @@ msgstr "Det gick inte att hämta etikettuppsättningar"
 
 #: /w/lib/Controller/TagSetController.php:114
 msgid "Tag set"
-msgstr ""
+msgstr "Etikettuppsättning"
 
 #: /w/lib/Controller/TagSetController.php:128
 msgid "Category ID and name are required"
-msgstr ""
+msgstr "Kategori-ID och namn måste anges"
 
 #: /w/lib/Controller/TagSetController.php:154
 #: /w/src/modules/tagsets/TagSetsModule.js:439
@@ -3205,7 +3207,7 @@ msgstr "Det gick inte att länka transaktionerna i grupp"
 #: /w/lib/Controller/TransactionController.php:996
 #: /w/lib/Traits/ApiErrorHandlerTrait.php:83
 msgid "This shared item is read-only"
-msgstr ""
+msgstr "Den här delade posten är skrivskyddad"
 
 #: /w/lib/Controller/TransactionController.php:1112
 #: /w/src/modules/transactions/TransactionsModule.js:1167
@@ -3250,13 +3252,13 @@ msgstr "Ogiltiga data för uppdelningar"
 #: /w/lib/Service/TransactionSplitService.php:70
 #, php-format
 msgid "Split %1$s: amount is required"
-msgstr ""
+msgstr "Delpost %1$s: belopp måste anges"
 
 #: /w/lib/Controller/TransactionController.php:1367
 #: /w/lib/Service/TransactionSplitService.php:75
 #, php-format
 msgid "Split %1$s: amount cannot be zero"
-msgstr ""
+msgstr "Delpost %1$s: beloppet får inte vara noll"
 
 #: /w/lib/Controller/TransactionController.php:1449
 #: /w/src/modules/bills/BillsModule.js:449
@@ -3304,7 +3306,7 @@ msgstr "Det gick inte att exportera årsjämförelsedata"
 
 #: /w/lib/Controller/YearOverYearController.php:233
 msgid "Year Comparison"
-msgstr ""
+msgstr "Årsjämförelse"
 
 #: /w/lib/Controller/YearOverYearController.php:238
 #: /w/lib/Service/Report/ReportExporter.php:320
@@ -3316,7 +3318,7 @@ msgstr "Månad"
 #: /w/lib/Controller/YearOverYearController.php:239
 #, php-format
 msgid "%s Comparison"
-msgstr ""
+msgstr "%s jämförelse"
 
 #: /w/lib/Controller/YearOverYearController.php:247
 #: /w/src/modules/categories/yearPlan.js:112 /w/templates/index.php:2321
@@ -3412,18 +3414,18 @@ msgstr "Transaktioner"
 #: /w/lib/Controller/YearOverYearController.php:252
 #, php-format
 msgid "Income Change %%"
-msgstr ""
+msgstr "Inkomstförändring %%"
 
 #: /w/lib/Controller/YearOverYearController.php:253
 #, php-format
 msgid "Expense Change %%"
-msgstr ""
+msgstr "Utgiftsförändring %%"
 
 #: /w/lib/Controller/YearOverYearController.php:291
 #: /w/lib/Controller/YearOverYearController.php:393
 #, php-format
 msgid "Change %%"
-msgstr ""
+msgstr "Förändring %%"
 
 #: /w/lib/Controller/YearOverYearController.php:295
 #: /w/lib/Controller/YearOverYearController.php:403
@@ -3445,11 +3447,11 @@ msgstr "Okänd"
 
 #: /w/lib/Controller/YearOverYearController.php:317
 msgid "Year-over-Year Report"
-msgstr ""
+msgstr "Årsrapport med jämförelse"
 
 #: /w/lib/Controller/YearOverYearController.php:369
 msgid "Category Spending Comparison"
-msgstr ""
+msgstr "Jämförelse av utgifter per kategori"
 
 #: /w/lib/Controller/YearPlanController.php:45
 #: /w/src/modules/categories/yearPlan.js:43
@@ -3458,7 +3460,7 @@ msgstr "Det gick inte att läsa in årsplanen"
 
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:43
 msgid "Budget: Overview"
-msgstr ""
+msgstr "Budget: översikt"
 
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:79
 #: /w/src/modules/dashboard/DashboardModule.js:1161
@@ -3470,25 +3472,25 @@ msgstr "Inga konton ännu"
 #: /w/src/modules/onboarding/OnboardingModule.js:82
 #: /w/templates/quick-add.php:15
 msgid "Open Budget"
-msgstr ""
+msgstr "Öppna Budget"
 
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:117
 #, php-format
 msgid "(excludes %1$s — no exchange rate)"
-msgstr ""
+msgstr "(exklusive %1$s – växelkurs saknas)"
 
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:121
 msgid "Total balance"
-msgstr ""
+msgstr "Totalt saldo"
 
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:131
 msgid "Budget this month"
-msgstr ""
+msgstr "Budget den här månaden"
 
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:132
 #, php-format
 msgid "%1$s of %2$s spent (%3$s%%)"
-msgstr ""
+msgstr "%1$s av %2$s förbrukat (%3$s%%)"
 
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:147
 msgid "%n category over budget"
@@ -3504,11 +3506,11 @@ msgstr[1] "%n varningar"
 
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:153
 msgid "Attention"
-msgstr ""
+msgstr "Uppmärksamhet"
 
 #: /w/lib/Dashboard/UpcomingBillsWidget.php:44
 msgid "Budget: Upcoming bills"
-msgstr ""
+msgstr "Budget: kommande räkningar"
 
 #: /w/lib/Dashboard/UpcomingBillsWidget.php:80
 #: /w/src/modules/dashboard/DashboardModule.js:1983 /w/templates/index.php:740
@@ -3517,16 +3519,16 @@ msgstr "Inga kommande räkningar"
 
 #: /w/lib/Dashboard/UpcomingBillsWidget.php:89
 msgid "All bills"
-msgstr ""
+msgstr "Alla räkningar"
 
 #: /w/lib/Dashboard/UpcomingBillsWidget.php:120
 msgid "overdue"
-msgstr ""
+msgstr "förfallen"
 
 #: /w/lib/Dashboard/UpcomingBillsWidget.php:123
 #: /w/lib/Notification/Notifier.php:79
 msgid "due today"
-msgstr ""
+msgstr "förfaller i dag"
 
 #: /w/lib/Dashboard/UpcomingBillsWidget.php:126
 msgid "due in %n day"
@@ -3552,107 +3554,118 @@ msgstr "Budget"
 
 #: /w/lib/Notification/Notifier.php:68
 msgid "Bill reminder: {bill}"
-msgstr ""
+msgstr "Påminnelse om räkning: {bill}"
 
 #: /w/lib/Notification/Notifier.php:82
 msgid "due tomorrow"
-msgstr ""
+msgstr "förfaller i morgon"
 
 #: /w/lib/Notification/Notifier.php:83
 #, php-format
 msgid "due in %s days"
-msgstr ""
+msgstr "förfaller om %s dagar"
 
 #: /w/lib/Notification/Notifier.php:88
 msgid "{bill} ({amount}) is {dueText}"
-msgstr ""
+msgstr "{bill} ({amount}) är {dueText}"
 
 #: /w/lib/Notification/Notifier.php:121
 msgid "Overdue bill: {bill}"
-msgstr ""
+msgstr "Förfallen räkning: {bill}"
 
 #: /w/lib/Notification/Notifier.php:133
 msgid "1 day overdue"
-msgstr ""
+msgstr "1 dag försenad"
 
 #: /w/lib/Notification/Notifier.php:134
 #, php-format
 msgid "%s days overdue"
-msgstr ""
+msgstr "%s dagar försenad"
 
 #: /w/lib/Notification/Notifier.php:138
 msgid "{bill} ({amount}) is {overdueText}"
-msgstr ""
+msgstr "{bill} ({amount}) är {overdueText}"
 
 #: /w/lib/Notification/Notifier.php:171
 msgid "Bill auto-paid: {bill}"
-msgstr ""
+msgstr "Räkning automatiskt betald: {bill}"
 
 #: /w/lib/Notification/Notifier.php:183
 msgid "{bill} ({amount}) was automatically paid. Next due: {nextDueDate}"
 msgstr ""
+"{bill} ({amount}) betalades automatiskt. Nästa förfallodatum: {nextDueDate}"
 
 #: /w/lib/Notification/Notifier.php:216
 msgid "Auto-pay failed: {bill}"
-msgstr ""
+msgstr "Automatisk betalning misslyckades: {bill}"
 
 #: /w/lib/Notification/Notifier.php:228
 msgid ""
 "Failed to auto-pay {bill} ({amount}). Auto-pay has been disabled. Reason: "
 "{reason}"
 msgstr ""
+"Det gick inte att betala {bill} ({amount}) automatiskt. Automatisk betalning "
+"har stängts av. Orsak: {reason}"
 
 #: /w/lib/Notification/Notifier.php:261
 msgid "Income auto-created: {income}"
-msgstr ""
+msgstr "Inkomst automatiskt skapad: {income}"
 
 #: /w/lib/Notification/Notifier.php:273
 msgid ""
 "{income} ({amount}) transaction was automatically created. Next expected: "
 "{nextExpectedDate}"
 msgstr ""
+"Transaktionen {income} ({amount}) skapades automatiskt. Nästa förväntade "
+"datum: {nextExpectedDate}"
 
 #: /w/lib/Notification/Notifier.php:306
 msgid "Auto-create failed: {income}"
-msgstr ""
+msgstr "Automatiskt skapande misslyckades: {income}"
 
 #: /w/lib/Notification/Notifier.php:318
 msgid ""
 "Failed to auto-create transaction for {income} ({amount}). Reason: {reason}"
 msgstr ""
+"Det gick inte att skapa en transaktion automatiskt för {income} ({amount}). "
+"Orsak: {reason}"
 
 #: /w/lib/Notification/Notifier.php:351
 msgid "Scheduled contribution stopped: {pension}"
-msgstr ""
+msgstr "Schemalagd inbetalning stoppad: {pension}"
 
 #: /w/lib/Notification/Notifier.php:363
 msgid ""
 "The {amount} contribution to {pension} could not be posted, so auto-post has "
 "been turned off. Reason: {reason}"
 msgstr ""
+"Inbetalningen på {amount} till {pension} kunde inte bokföras, så automatisk "
+"bokföring har stängts av. Orsak: {reason}"
 
 #: /w/lib/Notification/Notifier.php:396
 msgid "{user} shared their budget with you"
-msgstr ""
+msgstr "{user} delade sin budget med dig"
 
 #: /w/lib/Notification/Notifier.php:408
 msgid ""
 "{user} has invited you to view their budget. Open Budget to accept or "
 "decline."
 msgstr ""
+"{user} har bjudit in dig att visa sin budget. Öppna Budget för att acceptera "
+"eller avböja."
 
 #: /w/lib/Notification/Notifier.php:431 /w/lib/Service/DigestService.php:172
 msgid "Your monthly budget digest"
-msgstr ""
+msgstr "Din månatliga budgetöversikt"
 
 #: /w/lib/Notification/Notifier.php:432 /w/lib/Service/DigestService.php:171
 msgid "Your weekly budget digest"
-msgstr ""
+msgstr "Din veckovisa budgetöversikt"
 
 #. TRANSLATORS: {income}, {expenses}, {net} are placeholders — do NOT translate them. Keep all {placeholder} names exactly as-is.
 #: /w/lib/Notification/Notifier.php:447
 msgid "Income {income}, spending {expenses} ({net} net)."
-msgstr ""
+msgstr "Inkomst {income}, utgifter {expenses} ({net} netto)."
 
 #. TRANSLATORS: {bills} is a placeholder (the number of bills) — do NOT translate it.
 #: /w/lib/Notification/Notifier.php:449
@@ -3677,7 +3690,7 @@ msgstr[1] "{anomalies} kategorier har ovanligt stora utgifter."
 
 #: /w/lib/Notification/Notifier.php:481
 msgid "Unusual spending in {category}"
-msgstr ""
+msgstr "Ovanliga utgifter i {category}"
 
 #: /w/lib/Notification/Notifier.php:489
 #, php-format
@@ -3685,64 +3698,67 @@ msgid ""
 "{category} spending is {percent}%% above your typical level — {amount} so "
 "far this month."
 msgstr ""
+"Utgifterna i {category} ligger {percent}%% över din normala nivå – {amount} "
+"hittills den här månaden."
 
 #: /w/lib/Notification/Notifier.php:510
 msgid "Your Budget report for {month} is ready"
-msgstr ""
+msgstr "Din budgetrapport för {month} är klar"
 
 #: /w/lib/Notification/Notifier.php:518
 msgid "{file} was saved to your Files."
-msgstr ""
+msgstr "{file} sparades i dina filer."
 
 #: /w/lib/Notification/Notifier.php:543
 msgid "{user} added a receipt to your budget"
-msgstr ""
+msgstr "{user} lade till ett kvitto i din budget"
 
 #: /w/lib/Notification/Notifier.php:555
 msgid "{file} was saved to your Files for {transaction}."
-msgstr ""
+msgstr "{file} sparades i dina filer för {transaction}."
 
 #. TRANSLATORS: {category} is replaced with the category name. Do NOT translate {category} — keep it exactly as-is.
 #: /w/lib/Notification/Notifier.php:582
 msgid "Approaching your {category} budget"
-msgstr ""
+msgstr "Närmar dig budgeten för {category}"
 
 #. TRANSLATORS: {category} is replaced with the category name. Do NOT translate {category} — keep it exactly as-is.
 #: /w/lib/Notification/Notifier.php:585
 msgid "{category} is over budget"
-msgstr ""
+msgstr "{category} är över budget"
 
 #: /w/lib/Notification/Notifier.php:597
 #, php-format
 msgid ""
 "You have spent {spent} of your {budget} budget ({percent}%% of the limit)."
 msgstr ""
+"Du har förbrukat {spent} av din budget på {budget} ({percent}%% av gränsen)."
 
 #: /w/lib/Notification/Notifier.php:616
 msgid "Your balance is forecast to go negative"
-msgstr ""
+msgstr "Ditt saldo väntas bli negativt"
 
 #: /w/lib/Notification/Notifier.php:620
 msgid "Your projected balance falls to {balance} in {month}."
-msgstr ""
+msgstr "Ditt beräknade saldo sjunker till {balance} i {month}."
 
 #. TRANSLATORS: {account} is a placeholder — do NOT translate it. Keep all {placeholder} names exactly as-is.
 #: /w/lib/Notification/Notifier.php:640
 msgid "Promotional rate ending on {account}"
-msgstr ""
+msgstr "Kampanjräntan upphör för {account}"
 
 #: /w/lib/Notification/Notifier.php:648
 #, php-format
 msgid "The {promoRate}%% rate ends on {date}. After that, {rate}%% applies."
-msgstr ""
+msgstr "Räntan på {promoRate}%% upphör {date}. Därefter gäller {rate}%%."
 
 #: /w/lib/Notification/Notifier.php:667
 msgid "Your money is forecast to run out sooner"
-msgstr ""
+msgstr "Dina pengar väntas ta slut tidigare"
 
 #: /w/lib/Notification/Notifier.php:671
 msgid "It now runs out around {date}, {months} earlier than {previous}."
-msgstr ""
+msgstr "De tar nu slut omkring {date}, {months} månader tidigare än {previous}."
 
 #: /w/lib/Notification/Notifier.php:674
 msgid "%n month"
@@ -3752,7 +3768,7 @@ msgstr[1] "%n månader"
 
 #: /w/lib/Notification/Notifier.php:692
 msgid "{file} imported into {account}"
-msgstr ""
+msgstr "{file} importerades till {account}"
 
 #: /w/lib/Notification/Notifier.php:699
 msgid "%n transaction imported"
@@ -3774,41 +3790,43 @@ msgstr[1] "%n rader kunde inte läsas"
 
 #: /w/lib/Notification/Notifier.php:723
 msgid "{file} is ready to review"
-msgstr ""
+msgstr "{file} är redo att granskas"
 
 #: /w/lib/Notification/Notifier.php:728
 #, php-format
 msgid "Open the Import page to check it and import it into %1$s."
-msgstr ""
+msgstr "Öppna importsidan för att kontrollera och importera den till %1$s."
 
 #: /w/lib/Notification/Notifier.php:743
 msgid "{file} could not be imported"
-msgstr ""
+msgstr "{file} kunde inte importeras"
 
 #: /w/lib/Notification/Notifier.php:748
 #: /w/lib/Service/ImportFolderService.php:770
 msgid "This type of file cannot be imported."
-msgstr ""
+msgstr "Den här filtypen kan inte importeras."
 
 #: /w/lib/Notification/Notifier.php:749
 #: /w/lib/Service/ImportFolderService.php:771
 msgid "The file is larger than 10 MB."
-msgstr ""
+msgstr "Filen är större än 10 MB."
 
 #: /w/lib/Notification/Notifier.php:750
 msgid "The account this folder imports into has been closed or deleted."
-msgstr ""
+msgstr "Kontot som mappen importerar till har stängts eller raderats."
 
 #: /w/lib/Notification/Notifier.php:751
 msgid ""
 "CSV and spreadsheet files need an import template, and this folder has none "
 "for them. Choose one in Budget's settings."
 msgstr ""
+"CSV-filer och kalkylblad kräver en importmall, och mappen saknar en sådan. "
+"Välj en i Budgets inställningar."
 
 #: /w/lib/Notification/Notifier.php:752
 #, php-format
 msgid "These columns from the folder's template are not in the file: %1$s."
-msgstr ""
+msgstr "Dessa kolumner från mappens mall saknas i filen: %1$s."
 
 #: /w/lib/Notification/Notifier.php:753
 msgid ""
