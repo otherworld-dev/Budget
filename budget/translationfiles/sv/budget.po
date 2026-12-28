@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 16:07+0000\n"
+"PO-Revision-Date: 2026-12-28 16:08+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -21844,241 +21844,243 @@ msgstr "E-post"
 
 #: /w/templates/index.php:8100
 msgid "Optional email address"
-msgstr ""
+msgstr "Valfri e-postadress"
 
 #: /w/templates/index.php:8118
 msgid "Share expense form"
-msgstr ""
+msgstr "Formulär för delad utgift"
 
 #: /w/templates/index.php:8148
 msgid "Paid by"
-msgstr ""
+msgstr "Betald av"
 
 #: /w/templates/index.php:8154
 msgid "Split Method"
-msgstr ""
+msgstr "Fördelningsmetod"
 
 #: /w/templates/index.php:8156
 msgid "Equally"
-msgstr ""
+msgstr "Lika"
 
 #: /w/templates/index.php:8157
 msgid "By percentage"
-msgstr ""
+msgstr "Efter procent"
 
 #: /w/templates/index.php:8158
 msgid "By amount"
-msgstr ""
+msgstr "Efter belopp"
 
 #: /w/templates/index.php:8163
 msgid "Split between"
-msgstr ""
+msgstr "Fördela mellan"
 
 #: /w/templates/index.php:8171
 msgid "Optional notes about this split"
-msgstr ""
+msgstr "Eventuella anteckningar om fördelningen"
 
 #: /w/templates/index.php:8175
 msgid "Save Split"
-msgstr ""
+msgstr "Spara fördelning"
 
 #: /w/templates/index.php:8186
 msgid "Settle Expenses"
-msgstr ""
+msgstr "Reglera utgifter"
 
 #: /w/templates/index.php:8187
 msgid "Settlement form"
-msgstr ""
+msgstr "Regleringsformulär"
 
 #: /w/templates/index.php:8196
 msgid "What this payment covers"
-msgstr ""
+msgstr "Vad betalningen täcker"
 
 #: /w/templates/index.php:8201
 msgid "Select expenses to settle"
-msgstr ""
+msgstr "Välj utgifter att reglera"
 
 #: /w/templates/index.php:8223 /w/templates/quick-add.php:83
 msgid "Optional notes"
-msgstr ""
+msgstr "Valfria anteckningar"
 
 #: /w/templates/index.php:8227
 msgid "Settle Selected"
-msgstr ""
+msgstr "Reglera valda"
 
 #: /w/templates/index.php:8237
 msgid "Contact Details"
-msgstr ""
+msgstr "Kontaktuppgifter"
 
 #: /w/templates/index.php:8244
 msgid "Balance:"
-msgstr ""
+msgstr "Saldo:"
 
 #: /w/templates/index.php:8250
 msgid "Settle All"
-msgstr ""
+msgstr "Reglera alla"
 
 #: /w/templates/index.php:8251
 msgid "Record Payment"
-msgstr ""
+msgstr "Registrera betalning"
 
 #: /w/templates/index.php:8256
 msgid "Settlement History"
-msgstr ""
+msgstr "Regleringshistorik"
 
 #: /w/templates/index.php:8282
 msgid "Confirm Factory Reset"
-msgstr ""
+msgstr "Bekräfta fabriksåterställning"
 
 #: /w/templates/index.php:8286
 msgid "WARNING: This action cannot be undone!"
-msgstr ""
+msgstr "VARNING: Åtgärden kan inte ångras!"
 
 #: /w/templates/index.php:8287
 msgid "A factory reset will permanently delete ALL of your data including:"
-msgstr ""
+msgstr "En fabriksåterställning raderar permanent ALLA dina data, inklusive"
 
 #: /w/templates/index.php:8289
 msgid "All accounts and their balances"
-msgstr ""
+msgstr "Alla konton och deras saldon"
 
 #: /w/templates/index.php:8290
 msgid "All transactions and transaction history"
-msgstr ""
+msgstr "Alla transaktioner och transaktionshistorik"
 
 #: /w/templates/index.php:8291
 msgid "All bills and recurring income"
-msgstr ""
+msgstr "Alla räkningar och återkommande inkomster"
 
 #: /w/templates/index.php:8292
 msgid "All categories and budget settings"
-msgstr ""
+msgstr "Alla kategorier och budgetinställningar"
 
 #: /w/templates/index.php:8293
 msgid "All savings goals and pension accounts"
-msgstr ""
+msgstr "Alla sparmål och pensionskonton"
 
 #: /w/templates/index.php:8294
 msgid "All investments, their prices and transactions"
-msgstr ""
+msgstr "Alla investeringar, deras priser och transaktioner"
 
 #: /w/templates/index.php:8295
 msgid "All import rules and settings"
-msgstr ""
+msgstr "Alla importregler och inställningar"
 
 #: /w/templates/index.php:8296
 msgid "All shared expenses and contacts"
-msgstr ""
+msgstr "Alla delade utgifter och kontakter"
 
 #: /w/templates/index.php:8298
 msgid "Only audit logs will be preserved for compliance purposes."
-msgstr ""
+msgstr "Endast granskningsloggar bevaras för regelefterlevnad."
 
 #: /w/templates/index.php:8299
 msgid "You will need to set up everything from scratch after this operation."
-msgstr ""
+msgstr "Du måste konfigurera allt från början efter åtgärden."
 
 #: /w/templates/index.php:8304
 msgid "Type DELETE to confirm:"
-msgstr ""
+msgstr "Skriv DELETE för att bekräfta:"
 
 #: /w/templates/index.php:8309
 msgid "Type DELETE to confirm"
-msgstr ""
+msgstr "Skriv DELETE för att bekräfta"
 
 #: /w/templates/index.php:8312
 msgid "You must type DELETE (all caps) exactly to proceed"
-msgstr ""
+msgstr "Du måste skriva exakt DELETE (med versaler) för att fortsätta"
 
 #: /w/templates/index.php:8341 /w/templates/index.php:8345
 msgid "Add Bank Connection"
-msgstr ""
+msgstr "Lägg till bankanslutning"
 
 #: /w/templates/index.php:8350
 msgid "Select a provider..."
-msgstr ""
+msgstr "Välj leverantör ..."
 
 #: /w/templates/index.php:8351
 msgid "GoCardless (UK/Europe)"
-msgstr ""
+msgstr "GoCardless (Storbritannien/Europa)"
 
 #: /w/templates/index.php:8352
 msgid "Enable Banking (Europe)"
-msgstr ""
+msgstr "Enable Banking (Europa)"
 
 #: /w/templates/index.php:8353
 msgid "SimpleFIN (US, and services that support it)"
-msgstr ""
+msgstr "SimpleFIN (USA och tjänster som stöder det)"
 
 #: /w/templates/index.php:8358
 msgid "Connection Name"
-msgstr ""
+msgstr "Anslutningens namn"
 
 #: /w/templates/index.php:8359
 msgid "e.g. My Bank"
-msgstr ""
+msgstr "t.ex. Min bank"
 
 #: /w/templates/index.php:8365
 msgid "Setup Token"
-msgstr ""
+msgstr "Konfigurationstoken"
 
 #: /w/templates/index.php:8366
 msgid "Paste your SimpleFIN setup token"
-msgstr ""
+msgstr "Klistra in din SimpleFIN-konfigurationstoken"
 
 #: /w/templates/index.php:8367
 msgid ""
 "Get a token from beta-bridge.simplefin.org, or from another SimpleFIN "
 "service your administrator has allowed"
 msgstr ""
+"Hämta en token från beta-bridge.simplefin.org eller en annan SimpleFIN-"
+"tjänst som administratören har tillåtit"
 
 #: /w/templates/index.php:8374
 msgid "Secret ID"
-msgstr ""
+msgstr "Hemligt ID"
 
 #: /w/templates/index.php:8375
 msgid "Your GoCardless Secret ID"
-msgstr ""
+msgstr "Ditt hemliga GoCardless-ID"
 
 #: /w/templates/index.php:8378
 msgid "Secret Key"
-msgstr ""
+msgstr "Hemlig nyckel"
 
 #: /w/templates/index.php:8379
 msgid "Your GoCardless Secret Key"
-msgstr ""
+msgstr "Din hemliga GoCardless-nyckel"
 
 #: /w/templates/index.php:8381
 msgid "Get API keys from bankaccountdata.gocardless.com"
-msgstr ""
+msgstr "Hämta API-nycklar från bankaccountdata.gocardless.com"
 
 #: /w/templates/index.php:8387
 msgid "Your Enable Banking keys are stored."
-msgstr ""
+msgstr "Dina Enable Banking-nycklar är sparade."
 
 #: /w/templates/index.php:8388
 msgid "Replace keys"
-msgstr ""
+msgstr "Ersätt nycklar"
 
 #: /w/templates/index.php:8392
 msgid "Application ID"
-msgstr ""
+msgstr "Program-ID"
 
 #: /w/templates/index.php:8393
 msgid "Your Enable Banking application ID"
-msgstr ""
+msgstr "Ditt Enable Banking-program-ID"
 
 #: /w/templates/index.php:8396
 msgid "Private Key (PEM)"
-msgstr ""
+msgstr "Privat nyckel (PEM)"
 
 #: /w/templates/index.php:8398
 msgid "Load private key from file"
-msgstr ""
+msgstr "Läs in privat nyckel från fil"
 
 #: /w/templates/index.php:8402
 msgid "Redirect URL to register in Enable Banking"
-msgstr ""
+msgstr "Omdirigerings-URL att registrera i Enable Banking"
 
 #: /w/templates/index.php:8404
 msgid "Copy"
@@ -22086,27 +22088,27 @@ msgstr "Kopiera"
 
 #: /w/templates/index.php:8406
 msgid "Register an application and create its keys at"
-msgstr ""
+msgstr "Registrera ett program och skapa dess nycklar på"
 
 #: /w/templates/index.php:8419
 msgid "Select Your Bank"
-msgstr ""
+msgstr "Välj din bank"
 
 #: /w/templates/index.php:8422
 msgid "Country"
-msgstr ""
+msgstr "Land"
 
 #: /w/templates/index.php:8427
 msgid "Search banks..."
-msgstr ""
+msgstr "Sök efter banker ..."
 
 #: /w/templates/index.php:8427
 msgid "Search banks"
-msgstr ""
+msgstr "Sök efter banker"
 
 #: /w/templates/index.php:8431
 msgid "Loading banks..."
-msgstr ""
+msgstr "Läser in banker ..."
 
 #: /w/templates/index.php:8440
 msgid "Back"
@@ -22114,58 +22116,64 @@ msgstr "Tillbaka"
 
 #: /w/templates/index.php:8446
 msgid "Authorize with Your Bank"
-msgstr ""
+msgstr "Godkänn hos din bank"
 
 #: /w/templates/index.php:8449
 msgid ""
 "Confirm in your bank's app. When the new tab says 'Connected', come back "
 "here."
 msgstr ""
+"Bekräfta i bankens app. När den nya fliken visar ”Connected” går du tillbaka "
+"hit."
 
 #: /w/templates/index.php:8450
 msgid "A new window has been opened for you to authorize access at your bank."
-msgstr ""
+msgstr "Ett nytt fönster har öppnats där du kan godkänna åtkomst hos banken."
 
 #: /w/templates/index.php:8451
 msgid "Once you have completed the authorization, click the button below."
-msgstr ""
+msgstr "Klicka på knappen nedan när du har slutfört godkännandet."
 
 #: /w/templates/index.php:8453
 msgid "If the window did not open, "
-msgstr ""
+msgstr "Om fönstret inte öppnades, "
 
 #: /w/templates/index.php:8454
 msgid "click here to authorize"
-msgstr ""
+msgstr "klicka här för att godkänna"
 
 #: /w/templates/quick-add.php:27
 msgid "Read receipt"
-msgstr ""
+msgstr "Läs kvitto"
 
 #: /w/templates/quick-add.php:63
 msgid "What was this for?"
-msgstr ""
+msgstr "Vad gällde detta?"
 
 #: /w/templates/quick-add.php:68
 msgid "Shop or person (optional)"
-msgstr ""
+msgstr "Butik eller person (valfritt)"
 
 #: /w/templates/quick-add.php:103
 msgid "Transaction saved!"
-msgstr ""
+msgstr "Transaktionen sparades!"
 
 #: /w/templates/quick-add.php:105
 msgid ""
 "Read receipt fills in the form from it for you to check, using the receipt "
 "scanning set up in Budget's Admin Settings."
 msgstr ""
+"Läs kvitto fyller i formuläret för granskning med den kvittoskanning som "
+"konfigurerats i Budgets administratörsinställningar."
 
 #: /w/templates/quick-add.php:110
 msgid "Receipts can only be attached to transactions in your own accounts."
-msgstr ""
+msgstr "Kvitton kan bara bifogas transaktioner på dina egna konton."
 
 #: /w/templates/quick-add.php:111
 msgid ""
 "The transaction was saved, but the receipt could not be attached. Open it in "
 "Budget to add the receipt."
 msgstr ""
+"Transaktionen sparades, men kvittot kunde inte bifogas. Öppna den i Budget "
+"för att lägga till kvittot."
