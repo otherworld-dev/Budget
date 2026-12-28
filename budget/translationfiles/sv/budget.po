@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:32+0000\n"
+"PO-Revision-Date: 2026-12-28 15:33+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -1275,27 +1275,28 @@ msgstr "Varje månad måste vara ett tal mellan 1 och 12"
 
 #: /w/lib/Controller/BillController.php:2068
 msgid "Dates must be an array"
-msgstr ""
+msgstr "Datum måste vara en array"
 
 #: /w/lib/Controller/BillController.php:2075
 msgid "At least one date must be specified"
-msgstr ""
+msgstr "Minst ett datum måste anges"
 
 #: /w/lib/Controller/BillController.php:2083
 msgid "Each date must have \"month\" and \"day\" fields"
-msgstr ""
+msgstr "Varje datum måste ha fälten ”month” och ”day”"
 
 #: /w/lib/Controller/BillController.php:2090
 msgid "Month must be a number between 1 and 12"
-msgstr ""
+msgstr "Månaden måste vara ett tal mellan 1 och 12"
 
 #: /w/lib/Controller/BillController.php:2097
 msgid "Day must be a number between 1 and 31"
-msgstr ""
+msgstr "Dagen måste vara ett tal mellan 1 och 31"
 
 #: /w/lib/Controller/BillController.php:2107
 msgid "Custom pattern must contain either \"months\" or \"dates\" field"
 msgstr ""
+"Det anpassade mönstret måste innehålla antingen fältet ”months” eller ”dates”"
 
 #: /w/lib/Controller/BulkTransferController.php:52
 #: /w/lib/Controller/TransactionController.php:1104
@@ -1308,7 +1309,7 @@ msgstr "Inga transaktions-ID:n angivna"
 
 #: /w/lib/Controller/BulkTransferController.php:55
 msgid "Too many transactions in one request"
-msgstr ""
+msgstr "För många transaktioner i en begäran"
 
 #: /w/lib/Controller/BulkTransferController.php:73
 #: /w/src/modules/transactions/TransactionsModule.js:1394
@@ -1392,11 +1393,11 @@ msgstr "Den överordnade kategorin hittades inte."
 
 #: /w/lib/Controller/CategoryController.php:393
 msgid "A category can only be moved under another category with the same owner"
-msgstr ""
+msgstr "En kategori kan bara flyttas under en annan kategori med samma ägare"
 
 #: /w/lib/Controller/CategoryController.php:402
 msgid "Only the owner can add subcategories to a shared category"
-msgstr ""
+msgstr "Bara ägaren kan lägga till underkategorier till en delad kategori"
 
 #: /w/lib/Controller/CategoryController.php:423
 #: /w/lib/Controller/CategoryController.php:868
@@ -1406,7 +1407,7 @@ msgstr "Ogiltig budgetperiod"
 #: /w/lib/Controller/CategoryController.php:489
 #: /w/src/modules/categories/CategoriesModule.js:2727
 msgid "Only the owner can change the budget of a shared category"
-msgstr ""
+msgstr "Bara ägaren kan ändra budgeten för en delad kategori"
 
 #: /w/lib/Controller/CategoryController.php:516
 msgid "Invalid position"
@@ -1415,15 +1416,15 @@ msgstr "Ogiltig position"
 #: /w/lib/Controller/CategoryController.php:534
 msgid ""
 "A category can only be moved next to another category with the same owner"
-msgstr ""
+msgstr "En kategori kan bara flyttas bredvid en annan kategori med samma ägare"
 
 #: /w/lib/Controller/CategoryController.php:551
 msgid "Shared categories cannot be nested"
-msgstr ""
+msgstr "Delade kategorier kan inte placeras inuti varandra"
 
 #: /w/lib/Controller/CategoryController.php:552
 msgid "Only the owner can move a shared category to another level"
-msgstr ""
+msgstr "Bara ägaren kan flytta en delad kategori till en annan nivå"
 
 #: /w/lib/Controller/CategoryController.php:566
 #: /w/lib/Controller/CategoryController.php:572
@@ -1435,7 +1436,7 @@ msgstr "Det gick inte att ändra kategorins ordning"
 #: /w/lib/Controller/CategoryController.php:604
 #: /w/lib/Service/CategoryService.php:371
 msgid "Only the category owner can delete it"
-msgstr ""
+msgstr "Bara kategoriägaren kan ta bort den"
 
 #: /w/lib/Controller/CategoryController.php:638
 msgid "Failed to load report preferences"
@@ -1524,7 +1525,7 @@ msgstr "Ogiltig strategi. Måste vara ”avalanche” eller ”snowball”"
 #: /w/lib/Controller/DebtController.php:104
 #: /w/lib/Controller/DebtController.php:153
 msgid "Extra payment cannot be negative"
-msgstr ""
+msgstr "Extrainbetalningen får inte vara negativ"
 
 #: /w/lib/Controller/DebtController.php:118
 msgid "Failed to calculate payoff plan"
@@ -1557,12 +1558,12 @@ msgstr "Ogiltig strategi"
 #: /w/lib/Controller/DebtScenarioController.php:137
 #: /w/lib/Controller/DebtScenarioController.php:140
 msgid "Payment amounts cannot be negative"
-msgstr ""
+msgstr "Betalningsbeloppen får inte vara negativa"
 
 #: /w/lib/Controller/DebtScenarioController.php:89
 #: /w/lib/Controller/DebtScenarioController.php:143
 msgid "Lump sum month must be at least 1"
-msgstr ""
+msgstr "Månaden för engångsbeloppet måste vara minst 1"
 
 #: /w/lib/Controller/DebtScenarioController.php:109
 msgid "Failed to create debt scenario"
@@ -1614,6 +1615,7 @@ msgstr "Det gick inte att spara Enable Banking-nycklarna"
 #: /w/lib/Controller/EnableBankingController.php:110
 msgid "Disconnect all Enable Banking connections before removing the keys"
 msgstr ""
+"Koppla från alla Enable Banking-anslutningar innan du tar bort nycklarna"
 
 #: /w/lib/Controller/EnvelopeMoveController.php:47
 #: /w/src/modules/categories/envelopeMoves.js:76
@@ -1661,7 +1663,7 @@ msgstr "Det gick inte att uppdatera växelkurserna"
 
 #: /w/lib/Controller/ExchangeRateController.php:199
 msgid "Currency and rate are required"
-msgstr ""
+msgstr "Valuta och kurs måste anges"
 
 #: /w/lib/Controller/ExchangeRateController.php:209
 msgid "Failed to set manual rate"
@@ -1712,22 +1714,22 @@ msgstr "Mål"
 #: /w/lib/Controller/GoalsController.php:143
 #: /w/lib/Controller/GoalsController.php:272
 msgid "Target date"
-msgstr ""
+msgstr "Måldatum"
 
 #: /w/lib/Controller/GoalsController.php:153
 #: /w/lib/Controller/GoalsController.php:280
 msgid "Target amount must be greater than zero"
-msgstr ""
+msgstr "Målbeloppet måste vara större än noll"
 
 #: /w/lib/Controller/GoalsController.php:158
 #: /w/lib/Controller/GoalsController.php:285
 msgid "Target months must be greater than zero"
-msgstr ""
+msgstr "Antalet målmånader måste vara större än noll"
 
 #: /w/lib/Controller/GoalsController.php:163
 #: /w/lib/Controller/GoalsController.php:290
 msgid "Current amount cannot be negative"
-msgstr ""
+msgstr "Det aktuella beloppet får inte vara negativt"
 
 #: /w/lib/Controller/GoalsController.php:168
 #: /w/lib/Controller/GoalsController.php:295
@@ -1770,7 +1772,7 @@ msgstr "Det gick inte att hämta målprognos"
 #: /w/lib/Controller/MigrationController.php:106
 #: /w/lib/Controller/MigrationController.php:143
 msgid "File upload failed"
-msgstr ""
+msgstr "Filuppladdningen misslyckades"
 
 #: /w/lib/Controller/ImportController.php:144
 #: /w/src/modules/import/ImportModule.js:288
@@ -1788,11 +1790,11 @@ msgstr "Det gick inte att bearbeta import"
 
 #: /w/lib/Controller/ImportController.php:277
 msgid "CSV delimiter must be a single character"
-msgstr ""
+msgstr "CSV-avgränsaren måste vara ett enda tecken"
 
 #: /w/lib/Controller/ImportController.php:284
 msgid "Unsupported character encoding"
-msgstr ""
+msgstr "Teckenkodningen stöds inte"
 
 #: /w/lib/Controller/ImportController.php:299
 #: /w/src/modules/import/ImportModule.js:1298
@@ -1826,7 +1828,7 @@ msgstr "Det gick inte att lägga till importmappen"
 #: /w/lib/Controller/ImportFolderController.php:94 /w/templates/index.php:4682
 #: /w/templates/index.php:5014 /w/templates/index.php:5018
 msgid "Import folder"
-msgstr ""
+msgstr "Importmapp"
 
 #: /w/lib/Controller/ImportFolderController.php:81
 #: /w/src/modules/settings/ImportFolders.js:245
@@ -1847,7 +1849,7 @@ msgstr "Det gick inte att läsa in filerna som väntar på granskning"
 #: /w/lib/Controller/ImportFolderController.php:135
 #: /w/lib/Controller/ImportFolderController.php:154
 msgid "Waiting file"
-msgstr ""
+msgstr "Väntande fil"
 
 #: /w/lib/Controller/ImportFolderController.php:139
 #: /w/src/modules/import/ReviewQueue.js:112
@@ -1874,15 +1876,15 @@ msgstr "Det gick inte att hämta regelgrupper"
 #: /w/lib/Controller/ImportRuleController.php:475
 #: /w/lib/Controller/ImportRuleController.php:491
 msgid "Import rule"
-msgstr ""
+msgstr "Importregel"
 
 #: /w/lib/Controller/ImportRuleController.php:143
 msgid "Criteria required for v2 rules"
-msgstr ""
+msgstr "Villkor krävs för v2-regler"
 
 #: /w/lib/Controller/ImportRuleController.php:149
 msgid "Pattern, field, and matchType required for v1 rules"
-msgstr ""
+msgstr "Mönster, fält och matchType krävs för v1-regler"
 
 #: /w/lib/Controller/ImportRuleController.php:161
 #: /w/lib/Controller/ImportRuleController.php:271
@@ -1911,7 +1913,7 @@ msgstr "Det gick inte att uppdatera importregel"
 
 #: /w/lib/Controller/ImportRuleController.php:483
 msgid "Only the rule owner can delete it"
-msgstr ""
+msgstr "Bara regelns ägare kan ta bort den"
 
 #: /w/lib/Controller/ImportRuleController.php:503
 msgid "Failed to test import rules"
@@ -1940,13 +1942,13 @@ msgstr "Det gick inte att migrera importreglerna"
 #: /w/lib/Controller/ImportRuleController.php:660
 #: /w/lib/Traits/InputValidationTrait.php:108
 msgid "Validation failed"
-msgstr ""
+msgstr "Valideringen misslyckades"
 
 #: /w/lib/Controller/ImportTemplateController.php:63
 #: /w/lib/Controller/ImportTemplateController.php:173
 #: /w/templates/index.php:5034 /w/templates/index.php:5046
 msgid "Import template"
-msgstr ""
+msgstr "Importmall"
 
 #: /w/lib/Controller/ImportTemplateController.php:101
 msgid "Failed to create import template"
@@ -2017,23 +2019,23 @@ msgstr "Det gick inte att läsa in kontots transaktioner"
 
 #: /w/lib/Controller/InvestmentController.php:232
 msgid "This no longer exists. Reload the page"
-msgstr ""
+msgstr "Det här finns inte längre. Läs in sidan på nytt"
 
 #: /w/lib/Controller/InvestmentController.php:273
 #: /w/lib/Controller/SharedExpenseController.php:462
 #: /w/lib/Controller/SharedExpenseController.php:757
 msgid "Choose a currency"
-msgstr ""
+msgstr "Välj en valuta"
 
 #: /w/lib/Controller/InvestmentController.php:295 /w/templates/index.php:6258
 #: /w/templates/index.php:6360
 msgid "Ticker"
-msgstr ""
+msgstr "Kortnamn"
 
 #: /w/lib/Controller/InvestmentController.php:295 /w/templates/index.php:6262
 #: /w/templates/index.php:6364
 msgid "Exchange"
-msgstr ""
+msgstr "Växla"
 
 #: /w/lib/Controller/MigrationController.php:66
 msgid "Failed to export data"
@@ -2044,6 +2046,8 @@ msgid ""
 "Import not confirmed. This operation will replace ALL existing data. Pass "
 "confirmed=true to proceed."
 msgstr ""
+"Importen har inte bekräftats. Åtgärden ersätter ALLA befintliga data. Ange "
+"confirmed=true för att fortsätta."
 
 #: /w/lib/Controller/MigrationController.php:197
 msgid "Failed to import data"
@@ -2067,7 +2071,7 @@ msgstr "Ögonblicksbilden har tagits bort"
 
 #: /w/lib/Controller/NetWorthController.php:114
 msgid "Snapshot"
-msgstr ""
+msgstr "Ögonblicksbild"
 
 #: /w/lib/Controller/OnboardingController.php:48
 msgid "Failed to load the getting started checklist"
@@ -2080,7 +2084,7 @@ msgstr "Det gick inte att dölja kom igång-checklistan"
 
 #: /w/lib/Controller/OnboardingController.php:78
 msgid "Sample data can only be added to an empty budget."
-msgstr ""
+msgstr "Exempeldata kan bara läggas till i en tom budget."
 
 #: /w/lib/Controller/OnboardingController.php:87
 #: /w/src/modules/onboarding/OnboardingModule.js:371
@@ -2093,6 +2097,8 @@ msgid ""
 "Clearing the sample data requires confirmed=true. It deletes everything in "
 "your budget."
 msgstr ""
+"För att rensa exempeldata krävs confirmed=true. Det raderar allt i din "
+"budget."
 
 #: /w/lib/Controller/OnboardingController.php:108
 msgid "No sample data is loaded."
@@ -2108,11 +2114,11 @@ msgstr "Det gick inte att rensa exempeldata"
 #: /w/src/config/dashboardWidgets.js:100 /w/templates/index.php:1094
 #: /w/templates/quick-add.php:13
 msgid "Quick Add Transaction"
-msgstr ""
+msgstr "Snabblägg till transaktion"
 
 #: /w/lib/Controller/PageController.php:263 /w/templates/quick-add.php:100
 msgid "Quick Add"
-msgstr ""
+msgstr "Snabblägg till"
 
 #: /w/lib/Controller/PensionController.php:88
 msgid "Failed to retrieve pensions"
@@ -2122,7 +2128,7 @@ msgstr "Det gick inte att hämta pensioner"
 #: /w/src/modules/transactions/transactionRow.js:116
 #: /w/src/utils/formatters.js:301
 msgid "Pension"
-msgstr ""
+msgstr "Pension"
 
 #: /w/lib/Controller/PensionController.php:144
 #: /w/lib/Controller/PensionController.php:242
@@ -2133,37 +2139,37 @@ msgstr "Ogiltig pensionstyp. Måste vara en av: %1$s"
 #: /w/lib/Controller/PensionController.php:164
 #: /w/lib/Controller/PensionController.php:262
 msgid "Current balance cannot be negative"
-msgstr ""
+msgstr "Det aktuella saldot får inte vara negativt"
 
 #: /w/lib/Controller/PensionController.php:167
 #: /w/lib/Controller/PensionController.php:265
 msgid "Monthly contribution cannot be negative"
-msgstr ""
+msgstr "Månadsinbetalningen får inte vara negativ"
 
 #: /w/lib/Controller/PensionController.php:170
 #: /w/lib/Controller/PensionController.php:268
 #, php-format
 msgid "Expected return rate must be between 0%% and 100%%"
-msgstr ""
+msgstr "Förväntad avkastning måste vara mellan 0%% och 100%%"
 
 #: /w/lib/Controller/PensionController.php:173
 #: /w/lib/Controller/PensionController.php:271
 msgid "Retirement age must be between 18 and 100"
-msgstr ""
+msgstr "Pensionsåldern måste vara mellan 18 och 100"
 
 #: /w/lib/Controller/PensionController.php:176
 #: /w/lib/Controller/PensionController.php:274
 msgid "Annual income cannot be negative"
-msgstr ""
+msgstr "Årsinkomsten får inte vara negativ"
 
 #: /w/lib/Controller/PensionController.php:179
 #: /w/lib/Controller/PensionController.php:277
 msgid "Transfer value cannot be negative"
-msgstr ""
+msgstr "Överföringsvärdet får inte vara negativt"
 
 #: /w/lib/Controller/PensionController.php:182
 msgid "Projection target cannot be negative"
-msgstr ""
+msgstr "Prognosmålet får inte vara negativt"
 
 #: /w/lib/Controller/PensionController.php:201
 msgid "Failed to create pension"
@@ -2184,11 +2190,11 @@ msgstr "Det gick inte att ta bort pension"
 
 #: /w/lib/Controller/PensionController.php:349
 msgid "Balance and date are required"
-msgstr ""
+msgstr "Saldo och datum måste anges"
 
 #: /w/lib/Controller/PensionController.php:354
 msgid "Balance cannot be negative"
-msgstr ""
+msgstr "Saldot får inte vara negativt"
 
 #: /w/lib/Controller/PensionController.php:395
 msgid "Failed to retrieve contributions"
@@ -2197,13 +2203,13 @@ msgstr "Det gick inte att hämta inbetalningar"
 #: /w/lib/Controller/PensionController.php:421
 #: /w/lib/Controller/PensionController.php:475
 msgid "Amount and date are required"
-msgstr ""
+msgstr "Belopp och datum måste anges"
 
 #: /w/lib/Controller/PensionController.php:426
 #: /w/lib/Controller/PensionController.php:478
 #: /w/lib/Controller/PensionController.php:589
 msgid "Amount must be greater than zero"
-msgstr ""
+msgstr "Beloppet måste vara större än noll"
 
 #: /w/lib/Controller/PensionController.php:453
 msgid "Failed to create contribution"
@@ -2236,11 +2242,11 @@ msgstr "Det gick inte att hämta återkommande inbetalningar"
 
 #: /w/lib/Controller/PensionController.php:586
 msgid "Amount, frequency and next date are required"
-msgstr ""
+msgstr "Belopp, frekvens och nästa datum måste anges"
 
 #: /w/lib/Controller/PensionController.php:592
 msgid "Next date"
-msgstr ""
+msgstr "Nästa datum"
 
 #: /w/lib/Controller/PensionController.php:619
 msgid "Failed to create recurring contribution"
@@ -2307,52 +2313,53 @@ msgstr "Det gick inte att ta bort projektet"
 
 #: /w/lib/Controller/ProjectController.php:188
 msgid "Project"
-msgstr ""
+msgstr "Projekt"
 
 #: /w/lib/Controller/ProjectController.php:195
 #: /w/src/modules/projects/ProjectsModule.js:338
 msgid "Enter a name for the project"
-msgstr ""
+msgstr "Ange ett namn för projektet"
 
 #: /w/lib/Controller/ProjectController.php:196
 #: /w/src/modules/projects/ProjectsModule.js:340
 msgid "The total must be more than zero"
-msgstr ""
+msgstr "Totalsumman måste vara större än noll"
 
 #: /w/lib/Controller/ProjectController.php:197
 msgid "Choose one of your own expense categories"
-msgstr ""
+msgstr "Välj en av dina egna utgiftskategorier"
 
 #: /w/lib/Controller/ProjectController.php:198
 #: /w/src/modules/projects/ProjectsModule.js:341
 msgid "Enter a start date for the project"
-msgstr ""
+msgstr "Ange ett startdatum för projektet"
 
 #: /w/lib/Controller/ProjectController.php:199
 #: /w/src/modules/projects/ProjectsModule.js:342
 msgid "The end date cannot be before the start date"
-msgstr ""
+msgstr "Slutdatumet får inte vara före startdatumet"
 
 #: /w/lib/Controller/ProjectController.php:200
 msgid "Every subcategory amount must be more than zero"
-msgstr ""
+msgstr "Varje underkategoris belopp måste vara större än noll"
 
 #: /w/lib/Controller/ProjectController.php:201
 msgid "Amounts can only go to subcategories of the project category"
-msgstr ""
+msgstr "Belopp kan bara anges för underkategorier till projektkategorin"
 
 #: /w/lib/Controller/ProjectController.php:202
 msgid "Each subcategory can only have one amount"
-msgstr ""
+msgstr "Varje underkategori kan bara ha ett belopp"
 
 #: /w/lib/Controller/ProjectController.php:203
 msgid "A subcategory and one of its own subcategories cannot both have amounts"
 msgstr ""
+"En underkategori och en av dess egna underkategorier kan inte båda ha belopp"
 
 #: /w/lib/Controller/ProjectController.php:204
 #: /w/src/modules/projects/ProjectsModule.js:344
 msgid "The subcategory amounts add up to more than the total"
-msgstr ""
+msgstr "Underkategoriernas belopp överstiger totalsumman"
 
 #: /w/lib/Controller/ReceiptScanController.php:92
 msgid "No total could be read from this receipt. Enter the details manually"
@@ -2362,13 +2369,15 @@ msgstr ""
 
 #: /w/lib/Controller/ReceiptScanController.php:104
 msgid "The receipt scanning quota is used up. Try again later"
-msgstr ""
+msgstr "Kvittoskanningens kvot är förbrukad. Försök igen senare"
 
 #: /w/lib/Controller/ReceiptScanController.php:109
 msgid ""
 "The receipt could not be read. Try a clearer photo, or enter the details "
 "manually"
 msgstr ""
+"Kvittot kunde inte läsas. Prova ett tydligare foto eller ange uppgifterna "
+"manuellt"
 
 #: /w/lib/Controller/ReconciliationController.php:99
 msgid "Failed to load reconciliation session"
@@ -2376,7 +2385,7 @@ msgstr "Det gick inte att läsa in avstämningssession"
 
 #: /w/lib/Controller/ReconciliationController.php:113
 msgid "A reconciliation is already in progress for this account"
-msgstr ""
+msgstr "En avstämning pågår redan för det här kontot"
 
 #: /w/lib/Controller/ReconciliationController.php:117
 #: /w/src/modules/transactions/TransactionsModule.js:1712
@@ -2409,23 +2418,23 @@ msgstr "Det gick inte att hämta återkommande inkomst"
 #: /w/lib/Controller/RecurringIncomeController.php:575
 #: /w/lib/Service/AccountClosureService.php:95
 msgid "Recurring income"
-msgstr ""
+msgstr "Återkommande inkomst"
 
 #: /w/lib/Controller/RecurringIncomeController.php:166
 msgid "The owner of this income can't use that account. Choose another one."
-msgstr ""
+msgstr "Ägaren till den här inkomsten kan inte använda kontot. Välj ett annat."
 
 #: /w/lib/Controller/RecurringIncomeController.php:225
 #: /w/lib/Controller/RecurringIncomeController.php:357
 #: /w/lib/Controller/RecurringIncomeController.php:675
 msgid "Expected day must be between 1 and 31"
-msgstr ""
+msgstr "Förväntad dag måste vara mellan 1 och 31"
 
 #: /w/lib/Controller/RecurringIncomeController.php:230
 #: /w/lib/Controller/RecurringIncomeController.php:364
 #: /w/lib/Controller/RecurringIncomeController.php:678
 msgid "Expected month must be between 1 and 12"
-msgstr ""
+msgstr "Förväntad månad måste vara mellan 1 och 12"
 
 #: /w/lib/Controller/RecurringIncomeController.php:296
 msgid "Failed to create recurring income"
@@ -2454,11 +2463,11 @@ msgstr "Det gick inte att hämta inkomstsammanfattning"
 #: /w/lib/Controller/RecurringIncomeController.php:504
 #, php-format
 msgid "This income already has a payment on %1$s."
-msgstr ""
+msgstr "Den här inkomsten har redan en betalning den %1$s."
 
 #: /w/lib/Controller/RecurringIncomeController.php:567
 msgid "Previous expected date"
-msgstr ""
+msgstr "Föregående förväntade datum"
 
 #: /w/lib/Controller/RecurringIncomeController.php:588
 #: /w/src/modules/income/IncomeModule.js:868
@@ -2548,7 +2557,7 @@ msgstr "Ogiltigt värde för %1$s."
 
 #: /w/lib/Controller/RunwayController.php:119
 msgid "One-off"
-msgstr ""
+msgstr "Engångsbelopp"
 
 #: /w/lib/Controller/SavedReportController.php:48
 msgid "Failed to load saved reports"
@@ -2572,7 +2581,7 @@ msgstr "Det gick inte att ta bort sparad rapport"
 #: /w/lib/Controller/SettingController.php:137
 #, php-format
 msgid "This setting can't be changed: %1$s"
-msgstr ""
+msgstr "Den här inställningen kan inte ändras: %1$s"
 
 #: /w/lib/Controller/SettingController.php:182
 msgid "Failed to retrieve settings"
@@ -2610,7 +2619,7 @@ msgstr "Det gick inte att uppdatera inställningar"
 
 #: /w/lib/Controller/SettingController.php:316
 msgid "Value parameter is required"
-msgstr ""
+msgstr "Värdeparametern måste anges"
 
 #: /w/lib/Controller/SettingController.php:358
 msgid "Setting updated successfully"
@@ -2631,7 +2640,7 @@ msgstr "Ogiltig inställning för ekonomisk räckvidd: %1$s"
 
 #: /w/lib/Controller/SettingController.php:551
 msgid "Setting reset to default"
-msgstr ""
+msgstr "Inställningen återställd till standard"
 
 #: /w/lib/Controller/SettingController.php:556
 msgid "Failed to reset setting"
@@ -2639,7 +2648,7 @@ msgstr "Det gick inte att återställa inställningen"
 
 #: /w/lib/Controller/SettingController.php:572
 msgid "All settings reset to defaults"
-msgstr ""
+msgstr "Alla inställningar återställda till standard"
 
 #: /w/lib/Controller/SettingController.php:577
 #: /w/src/modules/settings/SettingsModule.js:609
@@ -2648,7 +2657,7 @@ msgstr "Det gick inte att återställa inställningarna"
 
 #: /w/lib/Controller/SettingController.php:606 /w/templates/index.php:4807
 msgid "Sunday"
-msgstr ""
+msgstr "Söndag"
 
 #: /w/lib/Controller/SettingController.php:607 /w/templates/index.php:4808
 msgid "Monday"
