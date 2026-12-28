@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:42+0000\n"
+"PO-Revision-Date: 2026-12-28 15:43+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -8000,27 +8000,29 @@ msgid ""
 "Also pull pending (not yet posted) transactions. They are marked Pending and "
 "reconciled when they post."
 msgstr ""
+"Hämta även väntande transaktioner som ännu inte bokförts. De markeras som "
+"Väntande och stäms av när de bokförs."
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:242
 msgid "Include pending"
-msgstr ""
+msgstr "Inkludera väntande"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:357
 msgid "Please select a provider"
-msgstr ""
+msgstr "Välj en leverantör"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:361
 msgid "Please enter a connection name"
-msgstr ""
+msgstr "Ange ett anslutningsnamn"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:379
 msgid "Please enter your API credentials"
-msgstr ""
+msgstr "Ange dina API-uppgifter"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:388
 #: /w/src/modules/bank-sync/BankSyncModule.js:470
 msgid "Validating..."
-msgstr ""
+msgstr "Validerar …"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:396
 msgid "Invalid credentials: {error}"
@@ -8044,11 +8046,11 @@ msgstr "Det gick inte att läsa nyckelfilen"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:458
 msgid "Copied"
-msgstr ""
+msgstr "Kopierat"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:479
 msgid "Please enter your application ID and private key"
-msgstr ""
+msgstr "Ange ditt app-ID och din privata nyckel"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:494
 #: /w/src/modules/bank-sync/BankSyncModule.js:532
@@ -8058,16 +8060,16 @@ msgstr "Det gick inte att ansluta: {error}"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:513
 msgid "Please enter a setup token"
-msgstr ""
+msgstr "Ange en konfigurationstoken"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:520
 #: /w/src/modules/bank-sync/BankSyncModule.js:666
 msgid "Connecting..."
-msgstr ""
+msgstr "Ansluter …"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:529
 msgid "Bank connected successfully"
-msgstr ""
+msgstr "Banken anslöts"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:600
 #: /w/src/modules/bank-sync/BankSyncModule.js:833
@@ -8080,75 +8082,85 @@ msgstr "Inga banker hittades för detta land."
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:728 /w/templates/index.php:8439
 msgid "Connect"
-msgstr ""
+msgstr "Anslut"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:749
 msgid "Checking..."
-msgstr ""
+msgstr "Kontrollerar …"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:760
 msgid ""
 "Authorization successful! {count} account(s) found. You can now close this "
 "dialog and set up your account mappings."
 msgstr ""
+"Auktoriseringen lyckades! {count} konton hittades. Du kan nu stänga "
+"dialogrutan och konfigurera kontomappningarna."
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:763 /w/templates/index.php:5224
 msgid "Done"
-msgstr ""
+msgstr "Klar"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:766
 msgid ""
 "Authorization not yet complete. Please finish the authorization in the bank "
 "window and try again."
 msgstr ""
+"Auktoriseringen är inte klar ännu. Slutför den i bankfönstret och försök "
+"igen."
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:769
 msgid "Authorization check failed: {error}"
-msgstr ""
+msgstr "Kontrollen av auktorisering misslyckades: {error}"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:774 /w/templates/index.php:8462
 msgid "I've Completed Authorization"
-msgstr ""
+msgstr "Jag har slutfört auktoriseringen"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:841
 msgid "Force syncing..."
-msgstr ""
+msgstr "Tvingar synkronisering …"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:851
 msgid "Sync complete: {imported} imported, {skipped} skipped"
-msgstr ""
+msgstr "Synkronisering klar: {imported} importerade, {skipped} överhoppade"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:860
 msgid "Sync failed: {error}"
-msgstr ""
+msgstr "Synkroniseringen misslyckades: {error}"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:881
 msgid "Syncing {current} of {total}..."
-msgstr ""
+msgstr "Synkroniserar {current} av {total} …"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:897
 msgid ""
 "Synced {synced} of {total} connections: {imported} imported, {skipped} "
 "skipped, {errors} failed"
 msgstr ""
+"Synkroniserade {synced} av {total} anslutningar: {imported} importerade, "
+"{skipped} överhoppade, {errors} misslyckades"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:901
 msgid "Synced {synced} connections: {imported} imported, {skipped} skipped"
 msgstr ""
+"Synkroniserade {synced} anslutningar: {imported} importerade, {skipped} "
+"överhoppade"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:913
 msgid ""
 "Are you sure you want to disconnect this bank? This will remove the "
 "connection and all account mappings."
 msgstr ""
+"Vill du koppla från banken? Det tar bort anslutningen och alla "
+"kontomappningar."
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:922
 msgid "Bank disconnected"
-msgstr ""
+msgstr "Banken kopplades från"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:945
 msgid "Account Mappings — {name}"
-msgstr ""
+msgstr "Kontomappningar – {name}"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:950
 msgid "Failed to load account mappings"
@@ -8156,24 +8168,24 @@ msgstr "Det gick inte att läsa in kontomappningarna"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:984
 msgid "Consent expires: {date}"
-msgstr ""
+msgstr "Medgivandet löper ut: {date}"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:989
 #: /w/src/modules/import/ImportModule.js:2379
 msgid "Budget account for {account}"
-msgstr ""
+msgstr "Budgetkonto för {account}"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:990
 msgid "— Not mapped —"
-msgstr ""
+msgstr "– Inte mappat –"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1044
 msgid "Bank: {bank} · Budget: {budget} · Difference: {difference}"
-msgstr ""
+msgstr "Bank: {bank} · Budget: {budget} · Skillnad: {difference}"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1051
 msgid "Set the opening balance so that the balance matches the bank"
-msgstr ""
+msgstr "Ange ingående saldo så att saldot stämmer med banken"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1051 /w/templates/index.php:1296
 #: /w/templates/index.php:1670
@@ -8182,7 +8194,7 @@ msgstr "Stäm av"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1062
 msgid "Balance matched to the bank"
-msgstr ""
+msgstr "Saldot anpassades till bankens"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1079
 msgid "Mapping updated"
@@ -8190,7 +8202,7 @@ msgstr "Mappningen har uppdaterats"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1098
 msgid "Accounts refreshed"
-msgstr ""
+msgstr "Kontona uppdaterades"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1100
 msgid "Failed to refresh accounts: {error}"
@@ -8198,7 +8210,7 @@ msgstr "Det gick inte att uppdatera kontona: {error}"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1114
 msgid "Import rules will be applied during sync"
-msgstr ""
+msgstr "Importregler tillämpas vid synkronisering"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1116
 #: /w/src/modules/bank-sync/BankSyncModule.js:1128
@@ -8207,7 +8219,7 @@ msgstr "Det gick inte att uppdatera anslutningsinställningar"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:1126
 msgid "Pending transactions will be included during sync"
-msgstr ""
+msgstr "Väntande transaktioner tas med vid synkronisering"
 
 #: /w/src/modules/bills/BillsModule.js:77
 #: /w/src/modules/bills/BillsModule.js:80
@@ -8217,57 +8229,59 @@ msgstr "Det gick inte att läsa in räkningar"
 
 #: /w/src/modules/bills/BillsModule.js:119
 msgid "Marked paid on {date}"
-msgstr ""
+msgstr "Markerad som betald {date}"
 
 #: /w/src/modules/bills/BillsModule.js:124
 msgid "Record transaction"
-msgstr ""
+msgstr "Registrera transaktion"
 
 #: /w/src/modules/bills/BillsModule.js:125
 msgid ""
 "One-time bills leave the list after payment — open it here to assign an "
 "account"
 msgstr ""
+"Engångsräkningar försvinner från listan efter betalning – öppna den här för "
+"att tilldela ett konto"
 
 #: /w/src/modules/bills/BillsModule.js:125
 msgid "Assign an account"
-msgstr ""
+msgstr "Tilldela ett konto"
 
 #: /w/src/modules/bills/BillsModule.js:127
 #: /w/src/modules/bills/BillsModule.js:471
 #: /w/src/modules/transfers/TransfersModule.js:378
 msgid "Revert the last payment"
-msgstr ""
+msgstr "Återställ den senaste betalningen"
 
 #: /w/src/modules/bills/BillsModule.js:127
 #: /w/src/modules/bills/BillsModule.js:473
 #: /w/src/modules/transfers/TransfersModule.js:380
 msgid "Mark Unpaid"
-msgstr ""
+msgstr "Markera som obetald"
 
 #: /w/src/modules/bills/BillsModule.js:129
 msgid "Keep the bill as paid and stop listing this payment"
-msgstr ""
+msgstr "Behåll räkningen som betald och sluta visa betalningen"
 
 #: /w/src/modules/bills/BillsModule.js:129
 #: /w/src/modules/bills/BillsModule.js:303
 #: /w/src/modules/transactions/TransactionsModule.js:1981
 msgid "Dismiss"
-msgstr ""
+msgstr "Avfärda"
 
 #: /w/src/modules/bills/BillsModule.js:199
 msgid "Due {date}, no payment found"
-msgstr ""
+msgstr "Förfaller {date}, ingen betalning hittades"
 
 #: /w/src/modules/bills/BillsModule.js:200
 msgid "Auto-paid {date}, not yet in the bank's rows"
-msgstr ""
+msgstr "Automatiskt betald {date}, syns ännu inte bland bankens rader"
 
 #: /w/src/modules/bills/BillsModule.js:202
 #: /w/src/modules/bills/BillsModule.js:461
 #: /w/src/modules/transfers/TransfersModule.js:368
 msgid "Mark Paid"
-msgstr ""
+msgstr "Markera som betald"
 
 #: /w/src/modules/bills/BillsModule.js:203
 #: /w/src/modules/bills/BillsModule.js:467
@@ -8275,32 +8289,32 @@ msgstr ""
 #: /w/src/modules/income/IncomeModule.js:147
 #: /w/src/modules/transfers/TransfersModule.js:374
 msgid "Skip"
-msgstr ""
+msgstr "Hoppa över"
 
 #: /w/src/modules/bills/BillsModule.js:204
 msgid "End or pause the bill if it has stopped"
-msgstr ""
+msgstr "Avsluta eller pausa räkningen om den har upphört"
 
 #: /w/src/modules/bills/BillsModule.js:204
 #: /w/src/modules/bills/BillsModule.js:476
 msgid "Edit bill"
-msgstr ""
+msgstr "Redigera räkning"
 
 #: /w/src/modules/bills/BillsModule.js:205
 msgid "The payment went out: mark it cleared"
-msgstr ""
+msgstr "Betalningen gick iväg: markera den som bokförd"
 
 #: /w/src/modules/bills/BillsModule.js:205
 msgid "It went out"
-msgstr ""
+msgstr "Den gick iväg"
 
 #: /w/src/modules/bills/BillsModule.js:234
 msgid "Payment marked cleared"
-msgstr ""
+msgstr "Betalningen markerades som bokförd"
 
 #: /w/src/modules/bills/BillsModule.js:260
 msgid "Transaction recorded"
-msgstr ""
+msgstr "Transaktionen registrerades"
 
 #: /w/src/modules/bills/BillsModule.js:299
 #: /w/src/modules/bills/BillsModule.js:1738
@@ -8308,15 +8322,15 @@ msgstr ""
 #: /w/src/modules/transfers/TransfersModule.js:1426
 #, no-javascript-format
 msgid "{percent}% confidence"
-msgstr ""
+msgstr "{percent}% säkerhet"
 
 #: /w/src/modules/bills/BillsModule.js:302
 msgid "Create bill"
-msgstr ""
+msgstr "Skapa räkning"
 
 #: /w/src/modules/bills/BillsModule.js:341
 msgid "Bill \"{name}\" created"
-msgstr ""
+msgstr "Räkningen ”{name}” skapades"
 
 #: /w/src/modules/bills/BillsModule.js:344
 msgid "Failed to create bill: {message}"
@@ -8324,7 +8338,7 @@ msgstr "Det gick inte att skapa räkning: {message}"
 
 #: /w/src/modules/bills/BillsModule.js:364
 msgid "Dismiss all suggestions? They will not be shown again."
-msgstr ""
+msgstr "Avfärda alla förslag? De visas inte igen."
 
 #: /w/src/modules/bills/BillsModule.js:374
 msgid "Failed to dismiss suggestions"
@@ -8337,7 +8351,7 @@ msgstr "Det gick inte att avfärda förslagen"
 #: /w/src/modules/transfers/TransfersModule.js:1257 /w/templates/index.php:6990
 #: /w/templates/index.php:7490
 msgid "Bi-Weekly"
-msgstr ""
+msgstr "Varannan vecka"
 
 #: /w/src/modules/bills/BillsModule.js:417
 #: /w/src/modules/income/IncomeModule.js:105
@@ -8346,7 +8360,7 @@ msgstr ""
 #: /w/src/modules/transfers/TransfersModule.js:1258 /w/templates/index.php:6991
 #: /w/templates/index.php:7491
 msgid "Semi-Monthly"
-msgstr ""
+msgstr "Två gånger i månaden"
 
 #: /w/src/modules/bills/BillsModule.js:420
 #: /w/src/modules/income/IncomeModule.js:108
@@ -8355,7 +8369,7 @@ msgstr ""
 #: /w/src/modules/transfers/TransfersModule.js:1261 /w/templates/index.php:6994
 #: /w/templates/index.php:7494
 msgid "Semi-Annually"
-msgstr ""
+msgstr "Var sjätte månad"
 
 #: /w/src/modules/bills/BillsModule.js:422
 #: /w/src/modules/income/IncomeModule.js:110
@@ -8364,87 +8378,91 @@ msgstr ""
 #: /w/src/modules/transfers/TransfersModule.js:1263 /w/templates/index.php:6996
 #: /w/templates/index.php:7496
 msgid "One-Time"
-msgstr ""
+msgstr "En gång"
 
 #: /w/src/modules/bills/BillsModule.js:448
 msgid ""
 "This date was filled in for the bill, not entered. Edit the bill to check it."
 msgstr ""
+"Datumet fylldes i för räkningen och angavs inte av dig. Redigera räkningen "
+"för att kontrollera det."
 
 #: /w/src/modules/bills/BillsModule.js:448
 msgid "Check date"
-msgstr ""
+msgstr "Kontrollera datum"
 
 #: /w/src/modules/bills/BillsModule.js:449 /w/templates/index.php:6655
 #: /w/templates/index.php:7067
 msgid "Split across categories"
-msgstr ""
+msgstr "Dela upp på kategorier"
 
 #: /w/src/modules/bills/BillsModule.js:450
 #: /w/src/modules/transfers/TransfersModule.js:359
 msgid "Auto-pay enabled"
-msgstr ""
+msgstr "Automatisk betalning aktiverad"
 
 #: /w/src/modules/bills/BillsModule.js:450
 #: /w/src/modules/transfers/TransfersModule.js:359
 msgid "Auto-pay"
-msgstr ""
+msgstr "Automatisk betalning"
 
 #: /w/src/modules/bills/BillsModule.js:451
 #: /w/src/modules/transfers/TransfersModule.js:360
 msgid "Auto-pay failed - disabled"
-msgstr ""
+msgstr "Automatisk betalning misslyckades – inaktiverad"
 
 #: /w/src/modules/bills/BillsModule.js:451
 #: /w/src/modules/transfers/TransfersModule.js:360
 msgid "Auto-pay Failed"
-msgstr ""
+msgstr "Automatisk betalning misslyckades"
 
 #: /w/src/modules/bills/BillsModule.js:452
 msgid "Remaining payments"
-msgstr ""
+msgstr "Återstående betalningar"
 
 #: /w/src/modules/bills/BillsModule.js:452
 msgid "{count} left"
-msgstr ""
+msgstr "{count} kvar"
 
 #: /w/src/modules/bills/BillsModule.js:453
 msgid "Ends {date}"
-msgstr ""
+msgstr "Slutar {date}"
 
 #: /w/src/modules/bills/BillsModule.js:459
 #: /w/src/modules/transfers/TransfersModule.js:366
 msgid "Mark as paid"
-msgstr ""
+msgstr "Markera som betald"
 
 #: /w/src/modules/bills/BillsModule.js:465
 #: /w/src/modules/income/IncomeModule.js:145
 #: /w/src/modules/transfers/TransfersModule.js:372
 msgid "Skip this payment"
-msgstr ""
+msgstr "Hoppa över den här betalningen"
 
 #: /w/src/modules/bills/BillsModule.js:479
 msgid "Delete bill"
-msgstr ""
+msgstr "Ta bort räkning"
 
 #: /w/src/modules/bills/BillsModule.js:723
 msgid ""
 "This date was filled in for the bill when it was saved without one. Check "
 "it, then save."
 msgstr ""
+"Datumet fylldes i när räkningen sparades utan datum. Kontrollera det och "
+"spara sedan."
 
 #: /w/src/modules/bills/BillsModule.js:738
 msgid "Edit Bill"
-msgstr ""
+msgstr "Redigera räkning"
 
 #: /w/src/modules/bills/BillsModule.js:826 /w/templates/index.php:2785
 msgid "Add Bill"
-msgstr ""
+msgstr "Lägg till räkning"
 
 #: /w/src/modules/bills/BillsModule.js:902 /w/src/utils/formSelects.js:35
 #: /w/src/utils/formSelects.js:93
 msgid "Unavailable (not shared with you)"
-msgstr ""
+msgstr "Otillgängligt (delas inte med dig)"
 
 #: /w/src/modules/bills/BillsModule.js:975
 #: /w/src/modules/transfers/TransfersModule.js:786
@@ -8462,40 +8480,42 @@ msgid ""
 "The date this bill is due. It can be in the past - an invoice you are "
 "entering late stays due on its own date."
 msgstr ""
+"Datumet då räkningen förfaller. Det kan ligga i det förflutna – en faktura "
+"som du registrerar sent förfaller på sitt eget datum."
 
 #: /w/src/modules/bills/BillsModule.js:980 /w/templates/index.php:7101
 msgid "Bill only occurs on or after this date (optional)"
-msgstr ""
+msgstr "Räkningen infaller först på eller efter det här datumet (valfritt)"
 
 #: /w/src/modules/bills/BillsModule.js:997
 #: /w/src/modules/transfers/TransfersModule.js:798
 msgid "Due Day (1-7)"
-msgstr ""
+msgstr "Förfallodag (1–7)"
 
 #: /w/src/modules/bills/BillsModule.js:998
 #: /w/src/modules/income/IncomeModule.js:510
 #: /w/src/modules/transfers/TransfersModule.js:799
 msgid "Day of the week (1=Monday, 7=Sunday)"
-msgstr ""
+msgstr "Veckodag (1=måndag, 7=söndag)"
 
 #: /w/src/modules/bills/BillsModule.js:1007
 #: /w/src/modules/income/IncomeModule.js:527
 #: /w/src/modules/transfers/TransfersModule.js:814
 msgid "Follows the start date"
-msgstr ""
+msgstr "Följer startdatumet"
 
 #: /w/src/modules/bills/BillsModule.js:1010
 #: /w/src/modules/bills/BillsModule.js:1014 /w/templates/index.php:7022
 msgid "Due Day"
-msgstr ""
+msgstr "Förfallodag"
 
 #: /w/src/modules/bills/BillsModule.js:1011
 msgid "Day of the selected months when bill is due"
-msgstr ""
+msgstr "Dagen då räkningen förfaller i de valda månaderna"
 
 #: /w/src/modules/bills/BillsModule.js:1015 /w/templates/index.php:7024
 msgid "Day of the month when bill is due"
-msgstr ""
+msgstr "Dagen i månaden då räkningen förfaller"
 
 #: /w/src/modules/bills/BillsModule.js:1034
 #: /w/src/modules/income/IncomeModule.js:547 /w/templates/index.php:7075
@@ -8505,28 +8525,28 @@ msgstr "Inget specifikt konto"
 
 #: /w/src/modules/bills/BillsModule.js:1099 /w/templates/index.php:7937
 msgid "Description (optional)"
-msgstr ""
+msgstr "Beskrivning (valfritt)"
 
 #: /w/src/modules/bills/BillsModule.js:1138
 msgid "Balanced"
-msgstr ""
+msgstr "I balans"
 
 #: /w/src/modules/bills/BillsModule.js:1141
 msgid "{amount} remaining"
-msgstr ""
+msgstr "{amount} återstår"
 
 #: /w/src/modules/bills/BillsModule.js:1144
 #: /w/src/modules/projects/ProjectsModule.js:111
 msgid "{amount} over"
-msgstr ""
+msgstr "{amount} för mycket"
 
 #: /w/src/modules/bills/BillsModule.js:1212
 msgid "Choose the date this bill is due"
-msgstr ""
+msgstr "Välj datumet då räkningen förfaller"
 
 #: /w/src/modules/bills/BillsModule.js:1235
 msgid "Please select at least one month for custom frequency"
-msgstr ""
+msgstr "Välj minst en månad för anpassad frekvens"
 
 #: /w/src/modules/bills/BillsModule.js:1254
 msgid "Bill created successfully"
@@ -8546,7 +8566,7 @@ msgstr "Det gick inte att läsa in räkning"
 
 #: /w/src/modules/bills/BillsModule.js:1273
 msgid "Are you sure you want to delete this bill?"
-msgstr ""
+msgstr "Vill du ta bort räkningen?"
 
 #: /w/src/modules/bills/BillsModule.js:1280
 msgid "Bill deleted successfully"
@@ -8558,7 +8578,7 @@ msgstr "Det gick inte att ta bort räkning"
 
 #: /w/src/modules/bills/BillsModule.js:1311
 msgid "Bills calendar subscription"
-msgstr ""
+msgstr "Prenumeration på räkningskalender"
 
 #: /w/src/modules/bills/BillsModule.js:1312
 msgid ""
@@ -8566,6 +8586,10 @@ msgid ""
 "Thunderbird, your phone) to see upcoming bill due dates. Bills appear as all-"
 "day events for the next 12 months and refresh automatically."
 msgstr ""
+"Prenumerera på den här webbadressen från valfri kalenderapp (Nextcloud "
+"Calendar, Thunderbird, din telefon) för att se kommande förfallodatum. "
+"Räkningarna visas som heldagshändelser de närmaste 12 månaderna och "
+"uppdateras automatiskt."
 
 #: /w/src/modules/bills/BillsModule.js:1314
 msgid "Subscription URL"
