@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:57+0000\n"
+"PO-Revision-Date: 2026-12-28 15:58+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -17577,88 +17577,88 @@ msgstr "Hitta misstänkta dubblerade transaktioner"
 
 #: /w/templates/index.php:1674
 msgid "Find Duplicates"
-msgstr ""
+msgstr "Hitta dubbletter"
 
 #: /w/templates/index.php:1676
 msgid "Auto-match transfer transactions"
-msgstr ""
+msgstr "Matcha överföringstransaktioner automatiskt"
 
 #: /w/templates/index.php:1678
 msgid "Match All"
-msgstr ""
+msgstr "Matcha alla"
 
 #: /w/templates/index.php:1680
 msgid "Export every transaction matching the current filters as CSV"
-msgstr ""
+msgstr "Exportera alla transaktioner som matchar aktuella filter som CSV"
 
 #: /w/templates/index.php:1730 /w/templates/index.php:1733
 #: /w/templates/index.php:1793
 msgid "Reconciled"
-msgstr ""
+msgstr "Avstämd"
 
 #: /w/templates/index.php:1734
 msgid "Not reconciled"
-msgstr ""
+msgstr "Inte avstämd"
 
 #: /w/templates/index.php:1749
 msgid "Created From"
-msgstr ""
+msgstr "Skapad från"
 
 #: /w/templates/index.php:1754
 msgid "Created To"
-msgstr ""
+msgstr "Skapad till"
 
 #: /w/templates/index.php:1794
 msgid "Unreconciled"
-msgstr ""
+msgstr "Ej avstämd"
 
 #: /w/templates/index.php:1795
 msgid "Edit Fields..."
-msgstr ""
+msgstr "Redigera fält …"
 
 #: /w/templates/index.php:1796
 msgid "Tags..."
-msgstr ""
+msgstr "Etiketter …"
 
 #: /w/templates/index.php:1797
 msgid "Link as Transfer..."
-msgstr ""
+msgstr "Länka som överföring …"
 
 #: /w/templates/index.php:1812
 msgid "Account Reconciliation"
-msgstr ""
+msgstr "Kontoavstämning"
 
 #: /w/templates/index.php:1828
 msgid "Start Reconciliation"
-msgstr ""
+msgstr "Starta avstämning"
 
 #: /w/templates/index.php:1843
 msgid "Configure columns"
-msgstr ""
+msgstr "Konfigurera kolumner"
 
 #: /w/templates/index.php:1848
 msgid "Show/Hide Columns"
-msgstr ""
+msgstr "Visa eller dölj kolumner"
 
 #: /w/templates/index.php:1884
 msgid "Rows per page"
-msgstr ""
+msgstr "Rader per sida"
 
 #: /w/templates/index.php:1885
 msgid "25 per page"
-msgstr ""
+msgstr "25 per sida"
 
 #: /w/templates/index.php:1886
 msgid "50 per page"
-msgstr ""
+msgstr "50 per sida"
 
 #: /w/templates/index.php:1887
 msgid "100 per page"
-msgstr ""
+msgstr "100 per sida"
 
 #: /w/templates/index.php:1888
 msgid "250 per page"
-msgstr ""
+msgstr "250 per sida"
 
 #: /w/templates/index.php:1903 /w/templates/index.php:8205
 msgid "Select all"
@@ -17670,61 +17670,63 @@ msgstr "Lägg till ny kategori"
 
 #: /w/templates/index.php:1966
 msgid "Export the category tree as a JSON file"
-msgstr ""
+msgstr "Exportera kategoriträdet som en JSON-fil"
 
 #: /w/templates/index.php:1970
 msgid "Import categories from a JSON or CSV file"
-msgstr ""
+msgstr "Importera kategorier från en JSON- eller CSV-fil"
 
 #: /w/templates/index.php:1984
 msgid "Search categories..."
-msgstr ""
+msgstr "Sök kategorier …"
 
 #: /w/templates/index.php:1988
 msgid "Expand all"
-msgstr ""
+msgstr "Fäll ut alla"
 
 #: /w/templates/index.php:1991
 msgid "Collapse all"
-msgstr ""
+msgstr "Fäll ihop alla"
 
 #: /w/templates/index.php:2007
 msgid "Give each selected category a different color"
-msgstr ""
+msgstr "Ge varje markerad kategori en egen färg"
 
 #: /w/templates/index.php:2008
 msgid "Recolor"
-msgstr ""
+msgstr "Ändra färger"
 
 #: /w/templates/index.php:2024
 msgid ""
 "Create your first category to start organizing your transactions, or use our "
 "recommended defaults."
 msgstr ""
+"Skapa din första kategori för att börja ordna transaktionerna eller använd "
+"våra rekommenderade standardkategorier."
 
 #: /w/templates/index.php:2032
 msgid "Use Default Categories"
-msgstr ""
+msgstr "Använd standardkategorier"
 
 #: /w/templates/index.php:2043
 msgid "Category Details"
-msgstr ""
+msgstr "Kategoridetaljer"
 
 #: /w/templates/index.php:2045
 msgid "Edit category"
-msgstr ""
+msgstr "Redigera kategori"
 
 #: /w/templates/index.php:2049
 msgid "Delete category"
-msgstr ""
+msgstr "Ta bort kategori"
 
 #: /w/templates/index.php:2063 /w/templates/index.php:2165
 msgid "Select a category"
-msgstr ""
+msgstr "Välj en kategori"
 
 #: /w/templates/index.php:2077
 msgid "Analytics"
-msgstr ""
+msgstr "Analys"
 
 #: /w/templates/index.php:2088
 msgid "Average"
@@ -17732,41 +17734,43 @@ msgstr "Genomsnitt"
 
 #: /w/templates/index.php:2094
 msgid "Trend"
-msgstr ""
+msgstr "Trend"
 
 #: /w/templates/index.php:2118
 msgid "Last 2 Years"
-msgstr ""
+msgstr "Senaste 2 åren"
 
 #: /w/templates/index.php:2120
 msgid "Group by"
-msgstr ""
+msgstr "Gruppera efter"
 
 #: /w/templates/index.php:2121 /w/templates/index.php:4767
 msgid "Budget periods"
-msgstr ""
+msgstr "Budgetperioder"
 
 #: /w/templates/index.php:2122 /w/templates/index.php:4766
 msgid "Calendar months"
-msgstr ""
+msgstr "Kalendermånader"
 
 #: /w/templates/index.php:2141
 msgid "View All Transactions"
-msgstr ""
+msgstr "Visa alla transaktioner"
 
 #: /w/templates/index.php:2149
 msgid "Add new tag set"
-msgstr ""
+msgstr "Lägg till ny etikettuppsättning"
 
 #: /w/templates/index.php:2166
 msgid ""
 "Choose a category from the tree to view details, budget information, and "
 "analytics."
 msgstr ""
+"Välj en kategori i trädet för att visa detaljer, budgetinformation och "
+"analys."
 
 #: /w/templates/index.php:2177
 msgid "Add new tag"
-msgstr ""
+msgstr "Lägg till ny etikett"
 
 #: /w/templates/index.php:2188
 msgid ""
@@ -17774,26 +17778,29 @@ msgid ""
 "regardless of category. For category-specific tags, use tag sets in the "
 "category detail view."
 msgstr ""
+"Etiketter som skapas här är globala och kan användas på alla transaktioner "
+"oavsett kategori. För kategorispecifika etiketter använder du "
+"etikettuppsättningar i kategorins detaljvy."
 
 #: /w/templates/index.php:2199
 msgid "Total Tags"
-msgstr ""
+msgstr "Totalt antal etiketter"
 
 #: /w/templates/index.php:2208
 msgid "Most Used"
-msgstr ""
+msgstr "Mest använda"
 
 #: /w/templates/index.php:2217
 msgid "Recently Added"
-msgstr ""
+msgstr "Nyligen tillagda"
 
 #: /w/templates/index.php:2235
 msgid "Previous month"
-msgstr ""
+msgstr "Föregående månad"
 
 #: /w/templates/index.php:2239
 msgid "Next month"
-msgstr ""
+msgstr "Nästa månad"
 
 #: /w/templates/index.php:2253
 msgid ""
@@ -17802,30 +17809,34 @@ msgid ""
 "yet; negative means your budgets add up to more than came in. Amounts "
 "carried over from earlier months are not counted again."
 msgstr ""
+"Inkomster som tagits emot i dina inkomstkategorier den här månaden minus "
+"summan av månadens utgiftsbudgetar. Ett positivt värde är pengar du ännu "
+"inte budgeterat. Ett negativt värde betyder att budgetarna överstiger "
+"inkomsterna. Belopp som förts över från tidigare månader räknas inte igen."
 
 #: /w/templates/index.php:2259
 msgid "Ready to Assign"
-msgstr ""
+msgstr "Klart att fördela"
 
 #: /w/templates/index.php:2260
 msgid "Income this month minus this month's budgets"
-msgstr ""
+msgstr "Månadens inkomster minus månadens budgetar"
 
 #: /w/templates/index.php:2269
 msgid "Total Budgeted"
-msgstr ""
+msgstr "Totalt budgeterat"
 
 #: /w/templates/index.php:2296
 msgid "Categories with Budget"
-msgstr ""
+msgstr "Kategorier med budget"
 
 #: /w/templates/index.php:2320
 msgid "Previous year"
-msgstr ""
+msgstr "Föregående år"
 
 #: /w/templates/index.php:2322
 msgid "Next year"
-msgstr ""
+msgstr "Nästa år"
 
 #: /w/templates/index.php:2324
 msgid ""
@@ -17833,18 +17844,21 @@ msgid ""
 "budgets allow beside them. It is a plan: what you actually spent is on the "
 "other tabs."
 msgstr ""
+"Räkningar och återkommande inkomster under månaden då de förfaller, "
+"tillsammans med dina budgetars utrymme. Det här är en plan. Dina faktiska "
+"utgifter finns på de andra flikarna."
 
 #: /w/templates/index.php:2347
 msgid "Create categories first to start setting up your budget."
-msgstr ""
+msgstr "Skapa kategorier först för att börja ställa in budgeten."
 
 #: /w/templates/index.php:2350
 msgid "Go to Categories"
-msgstr ""
+msgstr "Gå till kategorier"
 
 #: /w/templates/index.php:2359
 msgid "Combined budgets"
-msgstr ""
+msgstr "Samlade budgetar"
 
 #: /w/templates/index.php:2362
 msgid ""
@@ -17852,74 +17866,79 @@ msgid ""
 "accounts if you like. It comes on top of your category budgets and adds "
 "nothing to the totals above."
 msgstr ""
+"En samlad budget är en gemensam gräns för flera kategorier och, om du vill, "
+"bara vissa konton. Den ligger ovanpå kategoribudgetarna och lägger inget "
+"till summorna ovan."
 
 #: /w/templates/index.php:2385
 msgid "Envelope transfers"
-msgstr ""
+msgstr "Kuvertöverföringar"
 
 #: /w/templates/index.php:2407 /w/templates/index.php:2739
 msgid "Import Transactions"
-msgstr ""
+msgstr "Importera transaktioner"
 
 #: /w/templates/index.php:2411
 msgid "Import Wizard"
-msgstr ""
+msgstr "Importguide"
 
 #: /w/templates/index.php:2412 /w/templates/index.php:2748
 msgid "Import History"
-msgstr ""
+msgstr "Importhistorik"
 
 #: /w/templates/index.php:2421
 msgid "Select File"
-msgstr ""
+msgstr "Välj fil"
 
 #: /w/templates/index.php:2425
 msgid "Map Columns"
-msgstr ""
+msgstr "Mappa kolumner"
 
 #: /w/templates/index.php:2429
 msgid "Review & Import"
-msgstr ""
+msgstr "Granska och importera"
 
 #: /w/templates/index.php:2437
 msgid "Step 1: Select File"
-msgstr ""
+msgstr "Steg 1: Välj fil"
 
 #: /w/templates/index.php:2438
 msgid ""
 "Choose your bank statement file (CSV, Excel, OFX, QIF, or camt.053 XML "
 "format)"
-msgstr ""
+msgstr "Välj kontoutdragsfil (CSV, Excel, OFX, QIF eller camt.053 XML)"
 
 #: /w/templates/index.php:2442
 msgid "Waiting for review"
-msgstr ""
+msgstr "Väntar på granskning"
 
 #: /w/templates/index.php:2443
 msgid ""
 "Statements dropped into an import folder that holds its files for review. "
 "Review one to check it and import it, or skip it."
 msgstr ""
+"Kontoutdrag som lagts i en importmapp där filer väntar på granskning. "
+"Granska ett för att kontrollera och importera det eller hoppa över det."
 
 #: /w/templates/index.php:2449
 msgid "Drag and drop your bank statement here"
-msgstr ""
+msgstr "Dra och släpp ditt kontoutdrag här"
 
 #: /w/templates/index.php:2450 /w/templates/index.php:5157
 msgid "or"
-msgstr ""
+msgstr "eller"
 
 #: /w/templates/index.php:2451
 msgid "Browse for file to import"
-msgstr ""
+msgstr "Bläddra till fil att importera"
 
 #: /w/templates/index.php:2451 /w/templates/index.php:5158
 msgid "Browse Files"
-msgstr ""
+msgstr "Bläddra bland filer"
 
 #: /w/templates/index.php:2456
 msgid "Switching from another app?"
-msgstr ""
+msgstr "Byter du från en annan app?"
 
 #: /w/templates/index.php:2457
 msgid ""
@@ -17927,96 +17946,103 @@ msgid ""
 "file. Accounts and categories are created as needed, and transfers between "
 "your accounts are linked."
 msgstr ""
+"Exportera dina data från appen du lämnar, välj den här och välj sedan filen. "
+"Konton och kategorier skapas vid behov och överföringar mellan dina konton "
+"länkas."
 
 #: /w/templates/index.php:2462
 msgid "Options > Export data, then export all transactions."
-msgstr ""
+msgstr "Alternativ > Exportera data, exportera sedan alla transaktioner."
 
 #: /w/templates/index.php:2468
 msgid ""
 "Plan menu > Export Plan Data. Unzip the download and pick the file ending in "
 "\"Register\". YNAB 4 register exports work too."
 msgstr ""
+"Plan-menyn > Exportera plandata. Packa upp hämtningen och välj filen som "
+"slutar med ”Register”. Registerexporter från YNAB 4 fungerar också."
 
 #: /w/templates/index.php:2474
 msgid ""
 "Open All accounts and choose Export from the menu above the transactions."
-msgstr ""
+msgstr "Öppna Alla konton och välj Exportera i menyn ovanför transaktionerna."
 
 #: /w/templates/index.php:2480
 msgid "Use the transactions.csv file from Mint's \"Export all transactions\"."
-msgstr ""
+msgstr "Använd transactions.csv från ”Exportera alla transaktioner” i Mint."
 
 #: /w/templates/index.php:2486
 msgid "Settings > Data > Download transactions."
-msgstr ""
+msgstr "Inställningar > Data > Hämta transaktioner."
 
 #: /w/templates/index.php:2492
 msgid "Export your entries as a CSV file, covering all accounts."
-msgstr ""
+msgstr "Exportera dina poster som en CSV-fil som omfattar alla konton."
 
 #: /w/templates/index.php:2500
 msgid "Supported Formats:"
-msgstr ""
+msgstr "Format som stöds:"
 
 #: /w/templates/index.php:2502
 msgid "Comma-separated values from any bank"
-msgstr ""
+msgstr "Kommaseparerade värden från valfri bank"
 
 #: /w/templates/index.php:2503
 msgid "Excel and LibreOffice spreadsheets, read like a CSV file"
-msgstr ""
+msgstr "Excel- och LibreOffice-kalkylblad, läses som en CSV-fil"
 
 #: /w/templates/index.php:2504
 msgid "Open Financial Exchange format"
-msgstr ""
+msgstr "Open Financial Exchange-format"
 
 #: /w/templates/index.php:2505
 msgid "ISO 20022 camt.053 / camt.052 bank statements"
-msgstr ""
+msgstr "Kontoutdrag i ISO 20022 camt.053 / camt.052"
 
 #: /w/templates/index.php:2506
 msgid "Quicken Interchange Format"
-msgstr ""
+msgstr "Quicken Interchange Format"
 
 #: /w/templates/index.php:2514
 msgid "Step 2: Map Columns"
-msgstr ""
+msgstr "Steg 2: Mappa kolumner"
 
 #: /w/templates/index.php:2515
 msgid "Match your file columns to budget fields"
-msgstr ""
+msgstr "Matcha filens kolumner med budgetfälten"
 
 #: /w/templates/index.php:2528
 msgid "Character Encoding"
-msgstr ""
+msgstr "Teckenkodning"
 
 #: /w/templates/index.php:2532
 msgid ""
 "Change this if accented or non-Latin characters look wrong in the preview "
 "below"
 msgstr ""
+"Ändra detta om tecken med accenter eller andra skriftsystem ser fel ut i "
+"förhandsvisningen nedan"
 
 #: /w/templates/index.php:2538
 msgid "CSV Delimiter"
-msgstr ""
+msgstr "CSV-avgränsare"
 
 #: /w/templates/index.php:2540 /w/templates/index.php:4839
 #: /w/templates/index.php:4849
 msgid "Comma (,)"
-msgstr ""
+msgstr "Komma (,)"
 
 #: /w/templates/index.php:2541
 msgid "Semicolon (;)"
-msgstr ""
+msgstr "Semikolon (;)"
 
 #: /w/templates/index.php:2542
 msgid "Tab"
-msgstr ""
+msgstr "Tabb"
 
 #: /w/templates/index.php:2544
 msgid "Change if columns are not detected correctly"
-msgstr ""
+msgstr "Ändra detta om kolumnerna inte identifieras korrekt"
 
 #: /w/templates/index.php:2553 /w/templates/index.php:2559
 #: /w/templates/index.php:2567 /w/templates/index.php:2573
