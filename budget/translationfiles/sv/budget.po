@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:53+0000\n"
+"PO-Revision-Date: 2026-12-28 15:54+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -14690,32 +14690,32 @@ msgstr "Bjud in"
 #: /w/src/modules/sharing/SharingModule.js:108
 #: /w/src/modules/sharing/SharingModule.js:128
 msgid "Revoke"
-msgstr ""
+msgstr "Återkalla"
 
 #: /w/src/modules/sharing/SharingModule.js:126
 msgid "Configure"
-msgstr ""
+msgstr "Konfigurera"
 
 #: /w/src/modules/sharing/SharingModule.js:133
 msgid "Loading configuration..."
-msgstr ""
+msgstr "Läser in konfiguration …"
 
 #: /w/src/modules/sharing/SharingModule.js:140
 msgid "You have not shared your budget with anyone yet."
-msgstr ""
+msgstr "Du har inte delat din budget med någon ännu."
 
 #: /w/src/modules/sharing/SharingModule.js:145
 msgid "Shared With Me"
-msgstr ""
+msgstr "Delat med mig"
 
 #: /w/src/modules/sharing/SharingModule.js:146
 msgid "Budgets shared with you by other users."
-msgstr ""
+msgstr "Budgetar som andra användare delar med dig."
 
 #: /w/src/modules/sharing/SharingModule.js:155
 #: /w/src/modules/transactions/TransactionsModule.js:1827
 msgid "Leave"
-msgstr ""
+msgstr "Lämna"
 
 #: /w/src/modules/sharing/SharingModule.js:261
 msgid "Failed to load configuration"
@@ -14723,30 +14723,33 @@ msgstr "Det gick inte att läsa in konfiguration"
 
 #: /w/src/modules/sharing/SharingModule.js:270
 msgid "Read & Write, plus deleting them."
-msgstr ""
+msgstr "Läs- och skrivrättigheter samt möjlighet att ta bort dem."
 
 #: /w/src/modules/sharing/SharingModule.js:273
 msgid ""
 "Read & Write, plus the type, parent, subcategories, budget and report "
 "settings. Only you can delete."
 msgstr ""
+"Läs- och skrivrättigheter, inklusive typ, överordnad kategori, "
+"underkategorier, budget och rapportinställningar. Bara du kan ta bort dem."
 
 #: /w/src/modules/sharing/SharingModule.js:275 /w/templates/index.php:3003
 msgid "Recurring Income"
-msgstr ""
+msgstr "Återkommande inkomster"
 
 #: /w/src/modules/sharing/SharingModule.js:278 /w/templates/index.php:5197
 msgid "Import Rules"
-msgstr ""
+msgstr "Importregler"
 
 #: /w/src/modules/sharing/SharingModule.js:294
 msgid ""
 "Automatically share new items of this type at the permission selected here"
 msgstr ""
+"Dela automatiskt nya poster av den här typen med behörigheten som valts här"
 
 #: /w/src/modules/sharing/SharingModule.js:296
 msgid "Auto-share new"
-msgstr ""
+msgstr "Dela nya automatiskt"
 
 #: /w/src/modules/sharing/SharingModule.js:298
 #: /w/src/modules/sharing/SharingModule.js:345 /w/templates/index.php:2002
@@ -14755,24 +14758,24 @@ msgstr "Markera alla"
 
 #: /w/src/modules/sharing/SharingModule.js:300
 msgid "Read only"
-msgstr ""
+msgstr "Endast läsning"
 
 #: /w/src/modules/sharing/SharingModule.js:301
 msgid "Read & Write"
-msgstr ""
+msgstr "Läsa och skriva"
 
 #: /w/src/modules/sharing/SharingModule.js:302
 msgid "Full control"
-msgstr ""
+msgstr "Fullständig kontroll"
 
 #: /w/src/modules/sharing/SharingModule.js:327
 msgid "Save Configuration"
-msgstr ""
+msgstr "Spara konfiguration"
 
 #: /w/src/modules/sharing/SharingModule.js:345
 #: /w/src/modules/transactions/TransactionsModule.js:6059
 msgid "Deselect All"
-msgstr ""
+msgstr "Avmarkera alla"
 
 #: /w/src/modules/sharing/SharingModule.js:393
 msgid "Failed to save some sections: {types}"
@@ -14780,15 +14783,15 @@ msgstr "Det gick inte att spara vissa avsnitt: {types}"
 
 #: /w/src/modules/sharing/SharingModule.js:395
 msgid "Share configuration saved"
-msgstr ""
+msgstr "Delningskonfigurationen sparades"
 
 #: /w/src/modules/sharing/SharingModule.js:402
 msgid "Please enter a username"
-msgstr ""
+msgstr "Ange ett användarnamn"
 
 #: /w/src/modules/sharing/SharingModule.js:408
 msgid "Invitation sent to {user}"
-msgstr ""
+msgstr "Inbjudan skickades till {user}"
 
 #: /w/src/modules/sharing/SharingModule.js:410
 msgid "Failed to share budget"
@@ -14796,27 +14799,27 @@ msgstr "Det gick inte att dela budgeten"
 
 #: /w/src/modules/sharing/SharingModule.js:416
 msgid "Share accepted — reloading budget data"
-msgstr ""
+msgstr "Delningen accepterades – läser in budgetdata på nytt"
 
 #: /w/src/modules/sharing/SharingModule.js:425
 msgid "Share declined"
-msgstr ""
+msgstr "Delningen avböjdes"
 
 #: /w/src/modules/sharing/SharingModule.js:431
 msgid "Are you sure? The user will lose access to your budget."
-msgstr ""
+msgstr "Är du säker? Användaren förlorar åtkomsten till din budget."
 
 #: /w/src/modules/sharing/SharingModule.js:434
 msgid "Share revoked"
-msgstr ""
+msgstr "Delningen återkallades"
 
 #: /w/src/modules/sharing/SharingModule.js:441
 msgid "Are you sure you want to leave this shared budget?"
-msgstr ""
+msgstr "Vill du lämna den delade budgeten?"
 
 #: /w/src/modules/sharing/SharingModule.js:444
 msgid "Left shared budget — reloading your data"
-msgstr ""
+msgstr "Du lämnade den delade budgeten – läser in dina data på nytt"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:62
 #: /w/src/modules/tagsets/TagSetsModule.js:399
@@ -14827,38 +14830,39 @@ msgstr "Det finns inga taggar än"
 #: /w/src/modules/tagsets/TagSetsModule.js:63
 msgid "Create tags to classify your transactions across all categories."
 msgstr ""
+"Skapa etiketter för att klassificera transaktioner över alla kategorier."
 
 #: /w/src/modules/tagsets/TagSetsModule.js:66
 msgid "Create Your First Tag"
-msgstr ""
+msgstr "Skapa din första etikett"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:80
 #: /w/src/modules/tagsets/TagSetsModule.js:393
 #: /w/src/modules/tagsets/TagSetsModule.js:727
 msgid "Hidden: not offered when tagging new transactions"
-msgstr ""
+msgstr "Dold: erbjuds inte när nya transaktioner får etiketter"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:83
 #: /w/src/modules/tagsets/TagSetsModule.js:395
 #: /w/src/modules/tagsets/TagSetsModule.js:729 /w/templates/index.php:5511
 #: /w/templates/index.php:7770
 msgid "Hidden"
-msgstr ""
+msgstr "Dold"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:181 /w/templates/index.php:7750
 msgid "Edit Tag"
-msgstr ""
+msgstr "Redigera etikett"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:189
 #: /w/src/modules/tagsets/TagSetsModule.js:738 /w/templates/index.php:2179
 #: /w/templates/index.php:5493 /w/templates/index.php:7719
 #: /w/templates/index.php:7740
 msgid "Add Tag"
-msgstr ""
+msgstr "Lägg till etikett"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:235
 msgid "Tag name is required"
-msgstr ""
+msgstr "Etikettens namn måste anges"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:249
 msgid "Failed to save tag"
@@ -14876,7 +14880,7 @@ msgstr "Etiketten har skapats"
 #: /w/src/modules/tagsets/TagSetsModule.js:508
 #: /w/src/modules/tagsets/TagSetsModule.js:845
 msgid "Delete this tag? It will be removed from all transactions."
-msgstr ""
+msgstr "Ta bort etiketten? Den tas bort från alla transaktioner."
 
 #: /w/src/modules/tagsets/TagSetsModule.js:275
 #: /w/src/modules/tagsets/TagSetsModule.js:513
@@ -14895,16 +14899,16 @@ msgstr "Det gick inte att uppdatera etiketter"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:354
 msgid "Save category first to manage tag sets"
-msgstr ""
+msgstr "Spara först kategorin för att hantera etikettuppsättningar"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:363 /w/templates/index.php:2148
 msgid "Tag Sets"
-msgstr ""
+msgstr "Etikettuppsättningar"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:365 /w/templates/index.php:7689
 #: /w/templates/index.php:7709
 msgid "Add Tag Set"
-msgstr ""
+msgstr "Lägg till etikettuppsättning"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:371
 msgid ""
@@ -14916,35 +14920,35 @@ msgstr ""
 
 #: /w/src/modules/tagsets/TagSetsModule.js:382
 msgid "Add tag"
-msgstr ""
+msgstr "Lägg till etikett"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:385
 msgid "Delete tag set"
-msgstr ""
+msgstr "Ta bort etikettuppsättning"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:396
 #: /w/src/modules/tagsets/TagSetsModule.js:730
 msgid "Edit tag"
-msgstr ""
+msgstr "Redigera etikett"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:397
 #: /w/src/modules/tagsets/TagSetsModule.js:731
 msgid "Delete tag"
-msgstr ""
+msgstr "Ta bort etikett"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:419
 msgid "Enter tag set name (e.g., \"Priority\", \"Status\"):"
-msgstr ""
+msgstr "Ange namn på etikettuppsättningen (t.ex. ”Prioritet”, ”Status”):"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:427
 #: /w/src/modules/tagsets/TagSetsModule.js:880
 #: /w/src/modules/tagsets/TagSetsModule.js:954
 msgid "A tag set named \"{name}\" already exists in this category"
-msgstr ""
+msgstr "En etikettuppsättning med namnet ”{name}” finns redan i kategorin"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:431
 msgid "Enter description (optional):"
-msgstr ""
+msgstr "Ange beskrivning (valfritt):"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:436
 #: /w/src/modules/tagsets/TagSetsModule.js:888
@@ -14955,6 +14959,8 @@ msgstr "Etikettuppsättningen har skapats"
 msgid ""
 "Delete this tag set? All associated tags will be removed from transactions."
 msgstr ""
+"Ta bort etikettuppsättningen? Alla tillhörande etiketter tas bort från "
+"transaktioner."
 
 #: /w/src/modules/tagsets/TagSetsModule.js:453
 #: /w/src/modules/tagsets/TagSetsModule.js:816
@@ -14963,17 +14969,17 @@ msgstr "Etikettuppsättningen har tagits bort"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:465
 msgid "Enter tag name:"
-msgstr ""
+msgstr "Ange etikettnamn:"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:475
 #: /w/src/modules/tagsets/TagSetsModule.js:1081
 #: /w/src/modules/tagsets/TagSetsModule.js:1163
 msgid "A tag named \"{name}\" already exists in this tag set"
-msgstr ""
+msgstr "En etikett med namnet ”{name}” finns redan i uppsättningen"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:480
 msgid "Enter color (e.g., #FF5733):"
-msgstr ""
+msgstr "Ange färg (t.ex. #FF5733):"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:485
 #: /w/src/modules/tagsets/TagSetsModule.js:1090
@@ -14982,7 +14988,7 @@ msgstr "Etiketten har skapats"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:688
 msgid "Select a category to manage tag sets"
-msgstr ""
+msgstr "Välj en kategori för att hantera etikettuppsättningar"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:698 /w/templates/index.php:2155
 msgid "No tag sets yet."
@@ -14990,11 +14996,11 @@ msgstr "Inga etikettuppsättningar ännu."
 
 #: /w/src/modules/tagsets/TagSetsModule.js:741 /w/templates/index.php:7789
 msgid "Edit Tag Set"
-msgstr ""
+msgstr "Redigera etikettuppsättning"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:744
 msgid "Delete Tag Set"
-msgstr ""
+msgstr "Ta bort etikettuppsättning"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:762
 msgid "Failed to load tag sets"
@@ -15002,7 +15008,7 @@ msgstr "Det gick inte att läsa in etikettuppsättningar"
 
 #: /w/src/modules/tagsets/TagSetsModule.js:812
 msgid "Delete this tag set? All tags in this set will be removed."
-msgstr ""
+msgstr "Ta bort etikettuppsättningen? Alla dess etiketter tas bort."
 
 #: /w/src/modules/tagsets/TagSetsModule.js:962
 msgid "Tag set updated successfully"
@@ -15017,6 +15023,8 @@ msgid ""
 "This transaction is scheduled, so it is not on a statement yet and cannot be "
 "ticked."
 msgstr ""
+"Transaktionen är schemalagd och finns ännu inte på något kontoutdrag, så den "
+"kan inte markeras."
 
 #: /w/src/modules/transactions/TransactionsModule.js:527
 msgid "{category} + {count} subcategory"
@@ -15031,10 +15039,11 @@ msgstr "Det gick inte att välja alla matchande transaktioner"
 #: /w/src/modules/transactions/TransactionsModule.js:1054
 msgid "All {total} transactions matching the current filter are selected."
 msgstr ""
+"Alla {total} transaktioner som matchar det aktuella filtret är markerade."
 
 #: /w/src/modules/transactions/TransactionsModule.js:1055
 msgid "Clear selection"
-msgstr ""
+msgstr "Rensa markering"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1070
 msgid "All %n transaction on this page is selected."
@@ -15044,7 +15053,7 @@ msgstr[1] "Alla %n transaktioner på den här sidan är markerade."
 
 #: /w/src/modules/transactions/TransactionsModule.js:1071
 msgid "Select all {total} matching transactions"
-msgstr ""
+msgstr "Markera alla {total} matchande transaktioner"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1136
 msgid ""
@@ -15129,11 +15138,11 @@ msgstr "Det gick inte att ångra avstämningen av transaktionerna"
 #: /w/src/modules/transactions/TransactionsModule.js:1259
 #: /w/templates/index.php:7978 /w/templates/index.php:8004
 msgid "Don't change"
-msgstr ""
+msgstr "Ändra inte"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1302
 msgid "Please fill in at least one field to update"
-msgstr ""
+msgstr "Fyll i minst ett fält att uppdatera"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1306
 msgid "Are you sure you want to update %n transaction?"
@@ -15175,11 +15184,11 @@ msgstr[1] ""
 #: /w/src/modules/transactions/TransactionsModule.js:2133
 #: /w/templates/index.php:6616
 msgid "Choose an account"
-msgstr ""
+msgstr "Välj ett konto"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1375
 msgid "Please choose the other account"
-msgstr ""
+msgstr "Välj det andra kontot"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1428
 msgid "%n linked to a transaction already there"
@@ -15195,7 +15204,7 @@ msgstr[1] "%n andra sidor skapade"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1442
 msgid "It stopped before the end: {message}"
-msgstr ""
+msgstr "Det stoppades före slutet: {message}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1481
 msgid ""
@@ -15213,7 +15222,7 @@ msgstr[1] ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:1547
 msgid "applies to {count} of {total}"
-msgstr ""
+msgstr "gäller {count} av {total}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1563
 msgid "%n selected transaction is in a category these tags do not cover."
@@ -15227,7 +15236,7 @@ msgstr[1] ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:1595
 msgid "Please select at least one tag to add or remove"
-msgstr ""
+msgstr "Välj minst en etikett att lägga till eller ta bort"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1629
 msgid "Failed to update tags on %n transaction"
@@ -15243,19 +15252,19 @@ msgstr[1] "Etiketter uppdaterade på %n transaktioner"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1655
 msgid "{tag} applied to {count} of them"
-msgstr ""
+msgstr "{tag} tillämpades på {count} av dem"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1688
 msgid "Server error ({status}) — check the Nextcloud logs"
-msgstr ""
+msgstr "Serverfel ({status}) – kontrollera Nextcloud-loggarna"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1699
 msgid "Please fill in all reconciliation fields"
-msgstr ""
+msgstr "Fyll i alla avstämningsfält"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1716
 msgid "A reconciliation is already in progress for this account. Resume it?"
-msgstr ""
+msgstr "En avstämning pågår redan för kontot. Återuppta den?"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1725
 msgid "Failed to start reconciliation: {message}"
@@ -15263,16 +15272,16 @@ msgstr "Det gick inte att starta avstämningen: {message}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1773
 msgid "Reconciliation started — tick the transactions on your statement"
-msgstr ""
+msgstr "Avstämningen startade – markera transaktionerna på ditt kontoutdrag"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1807
 #: /w/src/modules/transfers/TransfersModule.js:480
 msgid "Statement balance"
-msgstr ""
+msgstr "Saldo enligt kontoutdrag"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1811
 msgid "Starting balance"
-msgstr ""
+msgstr "Ingående saldo"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1812
 msgid ""
@@ -15281,14 +15290,17 @@ msgid ""
 "anything already marked reconciled. Check it against your statement’s "
 "opening balance."
 msgstr ""
+"Kontots saldo före det här utdraget: saldot vid senaste avstämningen eller, "
+"första gången, kontots ingående saldo plus det som redan markerats som "
+"avstämt. Jämför med utdragets ingående saldo."
 
 #: /w/src/modules/transactions/TransactionsModule.js:1815
 msgid "Ticked ({count})"
-msgstr ""
+msgstr "Markerade ({count})"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1819
 msgid "Difference"
-msgstr ""
+msgstr "Skillnad"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1824
 msgid "Finish"
@@ -15302,15 +15314,15 @@ msgstr[1] "Markera alla %n transaktioner fram till {date}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1826
 msgid "Create {amount} adjustment"
-msgstr ""
+msgstr "Skapa justering på {amount}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1827
 msgid "Keep the session and come back later"
-msgstr ""
+msgstr "Behåll sessionen och återkom senare"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1828
 msgid "Cancel session"
-msgstr ""
+msgstr "Avbryt session"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1857
 msgid "Failed to tick transactions"
@@ -15326,17 +15338,19 @@ msgstr "Det gick inte att uppdatera avstämningen: {message}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1979
 msgid "A reconciliation is in progress for this account (statement of {date})"
-msgstr ""
+msgstr "En avstämning pågår för kontot (utdrag från {date})"
 
 #: /w/src/modules/transactions/TransactionsModule.js:1980
 msgid "Resume"
-msgstr ""
+msgstr "Återuppta"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2026
 msgid ""
 "Cancel this reconciliation? Ticked transactions will be released (nothing is "
 "marked reconciled)."
 msgstr ""
+"Avbryt avstämningen? Markerade transaktioner avmarkeras och inget markeras "
+"som avstämt."
 
 #: /w/src/modules/transactions/TransactionsModule.js:2034
 msgid "Failed to cancel"
@@ -15344,7 +15358,7 @@ msgstr "Det gick inte att avbryta"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2037
 msgid "Reconciliation cancelled"
-msgstr ""
+msgstr "Avstämningen avbröts"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2039
 msgid "Failed to cancel reconciliation: {message}"
@@ -15352,7 +15366,7 @@ msgstr "Det gick inte att avbryta avstämningen: {message}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2061
 msgid "Reconciliation completed — {count} transactions marked as reconciled"
-msgstr ""
+msgstr "Avstämningen slutfördes – {count} transaktioner markerade som avstämda"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2064
 msgid "%n older uncleared transaction was not ticked and remains unreconciled"
@@ -15370,11 +15384,11 @@ msgstr "Det gick inte att slutföra avstämningen: {error}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2088
 msgid "Reconciliation Adjustment"
-msgstr ""
+msgstr "Avstämningsjustering"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2089
 msgid "Adjustment to match statement balance of {amount}"
-msgstr ""
+msgstr "Justering för att matcha kontoutdragets saldo på {amount}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2091
 msgid "Failed to create adjustment"
@@ -15382,7 +15396,7 @@ msgstr "Det gick inte att skapa justering"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2104
 msgid "Adjustment transaction created"
-msgstr ""
+msgstr "Justeringstransaktionen skapades"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2109
 msgid "Failed to create adjustment: {message}"
@@ -15393,14 +15407,14 @@ msgstr "Det gick inte att skapa justering: {message}"
 #: /w/src/modules/transfers/TransfersModule.js:518 /w/templates/index.php:2681
 #: /w/templates/quick-add.php:41
 msgid "Select account..."
-msgstr ""
+msgstr "Välj konto …"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2195
 #: /w/src/modules/transactions/transactionRow.js:311
 #: /w/src/modules/transactions/transactionRow.js:393
 #: /w/src/modules/transactions/transactionRow.js:394
 msgid "Edit transaction"
-msgstr ""
+msgstr "Redigera transaktion"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2196
 #: /w/templates/index.php:6577
@@ -15416,7 +15430,7 @@ msgstr "Det gick inte att läsa in transaktion"
 #: /w/src/modules/transactions/TransactionsModule.js:2680
 #: /w/templates/quick-add.php:107
 msgid "The receipt could not be read"
-msgstr ""
+msgstr "Kvittot kunde inte läsas"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2710
 #: /w/templates/quick-add.php:112
@@ -15436,7 +15450,7 @@ msgstr "beskrivning"
 #: /w/src/modules/transactions/TransactionsModule.js:2718
 #: /w/templates/quick-add.php:115
 msgid "vendor"
-msgstr ""
+msgstr "leverantör"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2724
 #: /w/templates/quick-add.php:116
@@ -15445,17 +15459,19 @@ msgstr "kategori"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2824
 msgid "Savings / discount"
-msgstr ""
+msgstr "Sparande / rabatt"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2829
 msgid "VAT / tax"
-msgstr ""
+msgstr "Moms / skatt"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2883
 msgid ""
 "Split into {count} lines from the receipt. Your rules set a category on "
 "{suggested} of them; check them and set the rest."
 msgstr ""
+"Uppdelat i {count} rader från kvittot. Dina regler angav en kategori för "
+"{suggested} av dem. Kontrollera dem och ange resten."
 
 #: /w/src/modules/transactions/TransactionsModule.js:2884
 msgid "Split into {count} lines from the receipt. Set a category on each."
