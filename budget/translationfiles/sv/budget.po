@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 16:05+0000\n"
+"PO-Revision-Date: 2026-12-28 16:06+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -20925,20 +20925,20 @@ msgstr "Ränteberäkningsintervall"
 
 #: /w/templates/index.php:6873
 msgid "Simple (no compounding)"
-msgstr ""
+msgstr "Enkel (utan ränta på ränta)"
 
 #: /w/templates/index.php:6878
 #, php-format
 msgid "Promotional rate (%%)"
-msgstr ""
+msgstr "Kampanjränta (%%)"
 
 #: /w/templates/index.php:6880
 msgid "Starts on"
-msgstr ""
+msgstr "Börjar"
 
 #: /w/templates/index.php:6882
 msgid "Ends on"
-msgstr ""
+msgstr "Slutar"
 
 #: /w/templates/index.php:6884
 #, php-format
@@ -20946,38 +20946,39 @@ msgid ""
 "e.g. 0%% on purchases or balance transfers. The normal rate applies from the "
 "end date."
 msgstr ""
+"t.ex. 0%% på köp eller skuldflytt. Ordinarie ränta gäller från slutdatumet."
 
 #: /w/templates/index.php:6885
 msgid "Remove promotional rate"
-msgstr ""
+msgstr "Ta bort kampanjränta"
 
 #: /w/templates/index.php:6894
 msgid "Overdraft Limit"
-msgstr ""
+msgstr "Kontokreditgräns"
 
 #: /w/templates/index.php:6899
 msgid "Minimum Payment"
-msgstr ""
+msgstr "Minimibetalning"
 
 #: /w/templates/index.php:6901
 msgid "Used for debt payoff calculations"
-msgstr ""
+msgstr "Används för beräkning av skuldbetalning"
 
 #: /w/templates/index.php:6907
 msgid "Day of the month the statement payment is due"
-msgstr ""
+msgstr "Dagen i månaden då fakturan förfaller"
 
 #: /w/templates/index.php:6913
 msgid "Track accrued interest over time, with variable rate support"
-msgstr ""
+msgstr "Följ upplupen ränta över tid med stöd för rörlig ränta"
 
 #: /w/templates/index.php:6919
 msgid "Advanced"
-msgstr ""
+msgstr "Avancerat"
 
 #: /w/templates/index.php:6923
 msgid "Exclude from reports, dashboard & forecast"
-msgstr ""
+msgstr "Undanta från rapporter, instrumentpanel och prognos"
 
 #: /w/templates/index.php:6925
 msgid ""
@@ -20986,10 +20987,14 @@ msgid ""
 "and budgets. The account still appears in your accounts list and on its own "
 "page."
 msgstr ""
+"Fortsätt följa kontot men undanta dess transaktioner och saldo från alla "
+"totalsummor för ”alla konton” i rapporter, instrumentpanelen, prognosen, "
+"nettoförmögenheten och budgetar. Kontot visas fortfarande i kontolistan och "
+"på sin egen sida."
 
 #: /w/templates/index.php:6930
 msgid "Leave out of budgets"
-msgstr ""
+msgstr "Undanta från budgetar"
 
 #: /w/templates/index.php:6932
 msgid ""
@@ -20998,10 +21003,14 @@ msgid ""
 "dashboard still show it. Money moved here from an account that is budgeted "
 "counts as spent when it is filed under a category."
 msgstr ""
+"Utgifter och inkomster på detta konto räknas aldrig in i kategoribudgetarna "
+"och räkningar som betalas härifrån ökar dem inte. Rapporter och "
+"instrumentpanelen visar fortfarande kontot. Pengar som flyttas hit från ett "
+"budgeterat konto räknas som utgifter när de bokförs i en kategori."
 
 #: /w/templates/index.php:6937
 msgid "This account is closed"
-msgstr ""
+msgstr "Kontot är stängt"
 
 #: /w/templates/index.php:6939
 msgid ""
@@ -21010,58 +21019,62 @@ msgid ""
 "income or imports. The balance must be zero, with nothing scheduled to pay "
 "into or out of it."
 msgstr ""
+"Historiken och beloppen i rapporterna behålls, men kontot visas inte längre "
+"där du väljer konto för nya transaktioner, överföringar, räkningar, "
+"inkomster eller importer. Saldot måste vara noll och inga betalningar får "
+"vara schemalagda till eller från kontot."
 
 #: /w/templates/index.php:6948
 msgid "Save account"
-msgstr ""
+msgstr "Spara konto"
 
 #: /w/templates/index.php:6958
 msgid "Add/Edit Bill"
-msgstr ""
+msgstr "Lägg till/redigera räkning"
 
 #: /w/templates/index.php:6969
 msgid "Bill Name / Vendor"
-msgstr ""
+msgstr "Räkningens namn/leverantör"
 
 #: /w/templates/index.php:6970
 msgid "e.g., Netflix, Rent, Electric Bill"
-msgstr ""
+msgstr "t.ex. Netflix, Hyra, Elräkning"
 
 #: /w/templates/index.php:6971
 msgid "Name of the vendor or recurring bill"
-msgstr ""
+msgstr "Leverantörens eller den återkommande räkningens namn"
 
 #: /w/templates/index.php:6976 /w/templates/index.php:7464
 msgid "Transaction description (optional)"
-msgstr ""
+msgstr "Transaktionsbeskrivning (valfritt)"
 
 #: /w/templates/index.php:6977 /w/templates/index.php:7465
 msgid "Used as the description when transactions are auto-generated"
-msgstr ""
+msgstr "Används som beskrivning när transaktioner skapas automatiskt"
 
 #: /w/templates/index.php:6983
 msgid "Expected bill amount"
-msgstr ""
+msgstr "Förväntat fakturabelopp"
 
 #: /w/templates/index.php:6999
 msgid "How often this bill is due"
-msgstr ""
+msgstr "Hur ofta räkningen förfaller"
 
 #: /w/templates/index.php:7003
 msgid "Select Months"
-msgstr ""
+msgstr "Välj månader"
 
 #: /w/templates/index.php:7018
 msgid "Select which months this bill occurs"
-msgstr ""
+msgstr "Välj vilka månader räkningen förfaller"
 
 #: /w/templates/index.php:7030 /w/templates/index.php:7516
 msgid "Select month..."
-msgstr ""
+msgstr "Välj månad ..."
 
 #: /w/templates/index.php:7044
 msgid "Month when yearly bill is due"
-msgstr ""
+msgstr "Månad då årsräkningen förfaller"
 
 #: /w/templates/index.php:7052
 msgid "Payment"
@@ -21069,45 +21082,47 @@ msgstr "Betalning"
 
 #: /w/templates/index.php:7058
 msgid "Categorize this bill (optional)"
-msgstr ""
+msgstr "Kategorisera räkningen (valfritt)"
 
 #: /w/templates/index.php:7069
 msgid "Define how this bill should be split across categories when paid"
-msgstr ""
+msgstr "Ange hur räkningen ska fördelas mellan kategorier när den betalas"
 
 #: /w/templates/index.php:7073
 msgid "Pay From Account"
-msgstr ""
+msgstr "Betala från konto"
 
 #: /w/templates/index.php:7077
 msgid "Account used to pay this bill (optional)"
-msgstr ""
+msgstr "Konto som används för att betala räkningen (valfritt)"
 
 #: /w/templates/index.php:7081 /w/templates/index.php:7558
 msgid "Auto-detect Pattern"
-msgstr ""
+msgstr "Identifieringsmönster"
 
 #: /w/templates/index.php:7082
 msgid "e.g., NETFLIX, SPOTIFY"
-msgstr ""
+msgstr "t.ex. NETFLIX, SPOTIFY"
 
 #: /w/templates/index.php:7083
 msgid ""
 "Imported transactions matching this pattern (similar amount, near the due "
 "date) automatically mark the bill as paid"
 msgstr ""
+"Importerade transaktioner som matchar mönstret (liknande belopp, nära "
+"förfallodagen) markerar automatiskt räkningen som betald"
 
 #: /w/templates/index.php:7088 /w/templates/index.php:7565
 msgid "Additional notes..."
-msgstr ""
+msgstr "Ytterligare anteckningar ..."
 
 #: /w/templates/index.php:7089 /w/templates/index.php:7566
 msgid "Any additional notes (optional)"
-msgstr ""
+msgstr "Eventuella ytterligare anteckningar (valfritt)"
 
 #: /w/templates/index.php:7097
 msgid "Schedule"
-msgstr ""
+msgstr "Schema"
 
 #: /w/templates/index.php:7106
 msgid "End Date"
@@ -21115,23 +21130,25 @@ msgstr "Slutdatum"
 
 #: /w/templates/index.php:7108
 msgid "Bill will automatically stop after this date (optional)"
-msgstr ""
+msgstr "Räkningen upphör automatiskt efter detta datum (valfritt)"
 
 #: /w/templates/index.php:7112
 msgid "Remaining Payments"
-msgstr ""
+msgstr "Återstående betalningar"
 
 #: /w/templates/index.php:7113
 msgid "e.g., 10"
-msgstr ""
+msgstr "t.ex. 10"
 
 #: /w/templates/index.php:7114
 msgid "Number of payments left before bill auto-deactivates (optional)"
 msgstr ""
+"Antal återstående betalningar innan räkningen automatiskt inaktiveras "
+"(valfritt)"
 
 #: /w/templates/index.php:7118
 msgid "Reminder"
-msgstr ""
+msgstr "Påminnelse"
 
 #: /w/templates/index.php:7120
 msgid "No reminder"
@@ -21139,39 +21156,39 @@ msgstr "Ingen påminnelse"
 
 #: /w/templates/index.php:7121
 msgid "On due date"
-msgstr ""
+msgstr "På förfallodagen"
 
 #: /w/templates/index.php:7122
 msgid "1 day before"
-msgstr ""
+msgstr "1 dag före"
 
 #: /w/templates/index.php:7123
 msgid "2 days before"
-msgstr ""
+msgstr "2 dagar före"
 
 #: /w/templates/index.php:7124
 msgid "3 days before"
-msgstr ""
+msgstr "3 dagar före"
 
 #: /w/templates/index.php:7125
 msgid "5 days before"
-msgstr ""
+msgstr "5 dagar före"
 
 #: /w/templates/index.php:7126
 msgid "1 week before"
-msgstr ""
+msgstr "1 vecka före"
 
 #: /w/templates/index.php:7127
 msgid "2 weeks before"
-msgstr ""
+msgstr "2 veckor före"
 
 #: /w/templates/index.php:7129
 msgid "Receive a notification before bill is due"
-msgstr ""
+msgstr "Få ett meddelande innan räkningen förfaller"
 
 #: /w/templates/index.php:7135
 msgid "Create future transaction for this bill"
-msgstr ""
+msgstr "Skapa en framtida transaktion för räkningen"
 
 #: /w/templates/index.php:7137
 msgid ""
@@ -21179,145 +21196,153 @@ msgid ""
 "shows in the transaction list and forecasts. Untick to never pre-create "
 "transactions for this bill."
 msgstr ""
+"Behåller en schemalagd transaktion för nästa förfallodag så att den kommande "
+"betalningen visas i transaktionslistan och prognoserna. Avmarkera för att "
+"aldrig skapa transaktioner i förväg för räkningen."
 
 #: /w/templates/index.php:7149
 msgid "Auto-pay when due"
-msgstr ""
+msgstr "Betala automatiskt vid förfall"
 
 #: /w/templates/index.php:7151
 msgid ""
 "Automatically mark this bill as paid when due date arrives (requires account)"
 msgstr ""
+"Markera automatiskt räkningen som betald på förfallodagen (kräver konto)"
 
 #: /w/templates/index.php:7157 /w/templates/index.php:7572
 msgid "Exclude from forecast (extraordinary)"
-msgstr ""
+msgstr "Undanta från prognos (extraordinär)"
 
 #: /w/templates/index.php:7159
 msgid "Transactions generated by this bill are left out of forecast averages."
 msgstr ""
+"Transaktioner som skapas av räkningen räknas inte med i prognosens "
+"genomsnitt."
 
 #: /w/templates/index.php:7164
 msgid "Auto-pay failed!"
-msgstr ""
+msgstr "Automatisk betalning misslyckades!"
 
 #: /w/templates/index.php:7164
 msgid ""
 "Auto-pay has been disabled. Please check the bill details and re-enable if "
 "needed."
 msgstr ""
+"Automatisk betalning har inaktiverats. Kontrollera räkningsuppgifterna och "
+"aktivera den igen vid behov."
 
 #: /w/templates/index.php:7175 /w/templates/index.php:7950
 msgid "Add Split"
-msgstr ""
+msgstr "Lägg till delning"
 
 #: /w/templates/index.php:7182
 msgid "Save bill"
-msgstr ""
+msgstr "Spara räkning"
 
 #: /w/templates/index.php:7192
 msgid "Add/Edit Rule"
-msgstr ""
+msgstr "Lägg till/redigera regel"
 
 #: /w/templates/index.php:7197
 msgid "Rule editor view"
-msgstr ""
+msgstr "Regelredigerarens vy"
 
 #: /w/templates/index.php:7198
 msgid "Builder"
-msgstr ""
+msgstr "Byggare"
 
 #: /w/templates/index.php:7207
 msgid "Rule Name"
-msgstr ""
+msgstr "Regelns namn"
 
 #: /w/templates/index.php:7208
 msgid "e.g., Amazon Purchases, Grocery Stores"
-msgstr ""
+msgstr "t.ex. Amazonköp, Livsmedelsbutiker"
 
 #: /w/templates/index.php:7209
 msgid "A descriptive name for this rule"
-msgstr ""
+msgstr "Ett beskrivande namn för regeln"
 
 #: /w/templates/index.php:7213
 msgid "Group"
-msgstr ""
+msgstr "Grupp"
 
 #: /w/templates/index.php:7216
 msgid "Optional"
-msgstr ""
+msgstr "Valfritt"
 
 #: /w/templates/index.php:7220
 msgid "Priority"
-msgstr ""
+msgstr "Prioritet"
 
 #: /w/templates/index.php:7229
 msgid "Matching Criteria"
-msgstr ""
+msgstr "Matchningsvillkor"
 
 #: /w/templates/index.php:7230
 msgid "Define when this rule should apply to a transaction"
-msgstr ""
+msgstr "Ange när regeln ska tillämpas på en transaktion"
 
 #: /w/templates/index.php:7235
 msgid "Match Field"
-msgstr ""
+msgstr "Matchningsfält"
 
 #: /w/templates/index.php:7243
 msgid "Which transaction field to match against"
-msgstr ""
+msgstr "Vilket transaktionsfält som ska matchas"
 
 #: /w/templates/index.php:7249
 msgid "Contains"
-msgstr ""
+msgstr "Innehåller"
 
 #: /w/templates/index.php:7250
 msgid "Exact Match"
-msgstr ""
+msgstr "Exakt matchning"
 
 #: /w/templates/index.php:7251
 msgid "Starts With"
-msgstr ""
+msgstr "Börjar med"
 
 #: /w/templates/index.php:7252
 msgid "Ends With"
-msgstr ""
+msgstr "Slutar med"
 
 #: /w/templates/index.php:7253
 msgid "Regex"
-msgstr ""
+msgstr "Reguljärt uttryck"
 
 #: /w/templates/index.php:7255
 msgid "How to match the pattern"
-msgstr ""
+msgstr "Hur mönstret ska matchas"
 
 #: /w/templates/index.php:7260
 msgid "e.g., AMAZON, grocery|supermarket"
-msgstr ""
+msgstr "t.ex. AMAZON, grocery|supermarket"
 
 #: /w/templates/index.php:7261
 msgid "Text or pattern to match (case-insensitive)"
-msgstr ""
+msgstr "Text eller mönster att matcha (skiftlägesokänsligt)"
 
 #: /w/templates/index.php:7274
 msgid "What to do when a transaction matches these criteria"
-msgstr ""
+msgstr "Vad som ska göras när en transaktion matchar villkoren"
 
 #: /w/templates/index.php:7286
 msgid "Only active rules are applied"
-msgstr ""
+msgstr "Endast aktiva regler tillämpas"
 
 #: /w/templates/index.php:7292
 msgid "Apply during import"
-msgstr ""
+msgstr "Tillämpa vid import"
 
 #: /w/templates/index.php:7294
 msgid "Auto-apply when importing transactions"
-msgstr ""
+msgstr "Tillämpa automatiskt vid import av transaktioner"
 
 #: /w/templates/index.php:7303
 msgid "Rule JSON"
-msgstr ""
+msgstr "Regelns JSON"
 
 #: /w/templates/index.php:7305
 msgid ""
@@ -21325,30 +21350,33 @@ msgid ""
 "save. Copy it to move a rule between instances (category and account IDs are "
 "instance-specific and may need adjusting)."
 msgstr ""
+"Regelns råstruktur. Redigera eller klistra in JSON här. Den kontrolleras när "
+"du sparar. Kopiera den för att flytta en regel mellan instanser (kategori- "
+"och konto-ID:n är instansspecifika och kan behöva justeras)."
 
 #: /w/templates/index.php:7309
 msgid "Copy JSON"
-msgstr ""
+msgstr "Kopiera JSON"
 
 #: /w/templates/index.php:7315
 msgid "matching transactions"
-msgstr ""
+msgstr "matchande transaktioner"
 
 #: /w/templates/index.php:7315
 msgid "showing first 50"
-msgstr ""
+msgstr "visar de första 50"
 
 #: /w/templates/index.php:7336 /w/templates/index.php:7407
 msgid "Updated"
-msgstr ""
+msgstr "Uppdaterade"
 
 #: /w/templates/index.php:7340 /w/templates/index.php:7411
 msgid "Skipped"
-msgstr ""
+msgstr "Överhoppade"
 
 #: /w/templates/index.php:7344 /w/templates/index.php:7415
 msgid "Failed"
-msgstr ""
+msgstr "Misslyckade"
 
 #: /w/templates/index.php:7351
 msgid "Preview matching transactions"
