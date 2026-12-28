@@ -18530,23 +18530,23 @@ msgstr "Engångsbelopp i"
 
 #: /w/templates/index.php:3297
 msgid "Monthly Trends"
-msgstr ""
+msgstr "Månadstrender"
 
 #: /w/templates/index.php:3300 /w/templates/index.php:3622
 msgid "Avg Monthly Income"
-msgstr ""
+msgstr "Genomsnittlig månadsinkomst"
 
 #: /w/templates/index.php:3304 /w/templates/index.php:3628
 msgid "Avg Monthly Expenses"
-msgstr ""
+msgstr "Genomsnittliga månadsutgifter"
 
 #: /w/templates/index.php:3308 /w/templates/index.php:3634
 msgid "Avg Monthly Savings"
-msgstr ""
+msgstr "Genomsnittligt månadssparande"
 
 #: /w/templates/index.php:3326
 msgid "Financial Reports"
-msgstr ""
+msgstr "Ekonomiska rapporter"
 
 #: /w/templates/index.php:3328
 msgid "Export as CSV"
@@ -18558,15 +18558,15 @@ msgstr "Exportera som PDF"
 
 #: /w/templates/index.php:3342
 msgid "Saved Reports"
-msgstr ""
+msgstr "Sparade rapporter"
 
 #: /w/templates/index.php:3347
 msgid "Save the current report settings"
-msgstr ""
+msgstr "Spara aktuella rapportinställningar"
 
 #: /w/templates/index.php:3348
 msgid "Delete the selected saved report"
-msgstr ""
+msgstr "Ta bort vald sparad rapport"
 
 #: /w/templates/index.php:3353
 msgid "Report Type"
@@ -18574,71 +18574,71 @@ msgstr "Rapporttyp"
 
 #: /w/templates/index.php:3355
 msgid "Summary Dashboard"
-msgstr ""
+msgstr "Sammanfattning"
 
 #: /w/templates/index.php:3357
 msgid "Income & Expenses"
-msgstr ""
+msgstr "Inkomster och utgifter"
 
 #: /w/templates/index.php:3360
 msgid "Year over Year"
-msgstr ""
+msgstr "År jämfört med föregående år"
 
 #: /w/templates/index.php:3361
 msgid "Bills Calendar"
-msgstr ""
+msgstr "Räkningskalender"
 
 #: /w/templates/index.php:3362
 msgid "Category by Month"
-msgstr ""
+msgstr "Kategori per månad"
 
 #: /w/templates/index.php:3371
 msgid "Year to Date"
-msgstr ""
+msgstr "Hittills i år"
 
 #: /w/templates/index.php:3372
 msgid "Last Year"
-msgstr ""
+msgstr "Förra året"
 
 #: /w/templates/index.php:3373 /w/templates/index.php:3378
 msgid "Custom Range"
-msgstr ""
+msgstr "Anpassat intervall"
 
 #: /w/templates/index.php:3381
 msgid "to"
-msgstr ""
+msgstr "till"
 
 #: /w/templates/index.php:3399
 msgid "Filter by Tags"
-msgstr ""
+msgstr "Filtrera efter etiketter"
 
 #: /w/templates/index.php:3408
 msgid "Include untagged transactions"
-msgstr ""
+msgstr "Ta med transaktioner utan etiketter"
 
 #: /w/templates/index.php:3412
 msgid "Generate Report"
-msgstr ""
+msgstr "Skapa rapport"
 
 #: /w/templates/index.php:3418
 msgid "Generating report..."
-msgstr ""
+msgstr "Skapar rapport ..."
 
 #: /w/templates/index.php:3479
 msgid "Income vs Expenses Trend"
-msgstr ""
+msgstr "Trend för inkomster och utgifter"
 
 #: /w/templates/index.php:3578
 msgid "Category Breakdown"
-msgstr ""
+msgstr "Fördelning per kategori"
 
 #: /w/templates/index.php:3599
 msgid "Top Vendors"
-msgstr ""
+msgstr "Största leverantörerna"
 
 #: /w/templates/index.php:3643
 msgid "Monthly Cash Flow"
-msgstr ""
+msgstr "Månatligt kassaflöde"
 
 #: /w/templates/index.php:3680
 msgid "No income or expenses in this period."
@@ -18646,133 +18646,139 @@ msgstr "Inga inkomster eller utgifter under denna period."
 
 #: /w/templates/index.php:3693
 msgid "Comparison Type"
-msgstr ""
+msgstr "Jämförelsetyp"
 
 #: /w/templates/index.php:3695
 msgid "Full Year Comparison"
-msgstr ""
+msgstr "Jämförelse av hela år"
 
 #: /w/templates/index.php:3696
 msgid "Same Month Comparison"
-msgstr ""
+msgstr "Jämförelse av samma månad"
 
 #: /w/templates/index.php:3697
 msgid "Category Spending"
-msgstr ""
+msgstr "Utgifter per kategori"
 
 #: /w/templates/index.php:3701
 msgid "Years to Compare"
-msgstr ""
+msgstr "År att jämföra"
 
 #: /w/templates/index.php:3703
 msgid "2 Years"
-msgstr ""
+msgstr "2 år"
 
 #: /w/templates/index.php:3704
 msgid "3 Years"
-msgstr ""
+msgstr "3 år"
 
 #: /w/templates/index.php:3705
 msgid "5 Years"
-msgstr ""
+msgstr "5 år"
 
 #: /w/templates/index.php:3725
 msgid "Compare"
-msgstr ""
+msgstr "Jämför"
 
 #: /w/templates/index.php:3738
 msgid "Income & Expenses by Year"
-msgstr ""
+msgstr "Inkomster och utgifter per år"
 
 #: /w/templates/index.php:3748
 msgid "Category Spending by Year"
-msgstr ""
+msgstr "Utgifter per kategori och år"
 
 #: /w/templates/index.php:3775
 msgid "Bill Status"
-msgstr ""
+msgstr "Räkningsstatus"
 
 #: /w/templates/index.php:3777
 msgid "Active Only"
-msgstr ""
+msgstr "Endast aktiva"
 
 #: /w/templates/index.php:3778
 msgid "Inactive Only"
-msgstr ""
+msgstr "Endast inaktiva"
 
 #: /w/templates/index.php:3785
 msgid "Include Recurring Transfers"
-msgstr ""
+msgstr "Ta med återkommande överföringar"
 
 #: /w/templates/index.php:3789
 msgid ""
 "Budgets you chose to show in the Bills Calendar, as estimated spending each "
 "month"
 msgstr ""
+"Budgetar som du valt att visa i räkningskalendern som beräknade utgifter "
+"varje månad"
 
 #: /w/templates/index.php:3791
 msgid "Include budgeted spending"
-msgstr ""
+msgstr "Ta med budgeterade utgifter"
 
 #: /w/templates/index.php:3801
 msgid "View"
-msgstr ""
+msgstr "Visa"
 
 #: /w/templates/index.php:3803
 msgid "Table View"
-msgstr ""
+msgstr "Tabellvy"
 
 #: /w/templates/index.php:3804
 msgid "Calendar Heatmap"
-msgstr ""
+msgstr "Kalendervärmekarta"
 
 #: /w/templates/index.php:3807
 msgid "Generate"
-msgstr ""
+msgstr "Skapa"
 
 #: /w/templates/index.php:3809
 msgid ""
 "Budgeted spending is only shown for All Accounts, with Active Only or All "
 "Bills: a budget has no account and is never an inactive bill."
 msgstr ""
+"Budgeterade utgifter visas bara för Alla konton med Endast aktiva eller Alla "
+"räkningar. En budget har inget konto och är aldrig en inaktiv räkning."
 
 #: /w/templates/index.php:3814
 msgid "Monthly Bill Totals"
-msgstr ""
+msgstr "Månatliga räkningssummor"
 
 #: /w/templates/index.php:3824
 msgid "Bills by Month"
-msgstr ""
+msgstr "Räkningar per månad"
 
 #: /w/templates/index.php:3856
 msgid "Bills Calendar Heatmap"
-msgstr ""
+msgstr "Räkningskalenderns värmekarta"
 
 #: /w/templates/index.php:3870
 msgid "Sort"
-msgstr ""
+msgstr "Sortera"
 
 #: /w/templates/index.php:3872
 msgid "Alphabetical"
-msgstr ""
+msgstr "Alfabetiskt"
 
 #: /w/templates/index.php:3873
 msgid "By total"
-msgstr ""
+msgstr "Efter totalsumma"
 
 #: /w/templates/index.php:3877
 msgid ""
 "Income is shown positive, expenses negative. Parent categories include the "
 "totals of their sub-categories."
 msgstr ""
+"Inkomster visas som positiva och utgifter som negativa. Överordnade "
+"kategorier inkluderar summorna för sina underkategorier."
 
 #: /w/templates/index.php:3891
 msgid "Add new pension"
-msgstr ""
+msgstr "Lägg till ny pension"
 
 #: /w/templates/index.php:3903
 msgid "Note:"
-msgstr ""
+msgstr "Obs!"
 
 #: /w/templates/index.php:3903
 msgid ""
@@ -18781,22 +18787,26 @@ msgid ""
 "on market performance, contribution changes, and other factors. Please "
 "consult with a financial advisor for accurate retirement planning."
 msgstr ""
+"Pensionsprognoser och belopp är uppskattningar utifrån angivna uppgifter och "
+"antagen avkastning. De faktiska pensionsvärdena kan variera beroende på "
+"marknadsutveckling, ändrade inbetalningar och andra faktorer. Rådgör med en "
+"finansiell rådgivare för en korrekt pensionsplanering."
 
 #: /w/templates/index.php:3917
 msgid "Total Pension Worth"
-msgstr ""
+msgstr "Totalt pensionsvärde"
 
 #: /w/templates/index.php:3928
 msgid "Projected at Retirement"
-msgstr ""
+msgstr "Beräknat vid pension"
 
 #: /w/templates/index.php:3939
 msgid "Projected Income at Retirement"
-msgstr ""
+msgstr "Beräknad inkomst vid pension"
 
 #: /w/templates/index.php:3950
 msgid "Pension Accounts"
-msgstr ""
+msgstr "Pensionskonton"
 
 #: /w/templates/index.php:3968
 msgid "No pensions yet"
@@ -18807,90 +18817,95 @@ msgid ""
 "Track your pension accounts to visualize your retirement savings and "
 "projections."
 msgstr ""
+"Följ dina pensionskonton för att visualisera pensionssparandet och "
+"prognoserna."
 
 #: /w/templates/index.php:3972
 msgid "Add Your First Pension"
-msgstr ""
+msgstr "Lägg till din första pension"
 
 #: /w/templates/index.php:3982
 msgid "Pension Details"
-msgstr ""
+msgstr "Pensionsuppgifter"
 
 #: /w/templates/index.php:3984
 msgid "Edit pension"
-msgstr ""
+msgstr "Redigera pension"
 
 #: /w/templates/index.php:3999 /w/templates/index.php:5292
 #: /w/templates/index.php:5853 /w/templates/index.php:8348
 msgid "Provider"
-msgstr ""
+msgstr "Förvaltare"
 
 #: /w/templates/index.php:4011 /w/templates/index.php:5877
 msgid "Monthly Contribution"
-msgstr ""
+msgstr "Månatlig inbetalning"
 
 #: /w/templates/index.php:4015
 msgid "Expected Return"
-msgstr ""
+msgstr "Förväntad avkastning"
 
 #: /w/templates/index.php:4019 /w/templates/index.php:5889
 #: /w/templates/index.php:5916
 msgid "Retirement Age"
-msgstr ""
+msgstr "Pensionsålder"
 
 #: /w/templates/index.php:4027 /w/templates/index.php:5936
 msgid "Update Balance"
-msgstr ""
+msgstr "Uppdatera saldo"
 
 #: /w/templates/index.php:4031 /w/templates/index.php:5961
 msgid "Log Contribution"
-msgstr ""
+msgstr "Registrera inbetalning"
 
 #: /w/templates/index.php:4035 /w/templates/index.php:5997
 msgid "Record Withdrawal"
-msgstr ""
+msgstr "Registrera uttag"
 
 #: /w/templates/index.php:4041
 msgid "Balance History"
-msgstr ""
+msgstr "Saldohistorik"
 
 #: /w/templates/index.php:4051
 msgid "Projected Growth"
-msgstr ""
+msgstr "Beräknad tillväxt"
 
 #: /w/templates/index.php:4054
 msgid "Today's money"
-msgstr ""
+msgstr "Dagens penningvärde"
 
 #: /w/templates/index.php:4067
 msgid "Scheduled Contributions"
-msgstr ""
+msgstr "Schemalagda inbetalningar"
 
 #: /w/templates/index.php:4070
 msgid "Set up recurring"
-msgstr ""
+msgstr "Ställ in återkommande"
 
 #: /w/templates/index.php:4080
 msgid "Recent Activity"
-msgstr ""
+msgstr "Senaste aktivitet"
 
 #: /w/templates/index.php:4104
 msgid "Add new asset"
-msgstr ""
+msgstr "Lägg till ny tillgång"
 
 #: /w/templates/index.php:4115
 msgid ""
 "Track non-cash assets like property, vehicles, and collectibles. Values and "
 "projections are estimates based on annual appreciation/depreciation rates."
 msgstr ""
+"Följ tillgångar utöver kontanter, såsom fastigheter, fordon och "
+"samlarföremål. Värden och prognoser är uppskattningar utifrån årliga "
+"värdeökningar eller värdeminskningar."
 
 #: /w/templates/index.php:4128
 msgid "Total Asset Worth"
-msgstr ""
+msgstr "Totalt tillgångsvärde"
 
 #: /w/templates/index.php:4139
 msgid "Projected Value (10yr)"
-msgstr ""
+msgstr "Beräknat värde (10 år)"
 
 #: /w/templates/index.php:4168
 msgid "No assets yet"
@@ -18901,51 +18916,53 @@ msgid ""
 "Track your non-cash assets like property, vehicles, and collectibles to see "
 "your full net worth."
 msgstr ""
+"Följ dina tillgångar utöver kontanter, såsom fastigheter, fordon och "
+"samlarföremål, för att se din totala nettoförmögenhet."
 
 #: /w/templates/index.php:4172
 msgid "Add Your First Asset"
-msgstr ""
+msgstr "Lägg till din första tillgång"
 
 #: /w/templates/index.php:4189 /w/templates/index.php:6096
 msgid "Asset Details"
-msgstr ""
+msgstr "Tillgångsuppgifter"
 
 #: /w/templates/index.php:4192
 msgid "Update value"
-msgstr ""
+msgstr "Uppdatera värde"
 
 #: /w/templates/index.php:4194 /w/templates/index.php:6444
 #: /w/templates/index.php:6463
 msgid "Update Value"
-msgstr ""
+msgstr "Uppdatera värde"
 
 #: /w/templates/index.php:4196
 msgid "Edit asset"
-msgstr ""
+msgstr "Redigera tillgång"
 
 #: /w/templates/index.php:4210
 msgid "Asset Name"
-msgstr ""
+msgstr "Tillgångens namn"
 
 #: /w/templates/index.php:4224 /w/templates/index.php:6137
 msgid "Purchase Price"
-msgstr ""
+msgstr "Inköpspris"
 
 #: /w/templates/index.php:4228
 msgid "Gain / Loss"
-msgstr ""
+msgstr "Vinst / förlust"
 
 #: /w/templates/index.php:4243
 msgid "Annual Change Rate"
-msgstr ""
+msgstr "Årlig förändringstakt"
 
 #: /w/templates/index.php:4252 /w/templates/index.php:6143
 msgid "Purchase Date"
-msgstr ""
+msgstr "Inköpsdatum"
 
 #: /w/templates/index.php:4261
 msgid "10yr Projected Value"
-msgstr ""
+msgstr "Beräknat värde om 10 år"
 
 #: /w/templates/index.php:4270
 msgid "Value Snapshots"
