@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 16:01+0000\n"
+"PO-Revision-Date: 2026-12-28 16:02+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -18966,19 +18966,19 @@ msgstr "Beräknat värde om 10 år"
 
 #: /w/templates/index.php:4270
 msgid "Value Snapshots"
-msgstr ""
+msgstr "Värdeavläsningar"
 
 #: /w/templates/index.php:4279
 msgid "Value History"
-msgstr ""
+msgstr "Värdehistorik"
 
 #: /w/templates/index.php:4285
 msgid "Projected Value"
-msgstr ""
+msgstr "Beräknat värde"
 
 #: /w/templates/index.php:4309
 msgid "Total value"
-msgstr ""
+msgstr "Totalt värde"
 
 #: /w/templates/index.php:4336
 msgid ""
@@ -18987,58 +18987,62 @@ msgid ""
 "You will see what each holding cost, what it is worth, and what every sale "
 "gained. Prices are not downloaded."
 msgstr ""
+"Håll reda på aktier, fonder och börshandlade fonder. Skapa en portfölj för "
+"varje konto där du har dem, registrera köp och försäljningar och ange priser "
+"då och då. Du ser inköpsvärdet och det aktuella värdet för varje innehav "
+"samt vinsten vid varje försäljning. Priser hämtas inte automatiskt."
 
 #: /w/templates/index.php:4339
 msgid "Add Your First Portfolio"
-msgstr ""
+msgstr "Lägg till din första portfölj"
 
 #: /w/templates/index.php:4371
 msgid "Value over time"
-msgstr ""
+msgstr "Värde över tid"
 
 #: /w/templates/index.php:4377
 msgid "Holdings"
-msgstr ""
+msgstr "Innehav"
 
 #: /w/templates/index.php:4394
 msgid "Debt Payoff Planner"
-msgstr ""
+msgstr "Planerare för skuldbetalning"
 
 #: /w/templates/index.php:4408
 msgid "Monthly Payment"
-msgstr ""
+msgstr "Månadsbetalning"
 
 #: /w/templates/index.php:4412
 msgid "Debt Free By"
-msgstr ""
+msgstr "Skuldfri senast"
 
 #: /w/templates/index.php:4424
 msgid "Repayment Timeline"
-msgstr ""
+msgstr "Återbetalningstidslinje"
 
 #: /w/templates/index.php:4426
 msgid "Area"
-msgstr ""
+msgstr "Yta"
 
 #: /w/templates/index.php:4427
 msgid "Lines"
-msgstr ""
+msgstr "Linjer"
 
 #: /w/templates/index.php:4438
 msgid "Scenarios"
-msgstr ""
+msgstr "Scenarier"
 
 #: /w/templates/index.php:4446
 msgid "Payoff Order"
-msgstr ""
+msgstr "Återbetalningsordning"
 
 #: /w/templates/index.php:4447
 msgid "Compare Strategies"
-msgstr ""
+msgstr "Jämför strategier"
 
 #: /w/templates/index.php:4454
 msgid "Strategy Comparison"
-msgstr ""
+msgstr "Strategijämförelse"
 
 #: /w/templates/index.php:4463
 msgid ""
@@ -19050,15 +19054,15 @@ msgstr ""
 
 #: /w/templates/index.php:4475
 msgid "Add expense paid by someone else"
-msgstr ""
+msgstr "Lägg till utgift som någon annan betalat"
 
 #: /w/templates/index.php:4486
 msgid "Owed to you"
-msgstr ""
+msgstr "Du har att fordra"
 
 #: /w/templates/index.php:4491
 msgid "You owe"
-msgstr ""
+msgstr "Du är skyldig"
 
 #: /w/templates/index.php:4515
 msgid "Shared with me"
@@ -19069,50 +19073,52 @@ msgid ""
 "Expenses other people have split with you. The person who created the split "
 "manages settlement."
 msgstr ""
+"Utgifter som andra har delat med dig. Den som skapade delningen hanterar "
+"regleringen."
 
 #: /w/templates/index.php:4526
 msgid "Refresh rates from online sources"
-msgstr ""
+msgstr "Uppdatera kurser från nätkällor"
 
 #: /w/templates/index.php:4539
 msgid "Rates shown as 1 base currency = X target currency."
-msgstr ""
+msgstr "Kurser visas som 1 basvaluta = X målvaluta."
 
 #: /w/templates/index.php:4540
 msgid "Fiat rates from"
-msgstr ""
+msgstr "Fiatvalutakurser från"
 
 #: /w/templates/index.php:4541
 msgid "crypto from"
-msgstr ""
+msgstr "kryptovalutor från"
 
 #: /w/templates/index.php:4542
 msgid "Manual overrides take priority over automatic rates."
-msgstr ""
+msgstr "Manuella värden har företräde framför automatiska kurser."
 
 #: /w/templates/index.php:4556
 msgid "Total Currencies"
-msgstr ""
+msgstr "Totalt antal valutor"
 
 #: /w/templates/index.php:4567
 msgid "Auto Rates"
-msgstr ""
+msgstr "Automatiska kurser"
 
 #: /w/templates/index.php:4578
 msgid "Manual Overrides"
-msgstr ""
+msgstr "Manuella värden"
 
 #: /w/templates/index.php:4586
 msgid "Fiat"
-msgstr ""
+msgstr "Fiatvalutor"
 
 #: /w/templates/index.php:4587
 msgid "Crypto"
-msgstr ""
+msgstr "Kryptovalutor"
 
 #: /w/templates/index.php:4588
 msgid "Manual Only"
-msgstr ""
+msgstr "Endast manuella"
 
 #: /w/templates/index.php:4589
 msgid "No Rate"
@@ -19120,77 +19126,80 @@ msgstr "Ingen kurs"
 
 #: /w/templates/index.php:4606
 msgid "Budget Sharing"
-msgstr ""
+msgstr "Delning av budget"
 
 #: /w/templates/index.php:4622
 msgid "Bank Sync is disabled"
-msgstr ""
+msgstr "Banksynkronisering är inaktiverad"
 
 #: /w/templates/index.php:4623
 msgid "An administrator must enable bank sync before it can be used."
 msgstr ""
+"En administratör måste aktivera banksynkronisering innan den kan användas."
 
 #: /w/templates/index.php:4630
 msgid "Bank Sync is in beta. If you encounter any issues, please"
-msgstr ""
+msgstr "Banksynkronisering är i beta. Om du stöter på problem kan du"
 
 #: /w/templates/index.php:4630
 msgid "report them on GitHub"
-msgstr ""
+msgstr "rapportera dem på GitHub"
 
 #: /w/templates/index.php:4636
 msgid "Bank Connections"
-msgstr ""
+msgstr "Bankanslutningar"
 
 #: /w/templates/index.php:4638
 msgid "Sync all active connections"
-msgstr ""
+msgstr "Synkronisera alla aktiva anslutningar"
 
 #: /w/templates/index.php:4640
 msgid "Sync All"
-msgstr ""
+msgstr "Synkronisera alla"
 
 #: /w/templates/index.php:4644
 msgid "Add Connection"
-msgstr ""
+msgstr "Lägg till anslutning"
 
 #: /w/templates/index.php:4656
 msgid "Account Mappings"
-msgstr ""
+msgstr "Kontokopplingar"
 
 #: /w/templates/index.php:4657
 msgid "Refresh account list from bank"
-msgstr ""
+msgstr "Uppdatera kontolistan från banken"
 
 #: /w/templates/index.php:4661
 msgid ""
 "Map your bank accounts to Budget accounts to enable automatic transaction "
 "import."
 msgstr ""
+"Koppla dina bankkonton till budgetkonton för att aktivera automatisk import "
+"av transaktioner."
 
 #: /w/templates/index.php:4671
 msgid "Changes are saved as you make them."
-msgstr ""
+msgstr "Ändringar sparas automatiskt."
 
 #: /w/templates/index.php:4675
 msgid "Settings sections"
-msgstr ""
+msgstr "Inställningsavsnitt"
 
 #: /w/templates/index.php:4676 /w/templates/index.php:4694
 msgid "General Settings"
-msgstr ""
+msgstr "Allmänna inställningar"
 
 #: /w/templates/index.php:4677 /w/templates/index.php:4784
 msgid "Display Settings"
-msgstr ""
+msgstr "Visningsinställningar"
 
 #: /w/templates/index.php:4678 /w/templates/index.php:4817
 msgid "Number Format"
-msgstr ""
+msgstr "Talformat"
 
 #: /w/templates/index.php:4679 /w/templates/index.php:4865
 msgid "Colours"
-msgstr ""
+msgstr "Färger"
 
 #: /w/templates/index.php:4680 /w/templates/index.php:4917
 msgid "Notifications"
@@ -19198,57 +19207,59 @@ msgstr "Aviseringar"
 
 #: /w/templates/index.php:4683 /w/templates/index.php:5061
 msgid "Scheduled Reports"
-msgstr ""
+msgstr "Schemalagda rapporter"
 
 #: /w/templates/index.php:4684 /w/templates/index.php:5088
 msgid "Import & Export"
-msgstr ""
+msgstr "Import och export"
 
 #: /w/templates/index.php:4685 /w/templates/index.php:5126
 msgid "Data Migration"
-msgstr ""
+msgstr "Datamigrering"
 
 #: /w/templates/index.php:4686 /w/templates/index.php:5232
 msgid "Maintenance"
-msgstr ""
+msgstr "Underhåll"
 
 #: /w/templates/index.php:4687 /w/templates/index.php:5259
 msgid "Admin Settings"
-msgstr ""
+msgstr "Administratörsinställningar"
 
 #: /w/templates/index.php:4688 /w/templates/index.php:5357
 msgid "Danger Zone"
-msgstr ""
+msgstr "Riskzon"
 
 #: /w/templates/index.php:4699
 msgid "Default Currency"
-msgstr ""
+msgstr "Standardvaluta"
 
 #: /w/templates/index.php:4700
 msgid "Default currency for new accounts and transactions"
-msgstr ""
+msgstr "Standardvaluta för nya konton och transaktioner"
 
 #: /w/templates/index.php:4709
 msgid "Budget Period"
-msgstr ""
+msgstr "Budgetperiod"
 
 #: /w/templates/index.php:4710
 msgid "Default period for budget tracking"
-msgstr ""
+msgstr "Standardperiod för budgetuppföljning"
 
 #: /w/templates/index.php:4722
 msgid "Budget Cycle Start Day"
-msgstr ""
+msgstr "Budgetcykelns startdag"
 
 #: /w/templates/index.php:4723
 msgid ""
 "Day of the month when your budget cycle resets (1 = first of month, 31 = "
 "last day). Useful for aligning budgets with payday."
 msgstr ""
+"Dag i månaden då budgetcykeln börjar om (1 = första dagen, 31 = sista dagen)"
+". Användbart för att anpassa budgeten till lönedagen."
 
 #: /w/templates/index.php:4733
 msgid "Budget categories from their bills"
-msgstr ""
+msgstr "Budgetera kategorier utifrån deras räkningar"
 
 #: /w/templates/index.php:4734
 msgid ""
@@ -19257,10 +19268,14 @@ msgid ""
 "off to budget only the amounts you set. Bills keep working the same either "
 "way."
 msgstr ""
+"En kategori utan egen budget använder månadssumman av sina återkommande "
+"räkningar och inkomster som budget och markeras automatiskt på budgetsidan. "
+"Stäng av detta för att bara budgetera belopp som du själv anger. Räkningarna "
+"fungerar på samma sätt oavsett inställning."
 
 #: /w/templates/index.php:4743
 msgid "Show bills in their own column on the Budget page"
-msgstr ""
+msgstr "Visa räkningar i en egen kolumn på budgetsidan"
 
 #: /w/templates/index.php:4744
 msgid ""
@@ -19269,10 +19284,14 @@ msgid ""
 "Past months use what the bills really took. Replaces the setting above while "
 "it is on."
 msgstr ""
+"Lägger till en kolumn för räkningar (Återkommande på inkomstfliken). "
+"Beloppet du anger gäller då rörliga kostnader och budgeten blir beloppet "
+"plus räkningarna. För tidigare månader används de faktiska räkningarna. "
+"Ersätter inställningen ovan medan den är aktiverad."
 
 #: /w/templates/index.php:4751
 msgid "Count bills in the Bills column"
-msgstr ""
+msgstr "Räkna med räkningar i kolumnen Räkningar"
 
 #: /w/templates/index.php:4752
 msgid ""
@@ -19280,18 +19299,21 @@ msgid ""
 "Envelope budgets always count them in the month due, and categories budgeted "
 "by the quarter or year always use the average."
 msgstr ""
+"En årlig räkning på 120 blir 10 varje månad eller 120 den månad den "
+"förfaller. Kuvertbudgetar räknar alltid beloppet i förfallomånaden och "
+"kategorier med kvartals- eller årsbudget använder alltid genomsnittet."
 
 #: /w/templates/index.php:4755
 msgid "Averaged per month"
-msgstr ""
+msgstr "Utslaget per månad"
 
 #: /w/templates/index.php:4756
 msgid "In full in the month due"
-msgstr ""
+msgstr "Hela beloppet i förfallomånaden"
 
 #: /w/templates/index.php:4762
 msgid "Months in dashboard charts and reports"
-msgstr ""
+msgstr "Månader i instrumentpanelens diagram och rapporter"
 
 #: /w/templates/index.php:4763
 msgid ""
@@ -19300,11 +19322,15 @@ msgid ""
 "periods. Budget periods run from your start day, the same as on the Budget "
 "page."
 msgstr ""
+"Om budgetcykeln börjar en annan dag än den första kan du välja om "
+"instrumentpanelens diagram och månadsrapporter ska använda kalendermånader "
+"eller budgetperioder. Budgetperioderna börjar på din startdag, som på "
+"budgetsidan."
 
 #: /w/templates/index.php:4773
 #, php-format
 msgid "Budget alert threshold (%%)"
-msgstr ""
+msgstr "Gränsvärde för budgetvarning (%%)"
 
 #: /w/templates/index.php:4774
 msgid ""
@@ -19312,88 +19338,91 @@ msgid ""
 "percentage of its budget. Set to 100 to alert only when a category goes over "
 "budget."
 msgstr ""
+"Visa en kategori på rutan Budgetvarningar när utgifterna passerar denna "
+"procent av budgeten. Ange 100 för att varna först när kategorin överskrider "
+"budgeten."
 
 #: /w/templates/index.php:4789
 msgid "Date Format"
-msgstr ""
+msgstr "Datumformat"
 
 #: /w/templates/index.php:4790
 msgid "How dates are displayed throughout the app"
-msgstr ""
+msgstr "Hur datum visas i hela appen"
 
 #: /w/templates/index.php:4793
 msgid "YYYY-MM-DD (2025-10-12)"
-msgstr ""
+msgstr "ÅÅÅÅ-MM-DD (2025-10-12)"
 
 #: /w/templates/index.php:4794
 msgid "MM/DD/YYYY (10/12/2025)"
-msgstr ""
+msgstr "MM/DD/ÅÅÅÅ (10/12/2025)"
 
 #: /w/templates/index.php:4795
 msgid "DD/MM/YYYY (12/10/2025)"
-msgstr ""
+msgstr "DD/MM/ÅÅÅÅ (12/10/2025)"
 
 #: /w/templates/index.php:4796
 msgid "DD.MM.YYYY (12.10.2025)"
-msgstr ""
+msgstr "DD.MM.ÅÅÅÅ (12.10.2025)"
 
 #: /w/templates/index.php:4797
 msgid "Mon D, YYYY (Oct 12, 2025)"
-msgstr ""
+msgstr "MMM D, ÅÅÅÅ (okt 12, 2025)"
 
 #: /w/templates/index.php:4803
 msgid "First Day of Week"
-msgstr ""
+msgstr "Veckans första dag"
 
 #: /w/templates/index.php:4804
 msgid "Starting day for calendars and weekly reports"
-msgstr ""
+msgstr "Startdag för kalendrar och veckorapporter"
 
 #: /w/templates/index.php:4822
 msgid "Decimal Places"
-msgstr ""
+msgstr "Decimaler"
 
 #: /w/templates/index.php:4823
 msgid "Number of decimal places to display"
-msgstr ""
+msgstr "Antal decimaler som visas"
 
 #: /w/templates/index.php:4834
 msgid "Decimal Separator"
-msgstr ""
+msgstr "Decimaltecken"
 
 #: /w/templates/index.php:4835
 msgid "Character used for decimal separation"
-msgstr ""
+msgstr "Tecken som används som decimalavgränsare"
 
 #: /w/templates/index.php:4838 /w/templates/index.php:4850
 msgid "Period (.)"
-msgstr ""
+msgstr "Punkt (.)"
 
 #: /w/templates/index.php:4845
 msgid "Thousands Separator"
-msgstr ""
+msgstr "Tusentalsavgränsare"
 
 #: /w/templates/index.php:4846
 msgid "Character used for thousands separation"
-msgstr ""
+msgstr "Tecken som används för att avgränsa tusental"
 
 #: /w/templates/index.php:4851
 msgid "Space ( )"
-msgstr ""
+msgstr "Blanksteg ( )"
 
 #: /w/templates/index.php:4858 /w/templates/index.php:4906
 #: /w/templates/index.php:7315
 msgid "Preview:"
-msgstr ""
+msgstr "Förhandsvisning:"
 
 #: /w/templates/index.php:4870
 msgid "Money in and money out"
-msgstr ""
+msgstr "Inkommande och utgående pengar"
 
 #: /w/templates/index.php:4871
 msgid ""
 "The colours used for income and expenses, balances, budget bars and charts"
-msgstr ""
+msgstr "Färger för inkomster och utgifter, saldon, budgetstaplar och diagram"
 
 #: /w/templates/index.php:4874
 msgid "Default"
@@ -19401,24 +19430,24 @@ msgstr "Standard"
 
 #: /w/templates/index.php:4875
 msgid "Colour-blind friendly (blue and orange)"
-msgstr ""
+msgstr "Färgblindsvänligt (blått och orange)"
 
 #: /w/templates/index.php:4883
 msgid "Money in, light theme"
-msgstr ""
+msgstr "Inkomster, ljust tema"
 
 #: /w/templates/index.php:4885 /w/templates/index.php:4890
 #: /w/templates/index.php:4895 /w/templates/index.php:4900
 msgid "Hard to read on this background"
-msgstr ""
+msgstr "Svårt att läsa mot denna bakgrund"
 
 #: /w/templates/index.php:4888
 msgid "Money out, light theme"
-msgstr ""
+msgstr "Utgifter, ljust tema"
 
 #: /w/templates/index.php:4893
 msgid "Money in, dark theme"
-msgstr ""
+msgstr "Inkomster, mörkt tema"
 
 #: /w/templates/index.php:4898
 msgid "Money out, dark theme"
