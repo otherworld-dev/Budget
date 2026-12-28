@@ -4954,7 +4954,7 @@ msgstr "%1$s är för stort"
 #: /w/lib/Service/ValidationService.php:194
 #, php-format
 msgid "%1$s must be in YYYY-MM-DD format"
-msgstr "%1$s måste ha formatet ÅÅÅÅ-MM-DD"
+msgstr "%1$s måste ha formatet YYYY-MM-DD"
 
 #: /w/lib/Service/Investment/InvestmentService.php:467
 msgid "The date cannot be in the future"
@@ -5221,7 +5221,7 @@ msgstr "En kampanjränta behöver ett slutdatum."
 
 #: /w/lib/Service/PromoRate.php:65
 msgid "Promotional dates must be in YYYY-MM-DD format."
-msgstr "Kampanjdatumen måste ha formatet ÅÅÅÅ-MM-DD."
+msgstr "Kampanjdatumen måste ha formatet YYYY-MM-DD."
 
 #: /w/lib/Service/PromoRate.php:69
 #: /w/src/modules/accounts/AccountsModule.js:2745
