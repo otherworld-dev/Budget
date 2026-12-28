@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:39+0000\n"
+"PO-Revision-Date: 2026-12-28 15:40+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -6096,46 +6096,46 @@ msgstr "Återstående budget"
 
 #: /w/src/config/dashboardWidgets.js:19 /w/templates/index.php:502
 msgid "Budget Health"
-msgstr ""
+msgstr "Budgethälsa"
 
 #: /w/src/config/dashboardWidgets.js:22 /w/templates/index.php:517
 msgid "Account Income"
-msgstr ""
+msgstr "Kontots inkomster"
 
 #: /w/src/config/dashboardWidgets.js:23 /w/templates/index.php:533
 msgid "Account Expenses"
-msgstr ""
+msgstr "Kontots utgifter"
 
 #: /w/src/config/dashboardWidgets.js:27 /w/templates/index.php:562
 msgid "Low Balance Alert"
-msgstr ""
+msgstr "Varning för lågt saldo"
 
 #: /w/src/config/dashboardWidgets.js:32
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:103
 #: /w/src/modules/help/HelpModule.js:43 /w/templates/index.php:577
 msgid "Runway"
-msgstr ""
+msgstr "Ekonomisk uthållighet"
 
 #: /w/src/config/dashboardWidgets.js:33 /w/templates/index.php:592
 msgid "Days Until Debt Free"
-msgstr ""
+msgstr "Dagar tills skulderna är betalda"
 
 #: /w/src/config/dashboardWidgets.js:36 /w/templates/index.php:604
 msgid "Income vs Expenses"
-msgstr ""
+msgstr "Inkomster jämfört med utgifter"
 
 #: /w/src/config/dashboardWidgets.js:38 /w/templates/index.php:645
 msgid "Net Worth History"
-msgstr ""
+msgstr "Historik över nettoförmögenhet"
 
 #: /w/src/config/dashboardWidgets.js:39 /w/templates/index.php:673
 msgid "Asset Value History"
-msgstr ""
+msgstr "Historik över tillgångsvärden"
 
 #: /w/src/config/dashboardWidgets.js:40 /w/templates/index.php:696
 #: /w/templates/index.php:2134
 msgid "Recent Transactions"
-msgstr ""
+msgstr "Senaste transaktioner"
 
 #: /w/src/config/dashboardWidgets.js:41 /w/src/core/KeyboardShortcuts.js:350
 #: /w/src/modules/help/HelpModule.js:28
@@ -6149,66 +6149,66 @@ msgstr "Konton"
 #: /w/src/config/dashboardWidgets.js:42 /w/templates/index.php:725
 #: /w/templates/index.php:4924
 msgid "Budget Alerts"
-msgstr ""
+msgstr "Budgetaviseringar"
 
 #: /w/src/config/dashboardWidgets.js:43 /w/templates/index.php:736
 msgid "Upcoming Bills"
-msgstr ""
+msgstr "Kommande räkningar"
 
 #: /w/src/config/dashboardWidgets.js:44 /w/templates/index.php:747
 msgid "Budget Progress"
-msgstr ""
+msgstr "Budgetförlopp"
 
 #: /w/src/config/dashboardWidgets.js:45 /w/src/core/KeyboardShortcuts.js:358
 #: /w/src/modules/help/HelpModule.js:36
 #: /w/src/modules/sharing/SharingModule.js:276 /w/templates/index.php:133
 #: /w/templates/index.php:758 /w/templates/index.php:3104
 msgid "Savings Goals"
-msgstr ""
+msgstr "Sparmål"
 
 #: /w/src/config/dashboardWidgets.js:46 /w/src/modules/help/HelpModule.js:37
 #: /w/src/modules/sharing/SharingModule.js:277 /w/templates/index.php:143
 #: /w/templates/index.php:769 /w/templates/index.php:3182
 msgid "Projects"
-msgstr ""
+msgstr "Projekt"
 
 #: /w/src/config/dashboardWidgets.js:47 /w/src/core/KeyboardShortcuts.js:359
 #: /w/src/modules/help/HelpModule.js:38 /w/templates/index.php:153
 #: /w/templates/index.php:778
 msgid "Debt Payoff"
-msgstr ""
+msgstr "Skuldåterbetalning"
 
 #: /w/src/config/dashboardWidgets.js:50 /w/templates/index.php:803
 msgid "Debt Payoff Chart"
-msgstr ""
+msgstr "Diagram över skuldåterbetalning"
 
 #: /w/src/config/dashboardWidgets.js:59 /w/templates/index.php:823
 msgid "Debt Progress"
-msgstr ""
+msgstr "Skuldutveckling"
 
 #: /w/src/config/dashboardWidgets.js:68 /w/templates/index.php:859
 msgid "Top Spending Categories"
-msgstr ""
+msgstr "Största utgiftskategorierna"
 
 #: /w/src/config/dashboardWidgets.js:69 /w/templates/index.php:868
 msgid "Account Performance"
-msgstr ""
+msgstr "Kontots utveckling"
 
 #: /w/src/config/dashboardWidgets.js:70 /w/templates/index.php:877
 msgid "Budget Breakdown"
-msgstr ""
+msgstr "Budgetfördelning"
 
 #: /w/src/config/dashboardWidgets.js:71
 msgid "Savings Goals Summary"
-msgstr ""
+msgstr "Sammanfattning av sparmål"
 
 #: /w/src/config/dashboardWidgets.js:72 /w/templates/index.php:895
 msgid "Payment Methods"
-msgstr ""
+msgstr "Betalningsmetoder"
 
 #: /w/src/config/dashboardWidgets.js:73 /w/templates/index.php:904
 msgid "Reconciliation Status"
-msgstr ""
+msgstr "Avstämningsstatus"
 
 #: /w/src/config/dashboardWidgets.js:74 /w/src/core/KeyboardShortcuts.js:362
 #: /w/src/modules/dashboard/DashboardModule.js:2530
@@ -6220,83 +6220,83 @@ msgstr "Investeringar"
 
 #: /w/src/config/dashboardWidgets.js:75 /w/templates/index.php:913
 msgid "Pension Projection"
-msgstr ""
+msgstr "Pensionsprognos"
 
 #: /w/src/config/dashboardWidgets.js:78 /w/templates/index.php:932
 msgid "Monthly Comparison"
-msgstr ""
+msgstr "Månadsjämförelse"
 
 #: /w/src/config/dashboardWidgets.js:79 /w/templates/index.php:941
 msgid "Large Transactions"
-msgstr ""
+msgstr "Stora transaktioner"
 
 #: /w/src/config/dashboardWidgets.js:80 /w/templates/index.php:950
 msgid "Weekly Spending"
-msgstr ""
+msgstr "Veckans utgifter"
 
 #: /w/src/config/dashboardWidgets.js:81 /w/templates/index.php:959
 msgid "Unmatched Transfers"
-msgstr ""
+msgstr "Omatchade överföringar"
 
 #: /w/src/config/dashboardWidgets.js:82 /w/templates/index.php:968
 msgid "Category Trends"
-msgstr ""
+msgstr "Kategoritrender"
 
 #: /w/src/config/dashboardWidgets.js:83 /w/templates/index.php:977
 msgid "Bills Due Soon"
-msgstr ""
+msgstr "Räkningar som snart förfaller"
 
 #: /w/src/config/dashboardWidgets.js:86 /w/templates/index.php:987
 msgid "Cash Flow Forecast"
-msgstr ""
+msgstr "Kassaflödesprognos"
 
 #: /w/src/config/dashboardWidgets.js:88 /w/templates/index.php:1000
 msgid "Runway forecast"
-msgstr ""
+msgstr "Prognos för ekonomisk uthållighet"
 
 #: /w/src/config/dashboardWidgets.js:89 /w/templates/index.php:1009
 msgid "Planned one-offs"
-msgstr ""
+msgstr "Planerade engångsposter"
 
 #: /w/src/config/dashboardWidgets.js:90 /w/templates/index.php:1018
 msgid "How long will it last"
-msgstr ""
+msgstr "Hur länge räcker det?"
 
 #: /w/src/config/dashboardWidgets.js:91 /w/templates/index.php:1027
 msgid "Where the drain comes from"
-msgstr ""
+msgstr "Vad pengarna går till"
 
 #: /w/src/config/dashboardWidgets.js:92 /w/templates/index.php:1036
 msgid "Runway overview"
-msgstr ""
+msgstr "Översikt över ekonomisk uthållighet"
 
 #: /w/src/config/dashboardWidgets.js:93
 msgid "Year-over-Year"
-msgstr ""
+msgstr "År till år"
 
 #: /w/src/config/dashboardWidgets.js:94 /w/templates/index.php:1057
 msgid "Income Tracking"
-msgstr ""
+msgstr "Inkomstuppföljning"
 
 #: /w/src/config/dashboardWidgets.js:95 /w/templates/index.php:1066
 msgid "Recent Imports"
-msgstr ""
+msgstr "Senaste importer"
 
 #: /w/src/config/dashboardWidgets.js:96 /w/templates/index.php:1075
 msgid "Rule Effectiveness"
-msgstr ""
+msgstr "Reglernas effektivitet"
 
 #: /w/src/config/dashboardWidgets.js:97 /w/templates/index.php:1084
 msgid "Spending Velocity"
-msgstr ""
+msgstr "Utgiftstakt"
 
 #: /w/src/core/KeyboardShortcuts.js:336
 msgid "Global"
-msgstr ""
+msgstr "Globalt"
 
 #: /w/src/core/KeyboardShortcuts.js:338 /w/src/core/KeyboardShortcuts.js:339
 msgid "Focus search"
-msgstr ""
+msgstr "Fokusera sökning"
 
 #: /w/src/core/KeyboardShortcuts.js:340
 msgid "Show this help"
@@ -6304,15 +6304,15 @@ msgstr "Visa den här hjälpen"
 
 #: /w/src/core/KeyboardShortcuts.js:341
 msgid "Close dialog / this help"
-msgstr ""
+msgstr "Stäng dialogrutan eller den här hjälpen"
 
 #: /w/src/core/KeyboardShortcuts.js:342
 msgid "Go to a page (see below)"
-msgstr ""
+msgstr "Gå till en sida (se nedan)"
 
 #: /w/src/core/KeyboardShortcuts.js:346
 msgid "Go to (press g, then)"
-msgstr ""
+msgstr "Gå till (tryck på g, sedan)"
 
 #: /w/src/core/KeyboardShortcuts.js:349 /w/src/modules/help/HelpModule.js:27
 #: /w/templates/index.php:43 /w/templates/index.php:336
@@ -6351,7 +6351,7 @@ msgstr "Etiketter"
 #: /w/src/core/KeyboardShortcuts.js:360 /w/src/modules/help/HelpModule.js:39
 #: /w/templates/index.php:163 /w/templates/index.php:3890
 msgid "Pensions"
-msgstr ""
+msgstr "Pensioner"
 
 #: /w/src/core/KeyboardShortcuts.js:361
 #: /w/src/modules/dashboard/DashboardModule.js:3300
@@ -6365,7 +6365,7 @@ msgstr "Tillgångar"
 #: /w/templates/index.php:193 /w/templates/index.php:4473
 #: /w/templates/index.php:8255
 msgid "Shared Expenses"
-msgstr ""
+msgstr "Delade utgifter"
 
 #: /w/src/core/KeyboardShortcuts.js:364 /w/src/modules/help/HelpModule.js:42
 #: /w/templates/index.php:203 /w/templates/index.php:8002
@@ -6402,7 +6402,7 @@ msgstr "Delning"
 #: /w/src/core/KeyboardShortcuts.js:370 /w/src/modules/help/HelpModule.js:49
 #: /w/templates/index.php:277 /w/templates/index.php:4614
 msgid "Bank Sync"
-msgstr ""
+msgstr "Banksynkronisering"
 
 #: /w/src/core/KeyboardShortcuts.js:371 /w/src/modules/help/HelpModule.js:52
 #: /w/templates/index.php:287 /w/templates/index.php:4669
@@ -6412,35 +6412,35 @@ msgstr "Inställningar"
 
 #: /w/src/core/KeyboardShortcuts.js:375
 msgid "Transactions list"
-msgstr ""
+msgstr "Transaktionslista"
 
 #: /w/src/core/KeyboardShortcuts.js:377
 msgid "Move row cursor down / up"
-msgstr ""
+msgstr "Flytta radmarkören nedåt / uppåt"
 
 #: /w/src/core/KeyboardShortcuts.js:378 /w/src/core/KeyboardShortcuts.js:379
 msgid "Edit the current row"
-msgstr ""
+msgstr "Redigera aktuell rad"
 
 #: /w/src/core/KeyboardShortcuts.js:380
 msgid "Select / deselect the current row"
-msgstr ""
+msgstr "Markera / avmarkera aktuell rad"
 
 #: /w/src/core/KeyboardShortcuts.js:384
 msgid "Reordering"
-msgstr ""
+msgstr "Ändra ordning"
 
 #: /w/src/core/KeyboardShortcuts.js:386
 msgid "Move a focused category or list column up / down"
-msgstr ""
+msgstr "Flytta den fokuserade kategorin eller listkolumnen uppåt / nedåt"
 
 #: /w/src/core/KeyboardShortcuts.js:387
 msgid "Make a focused category a subcategory of the one above"
-msgstr ""
+msgstr "Gör den fokuserade kategorin till underkategori till den ovanför"
 
 #: /w/src/core/KeyboardShortcuts.js:388
 msgid "Move a focused subcategory out one level"
-msgstr ""
+msgstr "Flytta den fokuserade underkategorin en nivå upp"
 
 #: /w/src/core/KeyboardShortcuts.js:398 /w/src/core/KeyboardShortcuts.js:418
 #: /w/src/main.js:1054
@@ -6476,33 +6476,33 @@ msgstr "Stäng"
 
 #: /w/src/main.js:235
 msgid "This page could not be loaded. Reload the page to try again."
-msgstr ""
+msgstr "Sidan kunde inte läsas in. Läs in den igen för att försöka på nytt."
 
 #: /w/src/main.js:531 /w/src/modules/import/ImportModule.js:2156
 #: /w/src/modules/import/ImportModule.js:2210
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplicera"
 
 #: /w/src/main.js:533
 msgid "Share expense"
-msgstr ""
+msgstr "Dela utgift"
 
 #: /w/src/main.js:535
 msgid "Unlink transfer"
-msgstr ""
+msgstr "Ta bort överföringslänk"
 
 #: /w/src/main.js:537
 msgid "Match transfer"
-msgstr ""
+msgstr "Matcha överföring"
 
 #: /w/src/main.js:540
 msgid "Link to bill…"
-msgstr ""
+msgstr "Länka till räkning …"
 
 #: /w/src/main.js:542 /w/src/modules/transactions/TransactionsModule.js:4298
 #: /w/src/modules/transactions/TransactionsModule.js:4305
 msgid "Unlink from bill"
-msgstr ""
+msgstr "Ta bort länken till räkning"
 
 #: /w/src/main.js:545 /w/src/main.js:3018
 #: /w/src/modules/accounts/AccountsModule.js:620
@@ -6538,36 +6538,44 @@ msgid ""
 "Your session has expired, so account names could not be loaded. Reload the "
 "page to restore them."
 msgstr ""
+"Sessionen har löpt ut, så kontonamnen kunde inte läsas in. Läs in sidan igen "
+"för att återställa dem."
 
 #: /w/src/main.js:976
 msgid ""
 "Your session has expired, so categories could not be loaded. Reload the page "
 "to restore them."
 msgstr ""
+"Sessionen har löpt ut, så kategorierna kunde inte läsas in. Läs in sidan "
+"igen för att återställa dem."
 
 #: /w/src/main.js:981
 msgid ""
 "Accounts could not be loaded (error {status}). Transactions will show as "
 "\"Unknown Account\" until this is resolved."
 msgstr ""
+"Kontona kunde inte läsas in (fel {status}). Transaktionerna visas som ”Okänt "
+"konto” tills felet är löst."
 
 #: /w/src/main.js:982
 msgid ""
 "Categories could not be loaded (error {status}). Transactions will show as "
 "\"Uncategorized\" until this is resolved."
 msgstr ""
+"Kategorierna kunde inte läsas in (fel {status}). Transaktionerna visas som ”"
+"Utan kategori” tills felet är löst."
 
 #: /w/src/main.js:1050
 msgid "Read full guide"
-msgstr ""
+msgstr "Läs hela guiden"
 
 #: /w/src/main.js:1055
 msgid "Budget can be driven from the keyboard — press"
-msgstr ""
+msgstr "Budget kan styras med tangentbordet – tryck på"
 
 #: /w/src/main.js:1055
 msgid "anytime to see the full list."
-msgstr ""
+msgstr "när som helst för att se hela listan."
 
 #: /w/src/main.js:1056
 msgid "Show keyboard shortcuts"
@@ -6575,43 +6583,45 @@ msgstr "Visa tangentbordsgenvägar"
 
 #: /w/src/main.js:1060
 msgid "Quick Links"
-msgstr ""
+msgstr "Snabblänkar"
 
 #: /w/src/main.js:1062
 msgid "Getting Started Guide"
-msgstr ""
+msgstr "Kom igång-guide"
 
 #: /w/src/main.js:1063
 msgid "Importing Bank Statements"
-msgstr ""
+msgstr "Importera kontoutdrag"
 
 #: /w/src/main.js:1064
 msgid "Budget Tracking"
-msgstr ""
+msgstr "Budgetuppföljning"
 
 #: /w/src/main.js:1065
 msgid "Auto-Categorisation Rules"
-msgstr ""
+msgstr "Regler för automatisk kategorisering"
 
 #: /w/src/main.js:1070 /w/templates/index.php:5422
 msgid "Support Budget"
-msgstr ""
+msgstr "Stöd Budget"
 
 #: /w/src/main.js:1071
 msgid "Free and open source. If Budget helps you, a donation keeps it going."
 msgstr ""
+"Gratis och öppen källkod. Om Budget hjälper dig bidrar en donation till att "
+"projektet kan fortsätta."
 
 #: /w/src/main.js:1073 /w/templates/index.php:5432
 msgid "Sponsor on GitHub"
-msgstr ""
+msgstr "Sponsra på GitHub"
 
 #: /w/src/main.js:1074 /w/templates/index.php:5435
 msgid "Donate via PayPal"
-msgstr ""
+msgstr "Donera via PayPal"
 
 #: /w/src/main.js:1355
 msgid "{tag}, on a split part: {categories}"
-msgstr ""
+msgstr "{tag}, på en delpost: {categories}"
 
 #: /w/src/main.js:1537 /w/src/modules/accounts/AccountsModule.js:1584
 msgid "Failed to load transactions"
@@ -6619,7 +6629,7 @@ msgstr "Det gick inte att läsa in transaktioner"
 
 #: /w/src/main.js:1583
 msgid "{displayed} of {total} transactions"
-msgstr ""
+msgstr "{displayed} av {total} transaktioner"
 
 #: /w/src/main.js:1584 /w/src/modules/dashboard/DashboardModule.js:2911
 #: /w/src/modules/import/ImportModule.js:2357
@@ -6630,27 +6640,27 @@ msgstr[1] "%n transaktioner"
 
 #: /w/src/main.js:1594
 msgid "Total: {amount}"
-msgstr ""
+msgstr "Totalt: {amount}"
 
 #: /w/src/main.js:1613 /w/src/modules/accounts/AccountsModule.js:1736
 msgid "Page {current} of {total}"
-msgstr ""
+msgstr "Sida {current} av {total}"
 
 #: /w/src/main.js:1712
 msgid "Recalculating..."
-msgstr ""
+msgstr "Räknar om …"
 
 #: /w/src/main.js:1717
 msgid "Recalculation failed"
-msgstr ""
+msgstr "Omräkningen misslyckades"
 
 #: /w/src/main.js:1721
 msgid "Recalculated {updated} of {total} account balances"
-msgstr ""
+msgstr "Räknade om {updated} av {total} kontosaldon"
 
 #: /w/src/main.js:1724
 msgid "All account balances are correct"
-msgstr ""
+msgstr "Alla kontosaldon stämmer"
 
 #: /w/src/main.js:1728
 msgid "Failed to recalculate balances: {error}"
@@ -6658,7 +6668,7 @@ msgstr "Det gick inte att räkna om saldona: {error}"
 
 #: /w/src/main.js:1743
 msgid "Scanning..."
-msgstr ""
+msgstr "Skannar …"
 
 #: /w/src/main.js:1753
 msgid "Failed to scan for issues: {error}"
@@ -6670,23 +6680,23 @@ msgstr "Inga problem med dataintegriteten hittades. Allt ser bra ut!"
 
 #: /w/src/main.js:1798
 msgid "Found {count} issue(s) across {categories} categories."
-msgstr ""
+msgstr "Hittade {count} problem i {categories} kategorier."
 
 #: /w/src/main.js:1813
 msgid "Duplicate Auto-Generated Transactions"
-msgstr ""
+msgstr "Dubblerade automatiskt skapade transaktioner"
 
 #: /w/src/main.js:1826
 msgid "Due: {date}"
-msgstr ""
+msgstr "Förfaller: {date}"
 
 #: /w/src/main.js:1827 /w/src/main.js:1851
 msgid "Paid: {date}"
-msgstr ""
+msgstr "Betald: {date}"
 
 #: /w/src/main.js:1828 /w/src/main.js:1890
 msgid "Check: not changed"
-msgstr ""
+msgstr "Kontrollera: oförändrad"
 
 #: /w/src/main.js:1832
 msgid ""
@@ -6696,18 +6706,23 @@ msgid ""
 "payment still owed looks. If that payment was made, use Skip on the Bills "
 "page."
 msgstr ""
+"Reparationen flyttar dessa räkningar till nästa förfallodatum tillsammans "
+"med deras väntande transaktion. Räkningar markerade Kontrollera lämnas "
+"orörda. Deras förfallodatum ligger före senaste betalningen, vilket också "
+"kan gälla en förfallen räkning med ytterligare en betalning kvar. Om "
+"betalningen gjordes, välj Hoppa över på sidan Räkningar."
 
 #: /w/src/main.js:1838
 msgid "Bills with Stuck Due Dates"
-msgstr ""
+msgstr "Räkningar med fastnade förfallodatum"
 
 #: /w/src/main.js:1858
 msgid "Paid One-Time Bills Still Active"
-msgstr ""
+msgstr "Betalda engångsräkningar som fortfarande är aktiva"
 
 #: /w/src/main.js:1873
 msgid "Income Received Early but Still Expected"
-msgstr ""
+msgstr "Inkomster som kom tidigt men fortfarande väntas"
 
 #: /w/src/main.js:1877
 msgid ""
@@ -6715,6 +6730,10 @@ msgid ""
 "income waiting for them, so Mark Received would record them a second time. "
 "Repairing moves each one on to its next date. Nothing is added or deleted."
 msgstr ""
+"En äldre version registrerade betalningarna på förväntat datum men lät "
+"inkomsterna fortsätta vänta på dem. Markera som mottagen skulle då "
+"registrera dem igen. Reparationen flyttar var och en till nästa datum. Inget "
+"läggs till eller tas bort."
 
 #: /w/src/main.js:1887 /w/src/utils/repairFindings.js:67
 #: /w/src/utils/repairFindings.js:153 /w/src/utils/repairFindings.js:158
