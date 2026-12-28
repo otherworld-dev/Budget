@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:30+0000\n"
+"PO-Revision-Date: 2026-12-28 15:32+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -75,7 +75,7 @@ msgstr "Ogiltiga JSON-data eller tom begäran"
 
 #: /w/lib/Controller/AccountController.php:129
 msgid "Account type is required and cannot be empty"
-msgstr ""
+msgstr "Kontotyp måste anges och får inte vara tom"
 
 #: /w/lib/Controller/AccountController.php:135
 #: /w/lib/Controller/AccountController.php:326
@@ -102,7 +102,7 @@ msgstr "Kontoinnehavarens namn"
 #: /w/lib/Controller/AccountController.php:208
 #: /w/lib/Controller/AccountController.php:464
 msgid "Statement day must be between 1 and 31"
-msgstr ""
+msgstr "Kontoutdragsdagen måste vara mellan 1 och 31"
 
 #: /w/lib/Controller/AccountController.php:225
 #: /w/lib/Controller/AccountController.php:364
@@ -173,7 +173,7 @@ msgstr "Det gick inte att ta bort konton"
 
 #: /w/lib/Controller/AccountController.php:632
 msgid "Only the account owner can delete an account"
-msgstr ""
+msgstr "Endast kontoägaren kan ta bort ett konto"
 
 #: /w/lib/Controller/AccountController.php:694
 #: /w/src/modules/accounts/AccountsModule.js:3222
@@ -182,7 +182,7 @@ msgstr "Det gick inte att ta bort konto"
 
 #: /w/lib/Controller/AccountController.php:718
 msgid "This account has no sensitive banking data to reveal"
-msgstr ""
+msgstr "Det här kontot har inga känsliga bankuppgifter att visa"
 
 #: /w/lib/Controller/AccountController.php:744
 msgid "Failed to retrieve account summary"
@@ -194,7 +194,7 @@ msgstr "Det gick inte att stämma av konto"
 
 #: /w/lib/Controller/AccountController.php:866
 msgid "Too many transactions (max 500)"
-msgstr ""
+msgstr "För många transaktioner (högst 500)"
 
 #: /w/lib/Controller/AccountController.php:875
 #: /w/lib/Controller/ReconciliationController.php:169
@@ -204,7 +204,7 @@ msgstr "Det gick inte att slutföra avstämning"
 
 #: /w/lib/Controller/AccountController.php:925
 msgid "Interest rate must be between 0 and 999.9999"
-msgstr ""
+msgstr "Räntan måste vara mellan 0 och 999,9999"
 
 #: /w/lib/Controller/AccountController.php:930
 #: /w/src/modules/accounts/AccountsModule.js:1451
@@ -230,7 +230,7 @@ msgstr "Det gick inte att ta bort räntesats"
 
 #: /w/lib/Controller/AdminSettingController.php:45
 msgid "Receipt scanning is not using the Otherworld relay."
-msgstr ""
+msgstr "Kvittoskanningen använder inte Otherworld-reläet."
 
 #: /w/lib/Controller/AdminSettingController.php:49
 msgid "No license key is saved yet."
@@ -241,16 +241,18 @@ msgid ""
 "This license has no subscription behind it — it was issued directly, so "
 "there is nothing to manage."
 msgstr ""
+"Licensen har inget abonnemang bakom sig – den utfärdades direkt, så det "
+"finns inget att hantera."
 
 #: /w/lib/Controller/AdminSettingController.php:57
 #: /w/src/modules/settings/SettingsModule.js:189
 msgid "The billing portal could not be opened. Try again shortly."
-msgstr ""
+msgstr "Faktureringsportalen kunde inte öppnas. Försök igen om en stund."
 
 #: /w/lib/Controller/AdminSettingController.php:81
 #, php-format
 msgid "\"%1$s\" is not a public host name. Enter names such as example.org."
-msgstr ""
+msgstr "”%1$s” är inte ett offentligt värdnamn. Ange namn som example.org."
 
 #: /w/lib/Controller/AlertController.php:51
 msgid "Failed to retrieve budget alerts"
@@ -319,17 +321,19 @@ msgstr ""
 #: /w/lib/Controller/ApiV1ReceiptController.php:92
 #: /w/lib/Controller/ReceiptScanController.php:99
 msgid "Receipt scanning is not set up on this server"
-msgstr ""
+msgstr "Kvittoskanning är inte konfigurerad på den här servern"
 
 #: /w/lib/Controller/ApiV1ReceiptController.php:97
 msgid "The OCR provider's quota is used up. Try again later"
-msgstr ""
+msgstr "OCR-leverantörens kvot är förbrukad. Försök igen senare"
 
 #: /w/lib/Controller/ApiV1ReceiptController.php:102
 msgid ""
 "The receipt could not be read — the OCR provider failed. Try again, or enter "
 "the transaction manually"
 msgstr ""
+"Kvittot kunde inte läsas – OCR-leverantören misslyckades. Försök igen eller "
+"ange transaktionen manuellt"
 
 #: /w/lib/Controller/ApiV1RunwayController.php:51
 msgid "Failed to retrieve the runway"
@@ -367,27 +371,27 @@ msgstr "Ogiltig status. Måste vara cleared, scheduled eller pending"
 #: /w/lib/Controller/ApiV1TransactionController.php:223
 #, php-format
 msgid "%s must be true or false"
-msgstr ""
+msgstr "%s måste vara true eller false"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:229
 msgid "Use either categoryId or uncategorized, not both"
-msgstr ""
+msgstr "Använd antingen categoryId eller uncategorized, inte båda"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:242
 #: /w/lib/Controller/ApiV1TransactionController.php:566
 #, php-format
 msgid "%s must be a whole number above zero"
-msgstr ""
+msgstr "%s måste vara ett heltal större än noll"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:257
 #, php-format
 msgid "%s must be a number, zero or more"
-msgstr ""
+msgstr "%s måste vara ett tal som är noll eller större"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:303
 #, php-format
 msgid "tag_ids must be a list of at most %d tag ids"
-msgstr ""
+msgstr "tag_ids måste vara en lista med högst %d etikett-ID:n"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:387
 #: /w/lib/Controller/ApiV1TransactionController.php:407
@@ -397,15 +401,15 @@ msgstr "Det gick inte att hämta transaktion"
 #: /w/lib/Controller/ApiV1TransactionController.php:583
 #: /w/lib/Controller/ApiV1TransactionController.php:1669
 msgid "Amount must be a number"
-msgstr ""
+msgstr "Beloppet måste vara ett tal"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:589
 msgid "Amount cannot be negative. Use type to say which way the money went"
-msgstr ""
+msgstr "Beloppet får inte vara negativt. Ange riktningen med typen"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:593
 msgid "An account is required"
-msgstr ""
+msgstr "Ett konto måste anges"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:598
 #: /w/lib/Controller/ApiV1TransactionController.php:1659
@@ -440,15 +444,15 @@ msgstr "Datum"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:630
 msgid "Idempotency key too long (64 characters maximum)"
-msgstr ""
+msgstr "Idempotensnyckeln är för lång (högst 64 tecken)"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:801
 msgid "The transaction was recorded, but it could not be split"
-msgstr ""
+msgstr "Transaktionen registrerades men kunde inte delas upp"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:824
 msgid "The transaction was recorded, but its tags could not be set"
-msgstr ""
+msgstr "Transaktionen registrerades men dess etiketter kunde inte anges"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:839
 #: /w/lib/Controller/ApiV1TransactionController.php:909
@@ -458,39 +462,43 @@ msgstr "Det gick inte att skapa transaktion"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:868
 msgid "A transfer needs two different accounts"
-msgstr ""
+msgstr "En överföring kräver två olika konton"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:878
 msgid "A transfer cannot be split"
-msgstr ""
+msgstr "En överföring kan inte delas upp"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:904
 msgid ""
 "The two accounts are in different currencies. Record this transfer in the "
 "web UI, where each side has its own amount"
 msgstr ""
+"De två kontona har olika valutor. Registrera överföringen i webbgränssnittet "
+"där varje sida har ett eget belopp"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:938
 msgid "This account is closed. Reopen it to record anything in it"
-msgstr ""
+msgstr "Kontot är stängt. Öppna det igen för att registrera något på det"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1011
 msgid "This idempotency key was already used for a different transaction"
-msgstr ""
+msgstr "Idempotensnyckeln har redan använts för en annan transaktion"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1020
 msgid "This request is still being processed. Try again shortly"
-msgstr ""
+msgstr "Begäran behandlas fortfarande. Försök igen om en stund"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1139
 msgid ""
 "The transaction was recorded, but the photo could not be attached: this app "
 "password has no access to your Files"
 msgstr ""
+"Transaktionen registrerades men fotot kunde inte bifogas: appens lösenord "
+"saknar åtkomst till dina filer"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1140
 msgid "The transaction was recorded, but the photo could not be attached"
-msgstr ""
+msgstr "Transaktionen registrerades men fotot kunde inte bifogas"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1215
 msgid "Failed to split the transaction"
@@ -501,6 +509,8 @@ msgid ""
 "splits must be an array of {\"amount\", \"category_id\", \"description\"} "
 "objects"
 msgstr ""
+"splits måste vara en array med objekt av typen {\"amount\", \"category_id\", "
+"\"description\"}"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1302
 #: /w/lib/Controller/ApiV1TransactionController.php:1324
@@ -541,46 +551,52 @@ msgstr "Det gick inte att ta bort transaktion"
 msgid ""
 "A scheduled transaction cannot be reconciled, as it has not happened yet"
 msgstr ""
+"En schemalagd transaktion kan inte stämmas av eftersom den ännu inte har "
+"inträffat"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1625
 #: /w/lib/Controller/TransactionController.php:1088
 msgid "Category not found. It must be one of the account owner's categories"
-msgstr ""
+msgstr "Kategorin hittades inte. Den måste vara en av kontoägarens kategorier"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1649
 #, php-format
 msgid "%s cannot be changed through the API"
-msgstr ""
+msgstr "%s kan inte ändras via API:et"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1676
 msgid "Amount must be more than zero. Use type to say which way the money went"
-msgstr ""
+msgstr "Beloppet måste vara större än noll. Ange riktningen med typen"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1738
 msgid ""
 "This transaction is one side of a transfer, so its amount, type and date "
 "cannot be changed on their own"
 msgstr ""
+"Transaktionen är ena sidan av en överföring, så dess belopp, typ och datum "
+"kan inte ändras var för sig"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1755
 msgid ""
 "This transaction is split, so its categories are changed through its splits"
-msgstr ""
+msgstr "Transaktionen är uppdelad, så kategorierna ändras via delposterna"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1770
 msgid ""
 "This transaction has been reconciled against a statement. Send "
 "confirm_reconciled to go ahead"
 msgstr ""
+"Transaktionen har stämts av mot ett kontoutdrag. Skicka confirm_reconciled "
+"för att fortsätta"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1809
 #, php-format
 msgid "%s must be a single value"
-msgstr ""
+msgstr "%s måste vara ett enda värde"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1823
 msgid "category_id must be a category id or null"
-msgstr ""
+msgstr "category_id måste vara ett kategori-ID eller null"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:1830
 #: /w/lib/Controller/AttachmentController.php:57
@@ -614,7 +630,7 @@ msgstr "Ogiltiga JSON-data"
 #: /w/lib/Controller/AssetController.php:117
 #: /w/lib/Controller/PensionController.php:131
 msgid "Name and type are required"
-msgstr ""
+msgstr "Namn och typ måste anges"
 
 #: /w/lib/Controller/AssetController.php:130
 #: /w/lib/Controller/AssetController.php:217
@@ -627,28 +643,29 @@ msgstr "Ogiltig tillgångstyp. Måste vara en av: %1$s"
 #: /w/lib/Controller/PensionController.php:159
 #: /w/lib/Controller/PensionController.php:257
 msgid "Currency must be a 3-letter code"
-msgstr ""
+msgstr "Valutan måste vara en kod med tre bokstäver"
 
 #: /w/lib/Controller/AssetController.php:150
 #: /w/lib/Controller/AssetController.php:237
 msgid "Current value cannot be negative"
-msgstr ""
+msgstr "Aktuellt värde får inte vara negativt"
 
 #: /w/lib/Controller/AssetController.php:153
 #: /w/lib/Controller/AssetController.php:240
 msgid "Purchase price cannot be negative"
-msgstr ""
+msgstr "Inköpspriset får inte vara negativt"
 
 #: /w/lib/Controller/AssetController.php:156
 #: /w/lib/Controller/AssetController.php:243
 #, php-format
 msgid "Annual change rate must be between -1 and 1 (e.g., 0.03 for 3%%)"
 msgstr ""
+"Den årliga förändringstakten måste vara mellan -1 och 1 (t.ex. 0,03 för 3%%)"
 
 #: /w/lib/Controller/AssetController.php:161
 #: /w/lib/Controller/AssetController.php:248
 msgid "Purchase date"
-msgstr ""
+msgstr "Inköpsdatum"
 
 #: /w/lib/Controller/AssetController.php:180
 msgid "Failed to create asset"
@@ -674,11 +691,11 @@ msgstr "Det gick inte att hämta ögonblicksbilder"
 
 #: /w/lib/Controller/AssetController.php:317
 msgid "Value and date are required"
-msgstr ""
+msgstr "Värde och datum måste anges"
 
 #: /w/lib/Controller/AssetController.php:322
 msgid "Value cannot be negative"
-msgstr ""
+msgstr "Värdet får inte vara negativt"
 
 #: /w/lib/Controller/AssetController.php:334
 #: /w/lib/Controller/PensionController.php:366
@@ -735,21 +752,25 @@ msgid ""
 "Your bank is connected. You can close this tab, or go back to Budget to "
 "choose which accounts to sync."
 msgstr ""
+"Din bank är ansluten. Du kan stänga fliken eller gå tillbaka till Budget för "
+"att välja vilka konton som ska synkroniseras."
 
 #: /w/lib/Controller/BankSyncCallbackController.php:91
 msgid ""
 "The bank connection could not be completed. Please go back to Budget and try "
 "again."
 msgstr ""
+"Bankanslutningen kunde inte slutföras. Gå tillbaka till Budget och försök "
+"igen."
 
 #: /w/lib/Controller/BankSyncController.php:51
 #: /w/lib/Controller/EnableBankingController.php:131
 msgid "Bank sync is disabled by the administrator"
-msgstr ""
+msgstr "Banksynkronisering har inaktiverats av administratören"
 
 #: /w/lib/Controller/BankSyncController.php:96
 msgid "This provider does not support institution listing"
-msgstr ""
+msgstr "Leverantören stöder inte listning av institutioner"
 
 #: /w/lib/Controller/BankSyncController.php:102
 msgid "Invalid country code"
@@ -757,7 +778,7 @@ msgstr "Ogiltig landskod"
 
 #: /w/lib/Controller/BankSyncController.php:110
 msgid "API credentials required"
-msgstr ""
+msgstr "API-uppgifter måste anges"
 
 #: /w/lib/Controller/BankSyncController.php:122
 msgid "Failed to fetch institutions"
@@ -765,11 +786,11 @@ msgstr "Det gick inte att hämta institutioner"
 
 #: /w/lib/Controller/BankSyncController.php:153
 msgid "Provider and name are required"
-msgstr ""
+msgstr "Leverantör och namn måste anges"
 
 #: /w/lib/Controller/BankSyncController.php:158
 msgid "Connection name must be between 1 and 255 characters"
-msgstr ""
+msgstr "Anslutningens namn måste vara mellan 1 och 255 tecken"
 
 #: /w/lib/Controller/BankSyncController.php:163
 msgid "Invalid provider"
@@ -827,6 +848,8 @@ msgid ""
 "Your Enable Banking application is not active yet. Link at least one of your "
 "accounts in the Enable Banking control panel, then try again."
 msgstr ""
+"Din Enable Banking-applikation är ännu inte aktiv. Länka minst ett av dina "
+"konton i Enable Bankings kontrollpanel och försök igen."
 
 #: /w/lib/Controller/BankSyncController.php:443
 msgid ""
@@ -834,6 +857,9 @@ msgid ""
 "belong to the same application in the Enable Banking control panel, then "
 "enter them again with Replace keys."
 msgstr ""
+"Enable Banking avvisade applikations-ID:t eller den privata nyckeln. "
+"Kontrollera att båda tillhör samma applikation i Enable Bankings "
+"kontrollpanel och ange dem igen med Ersätt nycklar."
 
 #: /w/lib/Controller/BillController.php:109
 msgid "Failed to retrieve bills"
@@ -870,11 +896,11 @@ msgstr "Räkning"
 #: /w/lib/Traits/ApiErrorHandlerTrait.php:246
 #, php-format
 msgid "%1$s not found"
-msgstr ""
+msgstr "%1$s hittades inte"
 
 #: /w/lib/Controller/BillController.php:245
 msgid "The owner of this bill can't use that account. Choose another one."
-msgstr ""
+msgstr "Ägaren till den här räkningen kan inte använda kontot. Välj ett annat."
 
 #: /w/lib/Controller/BillController.php:262
 #: /w/lib/Controller/BillController.php:708 /w/lib/Service/BillService.php:214
@@ -883,18 +909,18 @@ msgstr "Ogiltig beloppstyp"
 
 #: /w/lib/Controller/BillController.php:267
 msgid "Name and amount are required"
-msgstr ""
+msgstr "Namn och belopp måste anges"
 
 #: /w/lib/Controller/BillController.php:311
 #: /w/lib/Controller/BillController.php:793 /w/lib/Service/BillService.php:1066
 #: /w/lib/Service/BillService.php:1192
 msgid "Auto-pay requires an account to be set"
-msgstr ""
+msgstr "Automatisk betalning kräver att ett konto anges"
 
 #: /w/lib/Controller/BillController.php:319
 #: /w/lib/Controller/BillController.php:727 /w/lib/Service/BillService.php:1071
 msgid "Transfer requires a destination account"
-msgstr ""
+msgstr "Överföringen kräver ett mottagarkonto"
 
 #: /w/lib/Controller/BillController.php:327
 #: /w/lib/Controller/BillController.php:755 /w/lib/Service/BillService.php:1076
@@ -906,18 +932,18 @@ msgstr "Det går inte att överföra till samma konto"
 #: /w/lib/Controller/BillController.php:517
 #: /w/lib/Controller/BillController.php:1433
 msgid "Due day must be between 1 and 31"
-msgstr ""
+msgstr "Förfallodagen måste vara mellan 1 och 31"
 
 #: /w/lib/Controller/BillController.php:355
 #: /w/lib/Controller/BillController.php:529
 #: /w/lib/Controller/BillController.php:1436
 msgid "Due month must be between 1 and 12"
-msgstr ""
+msgstr "Förfallomånaden måste vara mellan 1 och 12"
 
 #: /w/lib/Controller/BillController.php:378
 #: /w/lib/Controller/BillController.php:583
 msgid "Reminder days must be between 0 and 30"
-msgstr ""
+msgstr "Påminnelsedagar måste vara mellan 0 och 30"
 
 #: /w/lib/Controller/BillController.php:391
 msgid "Transaction date"
@@ -940,12 +966,12 @@ msgstr "Slutdatum"
 
 #: /w/lib/Controller/BillController.php:419
 msgid "Start date must be before the end date"
-msgstr ""
+msgstr "Startdatum måste vara före slutdatum"
 
 #: /w/lib/Controller/BillController.php:424
 #: /w/lib/Controller/BillController.php:649
 msgid "Remaining payments must be at least 1"
-msgstr ""
+msgstr "Återstående betalningar måste vara minst 1"
 
 #: /w/lib/Controller/BillController.php:477
 #: /w/src/modules/bills/BillsModule.js:339
@@ -957,12 +983,15 @@ msgid ""
 "The new amount does not match the bill's split template. Update the splits "
 "together with the amount."
 msgstr ""
+"Det nya beloppet matchar inte räkningens uppdelningsmall. Uppdatera "
+"delposterna tillsammans med beloppet."
 
 #: /w/lib/Controller/BillController.php:827
 msgid ""
 "This amount is read from an account that isn't shared with you. Choose a "
 "fixed amount."
 msgstr ""
+"Beloppet hämtas från ett konto som inte delas med dig. Välj ett fast belopp."
 
 #: /w/lib/Controller/BillController.php:878
 msgid "Failed to update bill"
@@ -973,7 +1002,7 @@ msgstr "Det gick inte att uppdatera räkning"
 #: /w/lib/Controller/ProjectController.php:164
 #: /w/lib/Controller/RecurringIncomeController.php:434
 msgid "Deleting a shared item needs Full control from its owner"
-msgstr ""
+msgstr "För att radera en delad post krävs Fullständig kontroll från ägaren"
 
 #: /w/lib/Controller/BillController.php:910
 msgid "Failed to find matching transactions"
@@ -997,7 +1026,7 @@ msgstr ""
 #: /w/lib/Controller/BillController.php:991 /w/lib/Service/BillService.php:509
 #: /w/src/modules/transactions/TransactionsModule.js:6044
 msgid "The payment could not be merged"
-msgstr ""
+msgstr "Betalningen kunde inte slås samman"
 
 #: /w/lib/Controller/BillController.php:1004
 msgid "Failed to check for payments the bank hasn't shown"
@@ -1021,7 +1050,7 @@ msgstr "Det gick inte att avfärda betalningen"
 #: /w/lib/Controller/BillController.php:1095
 #, php-format
 msgid "This bill already has a payment on %1$s."
-msgstr ""
+msgstr "Räkningen har redan en betalning den %1$s."
 
 #: /w/lib/Controller/BillController.php:1135
 msgid "Failed to undo mark as paid"
@@ -1041,11 +1070,11 @@ msgstr "Det gick inte att hoppa över betalningen av räkningen"
 
 #: /w/lib/Controller/BillController.php:1206
 msgid "Missing previous due date"
-msgstr ""
+msgstr "Föregående förfallodatum saknas"
 
 #: /w/lib/Controller/BillController.php:1211
 msgid "Previous due date"
-msgstr ""
+msgstr "Föregående förfallodatum"
 
 #: /w/lib/Controller/BillController.php:1221
 msgid "Failed to undo skip"
@@ -1143,11 +1172,11 @@ msgstr "Belopp"
 #: /w/src/modules/transfers/TransfersModule.js:488 /w/templates/index.php:6042
 #: /w/templates/index.php:6987 /w/templates/index.php:7487
 msgid "Frequency"
-msgstr ""
+msgstr "Frekvens"
 
 #: /w/lib/Controller/BillController.php:1538
 msgid "Annual Total"
-msgstr ""
+msgstr "Årssumma"
 
 #: /w/lib/Controller/BillController.php:1552
 #: /w/lib/Controller/BillController.php:1747
@@ -1167,19 +1196,19 @@ msgstr "Totalt"
 #: /w/lib/Controller/BillController.php:1601
 #, php-format
 msgid "%s (budget)"
-msgstr ""
+msgstr "%s (budget)"
 
 #: /w/lib/Controller/BillController.php:1680
 #: /w/src/modules/dashboard/DashboardModule.js:3502
 #: /w/src/modules/reports/ReportsModule.js:2116
 #: /w/src/modules/transactions/transactionRow.js:223
 msgid "Projected balance"
-msgstr ""
+msgstr "Beräknat saldo"
 
 #: /w/lib/Controller/BillController.php:1695
 #, php-format
 msgid "Bills Calendar %s"
-msgstr ""
+msgstr "Räkningskalender %s"
 
 #: /w/lib/Controller/BillController.php:1723
 msgid "Annual"
@@ -1191,6 +1220,9 @@ msgid ""
 "categories. Split with categories shared with them, or pay from one of your "
 "own accounts."
 msgstr ""
+"Kontot tillhör någon annan som inte kan se en av delposternas kategorier. "
+"Dela upp med kategorier som delas med personen eller betala från ett eget "
+"konto."
 
 #: /w/lib/Controller/BillController.php:1835
 #: /w/lib/Controller/RecurringIncomeController.php:148
@@ -1198,24 +1230,28 @@ msgid ""
 "This account belongs to someone else, who cannot see this category. Choose a "
 "category shared with them, or no category."
 msgstr ""
+"Kontot tillhör någon annan som inte kan se den här kategorin. Välj en "
+"kategori som delas med personen eller ingen kategori."
 
 #: /w/lib/Controller/BillController.php:1894
 msgid ""
 "This account belongs to someone else, who cannot see one of the tags. Choose "
 "tags from a category shared with them, or no tags."
 msgstr ""
+"Kontot tillhör någon annan som inte kan se en av etiketterna. Välj etiketter "
+"från en kategori som delas med personen eller inga etiketter."
 
 #: /w/lib/Controller/BillController.php:1998
 msgid "Split template must have at least 2 splits"
-msgstr ""
+msgstr "Uppdelningsmallen måste ha minst 2 delposter"
 
 #: /w/lib/Controller/BillController.php:2006
 msgid "Each split must have a positive amount"
-msgstr ""
+msgstr "Varje delpost måste ha ett positivt belopp"
 
 #: /w/lib/Controller/BillController.php:2012
 msgid "Split amounts must equal the bill amount"
-msgstr ""
+msgstr "Delposternas belopp måste summera till räkningens belopp"
 
 #: /w/lib/Controller/BillController.php:2024
 msgid "Invalid JSON in custom recurrence pattern"
@@ -1223,19 +1259,19 @@ msgstr "Ogiltig JSON i det anpassade återkommandemönstret"
 
 #: /w/lib/Controller/BillController.php:2031
 msgid "Custom recurrence pattern must be a JSON object"
-msgstr ""
+msgstr "Det anpassade återkommandemönstret måste vara ett JSON-objekt"
 
 #: /w/lib/Controller/BillController.php:2040
 msgid "Months must be an array"
-msgstr ""
+msgstr "Månader måste vara en array"
 
 #: /w/lib/Controller/BillController.php:2047
 msgid "At least one month must be specified"
-msgstr ""
+msgstr "Minst en månad måste anges"
 
 #: /w/lib/Controller/BillController.php:2055
 msgid "Each month must be a number between 1 and 12"
-msgstr ""
+msgstr "Varje månad måste vara ett tal mellan 1 och 12"
 
 #: /w/lib/Controller/BillController.php:2068
 msgid "Dates must be an array"
