@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:54+0000\n"
+"PO-Revision-Date: 2026-12-28 15:55+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -15475,20 +15475,20 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:2884
 msgid "Split into {count} lines from the receipt. Set a category on each."
-msgstr ""
+msgstr "Uppdelat i {count} rader från kvittot. Ange en kategori för varje rad."
 
 #: /w/src/modules/transactions/TransactionsModule.js:2918
 #: /w/src/modules/transactions/TransactionsModule.js:2927
 msgid "Remember"
-msgstr ""
+msgstr "Kom ihåg"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2919
 msgid "Use this category for \"{item}\" on future receipts"
-msgstr ""
+msgstr "Använd den här kategorin för ”{item}” på framtida kvitton"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2937
 msgid "Receipt items"
-msgstr ""
+msgstr "Kvittoposter"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2941
 #: /w/src/modules/transactions/TransactionsModule.js:2947
@@ -15499,69 +15499,73 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:2944
 msgid "Remembered"
-msgstr ""
+msgstr "Sparat i minnet"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2959
 #: /w/templates/quick-add.php:108
 msgid "Filled in: {fields}. Check them before saving."
-msgstr ""
+msgstr "Ifyllt: {fields}. Kontrollera dem innan du sparar."
 
 #: /w/src/modules/transactions/TransactionsModule.js:2960
 msgid ""
 "Nothing was filled in — the fields already had values. Clear one and scan "
 "again to use the receipt."
 msgstr ""
+"Inget fylldes i eftersom fälten redan hade värden. Töm ett och skanna igen "
+"för att använda kvittot."
 
 #: /w/src/modules/transactions/TransactionsModule.js:2964
 msgid "Read {count} items from the receipt."
-msgstr ""
+msgstr "Läste {count} poster från kvittot."
 
 #: /w/src/modules/transactions/TransactionsModule.js:2967
 msgid "The items do not add up to the total — worth a look."
-msgstr ""
+msgstr "Posterna summerar inte till totalsumman – kontrollera dem."
 
 #: /w/src/modules/transactions/TransactionsModule.js:2970
 msgid "Receipt currency: {currency}."
-msgstr ""
+msgstr "Kvittots valuta: {currency}."
 
 #: /w/src/modules/transactions/TransactionsModule.js:2972
 #: /w/templates/quick-add.php:109
 msgid "The photo will be attached when you save."
-msgstr ""
+msgstr "Fotot bifogas när du sparar."
 
 #: /w/src/modules/transactions/TransactionsModule.js:2990
 msgid ""
 "These items cannot be split individually: they do not add up to the total, "
 "so the parts would not balance."
 msgstr ""
+"Dessa poster kan inte delas upp var för sig. De summerar inte till totalen, "
+"så delarna skulle inte gå ihop."
 
 #: /w/src/modules/transactions/TransactionsModule.js:2999
 msgid "Split into {count} lines"
-msgstr ""
+msgstr "Uppdelat i {count} rader"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3001
 msgid "the savings as a negative line"
-msgstr ""
+msgstr "rabatten som en negativ rad"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3002
 msgid "the tax as its own line"
-msgstr ""
+msgstr "skatten som en egen rad"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3004
 msgid " and "
-msgstr ""
+msgstr " och "
 
 #: /w/src/modules/transactions/TransactionsModule.js:3004
 msgid "One line per item, plus {extras}"
-msgstr ""
+msgstr "En rad per post, plus {extras}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3005
 msgid "One line per item on the receipt"
-msgstr ""
+msgstr "En rad per post på kvittot"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3066
 msgid "Select receipt"
-msgstr ""
+msgstr "Välj kvitto"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3104
 msgid "No receipts yet — they are attached when you save."
@@ -15569,22 +15573,22 @@ msgstr "Inga kvitton ännu – de bifogas när du sparar."
 
 #: /w/src/modules/transactions/TransactionsModule.js:3112
 msgid "on save"
-msgstr ""
+msgstr "vid sparande"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3113
 #: /w/src/modules/transactions/TransactionsModule.js:3169
 #: /w/templates/quick-add.php:28
 msgid "Remove attachment"
-msgstr ""
+msgstr "Ta bort bilaga"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3161
 #: /w/templates/quick-add.php:21
 msgid "Receipt"
-msgstr ""
+msgstr "Kvitto"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3163
 msgid "The file no longer exists in your Files"
-msgstr ""
+msgstr "Filen finns inte längre bland dina filer"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3171
 msgid "No receipts attached"
@@ -15597,10 +15601,12 @@ msgid ""
 "amount, type, account or date will make past reconciliations no longer "
 "match. Continue?"
 msgstr ""
+"Transaktionen stämdes av mot ett kontoutdrag. Om du ändrar belopp, typ, "
+"konto eller datum stämmer tidigare avstämningar inte längre. Fortsätta?"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3277
 msgid "Please select destination account"
-msgstr ""
+msgstr "Välj mottagarkonto"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3281
 msgid "Cannot transfer to same account"
@@ -15612,7 +15618,7 @@ msgstr "Överföringen har skapats"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3445
 msgid "The transaction was saved, but {count} receipt(s) could not be attached"
-msgstr ""
+msgstr "Transaktionen sparades, men {count} kvitton kunde inte bifogas"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3449
 msgid "Transaction created"
@@ -15620,48 +15626,48 @@ msgstr "Transaktionen har skapats"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3727
 msgid "Fully allocated"
-msgstr ""
+msgstr "Helt fördelat"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3728
 msgid "Remaining: {amount}"
-msgstr ""
+msgstr "Återstår: {amount}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3753
 msgid "Auto-calculated from the transaction total minus the other splits"
-msgstr ""
+msgstr "Beräknas automatiskt från transaktionens total minus övriga delposter"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3756
 msgid "Amount (remaining)"
-msgstr ""
+msgstr "Belopp (återstående)"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3810
 msgid "A split needs at least two parts with an amount."
-msgstr ""
+msgstr "En uppdelning kräver minst två delar med belopp."
 
 #: /w/src/modules/transactions/TransactionsModule.js:3816
 msgid "Split amounts must add up to the transaction total ({total})."
-msgstr ""
+msgstr "Delposternas belopp måste summera till transaktionens total ({total})."
 
 #: /w/src/modules/transactions/TransactionsModule.js:3892
 msgid "The transaction was saved, but not split: {reason}"
-msgstr ""
+msgstr "Transaktionen sparades men delades inte upp: {reason}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3893
 msgid "The transaction was saved, but its splits could not be stored"
-msgstr ""
+msgstr "Transaktionen sparades men dess delposter kunde inte sparas"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3899
 #: /w/src/modules/transactions/TransactionsModule.js:3921
 msgid "Are you sure you want to delete this transaction?"
-msgstr ""
+msgstr "Vill du ta bort transaktionen?"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3908
 msgid "This will decrease the account balance by {amount}."
-msgstr ""
+msgstr "Detta minskar kontosaldot med {amount}."
 
 #: /w/src/modules/transactions/TransactionsModule.js:3909
 msgid "This will increase the account balance by {amount}."
-msgstr ""
+msgstr "Detta ökar kontosaldot med {amount}."
 
 #: /w/src/modules/transactions/TransactionsModule.js:3916
 msgid ""
@@ -15669,100 +15675,116 @@ msgid ""
 "it removes the scheduled entry until the bill is next paid; the bill itself "
 "stays, and the account balance does not change. Are you sure?"
 msgstr ""
+"Detta är en kommande betalning av en räkning, inte pengar som har flyttats. "
+"Om du tar bort den försvinner den schemalagda posten tills räkningen betalas "
+"nästa gång. Räkningen finns kvar och saldot ändras inte. Är du säker?"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3917
 msgid ""
 "This transaction is scheduled and not in the account balance yet, so the "
 "balance does not change. Are you sure you want to delete it?"
 msgstr ""
+"Transaktionen är schemalagd och ingår ännu inte i kontosaldot, så saldot "
+"ändras inte. Vill du ta bort den?"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3919
 msgid "This transaction was auto-generated from a bill payment."
-msgstr ""
+msgstr "Transaktionen skapades automatiskt från en räkning."
 
 #: /w/src/modules/transactions/TransactionsModule.js:3919
 msgid ""
 "If this is a real payment, deleting it will cause your balance to diverge "
 "from your bank statement. Are you sure?"
 msgstr ""
+"Om det här är en verklig betalning kommer saldot att avvika från "
+"kontoutdraget om du tar bort den. Är du säker?"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3930
 msgid ""
 "This transaction funds a pension contribution. Deleting it will unlink it "
 "from that contribution (the contribution itself is kept)."
 msgstr ""
+"Transaktionen finansierar en pensionsinbetalning. Om du tar bort den bryts "
+"länken till inbetalningen, som finns kvar."
 
 #: /w/src/modules/transactions/TransactionsModule.js:3934
 msgid ""
 "This transaction belongs to an investment. Deleting it leaves the investment "
 "as it is, without its cash side."
 msgstr ""
+"Transaktionen tillhör en investering. Om du tar bort den finns investeringen "
+"kvar utan sin kontantdel."
 
 #: /w/src/modules/transactions/TransactionsModule.js:4085
 msgid "Amount ({currency})"
-msgstr ""
+msgstr "Belopp ({currency})"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4086
 msgid "Destination Amount ({currency})"
-msgstr ""
+msgstr "Mottaget belopp ({currency})"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4280
 msgid "Transaction linked to {bill}"
-msgstr ""
+msgstr "Transaktion länkad till {bill}"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4304
 msgid ""
 "Unlink this transaction from its bill? It stays in the account, but the bill "
 "no longer counts it as a payment."
 msgstr ""
+"Ta bort länken mellan transaktionen och räkningen? Den stannar på kontot men "
+"räknas inte längre som betalning av räkningen."
 
 #: /w/src/modules/transactions/TransactionsModule.js:4323
 msgid "Transaction unlinked from its bill"
-msgstr ""
+msgstr "Länken till räkningen togs bort"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4356
 #: /w/templates/index.php:7928
 msgid "Date:"
-msgstr ""
+msgstr "Datum:"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4364
 msgid "Total Amount:"
-msgstr ""
+msgstr "Totalt belopp:"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4594
 msgid "Date window (days):"
-msgstr ""
+msgstr "Datumintervall (dagar):"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4599
 msgid ""
 "Matches must be within this many days of each other. Use 0 for exact date "
 "match."
 msgstr ""
+"Matchningar måste ligga inom så många dagar från varandra. Använd 0 för "
+"exakt datum."
 
 #: /w/src/modules/transactions/TransactionsModule.js:4602
 msgid "Matching mode:"
-msgstr ""
+msgstr "Matchningsläge:"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4607
 msgid "Auto-link exact matches"
-msgstr ""
+msgstr "Länka exakta matchningar automatiskt"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4608
 msgid "Single-match pairs linked automatically. Multi-match shown for review."
 msgstr ""
+"Par med en enda träff länkas automatiskt. Flera träffar visas för granskning."
 
 #: /w/src/modules/transactions/TransactionsModule.js:4614
 msgid "Review all matches"
-msgstr ""
+msgstr "Granska alla matchningar"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4615
 msgid "All candidates shown for your confirmation before linking."
-msgstr ""
+msgstr "Alla kandidater visas för bekräftelse innan de länkas."
 
 #: /w/src/modules/transactions/TransactionsModule.js:4647
 #: /w/templates/index.php:7866
 msgid "Scanning for matching transactions..."
-msgstr ""
+msgstr "Skannar efter matchande transaktioner …"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4658
 #: /w/templates/index.php:7899
@@ -15771,7 +15793,7 @@ msgstr "Inga matchande transaktioner hittades."
 
 #: /w/src/modules/transactions/TransactionsModule.js:4673
 msgid "Failed to scan for matches. Please try again."
-msgstr ""
+msgstr "Det gick inte att skanna efter matchningar. Försök igen."
 
 #: /w/src/modules/transactions/TransactionsModule.js:4693
 msgid "Linking %n exact match pair..."
@@ -15781,13 +15803,14 @@ msgstr[1] "Länkar %n exakt matchande par ..."
 
 #: /w/src/modules/transactions/TransactionsModule.js:4761
 msgid "Exact Matches"
-msgstr ""
+msgstr "Exakta matchningar"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4762
 msgid ""
 "These transactions have exactly one match. Uncheck any you don't want to "
 "link."
 msgstr ""
+"Dessa transaktioner har exakt en matchning. Avmarkera dem du inte vill länka."
 
 #: /w/src/modules/transactions/TransactionsModule.js:4888
 msgid "Select a match (%n option):"
@@ -15797,7 +15820,7 @@ msgstr[1] "Välj en matchning (%n alternativ):"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4892
 msgid "Link Selected"
-msgstr ""
+msgstr "Länka markerade"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4920
 msgid "No matches selected"
@@ -15805,7 +15828,7 @@ msgstr "Inga matchningar valda"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4927
 msgid "Linking..."
-msgstr ""
+msgstr "Länkar …"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4934
 msgid "Linked %n pair"
@@ -15821,20 +15844,20 @@ msgstr[1] "%n misslyckades"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4948
 msgid "Linked Pairs"
-msgstr ""
+msgstr "Länkade par"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4949
 msgid "These transactions have been linked. Click Undo to unlink a pair."
-msgstr ""
+msgstr "Transaktionerna har länkats. Klicka på Ångra för att ta bort en länk."
 
 #: /w/src/modules/transactions/TransactionsModule.js:4986
 #: /w/templates/index.php:7906
 msgid "Confirm Selected"
-msgstr ""
+msgstr "Bekräfta markerade"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5013
 msgid "Match undone"
-msgstr ""
+msgstr "Matchningen ångrades"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5015
 msgid "Failed to undo match"
@@ -15842,20 +15865,20 @@ msgstr "Det gick inte att ångra matchningen"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5024
 msgid "Please select a match first"
-msgstr ""
+msgstr "Välj först en matchning"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5052
 msgid "Transactions linked"
-msgstr ""
+msgstr "Transaktionerna länkades"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5199
 msgid "Enter description..."
-msgstr ""
+msgstr "Ange beskrivning …"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5229
 #: /w/src/utils/userPicker.js:66 /w/templates/index.php:8089
 msgid "Type to search..."
-msgstr ""
+msgstr "Skriv för att söka …"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5286
 msgid "No categories found"
@@ -15867,15 +15890,15 @@ msgstr "Inga etiketter"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5681
 msgid "Error loading tags"
-msgstr ""
+msgstr "Fel vid inläsning av etiketter"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5897
 msgid "Find Duplicate Transactions"
-msgstr ""
+msgstr "Hitta dubblerade transaktioner"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5903
 msgid "Scanning for duplicates..."
-msgstr ""
+msgstr "Skannar efter dubbletter …"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5951
 msgid "No duplicate transactions found."
@@ -15883,7 +15906,7 @@ msgstr "Inga dubbletttransaktioner hittades."
 
 #: /w/src/modules/transactions/TransactionsModule.js:5962
 msgid "Failed to scan for duplicates. Please try again."
-msgstr ""
+msgstr "Det gick inte att skanna efter dubbletter. Försök igen."
 
 #: /w/src/modules/transactions/TransactionsModule.js:5980
 #: /w/src/modules/transactions/TransactionsModule.js:6086
@@ -15897,7 +15920,7 @@ msgstr "väntande"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5994
 msgid "Bill payments with a bank row beside them"
-msgstr ""
+msgstr "Räkningsbetalningar med en motsvarande bankrad"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5995
 msgid ""
@@ -15906,26 +15929,30 @@ msgid ""
 "and text, and gives it the bill, its category and tags. The booked payment "
 "is deleted."
 msgstr ""
+"Varje räkningsbetalning nedan har en bankrad med samma belopp inom några "
+"dagar, så pengarna kan räknas två gånger. Vid sammanslagning behålls "
+"bankraden med sitt datum och sin text och får räkningen, kategorin och "
+"etiketterna. Den bokförda betalningen tas bort."
 
 #: /w/src/modules/transactions/TransactionsModule.js:6006
 msgid "bill, not yet paid"
-msgstr ""
+msgstr "räkning, ännu inte betald"
 
 #: /w/src/modules/transactions/TransactionsModule.js:6006
 msgid "booked by the bill"
-msgstr ""
+msgstr "bokförd av räkningen"
 
 #: /w/src/modules/transactions/TransactionsModule.js:6007
 msgid "from the bank"
-msgstr ""
+msgstr "från banken"
 
 #: /w/src/modules/transactions/TransactionsModule.js:6012
 msgid "Merge"
-msgstr ""
+msgstr "Slå samman"
 
 #: /w/src/modules/transactions/TransactionsModule.js:6032
 msgid "Payment merged into the bank row"
-msgstr ""
+msgstr "Betalningen slogs samman med bankraden"
 
 #: /w/src/modules/transactions/TransactionsModule.js:6054
 msgid ""
@@ -15933,16 +15960,19 @@ msgid ""
 "The oldest transaction in each group is kept by default. Review and adjust "
 "the selection, then delete the checked items."
 msgstr ""
+"Hittade {groupCount} grupper med {duplicateCount} misstänkta dubbletter. Den "
+"äldsta transaktionen i varje grupp behålls som standard. Granska och justera "
+"markeringen och ta sedan bort de markerade posterna."
 
 #: /w/src/modules/transactions/TransactionsModule.js:6057
 #: /w/src/modules/transactions/TransactionsModule.js:6202
 #: /w/templates/index.php:2012
 msgid "Delete Selected"
-msgstr ""
+msgstr "Ta bort markerade"
 
 #: /w/src/modules/transactions/TransactionsModule.js:6083
 msgid "keep"
-msgstr ""
+msgstr "behåll"
 
 #: /w/src/modules/transactions/TransactionsModule.js:6084
 msgid "bill"
@@ -15979,7 +16009,7 @@ msgstr[1] "%n dubbletter av transaktioner borttagna"
 
 #: /w/src/modules/transactions/TransactionsModule.js:6189
 msgid "All duplicates have been resolved."
-msgstr ""
+msgstr "Alla dubbletter har hanterats."
 
 #: /w/src/modules/transactions/TransactionsModule.js:6198
 msgid "Failed to delete duplicates"
@@ -15988,6 +16018,7 @@ msgstr "Det gick inte att ta bort dubbletter"
 #: /w/src/modules/transactions/transactionRow.js:72
 msgid "Future transaction — not counted in the current balance until it occurs"
 msgstr ""
+"Framtida transaktion – räknas inte in i aktuellt saldo förrän den inträffar"
 
 #: /w/src/modules/transactions/transactionRow.js:72 /w/templates/index.php:1559
 #: /w/templates/index.php:1725
@@ -15996,11 +16027,11 @@ msgstr "Schemalagd"
 
 #: /w/src/modules/transactions/transactionRow.js:75
 msgid "Not yet posted by your bank"
-msgstr ""
+msgstr "Ännu inte bokförd av banken"
 
 #: /w/src/modules/transactions/transactionRow.js:78
 msgid "Excluded from forecast (extraordinary / one-time)"
-msgstr ""
+msgstr "Utelämnad från prognosen (extraordinär / engångspost)"
 
 #: /w/src/modules/transactions/transactionRow.js:78
 msgid "No forecast"
@@ -16014,42 +16045,46 @@ msgstr[1] "%n kvitton bifogade"
 
 #: /w/src/modules/transactions/transactionRow.js:94
 msgid "Transfer {direction} {account}"
-msgstr ""
+msgstr "Överföring {direction} {account}"
 
 #: /w/src/modules/transactions/transactionRow.js:97
 msgid "Click to view linked transaction in {account}"
-msgstr ""
+msgstr "Klicka för att visa länkad transaktion i {account}"
 
 #: /w/src/modules/transactions/transactionRow.js:98
 msgid "Linked transfer"
-msgstr ""
+msgstr "Länkad överföring"
 
 #: /w/src/modules/transactions/transactionRow.js:107
 msgid ""
 "Part of a split transaction. The amount shown is the part that matches your "
 "filters."
 msgstr ""
+"Del av en uppdelad transaktion. Beloppet som visas är den del som matchar "
+"dina filter."
 
 #: /w/src/modules/transactions/transactionRow.js:111
 msgid "Shared expense - unsettled"
-msgstr ""
+msgstr "Delad utgift – oreglerad"
 
 #: /w/src/modules/transactions/transactionRow.js:113
 msgid "Shared expense - settled"
-msgstr ""
+msgstr "Delad utgift – reglerad"
 
 #: /w/src/modules/transactions/transactionRow.js:116
 msgid "Funds a pension contribution — excluded from spending"
-msgstr ""
+msgstr "Finansierar en pensionsinbetalning – utelämnas från utgifter"
 
 #: /w/src/modules/transactions/transactionRow.js:121
 msgid "Buys or sells an investment, so it is not counted as spending or income"
 msgstr ""
+"Köper eller säljer en investering och räknas därför inte som utgift eller "
+"inkomst"
 
 #: /w/src/modules/transactions/transactionRow.js:304
 #: /w/src/modules/transactions/transactionRow.js:380
 msgid "of {total}"
-msgstr ""
+msgstr "av {total}"
 
 #: /w/src/modules/transactions/transactionRow.js:314
 msgid "Delete transaction"
