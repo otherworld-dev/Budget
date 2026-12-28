@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 14:34+0000\n"
+"PO-Revision-Date: 2026-12-28 14:35+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -71,7 +71,7 @@ msgstr "Konto"
 
 #: /w/lib/Controller/AccountController.php:117
 msgid "Invalid JSON data or empty request"
-msgstr ""
+msgstr "Ogiltiga JSON-data eller tom begäran"
 
 #: /w/lib/Controller/AccountController.php:129
 msgid "Account type is required and cannot be empty"
@@ -81,13 +81,13 @@ msgstr ""
 #: /w/lib/Controller/AccountController.php:326
 #, php-format
 msgid "Invalid account type: %1$s"
-msgstr ""
+msgstr "Ogiltig kontotyp: %1$s"
 
 #: /w/lib/Controller/AccountController.php:142
 #: /w/lib/Controller/AccountController.php:335
 #, php-format
 msgid "Invalid currency: %1$s"
-msgstr ""
+msgstr "Ogiltig valuta: %1$s"
 
 #: /w/lib/Controller/AccountController.php:148
 #: /w/src/modules/accounts/AccountsModule.js:30 /w/templates/index.php:1176
@@ -108,25 +108,25 @@ msgstr ""
 #: /w/lib/Controller/AccountController.php:364
 #, php-format
 msgid "Invalid routing number: %1$s"
-msgstr ""
+msgstr "Ogiltigt routingnummer: %1$s"
 
 #: /w/lib/Controller/AccountController.php:233
 #: /w/lib/Controller/AccountController.php:377
 #, php-format
 msgid "Invalid sort code: %1$s"
-msgstr ""
+msgstr "Ogiltig bankkod: %1$s"
 
 #: /w/lib/Controller/AccountController.php:241
 #: /w/lib/Controller/AccountController.php:390
 #, php-format
 msgid "Invalid IBAN: %1$s"
-msgstr ""
+msgstr "Ogiltigt IBAN: %1$s"
 
 #: /w/lib/Controller/AccountController.php:249
 #: /w/lib/Controller/AccountController.php:403
 #, php-format
 msgid "Invalid SWIFT/BIC: %1$s"
-msgstr ""
+msgstr "Ogiltig SWIFT/BIC: %1$s"
 
 #: /w/lib/Controller/AccountController.php:292
 msgid "Failed to create account"
@@ -141,7 +141,7 @@ msgstr "Det gick inte att skapa konto"
 #: /w/lib/Controller/RecurringIncomeController.php:602
 #: /w/lib/Controller/RecurringIncomeController.php:608
 msgid "Invalid request data"
-msgstr ""
+msgstr "Ogiltiga begärandedata"
 
 #: /w/lib/Controller/AccountController.php:511
 #: /w/lib/Controller/ApiV1TransactionController.php:1417
@@ -209,11 +209,11 @@ msgstr ""
 #: /w/lib/Controller/AccountController.php:930
 #: /w/src/modules/accounts/AccountsModule.js:1451
 msgid "Invalid compounding frequency"
-msgstr ""
+msgstr "Ogiltigt intervall för räntesammansättning"
 
 #: /w/lib/Controller/AccountController.php:934
 msgid "Invalid date format. Use YYYY-MM-DD"
-msgstr ""
+msgstr "Ogiltigt datumformat. Använd YYYY-MM-DD"
 
 #: /w/lib/Controller/AccountController.php:942
 msgid "Failed to add interest rate"
@@ -281,7 +281,7 @@ msgstr "Det gick inte att hämta kommande räkningar"
 #: /w/lib/Controller/CombinedBudgetController.php:43
 #: /w/lib/Controller/EnvelopeMoveController.php:89
 msgid "Invalid month format. Use YYYY-MM"
-msgstr ""
+msgstr "Ogiltigt månadsformat. Använd YYYY-MM"
 
 #: /w/lib/Controller/ApiV1BudgetController.php:71
 #: /w/lib/Controller/CategoryController.php:830
@@ -292,7 +292,7 @@ msgstr "Det gick inte att hämta gällande budgetar"
 #: /w/lib/Controller/CategoryController.php:188
 #: /w/lib/Controller/CategoryController.php:280
 msgid "Invalid category type. Must be income or expense"
-msgstr ""
+msgstr "Ogiltig kategorityp. Måste vara income eller expense"
 
 #: /w/lib/Controller/ApiV1CategoryController.php:81
 #: /w/lib/Controller/CategoryController.php:97
@@ -340,7 +340,7 @@ msgstr "Det gick inte att hämta etiketter"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:115
 msgid "Invalid date. Use the YYYY-MM-DD format"
-msgstr ""
+msgstr "Ogiltigt datum. Använd formatet YYYY-MM-DD"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:156
 #: /w/lib/Controller/ApiV1TransactionController.php:373
@@ -355,12 +355,12 @@ msgstr "Det gick inte att hämta transaktioner"
 #: /w/lib/Controller/TransactionController.php:337
 #: /w/lib/Controller/TransactionController.php:453
 msgid "Invalid transaction type. Must be credit or debit"
-msgstr ""
+msgstr "Ogiltig transaktionstyp. Måste vara credit eller debit"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:212
 #: /w/lib/Controller/TransactionController.php:505
 msgid "Invalid status. Must be cleared, scheduled or pending"
-msgstr ""
+msgstr "Ogiltig status. Måste vara cleared, scheduled eller pending"
 
 #: /w/lib/Controller/ApiV1TransactionController.php:223
 #, php-format
@@ -607,7 +607,7 @@ msgstr ""
 #: /w/lib/Controller/PensionController.php:409
 #: /w/lib/Controller/TransactionController.php:1423
 msgid "Invalid JSON data"
-msgstr ""
+msgstr "Ogiltiga JSON-data"
 
 #: /w/lib/Controller/AssetController.php:117
 #: /w/lib/Controller/PensionController.php:131
@@ -618,7 +618,7 @@ msgstr ""
 #: /w/lib/Controller/AssetController.php:217
 #, php-format
 msgid "Invalid asset type. Must be one of: %1$s"
-msgstr ""
+msgstr "Ogiltig tillgångstyp. Måste vara en av: %1$s"
 
 #: /w/lib/Controller/AssetController.php:145
 #: /w/lib/Controller/AssetController.php:232
@@ -751,7 +751,7 @@ msgstr ""
 
 #: /w/lib/Controller/BankSyncController.php:102
 msgid "Invalid country code"
-msgstr ""
+msgstr "Ogiltig landskod"
 
 #: /w/lib/Controller/BankSyncController.php:110
 msgid "API credentials required"
@@ -771,7 +771,7 @@ msgstr ""
 
 #: /w/lib/Controller/BankSyncController.php:163
 msgid "Invalid provider"
-msgstr ""
+msgstr "Ogiltig leverantör"
 
 #: /w/lib/Controller/BankSyncController.php:197
 msgid "Failed to connect bank"
@@ -877,7 +877,7 @@ msgstr ""
 #: /w/lib/Controller/BillController.php:262
 #: /w/lib/Controller/BillController.php:708 /w/lib/Service/BillService.php:214
 msgid "Invalid amount type"
-msgstr ""
+msgstr "Ogiltig beloppstyp"
 
 #: /w/lib/Controller/BillController.php:267
 msgid "Name and amount are required"
@@ -898,7 +898,7 @@ msgstr ""
 #: /w/lib/Controller/BillController.php:755 /w/lib/Service/BillService.php:1076
 #: /w/src/modules/transfers/TransfersModule.js:881
 msgid "Cannot transfer to the same account"
-msgstr ""
+msgstr "Det går inte att överföra till samma konto"
 
 #: /w/lib/Controller/BillController.php:350
 #: /w/lib/Controller/BillController.php:517
@@ -1086,7 +1086,7 @@ msgstr "Det gick inte att skapa räkningar från upptäckta mönster"
 #: /w/lib/Controller/BillController.php:1502
 #: /w/lib/Controller/YearPlanController.php:40
 msgid "Invalid year"
-msgstr ""
+msgstr "Ogiltigt år"
 
 #: /w/lib/Controller/BillController.php:1483
 msgid "Failed to generate annual overview"
@@ -1216,7 +1216,7 @@ msgstr ""
 
 #: /w/lib/Controller/BillController.php:2024
 msgid "Invalid JSON in custom recurrence pattern"
-msgstr ""
+msgstr "Ogiltig JSON i det anpassade återkommandemönstret"
 
 #: /w/lib/Controller/BillController.php:2031
 msgid "Custom recurrence pattern must be a JSON object"
@@ -1339,6 +1339,7 @@ msgstr "Kategori"
 #: /w/lib/Controller/CategoryController.php:307
 msgid "Invalid budget period. Must be monthly, weekly, yearly, or quarterly"
 msgstr ""
+"Ogiltig budgetperiod. Måste vara monthly, weekly, yearly eller quarterly"
 
 #: /w/lib/Controller/CategoryController.php:363
 #: /w/src/modules/categories/CategoriesModule.js:1554
@@ -1361,7 +1362,7 @@ msgstr ""
 #: /w/lib/Controller/CategoryController.php:423
 #: /w/lib/Controller/CategoryController.php:868
 msgid "Invalid budget period"
-msgstr ""
+msgstr "Ogiltig budgetperiod"
 
 #: /w/lib/Controller/CategoryController.php:489
 #: /w/src/modules/categories/CategoriesModule.js:2727
@@ -1370,7 +1371,7 @@ msgstr ""
 
 #: /w/lib/Controller/CategoryController.php:516
 msgid "Invalid position"
-msgstr ""
+msgstr "Ogiltig position"
 
 #: /w/lib/Controller/CategoryController.php:534
 msgid ""
@@ -1479,7 +1480,7 @@ msgstr "Det gick inte att hämta skuldsammanfattning"
 
 #: /w/lib/Controller/DebtController.php:96
 msgid "Invalid strategy. Must be \"avalanche\" or \"snowball\""
-msgstr ""
+msgstr "Ogiltig strategi. Måste vara ”avalanche” eller ”snowball”"
 
 #: /w/lib/Controller/DebtController.php:104
 #: /w/lib/Controller/DebtController.php:153
@@ -1511,7 +1512,7 @@ msgstr ""
 #: /w/lib/Controller/DebtScenarioController.php:83
 #: /w/lib/Controller/DebtScenarioController.php:134
 msgid "Invalid strategy"
-msgstr ""
+msgstr "Ogiltig strategi"
 
 #: /w/lib/Controller/DebtScenarioController.php:86
 #: /w/lib/Controller/DebtScenarioController.php:137
@@ -1565,7 +1566,7 @@ msgstr ""
 
 #: /w/lib/Controller/EnableBankingController.php:84
 msgid "Invalid private key"
-msgstr ""
+msgstr "Ogiltig privat nyckel"
 
 #: /w/lib/Controller/EnableBankingController.php:87
 msgid "Failed to save Enable Banking keys"
@@ -1693,13 +1694,13 @@ msgstr ""
 #: /w/lib/Controller/GoalsController.php:295
 #: /w/lib/Service/GranularShareService.php:241
 msgid "Invalid tag ID"
-msgstr ""
+msgstr "Ogiltigt etikett-ID"
 
 #: /w/lib/Controller/GoalsController.php:173
 #: /w/lib/Controller/GoalsController.php:227
 #: /w/lib/Controller/GoalsController.php:300
 msgid "Invalid account ID"
-msgstr ""
+msgstr "Ogiltigt konto-ID"
 
 #: /w/lib/Controller/GoalsController.php:203
 msgid "Failed to create goal"
@@ -1848,18 +1849,18 @@ msgstr ""
 #: /w/lib/Controller/ImportRuleController.php:271
 #, php-format
 msgid "Invalid field. Must be one of: %1$s"
-msgstr ""
+msgstr "Ogiltigt fält. Måste vara ett av: %1$s"
 
 #: /w/lib/Controller/ImportRuleController.php:166
 #: /w/lib/Controller/ImportRuleController.php:279
 #, php-format
 msgid "Invalid match type. Must be one of: %1$s"
-msgstr ""
+msgstr "Ogiltig matchningstyp. Måste vara en av: %1$s"
 
 #: /w/lib/Controller/ImportRuleController.php:173
 #: /w/lib/Controller/ImportRuleController.php:288
 msgid "Invalid regex pattern"
-msgstr ""
+msgstr "Ogiltigt reguljärt uttryck"
 
 #: /w/lib/Controller/ImportRuleController.php:219
 msgid "Failed to create import rule"
@@ -2088,7 +2089,7 @@ msgstr ""
 #: /w/lib/Controller/PensionController.php:242
 #, php-format
 msgid "Invalid pension type. Must be one of: %1$s"
-msgstr ""
+msgstr "Ogiltig pensionstyp. Måste vara en av: %1$s"
 
 #: /w/lib/Controller/PensionController.php:164
 #: /w/lib/Controller/PensionController.php:262
@@ -2502,7 +2503,7 @@ msgstr "Det gick inte att ta bort engångsposten"
 #: /w/lib/Controller/RunwayController.php:107
 #, php-format
 msgid "Invalid value for %1$s."
-msgstr ""
+msgstr "Ogiltigt värde för %1$s."
 
 #: /w/lib/Controller/RunwayController.php:119
 msgid "One-off"
@@ -2550,13 +2551,13 @@ msgstr "Det gick inte att hämta inställning"
 #: /w/lib/Controller/SettingController.php:338
 #, php-format
 msgid "Invalid receipts folder: %1$s"
-msgstr ""
+msgstr "Ogiltig kvittomapp: %1$s"
 
 #: /w/lib/Controller/SettingController.php:275
 #: /w/lib/Controller/SettingController.php:345
 #, php-format
 msgid "Invalid import folder: %1$s"
-msgstr ""
+msgstr "Ogiltig importmapp: %1$s"
 
 #: /w/lib/Controller/SettingController.php:290
 msgid "Settings updated successfully"
@@ -2580,12 +2581,12 @@ msgstr "Det gick inte att uppdatera inställning"
 
 #: /w/lib/Controller/SettingController.php:394
 msgid "Invalid colour setting"
-msgstr ""
+msgstr "Ogiltig färginställning"
 
 #: /w/lib/Controller/SettingController.php:445
 #, php-format
 msgid "Invalid runway setting: %1$s"
-msgstr ""
+msgstr "Ogiltig inställning för ekonomisk räckvidd: %1$s"
 
 #: /w/lib/Controller/SettingController.php:551
 msgid "Setting reset to default"
@@ -2743,7 +2744,7 @@ msgstr ""
 
 #: /w/lib/Controller/SetupController.php:290 /w/src/main.js:2043
 msgid "Could not update the ignored duplicates"
-msgstr ""
+msgstr "Det gick inte att uppdatera de ignorerade dubbletterna"
 
 #: /w/lib/Controller/SetupController.php:405
 msgid "Failed to get system info"
@@ -2801,7 +2802,7 @@ msgstr "Det gick inte att hämta delningskonfiguration"
 
 #: /w/lib/Controller/ShareController.php:225
 msgid "Invalid entity IDs"
-msgstr ""
+msgstr "Ogiltiga entitets-ID:n"
 
 #: /w/lib/Controller/ShareController.php:246
 msgid "Failed to update share configuration"
@@ -3173,7 +3174,7 @@ msgstr ""
 #: /w/lib/Controller/TransactionController.php:1170
 #, php-format
 msgid "Invalid fields: %1$s"
-msgstr ""
+msgstr "Ogiltiga fält: %1$s"
 
 #: /w/lib/Controller/TransactionController.php:1220
 msgid "Failed to bulk edit transactions"
@@ -3193,7 +3194,7 @@ msgstr "Det gick inte att läsa in etikettalternativ"
 
 #: /w/lib/Controller/TransactionController.php:1349
 msgid "Invalid splits data"
-msgstr ""
+msgstr "Ogiltiga data för uppdelningar"
 
 #: /w/lib/Controller/TransactionController.php:1364
 #: /w/lib/Service/TransactionSplitService.php:70
@@ -3901,6 +3902,8 @@ msgid ""
 "Cannot delete account with existing transactions. Please delete all "
 "transactions first."
 msgstr ""
+"Det går inte att ta bort ett konto med befintliga transaktioner. Ta först "
+"bort alla transaktioner."
 
 #: /w/lib/Service/AccountService.php:333
 msgid "This page is out of date. Please reload it before editing this account."
@@ -4048,11 +4051,11 @@ msgstr ""
 
 #: /w/lib/Service/BillService.php:2127 /w/lib/Service/BillService.php:2228
 msgid "Cannot skip a one-time bill"
-msgstr ""
+msgstr "Det går inte att hoppa över en engångsräkning"
 
 #: /w/lib/Service/BillService.php:2131
 msgid "Cannot skip an inactive bill"
-msgstr ""
+msgstr "Det går inte att hoppa över en inaktiv räkning"
 
 #: /w/lib/Service/BillService.php:2235
 msgid "That date is after the bill's next due date"
@@ -4110,7 +4113,7 @@ msgstr ""
 
 #: /w/lib/Service/BulkTransferService.php:71
 msgid "Could not be linked"
-msgstr ""
+msgstr "Det gick inte att länka"
 
 #: /w/lib/Service/BulkTransferService.php:93
 msgid "Not found, or in an account you can only view"
@@ -4160,6 +4163,8 @@ msgid ""
 "Cannot delete this category because it has transactions assigned to it. "
 "Please reassign or delete them first."
 msgstr ""
+"Det går inte att ta bort kategorin eftersom den har tilldelade "
+"transaktioner. Tilldela dem en annan kategori eller ta bort dem först."
 
 #: /w/lib/Service/CategoryService.php:374
 msgid "This category has subcategories, so only its owner can delete it"
@@ -4458,12 +4463,12 @@ msgstr "Utgift"
 #: /w/lib/Service/GranularShareService.php:472
 #, php-format
 msgid "Invalid entity type: %1$s"
-msgstr ""
+msgstr "Ogiltig entitetstyp: %1$s"
 
 #: /w/lib/Service/GranularShareService.php:477
 #, php-format
 msgid "Invalid permission: %1$s"
-msgstr ""
+msgstr "Ogiltig behörighet: %1$s"
 
 #: /w/lib/Service/GranularShareService.php:483
 #: /w/lib/Service/ShareService.php:202
@@ -4486,7 +4491,7 @@ msgstr ""
 #: /w/lib/Service/Import/FileValidator.php:108
 #, php-format
 msgid "Invalid file type. Expected %1$s for .%2$s file, got: %3$s"
-msgstr ""
+msgstr "Ogiltig filtyp. Förväntade %1$s för filen .%2$s, fick: %3$s"
 
 #: /w/lib/Service/Import/FileValidator.php:120
 msgid "File is empty or unreadable."
@@ -4640,7 +4645,7 @@ msgstr ""
 #: /w/lib/Service/ImportService.php:2317
 #, php-format
 msgid "Could not resolve account: %1$s"
-msgstr ""
+msgstr "Det gick inte att hitta kontot: %1$s"
 
 #: /w/lib/Service/ImportService.php:3226
 #, php-format
@@ -4811,15 +4816,15 @@ msgstr ""
 #: /w/lib/Service/ManualExchangeRateService.php:62
 #, php-format
 msgid "Invalid currency code: %1$s"
-msgstr ""
+msgstr "Ogiltig valutakod: %1$s"
 
 #: /w/lib/Service/ManualExchangeRateService.php:67
 msgid "Cannot set a manual rate for EUR"
-msgstr ""
+msgstr "Det går inte att ange en manuell kurs för EUR"
 
 #: /w/lib/Service/ManualExchangeRateService.php:73
 msgid "Cannot set a manual rate for your base currency"
-msgstr ""
+msgstr "Det går inte att ange en manuell kurs för din basvaluta"
 
 #: /w/lib/Service/ManualExchangeRateService.php:78
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:302
@@ -4830,6 +4835,7 @@ msgstr ""
 #, php-format
 msgid "Cannot convert rate: no exchange rate available for base currency %1$s"
 msgstr ""
+"Det går inte att konvertera kursen: växelkurs saknas för basvalutan %1$s"
 
 #: /w/lib/Service/MigrationService.php:700
 msgid ""
@@ -5015,7 +5021,7 @@ msgstr ""
 #: /w/lib/Service/ReconciliationService.php:72
 #: /w/lib/Service/ReconciliationService.php:104
 msgid "Invalid statement date"
-msgstr ""
+msgstr "Ogiltigt kontoutdragsdatum"
 
 #: /w/lib/Service/ReconciliationService.php:127
 msgid "Too many transactions in one request (max 500)"
@@ -5068,11 +5074,11 @@ msgstr ""
 
 #: /w/lib/Service/RecurringIncomeService.php:789
 msgid "Cannot skip a one-time income"
-msgstr ""
+msgstr "Det går inte att hoppa över en engångsinkomst"
 
 #: /w/lib/Service/RecurringIncomeService.php:792
 msgid "Cannot skip an inactive income"
-msgstr ""
+msgstr "Det går inte att hoppa över en inaktiv inkomst"
 
 #: /w/lib/Service/RecurringIncomeService.php:797
 msgid "This income has no expected date to skip"
@@ -5621,7 +5627,7 @@ msgstr ""
 
 #: /w/lib/Service/ValidationService.php:149
 msgid "Invalid regular expression pattern"
-msgstr ""
+msgstr "Ogiltigt reguljärt uttryck"
 
 #: /w/lib/Service/ValidationService.php:175
 msgid "Color must be a valid hex code (e.g., #FFF or #FFFFFF)"
@@ -5638,11 +5644,11 @@ msgstr ""
 
 #: /w/lib/Service/ValidationService.php:236
 msgid "Invalid IBAN format"
-msgstr ""
+msgstr "Ogiltigt IBAN-format"
 
 #: /w/lib/Service/ValidationService.php:255
 msgid "Invalid IBAN checksum"
-msgstr ""
+msgstr "Ogiltig IBAN-kontrollsumma"
 
 #: /w/lib/Service/ValidationService.php:268
 msgid "Routing number must be 9 digits"
@@ -5650,7 +5656,7 @@ msgstr ""
 
 #: /w/lib/Service/ValidationService.php:280
 msgid "Invalid routing number checksum"
-msgstr ""
+msgstr "Ogiltig kontrollsumma för routingnumret"
 
 #: /w/lib/Service/ValidationService.php:293
 msgid "Sort code must be 6 digits"
@@ -5658,7 +5664,7 @@ msgstr ""
 
 #: /w/lib/Service/ValidationService.php:308
 msgid "Invalid SWIFT/BIC format"
-msgstr ""
+msgstr "Ogiltigt SWIFT/BIC-format"
 
 #: /w/lib/Service/ValidationService.php:312
 msgid "SWIFT/BIC must be 8 or 11 characters"
@@ -5678,20 +5684,20 @@ msgstr ""
 
 #: /w/lib/Service/ValidationService.php:346
 msgid "Invalid currency code"
-msgstr ""
+msgstr "Ogiltig valutakod"
 
 #: /w/lib/Service/ValidationService.php:357
 msgid "Invalid account type"
-msgstr ""
+msgstr "Ogiltig kontotyp"
 
 #: /w/lib/Service/ValidationService.php:370
 #, php-format
 msgid "Invalid frequency. Must be one of: %1$s"
-msgstr ""
+msgstr "Ogiltig frekvens. Måste vara en av: %1$s"
 
 #: /w/lib/Service/ValidationService.php:382
 msgid "Invalid transaction type"
-msgstr ""
+msgstr "Ogiltig transaktionstyp"
 
 #: /w/lib/Service/YearPlanService.php:208
 #: /w/src/modules/assets/AssetsModule.js:111
@@ -6602,7 +6608,7 @@ msgstr ""
 
 #: /w/src/main.js:2372 /w/src/main.js:2376
 msgid "Invalid export file"
-msgstr ""
+msgstr "Ogiltig exportfil"
 
 #: /w/src/main.js:2407
 msgid "Failed to preview file: {error}"
@@ -6848,7 +6854,7 @@ msgstr "Det gick inte att skapa överföring"
 
 #: /w/src/main.js:3536
 msgid "Could not navigate to linked transaction"
-msgstr ""
+msgstr "Det gick inte att navigera till den länkade transaktionen"
 
 #: /w/src/main.js:3611 /w/src/modules/transactions/TransactionsModule.js:4228
 msgid ""
@@ -7137,7 +7143,7 @@ msgstr ""
 
 #: /w/src/modules/accounts/AccountsModule.js:1442
 msgid "Invalid rate. Must be between 0 and 999.9999"
-msgstr ""
+msgstr "Ogiltig ränta. Måste vara mellan 0 och 999,9999"
 
 #: /w/src/modules/accounts/AccountsModule.js:1446
 msgid "Effective date (YYYY-MM-DD)"
@@ -7708,7 +7714,7 @@ msgstr ""
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:396
 msgid "Invalid credentials: {error}"
-msgstr ""
+msgstr "Ogiltiga inloggningsuppgifter: {error}"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:400
 #: /w/src/modules/bank-sync/BankSyncModule.js:498
@@ -7724,7 +7730,7 @@ msgstr ""
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:448
 msgid "Could not read the key file"
-msgstr ""
+msgstr "Det gick inte att läsa nyckelfilen"
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:458
 msgid "Copied"
@@ -8686,7 +8692,7 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:1812
 #: /w/src/modules/rules/RulesModule.js:1437
 msgid "Could not read that file: {error}"
-msgstr ""
+msgstr "Det gick inte att läsa filen: {error}"
 
 #: /w/src/modules/categories/CategoriesModule.js:1838
 msgid ""
@@ -12606,7 +12612,7 @@ msgstr ""
 #: /w/src/modules/rules/RulesModule.js:1132
 #: /w/src/modules/rules/RulesModule.js:1304
 msgid "Invalid criteria: {errors}"
-msgstr ""
+msgstr "Ogiltiga kriterier: {errors}"
 
 #: /w/src/modules/rules/RulesModule.js:951
 msgid "Failed to preview rule: {error}"
@@ -12683,7 +12689,7 @@ msgstr ""
 #: /w/src/modules/rules/RulesModule.js:1144
 #: /w/src/modules/rules/RulesModule.js:1315
 msgid "Invalid actions: {errors}"
-msgstr ""
+msgstr "Ogiltiga åtgärder: {errors}"
 
 #: /w/src/modules/rules/RulesModule.js:1214
 msgid "{count} updated"
@@ -12739,7 +12745,7 @@ msgstr[1] ""
 
 #: /w/src/modules/rules/RulesModule.js:1532
 msgid "Invalid JSON: {error}"
-msgstr ""
+msgstr "Ogiltig JSON: {error}"
 
 #: /w/src/modules/rules/RulesModule.js:1536
 msgid "Rule JSON must be a single object."
@@ -12758,6 +12764,7 @@ msgstr ""
 #: /w/src/modules/rules/RulesModule.js:1666
 msgid "Could not copy automatically — the text is selected, press Ctrl+C"
 msgstr ""
+"Det gick inte att kopiera automatiskt. Texten är markerad, tryck på Ctrl+C."
 
 #: /w/src/modules/rules/RulesModule.js:1676
 msgid "Failed to load rule"
@@ -13330,7 +13337,7 @@ msgstr ""
 #: /w/src/modules/rules/components/CriteriaBuilder.js:412
 msgid ""
 "Cannot remove the last condition from a group. Remove the group instead."
-msgstr ""
+msgstr "Det gick inte att spara regeln"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:521
 msgid "root"
@@ -14789,6 +14796,8 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:2947
 msgid "Could not save the rule"
 msgstr ""
+"Det går inte att ta bort det sista villkoret i en grupp. Ta bort gruppen i "
+"stället."
 
 #: /w/src/modules/transactions/TransactionsModule.js:2944
 msgid "Remembered"
@@ -14897,7 +14906,7 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:3281
 msgid "Cannot transfer to same account"
-msgstr ""
+msgstr "Det går inte att överföra till samma konto"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3341
 msgid "Transfer created successfully"
