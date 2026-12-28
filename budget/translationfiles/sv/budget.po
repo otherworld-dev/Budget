@@ -16625,135 +16625,135 @@ msgstr "Shopping"
 
 #: /w/src/utils/categoryIcons.js:46
 msgid "Clothing"
-msgstr ""
+msgstr "Kläder"
 
 #: /w/src/utils/categoryIcons.js:47
 msgid "Haircut"
-msgstr ""
+msgstr "Klippning"
 
 #: /w/src/utils/categoryIcons.js:48
 msgid "Car"
-msgstr ""
+msgstr "Bil"
 
 #: /w/src/utils/categoryIcons.js:49
 msgid "Fuel"
-msgstr ""
+msgstr "Bränsle"
 
 #: /w/src/utils/categoryIcons.js:50
 msgid "Bus"
-msgstr ""
+msgstr "Buss"
 
 #: /w/src/utils/categoryIcons.js:51
 msgid "Train"
-msgstr ""
+msgstr "Tåg"
 
 #: /w/src/utils/categoryIcons.js:52
 msgid "Bike"
-msgstr ""
+msgstr "Cykel"
 
 #: /w/src/utils/categoryIcons.js:53
 msgid "Travel"
-msgstr ""
+msgstr "Resor"
 
 #: /w/src/utils/categoryIcons.js:54
 msgid "Hotel"
-msgstr ""
+msgstr "Hotell"
 
 #: /w/src/utils/categoryIcons.js:55
 msgid "Medical"
-msgstr ""
+msgstr "Sjukvård"
 
 #: /w/src/utils/categoryIcons.js:56
 msgid "Pharmacy"
-msgstr ""
+msgstr "Apotek"
 
 #: /w/src/utils/categoryIcons.js:57
 msgid "Fitness"
-msgstr ""
+msgstr "Träning"
 
 #: /w/src/utils/categoryIcons.js:58
 msgid "Heart"
-msgstr ""
+msgstr "Hjärta"
 
 #: /w/src/utils/categoryIcons.js:59
 msgid "Children"
-msgstr ""
+msgstr "Barn"
 
 #: /w/src/utils/categoryIcons.js:60
 msgid "Pets"
-msgstr ""
+msgstr "Husdjur"
 
 #: /w/src/utils/categoryIcons.js:61
 msgid "Education"
-msgstr ""
+msgstr "Utbildning"
 
 #: /w/src/utils/categoryIcons.js:62
 msgid "Books"
-msgstr ""
+msgstr "Böcker"
 
 #: /w/src/utils/categoryIcons.js:63
 msgid "Music"
-msgstr ""
+msgstr "Musik"
 
 #: /w/src/utils/categoryIcons.js:64
 msgid "Video"
-msgstr ""
+msgstr "Video"
 
 #: /w/src/utils/categoryIcons.js:65
 msgid "Streaming"
-msgstr ""
+msgstr "Strömning"
 
 #: /w/src/utils/categoryIcons.js:66
 msgid "Games"
-msgstr ""
+msgstr "Spel"
 
 #: /w/src/utils/categoryIcons.js:67
 msgid "Events"
-msgstr ""
+msgstr "Evenemang"
 
 #: /w/src/utils/categoryIcons.js:68
 msgid "Gifts"
-msgstr ""
+msgstr "Presenter"
 
 #: /w/src/utils/categoryIcons.js:69
 msgid "Charity"
-msgstr ""
+msgstr "Välgörenhet"
 
 #: /w/src/utils/categoryIcons.js:70
 msgid "Garden"
-msgstr ""
+msgstr "Trädgård"
 
 #: /w/src/utils/categoryIcons.js:71
 msgid "Plants"
-msgstr ""
+msgstr "Växter"
 
 #: /w/src/utils/categoryIcons.js:72
 msgid "Repairs"
-msgstr ""
+msgstr "Reparationer"
 
 #: /w/src/utils/categoryIcons.js:73
 msgid "Computer"
-msgstr ""
+msgstr "Dator"
 
 #: /w/src/utils/categoryIcons.js:74
 msgid "Software"
-msgstr ""
+msgstr "Programvara"
 
 #: /w/src/utils/categoryIcons.js:75
 msgid "Services"
-msgstr ""
+msgstr "Tjänster"
 
 #: /w/src/utils/categoryIcons.js:76
 msgid "Subscriptions"
-msgstr ""
+msgstr "Prenumerationer"
 
 #: /w/src/utils/categoryIcons.js:77
 msgid "Insurance"
-msgstr ""
+msgstr "Försäkring"
 
 #: /w/src/utils/categoryIcons.js:78
 msgid "Protection"
-msgstr ""
+msgstr "Skydd"
 
 #: /w/src/utils/categoryIcons.js:80
 msgid "Interest"
@@ -16761,19 +16761,19 @@ msgstr "Ränta"
 
 #: /w/src/utils/categoryIcons.js:81
 msgid "Card"
-msgstr ""
+msgstr "Kort"
 
 #: /w/src/utils/categoryIcons.js:83
 msgid "Bank"
-msgstr ""
+msgstr "Bank"
 
 #: /w/src/utils/categoryIcons.js:86
 msgid "Work"
-msgstr ""
+msgstr "Arbete"
 
 #: /w/src/utils/categoryIcons.js:87
 msgid "Person"
-msgstr ""
+msgstr "Person"
 
 #: /w/src/utils/categoryIcons.js:88
 msgid "Time"
@@ -16781,7 +16781,7 @@ msgstr "Tid"
 
 #: /w/src/utils/dialogs.js:263
 msgid "Please confirm"
-msgstr ""
+msgstr "Bekräfta"
 
 #: /w/src/utils/dialogs.js:287
 msgid "Enter a value"
@@ -16789,47 +16789,49 @@ msgstr "Ange ett värde"
 
 #: /w/src/utils/dialogs.js:289 /w/src/utils/dialogs.js:311
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: /w/src/utils/dialogs.js:310
 msgid "Notice"
-msgstr ""
+msgstr "Meddelande"
 
 #: /w/src/utils/dialogs.js:329
 msgid "What's new in Budget"
-msgstr ""
+msgstr "Nyheter i Budget"
 
 #: /w/src/utils/dialogs.js:358
 msgid "Read more"
-msgstr ""
+msgstr "Läs mer"
 
 #: /w/src/utils/dialogs.js:384
 msgid "Got it"
-msgstr ""
+msgstr "Uppfattat"
 
 #: /w/src/utils/formSelects.js:34
 msgid "{category} (not shared with you)"
-msgstr ""
+msgstr "{category} (delas inte med dig)"
 
 #: /w/src/utils/formatters.js:54
 msgid "{month} (rest)"
-msgstr ""
+msgstr "{month} (resten)"
 
 #: /w/src/utils/formatters.js:300 /w/templates/index.php:6767
 msgid "Mortgage"
-msgstr ""
+msgstr "Bolån"
 
 #: /w/src/utils/formatters.js:464
 msgid "Week of {date}"
-msgstr ""
+msgstr "Veckan som börjar {date}"
 
 #: /w/src/utils/formatters.js:609
 msgid "Months are budget periods starting on day {day}, as chosen in Settings."
 msgstr ""
+"Månader är budgetperioder som börjar dag {day}, enligt ditt val i "
+"Inställningar."
 
 #: /w/src/utils/incomeStatus.js:47 /w/src/utils/repairFindings.js:190
 msgid "Received {date}"
-msgstr ""
+msgstr "Mottaget {date}"
 
 #: /w/src/utils/incomeStatus.js:51
 msgid "No date set"
@@ -16837,11 +16839,11 @@ msgstr "Inget datum angivet"
 
 #: /w/src/utils/incomeStatus.js:67 /w/templates/index.php:3059
 msgid "Expected Soon"
-msgstr ""
+msgstr "Förväntas snart"
 
 #: /w/src/utils/incomeStatus.js:73
 msgid "Received {receivedDate}, next expected {expectedDate}"
-msgstr ""
+msgstr "Mottaget {receivedDate}, nästa förväntade datum {expectedDate}"
 
 #: /w/src/utils/loading.js:84
 msgid "Retry"
@@ -16849,61 +16851,63 @@ msgstr "Försök igen"
 
 #: /w/src/utils/matchingDialog.js:35
 msgid "Similar amount (±5%)"
-msgstr ""
+msgstr "Liknande belopp (±5 %)"
 
 #: /w/src/utils/matchingDialog.js:36
 msgid "Approximate amount (±20%)"
-msgstr ""
+msgstr "Ungefärligt belopp (±20 %)"
 
 #: /w/src/utils/matchingDialog.js:37
 msgid "Vendor matches"
-msgstr ""
+msgstr "Leverantören matchar"
 
 #: /w/src/utils/matchingDialog.js:38
 msgid "Vendor partially matches"
-msgstr ""
+msgstr "Leverantören matchar delvis"
 
 #: /w/src/utils/matchingDialog.js:39
 msgid "Description matches"
-msgstr ""
+msgstr "Beskrivningen matchar"
 
 #: /w/src/utils/matchingDialog.js:40
 msgid "Description partially matches"
-msgstr ""
+msgstr "Beskrivningen matchar delvis"
 
 #: /w/src/utils/matchingDialog.js:41
 msgid "Same day"
-msgstr ""
+msgstr "Samma dag"
 
 #: /w/src/utils/matchingDialog.js:42
 msgid "±1 day"
-msgstr ""
+msgstr "±1 dag"
 
 #: /w/src/utils/matchingDialog.js:43
 msgid "±3 days"
-msgstr ""
+msgstr "±3 dagar"
 
 #: /w/src/utils/matchingDialog.js:44
 msgid "±7 days"
-msgstr ""
+msgstr "±7 dagar"
 
 #: /w/src/utils/matchingDialog.js:62
 msgid "Strong match"
-msgstr ""
+msgstr "Stark matchning"
 
 #: /w/src/utils/matchingDialog.js:70
 msgid "Whichever you choose, the bill is marked as paid."
-msgstr ""
+msgstr "Oavsett vad du väljer markeras räkningen som betald."
 
 #: /w/src/utils/matchingDialog.js:71
 msgid ""
 "Whichever you choose, the bill is marked as paid and moves on to its next "
 "due date."
 msgstr ""
+"Oavsett vad du väljer markeras räkningen som betald och flyttas till nästa "
+"förfallodatum."
 
 #: /w/src/utils/matchingDialog.js:79
 msgid "Existing Transaction Found"
-msgstr ""
+msgstr "Befintlig transaktion hittad"
 
 #: /w/src/utils/matchingDialog.js:83
 msgid ""
@@ -16911,22 +16915,25 @@ msgid ""
 "({billName}, {amount}). Would you like to link one instead of creating a new "
 "transaction?"
 msgstr ""
+"Vi hittade befintliga transaktioner som kan motsvara betalningen av "
+"räkningen ({billName}, {amount}). Vill du länka en i stället för att skapa "
+"en ny transaktion?"
 
 #: /w/src/utils/matchingDialog.js:91
 msgid "Create a new transaction instead"
-msgstr ""
+msgstr "Skapa en ny transaktion i stället"
 
 #: /w/src/utils/matchingDialog.js:97
 msgid "Don't create any transaction (just mark as paid)"
-msgstr ""
+msgstr "Skapa ingen transaktion (markera bara som betald)"
 
 #: /w/src/utils/matchingDialog.js:98
 msgid "Your account balance will NOT reflect this payment."
-msgstr ""
+msgstr "Kontosaldot kommer INTE att återspegla betalningen."
 
 #: /w/src/utils/multiselect.js:32
 msgid "Select column(s)..."
-msgstr ""
+msgstr "Välj kolumn(er) …"
 
 #: /w/src/utils/multiselect.js:206
 msgid "No options available"
@@ -16934,31 +16941,31 @@ msgstr "Inga alternativ tillgängliga"
 
 #: /w/src/utils/paymentRecordedDialog.js:45
 msgid "This income already has a payment on {date} ({amount})."
-msgstr ""
+msgstr "Inkomsten har redan en betalning den {date} ({amount})."
 
 #: /w/src/utils/paymentRecordedDialog.js:46
 msgid "This bill already has a payment on {date} ({amount})."
-msgstr ""
+msgstr "Räkningen har redan en betalning den {date} ({amount})."
 
 #: /w/src/utils/paymentRecordedDialog.js:54
 msgid "Payment already recorded"
-msgstr ""
+msgstr "Betalning redan registrerad"
 
 #: /w/src/utils/paymentRecordedDialog.js:62
 msgid "Record another payment"
-msgstr ""
+msgstr "Registrera en betalning till"
 
 #: /w/src/utils/paymentRecordedDialog.js:63
 msgid "Use that payment"
-msgstr ""
+msgstr "Använd den betalningen"
 
 #: /w/src/utils/repairFindings.js:55
 msgid "Ignore"
-msgstr ""
+msgstr "Ignorera"
 
 #: /w/src/utils/repairFindings.js:84
 msgid "Stop ignoring"
-msgstr ""
+msgstr "Sluta ignorera"
 
 #: /w/src/utils/repairFindings.js:106
 msgid ""
@@ -16967,15 +16974,21 @@ msgid ""
 "only look like duplicates and may be real payments: check them in the "
 "account first, and tick only the ones you are sure about."
 msgstr ""
+"Bara markerade rader tas bort. Förmarkerade rader är räkningsbetalningar som "
+"appen registrerat och som också finns i en importerad banktransaktion. De "
+"andra ser bara ut som dubbletter och kan vara verkliga betalningar. "
+"Kontrollera dem först på kontot och markera bara dem du är säker på."
 
 #: /w/src/utils/repairFindings.js:106
 msgid ""
 "Ignore a row you have checked and want to keep, and it is no longer listed."
 msgstr ""
+"Ignorera en rad som du har kontrollerat och vill behålla så visas den inte "
+"längre."
 
 #: /w/src/utils/repairFindings.js:107
 msgid "Nothing left to check."
-msgstr ""
+msgstr "Inget kvar att kontrollera."
 
 #: /w/src/utils/repairFindings.js:110
 msgid "%n ignored row"
@@ -16988,42 +17001,45 @@ msgid ""
 "Looks like a second payment for {occurrence} (other payment of {amount} on "
 "{date})"
 msgstr ""
+"Ser ut som en andra betalning för {occurrence} (annan betalning på {amount} "
+"den {date})"
 
 #: /w/src/utils/repairFindings.js:147
 msgid "Looks like a second payment for {occurrence} (other payment on {date})"
 msgstr ""
+"Ser ut som en andra betalning för {occurrence} (annan betalning den {date})"
 
 #: /w/src/utils/repairFindings.js:152
 msgid "Looks like a second payment of {bill} (other payment on {date})"
-msgstr ""
+msgstr "Ser ut som en andra betalning av {bill} (annan betalning den {date})"
 
 #: /w/src/utils/repairFindings.js:157
 msgid "Also recorded as {description} on {date}"
-msgstr ""
+msgstr "Också registrerad som {description} den {date}"
 
 #: /w/src/utils/repairFindings.js:163
 msgid "reconciled"
-msgstr ""
+msgstr "avstämd"
 
 #: /w/src/utils/repairFindings.js:166
 msgid "The other side of the transfer is removed with it."
-msgstr ""
+msgstr "Överföringens andra sida tas bort samtidigt."
 
 #: /w/src/utils/repairFindings.js:191
 msgid "Moves on to {date}"
-msgstr ""
+msgstr "Går vidare till {date}"
 
 #: /w/src/utils/repairFindings.js:207
 msgid "{count} duplicate transactions removed"
-msgstr ""
+msgstr "{count} dubblerade transaktioner borttagna"
 
 #: /w/src/utils/repairFindings.js:210
 msgid "{count} bill due dates fixed"
-msgstr ""
+msgstr "{count} förfallodatum för räkningar rättade"
 
 #: /w/src/utils/repairFindings.js:213
 msgid "{count} one-time bills deactivated"
-msgstr ""
+msgstr "{count} engångsräkningar inaktiverade"
 
 #: /w/src/utils/repairFindings.js:216
 msgid "%n income moved on to its next date"
@@ -17033,35 +17049,35 @@ msgstr[1] "%n inkomster flyttades till sina nästa datum"
 
 #: /w/src/utils/repairFindings.js:219
 msgid "{count} future transactions set to scheduled"
-msgstr ""
+msgstr "{count} framtida transaktioner markerade som schemalagda"
 
 #: /w/src/utils/repairFindings.js:222
 msgid "{count} split transactions had a stray category removed"
-msgstr ""
+msgstr "{count} uppdelade transaktioner fick en överflödig kategori borttagen"
 
 #: /w/src/utils/repairFindings.js:225
 msgid "{count} debts re-recorded as owed"
-msgstr ""
+msgstr "{count} skulder omregistrerade som skuldbelopp"
 
 #: /w/src/utils/repairFindings.js:227
 msgid "{count} confirmed as genuine credits"
-msgstr ""
+msgstr "{count} bekräftade som verkliga tillgodohavanden"
 
 #: /w/src/utils/repairFindings.js:231
 msgid "{count} account balances corrected"
-msgstr ""
+msgstr "{count} kontosaldon korrigerade"
 
 #: /w/src/utils/repairFindings.js:234
 msgid "Repair complete: {details}"
-msgstr ""
+msgstr "Reparationen klar: {details}"
 
 #: /w/src/utils/runway.js:28
 msgid "More than 10 years"
-msgstr ""
+msgstr "Mer än 10 år"
 
 #: /w/src/utils/runway.js:29
 msgid "Less than a month"
-msgstr ""
+msgstr "Mindre än en månad"
 
 #: /w/src/utils/runway.js:30
 msgid "About {count} month"
@@ -17071,11 +17087,11 @@ msgstr[1] "Ungefär {count} månader"
 
 #: /w/src/utils/runway.js:33
 msgid "Not running out"
-msgstr ""
+msgstr "Tar inte slut"
 
 #: /w/src/utils/runway.js:35
 msgid "Already at or below zero"
-msgstr ""
+msgstr "Redan på eller under noll"
 
 #: /w/src/utils/runway.js:37
 msgid "Not enough history yet"
