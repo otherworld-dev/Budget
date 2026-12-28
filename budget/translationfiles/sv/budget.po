@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 16:02+0000\n"
+"PO-Revision-Date: 2026-12-28 16:03+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -19451,81 +19451,89 @@ msgstr "Inkomster, mörkt tema"
 
 #: /w/templates/index.php:4898
 msgid "Money out, dark theme"
-msgstr ""
+msgstr "Utgifter, mörkt tema"
 
 #: /w/templates/index.php:4925
 msgid "Notify when approaching or exceeding budget limits"
-msgstr ""
+msgstr "Meddela när budgetgränser närmar sig eller överskrids"
 
 #: /w/templates/index.php:4934
 msgid "Forecast Warnings"
-msgstr ""
+msgstr "Prognosvarningar"
 
 #: /w/templates/index.php:4935
 msgid "Notify about negative cash flow predictions"
-msgstr ""
+msgstr "Meddela om prognoser för negativt kassaflöde"
 
 #: /w/templates/index.php:4944
 msgid "Runway alerts"
-msgstr ""
+msgstr "Varningar om när pengarna tar slut"
 
 #: /w/templates/index.php:4945
 msgid "Notify when the date your money runs out moves earlier"
-msgstr ""
+msgstr "Meddela när datumet då pengarna tar slut flyttas tidigare"
 
 #: /w/templates/index.php:4954
 msgid "Unusual Spending Alerts"
-msgstr ""
+msgstr "Varningar om ovanliga utgifter"
 
 #: /w/templates/index.php:4955
 msgid ""
 "Notify when a category runs well above its 6-month typical spending (max one "
 "alert per category per month)"
 msgstr ""
+"Meddela när en kategori ligger långt över sina normala utgifter de senaste 6 "
+"månaderna (högst en varning per kategori och månad)"
 
 #: /w/templates/index.php:4964
 msgid "Budget Digest"
-msgstr ""
+msgstr "Budgetsammanfattning"
 
 #: /w/templates/index.php:4965
 msgid "Periodic summary of spending, budgets, upcoming bills and goals"
 msgstr ""
+"Regelbunden sammanfattning av utgifter, budgetar, kommande räkningar och mål"
 
 #: /w/templates/index.php:4972
 msgid "Digest Frequency"
-msgstr ""
+msgstr "Sammanfattningens frekvens"
 
 #: /w/templates/index.php:4973
 msgid "How often the budget digest is sent"
-msgstr ""
+msgstr "Hur ofta budgetsammanfattningen skickas"
 
 #: /w/templates/index.php:4985
 msgid "Email Digest"
-msgstr ""
+msgstr "Sammanfattning via e-post"
 
 #: /w/templates/index.php:4986
 msgid "Also send the digest by email (requires a working mail server)"
 msgstr ""
+"Skicka även sammanfattningen via e-post (kräver en fungerande e-postserver)"
 
 #: /w/templates/index.php:4996
 msgid ""
 "Where uploaded receipts are filed in your Files. Year and month subfolders "
 "are created underneath. Receipts already attached stay where they are."
 msgstr ""
+"Platsen i dina filer där uppladdade kvitton sparas. Undermappar för år och "
+"månad skapas där. Redan bifogade kvitton ligger kvar där de är."
 
 #: /w/templates/index.php:4999
 msgid "Receipts folder"
-msgstr ""
+msgstr "Kvittomapp"
 
 #: /w/templates/index.php:5004 /w/templates/index.php:5023
 msgid "Browse…"
-msgstr ""
+msgstr "Bläddra …"
 
 #: /w/templates/index.php:5007
 msgid ""
 "A path inside your Files, for example Applications/Budget. Leave empty for "
 "the default, Budget/Receipts."
 msgstr ""
+"En sökväg i dina filer, till exempel Applications/Budget. Lämna tomt för "
+"standardvärdet Budget/Receipts."
 
 #: /w/templates/index.php:5015
 msgid ""
@@ -19537,24 +19545,33 @@ msgid ""
 "subfolder, the people you share it with can add statements to it, and so "
 "transactions to that account."
 msgstr ""
+"Ett kontoutdrag som läggs i en av undermapparna nedan importeras i "
+"bakgrunden till det konto och med den importmall du väljer. Filen flyttas "
+"sedan till en mapp för importerade eller misslyckade filer bredvid den och "
+"du får ett meddelande. En undermapp som är inställd för granskning behåller "
+"varje fil tills du har granskat den på importsidan. Om du delar en undermapp "
+"kan de du delar den med lägga till kontoutdrag och därmed transaktioner på "
+"kontot."
 
 #: /w/templates/index.php:5015
 msgid "How it works"
-msgstr ""
+msgstr "Så fungerar det"
 
 #: /w/templates/index.php:5026
 msgid ""
 "A path inside your Files. Leave empty for the default, Budget/Import. "
 "Changing it does not move subfolders you already have."
 msgstr ""
+"En sökväg i dina filer. Lämna tomt för standardvärdet Budget/Import. "
+"Ändringen flyttar inte befintliga undermappar."
 
 #: /w/templates/index.php:5032
 msgid "Subfolder"
-msgstr ""
+msgstr "Undermapp"
 
 #: /w/templates/index.php:5035 /w/templates/index.php:5047
 msgid "When a file arrives"
-msgstr ""
+msgstr "När en fil kommer"
 
 #: /w/templates/index.php:5036
 msgid "On"
@@ -19566,58 +19583,63 @@ msgstr "Inga undermappar ännu. Lägg till den första nedan."
 
 #: /w/templates/index.php:5044
 msgid "Subfolder name"
-msgstr ""
+msgstr "Undermappens namn"
 
 #: /w/templates/index.php:5051
 msgid "Add subfolder"
-msgstr ""
+msgstr "Lägg till undermapp"
 
 #: /w/templates/index.php:5054
 msgid "Check now"
-msgstr ""
+msgstr "Kontrollera nu"
 
 #: /w/templates/index.php:5068
 msgid "Monthly Report to Files"
-msgstr ""
+msgstr "Månadsrapport till Filer"
 
 #: /w/templates/index.php:5069
 msgid ""
 "Save a PDF summary of the previous month into Budget/Reports in your Files"
 msgstr ""
+"Spara en PDF-sammanfattning av föregående månad i Budget/Reports i dina filer"
 
 #: /w/templates/index.php:5078
 msgid "Monthly Report by Email"
-msgstr ""
+msgstr "Månadsrapport via e-post"
 
 #: /w/templates/index.php:5079
 msgid "Email the monthly PDF report (requires a working mail server)"
 msgstr ""
+"Skicka månadsrapporten som PDF via e-post (kräver en fungerande e-postserver)"
 
 #: /w/templates/index.php:5095
 msgid "Auto-apply Import Rules"
-msgstr ""
+msgstr "Tillämpa importregler automatiskt"
 
 #: /w/templates/index.php:5096
 msgid "Automatically categorize transactions when importing"
-msgstr ""
+msgstr "Kategorisera transaktioner automatiskt vid import"
 
 #: /w/templates/index.php:5103
 msgid "Bill match window (days)"
-msgstr ""
+msgstr "Tidsintervall för matchning av räkningar (dagar)"
 
 #: /w/templates/index.php:5104
 msgid ""
 "How many days either side of a bill payment an imported row can be and still "
 "be matched to it by the bill's name. The amount must match to the penny."
 msgstr ""
+"Hur många dagar före eller efter en betalning av en räkning en importerad "
+"rad kan ligga och ändå matchas mot räkningens namn. Beloppet måste stämma på "
+"öret."
 
 #: /w/templates/index.php:5112
 msgid "Default Export Format"
-msgstr ""
+msgstr "Standardformat för export"
 
 #: /w/templates/index.php:5113
 msgid "Preferred format for data exports"
-msgstr ""
+msgstr "Önskat format för dataexport"
 
 #: /w/templates/index.php:5116
 msgid "CSV"
@@ -19636,96 +19658,108 @@ msgid ""
 "Export all your data for backup or migration to another Nextcloud instance. "
 "Import to restore or migrate data."
 msgstr ""
+"Exportera alla dina data för säkerhetskopiering eller migrering till en "
+"annan Nextcloud-instans. Importera för att återställa eller migrera data."
 
 #: /w/templates/index.php:5132
 msgid "Export Data"
-msgstr ""
+msgstr "Exportera data"
 
 #: /w/templates/index.php:5133
 msgid ""
 "Download all your accounts, transactions, categories, bills, import rules, "
 "and settings as a ZIP file."
 msgstr ""
+"Hämta alla dina konton, transaktioner, kategorier, räkningar, importregler "
+"och inställningar som en ZIP-fil."
 
 #: /w/templates/index.php:5136
 msgid "Security Notice:"
-msgstr ""
+msgstr "Säkerhetsmeddelande:"
 
 #: /w/templates/index.php:5136
 msgid ""
 "The export file contains sensitive data including decrypted banking details. "
 "Store it securely and delete after use."
 msgstr ""
+"Exportfilen innehåller känsliga uppgifter, inklusive dekrypterade "
+"bankuppgifter. Förvara den säkert och radera den efter användning."
 
 #: /w/templates/index.php:5140
 msgid "Export All Data"
-msgstr ""
+msgstr "Exportera alla data"
 
 #: /w/templates/index.php:5146
 msgid "Import Data"
-msgstr ""
+msgstr "Importera data"
 
 #: /w/templates/index.php:5147
 msgid ""
 "Import data from a previously exported ZIP file. This will replace all "
 "existing data."
 msgstr ""
+"Importera data från en tidigare exporterad ZIP-fil. Detta ersätter alla "
+"befintliga data."
 
 #: /w/templates/index.php:5150 /w/templates/index.php:5360
 msgid "Warning:"
-msgstr ""
+msgstr "Varning:"
 
 #: /w/templates/index.php:5150
 msgid ""
 "Importing will permanently delete all your current data and replace it with "
 "the imported data. This cannot be undone."
 msgstr ""
+"Importen raderar permanent alla dina nuvarande data och ersätter dem med "
+"importerade data. Detta kan inte ångras."
 
 #: /w/templates/index.php:5156
 msgid "Drag and drop your export file here"
-msgstr ""
+msgstr "Dra och släpp exportfilen här"
 
 #: /w/templates/index.php:5160
 msgid "Supported format: ZIP (exported from Budget app)"
-msgstr ""
+msgstr "Format som stöds: ZIP (exporterat från Budget-appen)"
 
 #: /w/templates/index.php:5166
 msgid "Import Preview"
-msgstr ""
+msgstr "Förhandsvisning av import"
 
 #: /w/templates/index.php:5170
 msgid "Export Version:"
-msgstr ""
+msgstr "Exportversion:"
 
 #: /w/templates/index.php:5174
 msgid "Exported At:"
-msgstr ""
+msgstr "Exporterad:"
 
 #: /w/templates/index.php:5210
 msgid "Confirm Import"
-msgstr ""
+msgstr "Bekräfta import"
 
 #: /w/templates/index.php:5218
 msgid "Processing import..."
-msgstr ""
+msgstr "Bearbetar import ..."
 
 #: /w/templates/index.php:5236
 msgid "Recalculate Account Balances"
-msgstr ""
+msgstr "Beräkna om kontosaldon"
 
 #: /w/templates/index.php:5237
 msgid ""
 "Recalculates all account balances from their opening balance and transaction "
 "history. Use this if account balances appear incorrect."
 msgstr ""
+"Beräknar om alla kontosaldon utifrån öppningssaldo och transaktionshistorik. "
+"Använd detta om saldona verkar felaktiga."
 
 #: /w/templates/index.php:5241
 msgid "Recalculate"
-msgstr ""
+msgstr "Beräkna om"
 
 #: /w/templates/index.php:5246
 msgid "Repair Data"
-msgstr ""
+msgstr "Reparera data"
 
 #: /w/templates/index.php:5247
 msgid ""
@@ -19733,14 +19767,17 @@ msgid ""
 "bills with stuck due dates, and balance inconsistencies. Shows findings for "
 "your review before making any changes."
 msgstr ""
+"Söker efter problem med dataintegriteten, såsom dubblerade automatiskt "
+"skapade transaktioner, räkningar med fastnade förfallodatum och "
+"inkonsekventa saldon. Visar resultaten för granskning innan något ändras."
 
 #: /w/templates/index.php:5251
 msgid "Scan for Issues"
-msgstr ""
+msgstr "Sök efter problem"
 
 #: /w/templates/index.php:5264
 msgid "Experimental Feature"
-msgstr ""
+msgstr "Experimentell funktion"
 
 #: /w/templates/index.php:5265
 msgid ""
@@ -19748,14 +19785,16 @@ msgid ""
 "If you encounter any issues, please submit a report on GitHub so we can "
 "resolve them."
 msgstr ""
+"Banksynkronisering är en ny funktion som fortfarande testas och kan vara "
+"opålitlig. Rapportera eventuella problem på GitHub så att vi kan lösa dem."
 
 #: /w/templates/index.php:5266
 msgid "Report an issue on GitHub"
-msgstr ""
+msgstr "Rapportera ett problem på GitHub"
 
 #: /w/templates/index.php:5273
 msgid "Enable Bank Sync"
-msgstr ""
+msgstr "Aktivera banksynkronisering"
 
 #: /w/templates/index.php:5274
 msgid ""
@@ -19763,10 +19802,13 @@ msgid ""
 "imports. Supports GoCardless (UK/Europe) and SimpleFIN (US). Disabled by "
 "default for security."
 msgstr ""
+"Låt användare ansluta externa bankkonton för automatisk import av "
+"transaktioner. Stöder GoCardless (Storbritannien/Europa) och SimpleFIN (USA)"
+". Inaktiverat som standard av säkerhetsskäl."
 
 #: /w/templates/index.php:5279
 msgid "Other SimpleFIN services"
-msgstr ""
+msgstr "Andra SimpleFIN-tjänster"
 
 #: /w/templates/index.php:5281
 msgid ""
@@ -19776,42 +19818,52 @@ msgid ""
 "pass on, so only add services you trust. Removing one stops its connections "
 "from syncing."
 msgstr ""
+"Värdnamn för andra tjänster som använder SimpleFIN-protokollet, avgränsade "
+"med kommatecken. Underdomäner ingår och simplefin.org fungerar alltid. "
+"Servern skickar förfrågningar till adresserna och tjänsterna ser "
+"bankuppgifterna de vidarebefordrar, så lägg bara till tjänster du litar på. "
+"Om du tar bort en tjänst slutar dess anslutningar att synkroniseras."
 
 #: /w/templates/index.php:5285
 msgid "Receipt scanning"
-msgstr ""
+msgstr "Kvittoskanning"
 
 #: /w/templates/index.php:5287
 msgid ""
 "Read a photographed receipt and fill in the transaction for the user. Off by "
 "default: while it is off, this app sends receipt images nowhere."
 msgstr ""
+"Läs ett fotograferat kvitto och fyll i transaktionen åt användaren. Avstängt "
+"som standard. När funktionen är avstängd skickar appen inga kvittobilder "
+"någonstans."
 
 #: /w/templates/index.php:5288
 msgid ""
 "The scan buttons themselves arrive with the next update — settings saved now "
 "take effect the moment they do."
 msgstr ""
+"Själva skanningsknapparna kommer med nästa uppdatering. Inställningar som "
+"sparas nu träder i kraft så snart knapparna finns."
 
 #: /w/templates/index.php:5294
 msgid "Off — no receipt scanning"
-msgstr ""
+msgstr "Av – ingen kvittoskanning"
 
 #: /w/templates/index.php:5295
 msgid "Nextcloud AI (uses this server's configured AI provider)"
-msgstr ""
+msgstr "Nextcloud AI (använder serverns konfigurerade AI-leverantör)"
 
 #: /w/templates/index.php:5296
 msgid "Custom endpoint (OpenAI-compatible, e.g. a local Ollama)"
-msgstr ""
+msgstr "Anpassad slutpunkt (OpenAI-kompatibel, till exempel lokal Ollama)"
 
 #: /w/templates/index.php:5297
 msgid "Otherworld hosted relay (license key)"
-msgstr ""
+msgstr "Otherworld-relä (licensnyckel)"
 
 #: /w/templates/index.php:5303
 msgid "Endpoint URL"
-msgstr ""
+msgstr "Slutpunktens URL"
 
 #: /w/templates/index.php:5305
 msgid ""
@@ -19821,96 +19873,109 @@ msgid ""
 "allow_local_remote_servers enabled in config.php, or Nextcloud will refuse "
 "to call it."
 msgstr ""
+"Bas-URL för en OpenAI-kompatibel server. Den här servern gör förfrågan, så "
+"en adress som bara nås i ditt lokala nätverk fungerar och håller kvittona "
+"lokalt. För en lokal adress eller LAN-adress måste även "
+"allow_local_remote_servers vara aktiverat i config.php, annars vägrar "
+"Nextcloud att anropa den."
 
 #: /w/templates/index.php:5309
 msgid "Model"
-msgstr ""
+msgstr "Modell"
 
 #: /w/templates/index.php:5311
 msgid ""
 "The vision model to ask for, exactly as the endpoint names it. It must be "
 "able to read images."
 msgstr ""
+"Bildmodellen att använda, med exakt det namn som slutpunkten anger. Den "
+"måste kunna läsa bilder."
 
 #: /w/templates/index.php:5315
 msgid "API key"
-msgstr ""
+msgstr "API-nyckel"
 
 #: /w/templates/index.php:5316
 msgid "Leave blank to keep the saved key"
-msgstr ""
+msgstr "Lämna tomt för att behålla den sparade nyckeln"
 
 #: /w/templates/index.php:5317
 msgid ""
 "Stored encrypted, and never shown again after saving. Leave blank to keep "
 "the current key; clear it with the Remove key button."
 msgstr ""
+"Lagras krypterat och visas aldrig igen efter att den sparats. Lämna tomt för "
+"att behålla nyckeln eller rensa den med knappen Ta bort nyckel."
 
 #: /w/templates/index.php:5318
 msgid "Remove key"
-msgstr ""
+msgstr "Ta bort nyckel"
 
 #: /w/templates/index.php:5322
 msgid "Subscription"
-msgstr ""
+msgstr "Prenumeration"
 
 #: /w/templates/index.php:5326
 #, php-format
 msgid "Standard — %s/month (500 scans)"
-msgstr ""
+msgstr "Standard — %s/månad (500 skanningar)"
 
 #: /w/templates/index.php:5327
 #, php-format
 msgid "Standard — %s/year (500 scans a month)"
-msgstr ""
+msgstr "Standard — %s/år (500 skanningar per månad)"
 
 #: /w/templates/index.php:5328
 #, php-format
 msgid "Business — %s/month (1,500 scans)"
-msgstr ""
+msgstr "Business — %s/månad (1 500 skanningar)"
 
 #: /w/templates/index.php:5329
 #, php-format
 msgid "Business — %s/year (1,500 scans a month)"
-msgstr ""
+msgstr "Business — %s/år (1 500 skanningar per månad)"
 
 #: /w/templates/index.php:5331
 msgid "Subscribe"
-msgstr ""
+msgstr "Prenumerera"
 
 #: /w/templates/index.php:5332
 msgid ""
 "Checkout opens in a new tab. Your license key is shown once after payment "
 "and emailed to you — paste it into the field above."
 msgstr ""
+"Kassan öppnas på en ny flik. Licensnyckeln visas en gång efter betalningen "
+"och skickas till dig via e-post. Klistra in den i fältet ovan."
 
 #: /w/templates/index.php:5334
 msgid "Manage subscription"
-msgstr ""
+msgstr "Hantera prenumeration"
 
 #: /w/templates/index.php:5335
 msgid "Change plan, update the card, or cancel — opens Stripe in a new tab."
 msgstr ""
+"Byt plan, uppdatera kortet eller avsluta prenumerationen – öppnar Stripe på "
+"en ny flik."
 
 #: /w/templates/index.php:5342
 msgid "What gets sent"
-msgstr ""
+msgstr "Vad som skickas"
 
 #: /w/templates/index.php:5344
 msgid "Receipt scanning documentation"
-msgstr ""
+msgstr "Dokumentation för kvittoskanning"
 
 #: /w/templates/index.php:5350
 msgid "Save receipt scanning settings"
-msgstr ""
+msgstr "Spara inställningar för kvittoskanning"
 
 #: /w/templates/index.php:5360
 msgid "Actions in this section are destructive and cannot be undone."
-msgstr ""
+msgstr "Åtgärderna i det här avsnittet är destruktiva och kan inte ångras."
 
 #: /w/templates/index.php:5366 /w/templates/index.php:5371
 msgid "Reset All to Defaults"
-msgstr ""
+msgstr "Återställ alla standardvärden"
 
 #: /w/templates/index.php:5367
 msgid ""
