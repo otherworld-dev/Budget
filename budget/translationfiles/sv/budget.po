@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 14:35+0000\n"
+"PO-Revision-Date: 2026-12-28 14:36+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -156,7 +156,7 @@ msgstr "Ogiltiga begärandedata"
 #: /w/lib/Controller/TransactionController.php:511
 #: /w/lib/Service/CategoryService.php:857
 msgid "No valid fields to update"
-msgstr ""
+msgstr "Inga giltiga fält att uppdatera"
 
 #: /w/lib/Controller/AccountController.php:543
 msgid "Failed to update account"
@@ -164,7 +164,7 @@ msgstr "Det gick inte att uppdatera konto"
 
 #: /w/lib/Controller/AccountController.php:562
 msgid "No account IDs provided"
-msgstr ""
+msgstr "Inga konto-ID:n angivna"
 
 #: /w/lib/Controller/AccountController.php:597
 #: /w/src/modules/accounts/AccountsModule.js:707
@@ -234,7 +234,7 @@ msgstr ""
 
 #: /w/lib/Controller/AdminSettingController.php:49
 msgid "No license key is saved yet."
-msgstr ""
+msgstr "Ingen licensnyckel har sparats ännu."
 
 #: /w/lib/Controller/AdminSettingController.php:53
 msgid ""
@@ -307,12 +307,14 @@ msgstr "Det gick inte att hämta kategorier"
 #: /w/lib/Controller/MigrationController.php:136
 #: /w/lib/Controller/ReceiptScanController.php:81
 msgid "No file uploaded"
-msgstr ""
+msgstr "Ingen fil har laddats upp"
 
 #: /w/lib/Controller/ApiV1ReceiptController.php:84
 msgid ""
 "No total could be read from this receipt. Enter the transaction manually"
 msgstr ""
+"Det gick inte att läsa av totalsumman från kvittot. Ange transaktionen "
+"manuellt."
 
 #: /w/lib/Controller/ApiV1ReceiptController.php:92
 #: /w/lib/Controller/ReceiptScanController.php:99
@@ -1265,7 +1267,7 @@ msgstr ""
 #: /w/lib/Controller/TransactionController.php:1238
 #: /w/lib/Controller/TransactionController.php:1271
 msgid "No transaction IDs provided"
-msgstr ""
+msgstr "Inga transaktions-ID:n angivna"
 
 #: /w/lib/Controller/BulkTransferController.php:55
 msgid "Too many transactions in one request"
@@ -1554,7 +1556,7 @@ msgstr "Det gick inte att beräkna skuldscenarioplan"
 
 #: /w/lib/Controller/DebtScenarioController.php:284
 msgid "No scenario IDs provided"
-msgstr ""
+msgstr "Inga scenario-ID:n angivna"
 
 #: /w/lib/Controller/DebtScenarioController.php:298
 msgid "Failed to compare debt scenarios"
@@ -2057,7 +2059,7 @@ msgstr ""
 
 #: /w/lib/Controller/OnboardingController.php:108
 msgid "No sample data is loaded."
-msgstr ""
+msgstr "Inga exempeldata har lästs in."
 
 #: /w/lib/Controller/OnboardingController.php:117
 #: /w/src/modules/onboarding/OnboardingModule.js:401
@@ -2318,6 +2320,8 @@ msgstr ""
 #: /w/lib/Controller/ReceiptScanController.php:92
 msgid "No total could be read from this receipt. Enter the details manually"
 msgstr ""
+"Det gick inte att läsa av totalsumman från kvittot. Ange uppgifterna "
+"manuellt."
 
 #: /w/lib/Controller/ReceiptScanController.php:104
 msgid "The receipt scanning quota is used up. Try again later"
@@ -2392,7 +2396,7 @@ msgstr "Det gick inte att skapa återkommande inkomst"
 
 #: /w/lib/Controller/RecurringIncomeController.php:324
 msgid "No data provided"
-msgstr ""
+msgstr "Inga data angivna"
 
 #: /w/lib/Controller/RecurringIncomeController.php:437
 msgid "Recurring income deleted"
@@ -2728,11 +2732,11 @@ msgstr ""
 
 #: /w/lib/Controller/SetupController.php:218
 msgid "No repair categories specified"
-msgstr ""
+msgstr "Inga reparationskategorier angivna"
 
 #: /w/lib/Controller/SetupController.php:229
 msgid "No valid repair categories specified"
-msgstr ""
+msgstr "Inga giltiga reparationskategorier angivna"
 
 #: /w/lib/Controller/SetupController.php:264 /w/src/main.js:2107
 msgid "Repair failed"
@@ -2740,7 +2744,7 @@ msgstr ""
 
 #: /w/lib/Controller/SetupController.php:282
 msgid "No transactions specified"
-msgstr ""
+msgstr "Inga transaktioner angivna"
 
 #: /w/lib/Controller/SetupController.php:290 /w/src/main.js:2043
 msgid "Could not update the ignored duplicates"
@@ -3146,7 +3150,7 @@ msgstr ""
 
 #: /w/lib/Controller/TransactionController.php:926
 msgid "No valid pairs provided"
-msgstr ""
+msgstr "Inga giltiga par angivna"
 
 #: /w/lib/Controller/TransactionController.php:932
 msgid "Failed to bulk link transactions"
@@ -3168,7 +3172,7 @@ msgstr ""
 
 #: /w/lib/Controller/TransactionController.php:1151
 msgid "No update fields provided"
-msgstr ""
+msgstr "Inga uppdateringsfält angivna"
 
 #: /w/lib/Controller/TransactionController.php:1159
 #: /w/lib/Controller/TransactionController.php:1170
@@ -3182,7 +3186,7 @@ msgstr ""
 
 #: /w/lib/Controller/TransactionController.php:1242
 msgid "No tags provided"
-msgstr ""
+msgstr "Inga etiketter angivna"
 
 #: /w/lib/Controller/TransactionController.php:1254
 msgid "Failed to update transaction tags"
@@ -3413,7 +3417,7 @@ msgstr ""
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:79
 #: /w/src/modules/dashboard/DashboardModule.js:1161
 msgid "No accounts yet"
-msgstr ""
+msgstr "Inga konton ännu"
 
 #: /w/lib/Dashboard/BudgetOverviewWidget.php:91
 #: /w/lib/Service/Mail/BudgetMailService.php:67
@@ -3463,7 +3467,7 @@ msgstr ""
 #: /w/lib/Dashboard/UpcomingBillsWidget.php:80
 #: /w/src/modules/dashboard/DashboardModule.js:1983 /w/templates/index.php:740
 msgid "No upcoming bills"
-msgstr ""
+msgstr "Inga kommande räkningar"
 
 #: /w/lib/Dashboard/UpcomingBillsWidget.php:89
 msgid "All bills"
@@ -3765,6 +3769,8 @@ msgid ""
 "No transaction could be read from it. The folder's template may not fit this "
 "file."
 msgstr ""
+"Det gick inte att läsa någon transaktion från filen. Mappens mall kanske "
+"inte passar filen."
 
 #: /w/lib/Notification/Notifier.php:754
 msgid ""
@@ -3914,6 +3920,8 @@ msgid ""
 "No accounts are enabled for sync. Open Account Mappings to enable and map "
 "your accounts."
 msgstr ""
+"Inga konton är aktiverade för synkronisering. Öppna kontomappningarna för "
+"att aktivera och mappa dina konton."
 
 #: /w/lib/Service/BankSync/BankSyncService.php:249
 #, php-format
@@ -4105,11 +4113,11 @@ msgstr ""
 
 #: /w/lib/Service/BulkTransferService.php:67
 msgid "No match found, and the account is closed"
-msgstr ""
+msgstr "Ingen matchning hittades och kontot är stängt"
 
 #: /w/lib/Service/BulkTransferService.php:68
 msgid "No match found"
-msgstr ""
+msgstr "Ingen matchning hittades"
 
 #: /w/lib/Service/BulkTransferService.php:71
 msgid "Could not be linked"
@@ -4194,7 +4202,7 @@ msgstr ""
 #: /w/lib/Service/CategoryService.php:862
 #: /w/lib/Service/CategoryService.php:888
 msgid "No budget snapshot found for this category and month"
-msgstr ""
+msgstr "Ingen budgetögonblicksbild hittades för denna kategori och månad"
 
 #: /w/lib/Service/CategoryService.php:931
 msgid "Enter an amount of zero or more"
@@ -4208,7 +4216,7 @@ msgstr "Filen är tom"
 #: /w/lib/Service/CategoryTransferService.php:152
 #: /w/lib/Service/CategoryTransferService.php:187
 msgid "No categories found in the file"
-msgstr ""
+msgstr "Inga kategorier hittades i filen"
 
 #: /w/lib/Service/CategoryTransferService.php:147
 msgid "The file is not valid JSON"
@@ -5034,11 +5042,11 @@ msgstr ""
 
 #: /w/lib/Service/ReconciliationService.php:314
 msgid "No reconciliation in progress for this account"
-msgstr ""
+msgstr "Ingen avstämning pågår för detta konto"
 
 #: /w/lib/Service/RecurringIncomeService.php:245
 msgid "No account set for income"
-msgstr ""
+msgstr "Inget konto har angetts för inkomsten"
 
 #: /w/lib/Service/RecurringIncomeService.php:302
 msgid "This income has no payment to receive"
@@ -5507,6 +5515,8 @@ msgid ""
 "No migration on this server adds %1$s — the app's files are incomplete. "
 "Reinstall the app, then run the command."
 msgstr ""
+"Ingen migrering på denna server lägger till %1$s – appens filer är "
+"ofullständiga. Installera om appen och kör sedan kommandot."
 
 #: /w/lib/Service/SchemaVersionService.php:495
 msgid ""
@@ -6425,7 +6435,7 @@ msgstr ""
 
 #: /w/src/main.js:1795
 msgid "No data integrity issues found. Everything looks good!"
-msgstr ""
+msgstr "Inga problem med dataintegriteten hittades. Allt ser bra ut!"
 
 #: /w/src/main.js:1798
 msgid "Found {count} issue(s) across {categories} categories."
@@ -6558,7 +6568,7 @@ msgstr ""
 
 #: /w/src/main.js:2082
 msgid "No categories selected"
-msgstr ""
+msgstr "Inga kategorier valda"
 
 #: /w/src/main.js:2101
 msgid "Repairing..."
@@ -6722,7 +6732,7 @@ msgstr ""
 
 #: /w/src/main.js:3001
 msgid "No scenarios yet. Create one to compare strategies."
-msgstr ""
+msgstr "Inga scenarier ännu. Skapa ett för att jämföra strategier."
 
 #: /w/src/main.js:3006 /w/src/main.js:3237
 msgid "Snowball"
@@ -6965,7 +6975,7 @@ msgstr ""
 
 #: /w/src/modules/accounts/AccountsModule.js:315
 msgid "No asset accounts yet"
-msgstr ""
+msgstr "Inga tillgångskonton ännu"
 
 #: /w/src/modules/accounts/AccountsModule.js:333
 msgid "Closed accounts ({count})"
@@ -7170,7 +7180,7 @@ msgstr ""
 #: /w/src/modules/accounts/AccountsModule.js:1599
 #: /w/src/modules/import/ImportModule.js:2142
 msgid "No transactions found"
-msgstr ""
+msgstr "Inga transaktioner hittades"
 
 #: /w/src/modules/accounts/AccountsModule.js:1600
 msgid "This account doesn't have any transactions yet."
@@ -7178,7 +7188,7 @@ msgstr ""
 
 #: /w/src/modules/accounts/AccountsModule.js:1767 /w/src/utils/billDates.js:131
 msgid "No due date"
-msgstr ""
+msgstr "Inget förfallodatum"
 
 #: /w/src/modules/accounts/AccountsModule.js:1769
 msgid "{date} (statement balance)"
@@ -7208,7 +7218,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:612
 #: /w/src/modules/transactions/TransactionsModule.js:1518
 msgid "No tags available"
-msgstr ""
+msgstr "Inga etiketter tillgängliga"
 
 #: /w/src/modules/accounts/AccountsModule.js:2000
 #: /w/src/modules/reports/ReportsModule.js:524
@@ -7222,7 +7232,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:707
 #: /w/src/modules/transactions/TransactionsModule.js:5560
 msgid "No tags found"
-msgstr ""
+msgstr "Inga etiketter hittades"
 
 #: /w/src/modules/accounts/AccountsModule.js:2201
 #: /w/src/modules/transactions/TransactionsModule.js:567
@@ -7233,7 +7243,7 @@ msgstr ""
 #: /w/src/modules/accounts/AccountsModule.js:2281
 #: /w/src/modules/accounts/AccountsModule.js:2388
 msgid "No accounts available. Please create an account first."
-msgstr ""
+msgstr "Inga konton tillgängliga. Skapa ett konto först."
 
 #: /w/src/modules/accounts/AccountsModule.js:2284
 #: /w/src/modules/accounts/AccountsModule.js:2391
@@ -7294,7 +7304,7 @@ msgstr ""
 #: /w/templates/index.php:6647 /w/templates/index.php:7056
 #: /w/templates/index.php:7536
 msgid "No category"
-msgstr ""
+msgstr "Ingen kategori"
 
 #: /w/src/modules/accounts/AccountsModule.js:2552
 #, no-javascript-format
@@ -7518,7 +7528,7 @@ msgstr ""
 
 #: /w/src/modules/accounts/AccountsModule.js:3670
 msgid "No transactions to export"
-msgstr ""
+msgstr "Inga transaktioner att exportera"
 
 #: /w/src/modules/assets/AssetsModule.js:38
 #: /w/src/modules/assets/AssetsModule.js:41
@@ -7620,6 +7630,8 @@ msgstr ""
 #: /w/src/modules/bank-sync/BankSyncModule.js:185 /w/templates/index.php:4649
 msgid "No bank connections yet. Click \"Add Connection\" to get started."
 msgstr ""
+"Inga bankanslutningar ännu. Klicka på ”Lägg till anslutning” för att komma "
+"igång."
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:192
 #: /w/src/modules/projects/ProjectsModule.js:88
@@ -7766,7 +7778,7 @@ msgstr ""
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:612
 msgid "No banks found for this country."
-msgstr ""
+msgstr "Inga banker hittades för detta land."
 
 #: /w/src/modules/bank-sync/BankSyncModule.js:728 /w/templates/index.php:8439
 msgid "Connect"
@@ -8191,7 +8203,7 @@ msgstr ""
 #: /w/src/modules/income/IncomeModule.js:547 /w/templates/index.php:7075
 #: /w/templates/index.php:7544
 msgid "No specific account"
-msgstr ""
+msgstr "Inget specifikt konto"
 
 #: /w/src/modules/bills/BillsModule.js:1099 /w/templates/index.php:7937
 msgid "Description (optional)"
@@ -8306,6 +8318,8 @@ msgid ""
 "No transaction was recorded for this payment — your account balance will not "
 "reflect it."
 msgstr ""
+"Ingen transaktion registrerades för betalningen – kontosaldot återspeglar "
+"den inte."
 
 #: /w/src/modules/bills/BillsModule.js:1494
 msgid "Bill marked as paid. No transaction created."
@@ -8322,6 +8336,9 @@ msgid ""
 "No transaction was recorded for this payment — your account balance will not "
 "reflect it. Assign an account to the bill, or add the transaction manually."
 msgstr ""
+"Ingen transaktion registrerades för betalningen – kontosaldot återspeglar "
+"den inte. Tilldela räkningen ett konto eller lägg till transaktionen "
+"manuellt."
 
 #: /w/src/modules/bills/BillsModule.js:1507
 msgid "Bill marked as paid — without a transaction."
@@ -8381,7 +8398,7 @@ msgstr ""
 #: /w/src/modules/bills/BillsModule.js:1706
 #: /w/src/modules/transfers/TransfersModule.js:1387
 msgid "No recurring transactions detected"
-msgstr ""
+msgstr "Inga återkommande transaktioner upptäcktes"
 
 #: /w/src/modules/bills/BillsModule.js:1717 /w/templates/index.php:2781
 msgid "Detect Bills"
@@ -8405,7 +8422,7 @@ msgstr "Det gick inte att lägga till valda räkningar"
 #: /w/src/modules/tagsets/TagSetsModule.js:647
 #: /w/src/modules/transfers/TransfersModule.js:1337
 msgid "No tags defined"
-msgstr ""
+msgstr "Inga etiketter definierade"
 
 #: /w/src/modules/categories/CategoriesModule.js:127
 #: /w/src/modules/categories/CategoriesModule.js:130
@@ -8540,7 +8557,7 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:940
 #: /w/templates/index.php:2137
 msgid "No transactions in this category yet."
-msgstr ""
+msgstr "Inga transaktioner i denna kategori ännu."
 
 #: /w/src/modules/categories/CategoriesModule.js:969
 msgid ""
@@ -8927,7 +8944,7 @@ msgstr "Förlopp"
 
 #: /w/src/modules/categories/CategoriesModule.js:2792
 msgid "No budget set"
-msgstr ""
+msgstr "Ingen budget angiven"
 
 #: /w/src/modules/categories/CategoriesModule.js:2878
 msgid "Envelope budgeting enabled — unspent budget now carries to next month"
@@ -9033,7 +9050,7 @@ msgstr ""
 #: /w/src/modules/dashboard/DashboardModule.js:1700 /w/templates/index.php:2023
 #: /w/templates/index.php:2346
 msgid "No categories yet"
-msgstr ""
+msgstr "Inga kategorier ännu"
 
 #: /w/src/modules/categories/combinedBudgets.js:162
 msgid ""
@@ -9243,11 +9260,11 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:546
 msgid "No accounts overdrawn"
-msgstr ""
+msgstr "Inga övertrasserade konton"
 
 #: /w/src/modules/dashboard/DashboardModule.js:548
 msgid "No accounts below {amount}"
-msgstr ""
+msgstr "Inga konton under {amount}"
 
 #: /w/src/modules/dashboard/DashboardModule.js:569
 msgid "Great"
@@ -9343,7 +9360,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:1254
 msgid "No accounts"
-msgstr ""
+msgstr "Inga konton"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1280
 #: /w/src/modules/rules/components/ActionBuilder.js:150
@@ -9362,7 +9379,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:1449
 msgid "No recent transactions"
-msgstr ""
+msgstr "Inga nya transaktioner"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1531
 msgid "No budget alerts. %n category is muted."
@@ -9372,7 +9389,7 @@ msgstr[1] ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:1532
 msgid "No budget alerts from the budgets you set."
-msgstr ""
+msgstr "Inga budgetaviseringar från de budgetar du har angett."
 
 #: /w/src/modules/dashboard/DashboardModule.js:1550
 #, no-javascript-format
@@ -9389,7 +9406,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:1623
 msgid "No category has a budget yet."
-msgstr ""
+msgstr "Ingen kategori har en budget ännu."
 
 #: /w/src/modules/dashboard/DashboardModule.js:1662
 msgid "Failed to save the budget alert filter"
@@ -9452,12 +9469,12 @@ msgstr ""
 #: /w/src/modules/dashboard/DashboardModule.js:2026
 #: /w/src/modules/dashboard/DashboardModule.js:2044 /w/templates/index.php:751
 msgid "No budgets configured"
-msgstr ""
+msgstr "Inga budgetar konfigurerade"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2165 /w/templates/index.php:762
 #: /w/templates/index.php:3160
 msgid "No savings goals yet"
-msgstr ""
+msgstr "Inga sparmål ännu"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2181
 msgid "Target: {amount}"
@@ -9497,21 +9514,21 @@ msgstr ""
 #: /w/src/modules/dashboard/DashboardModule.js:2360
 #: /w/src/modules/dashboard/DashboardModule.js:2365 /w/templates/index.php:862
 msgid "No spending data"
-msgstr ""
+msgstr "Inga utgiftsdata"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2399
 #: /w/src/modules/dashboard/DashboardModule.js:2511 /w/templates/index.php:871
 #: /w/templates/index.php:898
 msgid "No account data"
-msgstr ""
+msgstr "Inga kontodata"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2432 /w/templates/index.php:880
 msgid "No budget data"
-msgstr ""
+msgstr "Inga budgetdata"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2476 /w/templates/index.php:889
 msgid "No savings goals"
-msgstr ""
+msgstr "Inga sparmål"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2529
 msgid "Credit Cards"
@@ -9529,7 +9546,7 @@ msgstr[1] ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:2551 /w/templates/index.php:907
 msgid "No accounts to reconcile"
-msgstr ""
+msgstr "Inga konton att stämma av"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2564
 msgid "All accounts reconciled"
@@ -9545,11 +9562,11 @@ msgstr "Ingen data tillgänglig"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2627
 msgid "No large transactions"
-msgstr ""
+msgstr "Inga stora transaktioner"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2651
 msgid "No spending data for this period"
-msgstr ""
+msgstr "Inga utgiftsdata för denna period"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2670
 msgid "Daily average"
@@ -9557,7 +9574,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:2681 /w/templates/index.php:4335
 msgid "No investments yet"
-msgstr ""
+msgstr "Inga investeringar ännu"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2689
 msgid "unrealised gain"
@@ -9565,7 +9582,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:2705
 msgid "No pensions to project"
-msgstr ""
+msgstr "Inga pensioner att göra prognoser för"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2710
 msgid ""
@@ -9582,19 +9599,19 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:2732
 msgid "No unmatched transfers"
-msgstr ""
+msgstr "Inga omatchade överföringar"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2752
 msgid "No category trends available"
-msgstr ""
+msgstr "Inga kategoritrender tillgängliga"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2784
 msgid "No bills due soon"
-msgstr ""
+msgstr "Inga räkningar förfaller snart"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2859
 msgid "No recurring income set up"
-msgstr ""
+msgstr "Ingen återkommande inkomst konfigurerad"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2874
 msgid "Monthly income"
@@ -9611,11 +9628,11 @@ msgstr ""
 #: /w/src/modules/dashboard/DashboardModule.js:2898
 #: /w/src/modules/import/ImportModule.js:2851
 msgid "No recent imports"
-msgstr ""
+msgstr "Inga nya importer"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2924
 msgid "No import rules configured"
-msgstr ""
+msgstr "Inga importregler konfigurerade"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2932
 msgid "Active rules"
@@ -9627,7 +9644,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:2947
 msgid "No spending data available"
-msgstr ""
+msgstr "Inga utgiftsdata tillgängliga"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2957
 msgid "Per day"
@@ -9719,7 +9736,7 @@ msgstr "Det gick inte att spara panelens layout"
 
 #: /w/src/modules/dashboard/DashboardModule.js:4267 /w/templates/index.php:663
 msgid "No net worth history yet"
-msgstr ""
+msgstr "Ingen historik över nettoförmögenheten ännu"
 
 #: /w/src/modules/dashboard/DashboardModule.js:4268
 msgid "Snapshots are recorded automatically every day."
@@ -9727,7 +9744,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:4282 /w/templates/index.php:687
 msgid "No asset value history yet"
-msgstr ""
+msgstr "Ingen historik över tillgångsvärden ännu"
 
 #: /w/src/modules/dashboard/DashboardModule.js:4283 /w/templates/index.php:688
 msgid "Add snapshots to your assets to track their combined value over time."
@@ -9892,7 +9909,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/DashboardModule.js:5727
 msgid "No settings available for this tile."
-msgstr ""
+msgstr "Inga inställningar tillgängliga för denna ruta."
 
 #: /w/src/modules/dashboard/DashboardModule.js:5734
 msgid "Drag to reorder. Toggle visibility for each item."
@@ -10061,6 +10078,8 @@ msgid ""
 "No planned one-offs. Add money you expect to spend or receive once, such as "
 "a car repair or a tax refund."
 msgstr ""
+"Inga planerade engångsposter. Lägg till pengar som du väntar dig att betala "
+"eller få en gång, till exempel en bilreparation eller skatteåterbäring."
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:48
 msgid "{amount} taken off"
@@ -10098,7 +10117,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:122
 msgid "No accounts yet."
-msgstr ""
+msgstr "Inga konton ännu."
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:125
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:233
@@ -10174,6 +10193,8 @@ msgid ""
 "No accounts are counted. Choose some with the gear on this tile while the "
 "dashboard is unlocked."
 msgstr ""
+"Inga konton räknas med. Välj några med kugghjulet på denna ruta när "
+"instrumentpanelen är upplåst."
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:129 /w/src/utils/runway.js:96
 msgid "At current spending"
@@ -10277,7 +10298,7 @@ msgstr ""
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:258
 msgid "No accounts are counted"
-msgstr ""
+msgstr "Inga konton räknas med"
 
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:420
 msgid "Failed to save the runway settings"
@@ -10289,7 +10310,7 @@ msgstr ""
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:115
 msgid "No rate available"
-msgstr ""
+msgstr "Ingen kurs tillgänglig"
 
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:125
 msgid "Edit manual rate"
@@ -10400,7 +10421,7 @@ msgstr ""
 
 #: /w/src/modules/forecast/ForecastModule.js:427
 msgid "No category data available"
-msgstr ""
+msgstr "Inga kategoridata tillgängliga"
 
 #: /w/src/modules/forecast/ForecastModule.js:443
 msgid "{amount}/mo"
@@ -10603,11 +10624,11 @@ msgstr ""
 
 #: /w/src/modules/help/HelpModule.js:247
 msgid "No failed API requests this session"
-msgstr ""
+msgstr "Inga misslyckade API-begäranden under denna session"
 
 #: /w/src/modules/help/HelpModule.js:250
 msgid "No JavaScript errors this session"
-msgstr ""
+msgstr "Inga JavaScript-fel under denna session"
 
 #: /w/src/modules/help/HelpModule.js:256
 msgid "Server Logs (Budget)"
@@ -10615,7 +10636,7 @@ msgstr ""
 
 #: /w/src/modules/help/HelpModule.js:261
 msgid "No server errors logged"
-msgstr ""
+msgstr "Inga serverfel har loggats"
 
 #: /w/src/modules/help/HelpModule.js:296 /w/src/modules/help/HelpModule.js:305
 msgid "Copied to clipboard"
@@ -10751,6 +10772,8 @@ msgid ""
 "No saved templates yet. Map your columns, then use “Save mapping as "
 "template”."
 msgstr ""
+"Inga sparade mallar ännu. Mappa kolumnerna och använd sedan ”Spara mappning "
+"som mall”."
 
 #: /w/src/modules/import/ImportModule.js:727
 msgid "%n column mapped"
@@ -10963,7 +10986,7 @@ msgstr ""
 
 #: /w/src/modules/import/ImportModule.js:2140
 msgid "No transactions to import"
-msgstr ""
+msgstr "Inga transaktioner att importera"
 
 #: /w/src/modules/import/ImportModule.js:2161
 msgid "Could be the payment of more than one bill"
@@ -11060,7 +11083,7 @@ msgstr[1] ""
 
 #: /w/src/modules/import/ImportModule.js:2590
 msgid "No file data available"
-msgstr ""
+msgstr "Inga fildata tillgängliga"
 
 #: /w/src/modules/import/ImportModule.js:2651
 msgid "Importing…"
@@ -11275,7 +11298,7 @@ msgstr ""
 
 #: /w/src/modules/income/IncomeModule.js:859
 msgid "No recurring income patterns found in your transactions"
-msgstr ""
+msgstr "Inga mönster för återkommande inkomster hittades i dina transaktioner"
 
 #: /w/src/modules/income/IncomeModule.js:871 /w/templates/index.php:3007
 msgid "Detect Income"
@@ -11379,6 +11402,8 @@ msgstr ""
 #: /w/src/modules/investments/InvestmentsModule.js:260
 msgid "No securities yet. Add a transaction, and the security with it."
 msgstr ""
+"Inga värdepapper ännu. Lägg till en transaktion och värdepapperet "
+"tillsammans med den."
 
 #: /w/src/modules/investments/InvestmentsModule.js:266
 #: /w/src/modules/investments/InvestmentsModule.js:371
@@ -11406,7 +11431,7 @@ msgstr ""
 
 #: /w/src/modules/investments/InvestmentsModule.js:285
 msgid "No price, valued at cost"
-msgstr ""
+msgstr "Inget pris, värderat till anskaffningsvärdet"
 
 #: /w/src/modules/investments/InvestmentsModule.js:304
 msgid "Add price"
@@ -11470,7 +11495,7 @@ msgstr ""
 
 #: /w/src/modules/investments/InvestmentsModule.js:367
 msgid "No transactions yet."
-msgstr ""
+msgstr "Inga transaktioner ännu."
 
 #: /w/src/modules/investments/InvestmentsModule.js:371
 #: /w/src/modules/transfers/TransfersModule.js:553 /w/templates/index.php:726
@@ -11638,7 +11663,7 @@ msgstr ""
 
 #: /w/src/modules/investments/InvestmentsModule.js:850
 msgid "No transaction of about this amount within two weeks of the date"
-msgstr ""
+msgstr "Ingen transaktion på ungefär detta belopp inom två veckor från datumet"
 
 #: /w/src/modules/investments/InvestmentsModule.js:853
 msgid "Choose a transaction"
@@ -11998,7 +12023,7 @@ msgstr ""
 
 #: /w/src/modules/pensions/PensionsModule.js:694
 msgid "No projection available for this pension type."
-msgstr ""
+msgstr "Ingen prognos tillgänglig för denna pensionstyp."
 
 #: /w/src/modules/pensions/PensionsModule.js:718
 msgid "Projected value (today's money)"
@@ -12024,7 +12049,7 @@ msgstr ""
 
 #: /w/src/modules/pensions/PensionsModule.js:793
 msgid "No activity yet"
-msgstr ""
+msgstr "Ingen aktivitet ännu"
 
 #: /w/src/modules/pensions/PensionsModule.js:800
 msgid "an account"
@@ -12111,7 +12136,7 @@ msgstr ""
 
 #: /w/src/modules/pensions/PensionsModule.js:1094
 msgid "No scheduled contributions"
-msgstr ""
+msgstr "Inga schemalagda inbetalningar"
 
 #: /w/src/modules/pensions/PensionsModule.js:1109
 msgid "manual"
@@ -12197,7 +12222,7 @@ msgstr ""
 
 #: /w/src/modules/projects/ProjectsModule.js:180
 msgid "No subcategories or amounts yet"
-msgstr ""
+msgstr "Inga underkategorier eller belopp ännu"
 
 #: /w/src/modules/projects/ProjectsModule.js:198
 msgid ""
@@ -12224,7 +12249,7 @@ msgstr ""
 
 #: /w/src/modules/projects/ProjectsModule.js:301
 msgid "No amount"
-msgstr ""
+msgstr "Inget belopp"
 
 #: /w/src/modules/projects/ProjectsModule.js:313
 msgid "The subcategory amounts are {amount} over the total"
@@ -12288,7 +12313,7 @@ msgstr ""
 
 #: /w/src/modules/reports/ReportsModule.js:1134
 msgid "No data for the selected period."
-msgstr ""
+msgstr "Inga data för den valda perioden."
 
 #: /w/src/modules/reports/ReportsModule.js:1170
 msgid ""
@@ -12559,7 +12584,7 @@ msgstr ""
 
 #: /w/src/modules/rules/RulesModule.js:312
 msgid "No actions"
-msgstr ""
+msgstr "Inga åtgärder"
 
 #: /w/src/modules/rules/RulesModule.js:440
 #: /w/src/modules/rules/RulesModule.js:459
@@ -12629,12 +12654,12 @@ msgstr ""
 
 #: /w/src/modules/rules/RulesModule.js:993
 msgid "No matching transactions found"
-msgstr ""
+msgstr "Inga matchande transaktioner hittades"
 
 #: /w/src/modules/rules/RulesModule.js:1039
 #: /w/src/modules/transactions/transactionRow.js:260
 msgid "No description"
-msgstr ""
+msgstr "Ingen beskrivning"
 
 #: /w/src/modules/rules/RulesModule.js:1058
 msgid "%n split part changed"
@@ -12667,7 +12692,7 @@ msgstr[1] ""
 #: /w/src/modules/rules/RulesModule.js:1774
 #: /w/src/modules/rules/RulesModule.js:1813
 msgid "No transactions were updated"
-msgstr ""
+msgstr "Inga transaktioner uppdaterades"
 
 #: /w/src/modules/rules/RulesModule.js:1107
 #: /w/src/modules/rules/RulesModule.js:1778
@@ -12723,13 +12748,15 @@ msgstr[1] ""
 
 #: /w/src/modules/rules/RulesModule.js:1446
 msgid "No rules found in that file."
-msgstr ""
+msgstr "Inga regler hittades i filen."
 
 #: /w/src/modules/rules/RulesModule.js:1464
 msgid ""
 "No rules could be imported. They may reference categories or accounts that "
 "don't exist here."
 msgstr ""
+"Inga regler kunde importeras. De kan hänvisa till kategorier eller konton "
+"som saknas här."
 
 #: /w/src/modules/rules/RulesModule.js:1466
 msgid ""
@@ -12804,7 +12831,7 @@ msgstr ""
 
 #: /w/src/modules/rules/RulesModule.js:1788
 msgid "No active rules in this group"
-msgstr ""
+msgstr "Inga aktiva regler i denna grupp"
 
 #: /w/src/modules/rules/RulesModule.js:1792
 msgid "Run {count} active rules in group \"{name}\"?"
@@ -12923,7 +12950,7 @@ msgstr ""
 
 #: /w/src/modules/rules/components/ActionBuilder.js:119
 msgid "No actions yet. Use the dropdown below to add actions."
-msgstr ""
+msgstr "Inga åtgärder ännu. Lägg till åtgärder med listrutan nedan."
 
 #: /w/src/modules/rules/components/ActionBuilder.js:152
 msgid "Remove action"
@@ -13097,7 +13124,7 @@ msgstr ""
 
 #: /w/src/modules/rules/components/ActionBuilder.js:361
 msgid "No tag sets available"
-msgstr ""
+msgstr "Inga etikettuppsättningar tillgängliga"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:374
 msgid "Category tags are only added to transactions in their own category."
@@ -13276,7 +13303,7 @@ msgstr ""
 #: /w/src/modules/rules/components/CriteriaBuilder.js:224
 #: /w/src/modules/rules/components/CriteriaBuilder.js:236
 msgid "No accounts available"
-msgstr ""
+msgstr "Inga konton tillgängliga"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:256
 msgid "equals (exact match)"
@@ -13417,11 +13444,11 @@ msgstr ""
 
 #: /w/src/modules/savings/SavingsModule.js:272 /w/templates/index.php:5749
 msgid "No linked account"
-msgstr ""
+msgstr "Inget länkat konto"
 
 #: /w/src/modules/savings/SavingsModule.js:294 /w/templates/index.php:5757
 msgid "No linked tag"
-msgstr ""
+msgstr "Ingen länkad etikett"
 
 #: /w/src/modules/savings/SavingsModule.js:353
 msgid "Edit Savings Goal"
@@ -13593,6 +13620,9 @@ msgid ""
 "not work until one is set up. Install an AI app with image support and "
 "configure it in the Nextcloud admin settings."
 msgstr ""
+"Ingen AI-leverantör på denna Nextcloud kan läsa bilder ännu, så alternativet "
+"fungerar inte förrän en har konfigurerats. Installera en AI-app med bildstöd "
+"och konfigurera den i Nextclouds administratörsinställningar."
 
 #: /w/src/modules/settings/SettingsModule.js:253
 msgid ""
@@ -13730,7 +13760,7 @@ msgstr "Det gick inte att läsa in kontaktuppgifter"
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:445
 #: /w/templates/index.php:8261
 msgid "No shared expenses"
-msgstr ""
+msgstr "Inga delade utgifter"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:453
 msgid "Only {name} can settle the expenses they split with you."
@@ -13751,7 +13781,7 @@ msgstr ""
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:511
 #: /w/templates/index.php:8267
 msgid "No settlements yet"
-msgstr ""
+msgstr "Inga regleringar ännu"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:520
 msgid "Cancelled out, nothing paid"
@@ -13770,7 +13800,7 @@ msgstr ""
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:559
 msgid "No unsettled expenses"
-msgstr ""
+msgstr "Inga oreglerade utgifter"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:603
 msgid "Failed to load expenses"
@@ -14249,6 +14279,8 @@ msgid ""
 "No tag sets yet. Add your first tag set to enable multi-dimensional "
 "categorization."
 msgstr ""
+"Inga etikettuppsättningar ännu. Lägg till din första för att aktivera "
+"flerdimensionell kategorisering."
 
 #: /w/src/modules/tagsets/TagSetsModule.js:382
 msgid "Add tag"
@@ -14322,7 +14354,7 @@ msgstr ""
 
 #: /w/src/modules/tagsets/TagSetsModule.js:698 /w/templates/index.php:2155
 msgid "No tag sets yet."
-msgstr ""
+msgstr "Inga etikettuppsättningar ännu."
 
 #: /w/src/modules/tagsets/TagSetsModule.js:741 /w/templates/index.php:7789
 msgid "Edit Tag Set"
@@ -14867,7 +14899,7 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:3104
 msgid "No receipts yet — they are attached when you save."
-msgstr ""
+msgstr "Inga kvitton ännu – de bifogas när du sparar."
 
 #: /w/src/modules/transactions/TransactionsModule.js:3112
 msgid "on save"
@@ -14890,7 +14922,7 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:3171
 msgid "No receipts attached"
-msgstr ""
+msgstr "Inga kvitton bifogade"
 
 #: /w/src/modules/transactions/TransactionsModule.js:3255
 #: /w/src/modules/transactions/TransactionsModule.js:5787
@@ -15069,7 +15101,7 @@ msgstr ""
 #: /w/src/modules/transactions/TransactionsModule.js:4658
 #: /w/templates/index.php:7899
 msgid "No matching transactions found."
-msgstr ""
+msgstr "Inga matchande transaktioner hittades."
 
 #: /w/src/modules/transactions/TransactionsModule.js:4673
 msgid "Failed to scan for matches. Please try again."
@@ -15103,7 +15135,7 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:4920
 msgid "No matches selected"
-msgstr ""
+msgstr "Inga matchningar valda"
 
 #: /w/src/modules/transactions/TransactionsModule.js:4927
 msgid "Linking..."
@@ -15161,11 +15193,11 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:5286
 msgid "No categories found"
-msgstr ""
+msgstr "Inga kategorier hittades"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5459
 msgid "No tags"
-msgstr ""
+msgstr "Inga etiketter"
 
 #: /w/src/modules/transactions/TransactionsModule.js:5681
 msgid "Error loading tags"
@@ -15181,7 +15213,7 @@ msgstr ""
 
 #: /w/src/modules/transactions/TransactionsModule.js:5951
 msgid "No duplicate transactions found."
-msgstr ""
+msgstr "Inga dubbletttransaktioner hittades."
 
 #: /w/src/modules/transactions/TransactionsModule.js:5962
 msgid "Failed to scan for duplicates. Please try again."
@@ -15300,7 +15332,7 @@ msgstr ""
 
 #: /w/src/modules/transactions/transactionRow.js:78
 msgid "No forecast"
-msgstr ""
+msgstr "Ingen prognos"
 
 #: /w/src/modules/transactions/transactionRow.js:82
 msgid "%n receipt attached"
@@ -15428,7 +15460,7 @@ msgstr ""
 
 #: /w/src/modules/transfers/TransfersModule.js:162
 msgid "No recurring transfers yet"
-msgstr ""
+msgstr "Inga återkommande överföringar ännu"
 
 #: /w/src/modules/transfers/TransfersModule.js:163
 msgid ""
@@ -15803,6 +15835,7 @@ msgstr ""
 #: /w/src/utils/billsCalendarCell.js:95
 msgid "No payment recorded - the bill has moved on from this date"
 msgstr ""
+"Ingen betalning registrerad – räkningen har flyttats fram från detta datum"
 
 #: /w/src/utils/categoryIcons.js:32
 msgid "Tag"
@@ -16070,7 +16103,7 @@ msgstr ""
 
 #: /w/src/utils/incomeStatus.js:51
 msgid "No date set"
-msgstr ""
+msgstr "Inget datum angivet"
 
 #: /w/src/utils/incomeStatus.js:67 /w/templates/index.php:3059
 msgid "Expected Soon"
@@ -16167,7 +16200,7 @@ msgstr ""
 
 #: /w/src/utils/multiselect.js:206
 msgid "No options available"
-msgstr ""
+msgstr "Inga alternativ tillgängliga"
 
 #: /w/src/utils/paymentRecordedDialog.js:45
 msgid "This income already has a payment on {date} ({amount})."
@@ -16469,7 +16502,7 @@ msgstr ""
 
 #: /w/templates/index.php:1051
 msgid "No yearly data to compare yet"
-msgstr ""
+msgstr "Inga årsdata att jämföra ännu"
 
 #: /w/templates/index.php:1095
 msgid "Open standalone page (for mobile bookmarks)"
@@ -17411,7 +17444,7 @@ msgstr ""
 
 #: /w/templates/index.php:2874
 msgid "No bills yet"
-msgstr ""
+msgstr "Inga räkningar ännu"
 
 #: /w/templates/index.php:2875
 msgid "Add your recurring bills to track due dates and never miss a payment."
@@ -17471,7 +17504,7 @@ msgstr ""
 
 #: /w/templates/index.php:2989
 msgid "No rules yet"
-msgstr ""
+msgstr "Inga regler ännu"
 
 #: /w/templates/index.php:2990
 msgid ""
@@ -17513,7 +17546,7 @@ msgstr ""
 
 #: /w/templates/index.php:3072
 msgid "No recurring income yet"
-msgstr ""
+msgstr "Ingen återkommande inkomst ännu"
 
 #: /w/templates/index.php:3073
 msgid ""
@@ -17569,7 +17602,7 @@ msgstr ""
 
 #: /w/templates/index.php:3190
 msgid "No projects yet"
-msgstr ""
+msgstr "Inga projekt ännu"
 
 #: /w/templates/index.php:3191
 msgid ""
@@ -17804,7 +17837,7 @@ msgstr ""
 
 #: /w/templates/index.php:3680
 msgid "No income or expenses in this period."
-msgstr ""
+msgstr "Inga inkomster eller utgifter under denna period."
 
 #: /w/templates/index.php:3693
 msgid "Comparison Type"
@@ -17962,7 +17995,7 @@ msgstr ""
 
 #: /w/templates/index.php:3968
 msgid "No pensions yet"
-msgstr ""
+msgstr "Inga pensioner ännu"
 
 #: /w/templates/index.php:3969
 msgid ""
@@ -18056,7 +18089,7 @@ msgstr ""
 
 #: /w/templates/index.php:4168
 msgid "No assets yet"
-msgstr ""
+msgstr "Inga tillgångar ännu"
 
 #: /w/templates/index.php:4169
 msgid ""
@@ -18190,6 +18223,8 @@ msgid ""
 "No debt accounts found. Debts are pulled from your liability accounts "
 "(credit cards, loans, mortgages)."
 msgstr ""
+"Inga skuldkonton hittades. Skulder hämtas från dina skuldkonton (kreditkort, "
+"lån, bolån)."
 
 #: /w/templates/index.php:4475
 msgid "Add expense paid by someone else"
@@ -18259,7 +18294,7 @@ msgstr ""
 
 #: /w/templates/index.php:4589
 msgid "No Rate"
-msgstr ""
+msgstr "Ingen kurs"
 
 #: /w/templates/index.php:4606
 msgid "Budget Sharing"
@@ -18676,7 +18711,7 @@ msgstr "På"
 
 #: /w/templates/index.php:5042
 msgid "No subfolders yet. Add the first one below."
-msgstr ""
+msgstr "Inga undermappar ännu. Lägg till den första nedan."
 
 #: /w/templates/index.php:5044
 msgid "Subfolder name"
@@ -20117,7 +20152,7 @@ msgstr ""
 
 #: /w/templates/index.php:7120
 msgid "No reminder"
-msgstr ""
+msgstr "Ingen påminnelse"
 
 #: /w/templates/index.php:7121
 msgid "On due date"
@@ -20556,7 +20591,7 @@ msgstr ""
 
 #: /w/templates/index.php:7836
 msgid "No matching transactions found within the date range."
-msgstr ""
+msgstr "Inga matchande transaktioner hittades inom datumintervallet."
 
 #: /w/templates/index.php:7837
 msgid ""
@@ -20566,7 +20601,7 @@ msgstr ""
 
 #: /w/templates/index.php:7842
 msgid "No match? Create the other side"
-msgstr ""
+msgstr "Ingen matchning? Skapa den andra sidan"
 
 #: /w/templates/index.php:7843
 msgid ""
