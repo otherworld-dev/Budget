@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:38+0000\n"
+"PO-Revision-Date: 2026-12-28 15:39+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -5338,141 +5338,141 @@ msgstr "Jul"
 #: /w/lib/Service/Report/MonthNames.php:28 /w/templates/index.php:3838
 #: /w/templates/index.php:7012
 msgid "Aug"
-msgstr ""
+msgstr "Aug"
 
 #: /w/lib/Service/Report/MonthNames.php:29 /w/templates/index.php:3839
 #: /w/templates/index.php:7013
 msgid "Sep"
-msgstr ""
+msgstr "Sep"
 
 #: /w/lib/Service/Report/MonthNames.php:30 /w/templates/index.php:3840
 #: /w/templates/index.php:7014
 msgid "Oct"
-msgstr ""
+msgstr "Okt"
 
 #: /w/lib/Service/Report/MonthNames.php:31 /w/templates/index.php:3841
 #: /w/templates/index.php:7015
 msgid "Nov"
-msgstr ""
+msgstr "Nov"
 
 #: /w/lib/Service/Report/MonthNames.php:32 /w/templates/index.php:3842
 #: /w/templates/index.php:7016
 msgid "Dec"
-msgstr ""
+msgstr "Dec"
 
 #: /w/lib/Service/Report/MonthNames.php:42 /w/templates/index.php:3711
 #: /w/templates/index.php:7031 /w/templates/index.php:7517
 msgid "January"
-msgstr ""
+msgstr "Januari"
 
 #: /w/lib/Service/Report/MonthNames.php:43 /w/templates/index.php:3712
 #: /w/templates/index.php:7032 /w/templates/index.php:7518
 msgid "February"
-msgstr ""
+msgstr "Februari"
 
 #: /w/lib/Service/Report/MonthNames.php:44 /w/templates/index.php:3713
 #: /w/templates/index.php:7033 /w/templates/index.php:7519
 msgid "March"
-msgstr ""
+msgstr "Mars"
 
 #: /w/lib/Service/Report/MonthNames.php:45 /w/templates/index.php:3714
 #: /w/templates/index.php:7034 /w/templates/index.php:7520
 msgid "April"
-msgstr ""
+msgstr "April"
 
 #: /w/lib/Service/Report/MonthNames.php:47 /w/templates/index.php:3716
 #: /w/templates/index.php:7036 /w/templates/index.php:7522
 msgid "June"
-msgstr ""
+msgstr "Juni"
 
 #: /w/lib/Service/Report/MonthNames.php:48 /w/templates/index.php:3717
 #: /w/templates/index.php:7037 /w/templates/index.php:7523
 msgid "July"
-msgstr ""
+msgstr "Juli"
 
 #: /w/lib/Service/Report/MonthNames.php:49 /w/templates/index.php:3718
 #: /w/templates/index.php:7038 /w/templates/index.php:7524
 msgid "August"
-msgstr ""
+msgstr "Augusti"
 
 #: /w/lib/Service/Report/MonthNames.php:50 /w/templates/index.php:3719
 #: /w/templates/index.php:7039 /w/templates/index.php:7525
 msgid "September"
-msgstr ""
+msgstr "September"
 
 #: /w/lib/Service/Report/MonthNames.php:51 /w/templates/index.php:3720
 #: /w/templates/index.php:7040 /w/templates/index.php:7526
 msgid "October"
-msgstr ""
+msgstr "Oktober"
 
 #: /w/lib/Service/Report/MonthNames.php:52 /w/templates/index.php:3721
 #: /w/templates/index.php:7041 /w/templates/index.php:7527
 msgid "November"
-msgstr ""
+msgstr "November"
 
 #: /w/lib/Service/Report/MonthNames.php:53 /w/templates/index.php:3722
 #: /w/templates/index.php:7042 /w/templates/index.php:7528
 msgid "December"
-msgstr ""
+msgstr "December"
 
 #: /w/lib/Service/Report/ReportExporter.php:149
 #, php-format
 msgid "Period: %1$s to %2$s"
-msgstr ""
+msgstr "Period: %1$s till %2$s"
 
 #: /w/lib/Service/Report/ReportExporter.php:181
 msgid "Summary Report"
-msgstr ""
+msgstr "Sammanfattningsrapport"
 
 #: /w/lib/Service/Report/ReportExporter.php:182
 msgid "Spending Report"
-msgstr ""
+msgstr "Utgiftsrapport"
 
 #: /w/lib/Service/Report/ReportExporter.php:183
 #: /w/lib/Service/Report/ReportExporter.php:582
 msgid "Income Report"
-msgstr ""
+msgstr "Inkomstrapport"
 
 #: /w/lib/Service/Report/ReportExporter.php:184
 msgid "Cash Flow Report"
-msgstr ""
+msgstr "Kassaflödesrapport"
 
 #: /w/lib/Service/Report/ReportExporter.php:185
 #: /w/lib/Service/Report/ReportExporter.php:650
 msgid "Budget Report"
-msgstr ""
+msgstr "Budgetrapport"
 
 #: /w/lib/Service/Report/ReportExporter.php:186
 msgid "Category by Month Report"
-msgstr ""
+msgstr "Rapport per kategori och månad"
 
 #: /w/lib/Service/Report/ReportExporter.php:187
 msgid "Income & Expenses Report"
-msgstr ""
+msgstr "Rapport över inkomster och utgifter"
 
 #: /w/lib/Service/Report/ReportExporter.php:199
 #: /w/lib/Service/Report/ReportExporter.php:254
 #: /w/lib/Service/Report/ReportExporter.php:452 /w/templates/index.php:3458
 msgid "Net Income"
-msgstr ""
+msgstr "Nettoinkomst"
 
 #: /w/lib/Service/Report/ReportExporter.php:219
 #: /w/src/modules/dashboard/DashboardModule.js:1914
 msgid "On track"
-msgstr ""
+msgstr "På rätt spår"
 
 #: /w/lib/Service/Report/ReportExporter.php:220
 msgid "Approaching limit"
-msgstr ""
+msgstr "Närmar sig gränsen"
 
 #: /w/lib/Service/Report/ReportExporter.php:221
 msgid "Near limit"
-msgstr ""
+msgstr "Nära gränsen"
 
 #: /w/lib/Service/Report/ReportExporter.php:222
 #: /w/src/utils/budgetProgress.js:47
 msgid "Over budget"
-msgstr ""
+msgstr "Över budget"
 
 #: /w/lib/Service/Report/ReportExporter.php:238
 #: /w/lib/Service/Report/ReportExporter.php:763
@@ -5508,7 +5508,7 @@ msgstr "Okategoriserad"
 #: /w/src/modules/rules/components/CriteriaBuilder.js:246
 #: /w/templates/index.php:6456
 msgid "Value"
-msgstr ""
+msgstr "Värde"
 
 #: /w/lib/Service/Report/ReportExporter.php:252
 #: /w/lib/Service/Report/ReportExporter.php:374
@@ -5519,7 +5519,7 @@ msgstr ""
 #: /w/src/modules/categories/CategoriesModule.js:893
 #: /w/src/modules/reports/ReportsModule.js:1034 /w/templates/index.php:3434
 msgid "Total Income"
-msgstr ""
+msgstr "Totala inkomster"
 
 #: /w/lib/Service/Report/ReportExporter.php:253
 #: /w/lib/Service/Report/ReportExporter.php:376
@@ -5529,7 +5529,7 @@ msgstr ""
 #: /w/lib/Service/Report/ReportExporter.php:617
 #: /w/src/modules/reports/ReportsModule.js:1038 /w/templates/index.php:3446
 msgid "Total Expenses"
-msgstr ""
+msgstr "Totala utgifter"
 
 #: /w/lib/Service/Report/ReportExporter.php:255
 #: /w/lib/Service/Report/ReportExporter.php:453
@@ -5542,7 +5542,7 @@ msgstr "Aktuellt saldo"
 #: /w/lib/Service/Report/ReportExporter.php:260
 #: /w/lib/Service/Report/ReportExporter.php:465
 msgid "vs Previous Period"
-msgstr ""
+msgstr "jämfört med föregående period"
 
 #: /w/lib/Service/Report/ReportExporter.php:270
 #: /w/lib/Service/Report/ReportExporter.php:486
@@ -5567,37 +5567,37 @@ msgstr "Saldo"
 #: /w/src/modules/reports/ReportsModule.js:1042 /w/templates/index.php:3499
 #: /w/templates/index.php:3663 /w/templates/index.php:4496
 msgid "Net"
-msgstr ""
+msgstr "Netto"
 
 #: /w/lib/Service/Report/ReportExporter.php:295
 #: /w/lib/Service/Report/ReportExporter.php:418
 msgid "Percentage"
-msgstr ""
+msgstr "Procent"
 
 #: /w/lib/Service/Report/ReportExporter.php:324
 #: /w/lib/Service/Report/ReportExporter.php:561 /w/templates/index.php:3664
 msgid "Cumulative"
-msgstr ""
+msgstr "Ackumulerat"
 
 #: /w/lib/Service/Report/ReportExporter.php:340
 #: /w/lib/Service/Report/ReportExporter.php:539
 msgid "Monthly Averages"
-msgstr ""
+msgstr "Månadsgenomsnitt"
 
 #: /w/lib/Service/Report/ReportExporter.php:342
 #: /w/lib/Service/Report/ReportExporter.php:543
 msgid "Average Monthly Income"
-msgstr ""
+msgstr "Genomsnittlig månadsinkomst"
 
 #: /w/lib/Service/Report/ReportExporter.php:343
 #: /w/lib/Service/Report/ReportExporter.php:545
 msgid "Average Monthly Expenses"
-msgstr ""
+msgstr "Genomsnittliga månadsutgifter"
 
 #: /w/lib/Service/Report/ReportExporter.php:344
 #: /w/lib/Service/Report/ReportExporter.php:547
 msgid "Average Monthly Net"
-msgstr ""
+msgstr "Genomsnittligt månadsnetto"
 
 #: /w/lib/Service/Report/ReportExporter.php:351
 #: /w/lib/Service/Report/ReportExporter.php:585 /w/templates/index.php:7481
@@ -5620,7 +5620,7 @@ msgstr "Sammanfattning"
 #: /w/lib/Service/Report/ReportExporter.php:415
 #: /w/lib/Service/Report/ReportExporter.php:654
 msgid "Budgeted"
-msgstr ""
+msgstr "Budgeterat"
 
 #: /w/lib/Service/Report/ReportExporter.php:416
 #: /w/lib/Service/Report/ReportExporter.php:655
@@ -5630,7 +5630,7 @@ msgstr ""
 #: /w/src/modules/projects/ProjectsModule.js:148 /w/templates/index.php:2336
 #: /w/templates/index.php:2369 /w/templates/index.php:5570
 msgid "Spent"
-msgstr ""
+msgstr "Förbrukat"
 
 #: /w/lib/Service/Report/ReportExporter.php:417
 #: /w/lib/Service/Report/ReportExporter.php:656
@@ -5645,75 +5645,75 @@ msgstr "Återstår"
 
 #: /w/lib/Service/Report/ReportExporter.php:446
 msgid "Financial Summary"
-msgstr ""
+msgstr "Ekonomisk sammanfattning"
 
 #: /w/lib/Service/Report/ReportExporter.php:478 /w/templates/index.php:3490
 msgid "Account Breakdown"
-msgstr ""
+msgstr "Kontofördelning"
 
 #: /w/lib/Service/Report/ReportExporter.php:504
 #: /w/src/config/dashboardWidgets.js:37 /w/templates/index.php:627
 #: /w/templates/index.php:3317 /w/templates/index.php:3356
 #: /w/templates/index.php:3566
 msgid "Spending by Category"
-msgstr ""
+msgstr "Utgifter per kategori"
 
 #: /w/lib/Service/Report/ReportExporter.php:511 /w/templates/index.php:3586
 #, php-format
 msgid "%% of Total"
-msgstr ""
+msgstr "%% av totalt"
 
 #: /w/lib/Service/Report/ReportExporter.php:554 /w/templates/index.php:3654
 msgid "Monthly Breakdown"
-msgstr ""
+msgstr "Månadsfördelning"
 
 #: /w/lib/Service/Report/ReportExporter.php:694
 #: /w/lib/Service/Report/ReportExporter.php:740
 #: /w/src/modules/reports/ReportsModule.js:1181
 msgid "Overall"
-msgstr ""
+msgstr "Totalt"
 
 #: /w/lib/Service/Report/ReportExporter.php:707
 #: /w/lib/Service/Report/ReportExporter.php:753
 #: /w/src/modules/reports/ReportsModule.js:1164
 msgid "Net total"
-msgstr ""
+msgstr "Nettosumma"
 
 #: /w/lib/Service/Report/ReportExporter.php:724 /w/templates/index.php:3868
 msgid "Category Income & Expenses by Month"
-msgstr ""
+msgstr "Inkomster och utgifter per kategori och månad"
 
 #: /w/lib/Service/Report/ScheduledReportService.php:76
 #: /w/lib/Service/Report/ScheduledReportService.php:77
 #, php-format
 msgid "Your Budget report for %1$s"
-msgstr ""
+msgstr "Din budgetrapport för %1$s"
 
 #: /w/lib/Service/Report/ScheduledReportService.php:80
 #, php-format
 msgid "The attached PDF summarizes your finances for %1$s."
-msgstr ""
+msgstr "Den bifogade PDF-filen sammanfattar din ekonomi för %1$s."
 
 #: /w/lib/Service/Runway/RunwayOneOffService.php:102
 msgid "Amount must have at most two decimal places"
-msgstr ""
+msgstr "Beloppet får ha högst två decimaler"
 
 #: /w/lib/Service/Runway/RunwayOneOffService.php:106
 msgid "Amount cannot be zero"
-msgstr ""
+msgstr "Beloppet får inte vara noll"
 
 #: /w/lib/Service/SavedReportService.php:75
 #: /w/src/modules/reports/ReportsModule.js:429
 msgid "Please enter a name for the report"
-msgstr ""
+msgstr "Ange ett namn för rapporten"
 
 #: /w/lib/Service/SavedReportService.php:81
 msgid "A saved report with this name already exists"
-msgstr ""
+msgstr "En sparad rapport med det här namnet finns redan"
 
 #: /w/lib/Service/SavedReportService.php:89
 msgid "The report configuration is invalid or too large"
-msgstr ""
+msgstr "Rapportkonfigurationen är ogiltig eller för stor"
 
 #: /w/lib/Service/SchemaVersionService.php:489
 #, php-format
@@ -5759,97 +5759,109 @@ msgid ""
 "Disabling and re-enabling Budget on the Apps page repairs this, no command "
 "line needed."
 msgstr ""
+"Om du inaktiverar och återaktiverar Budget på sidan Appar repareras detta "
+"utan kommandoraden."
 
 #: /w/lib/Service/ShareService.php:81
 msgid "You cannot share your budget with yourself"
-msgstr ""
+msgstr "Du kan inte dela din budget med dig själv"
 
 #: /w/lib/Service/ShareService.php:87 /w/lib/Service/ShareService.php:95
 msgid "Unable to share with this user"
-msgstr ""
+msgstr "Det gick inte att dela med användaren"
 
 #: /w/lib/Service/ShareService.php:102
 msgid "Budget is already shared with this user"
-msgstr ""
+msgstr "Budgeten delas redan med användaren"
 
 #: /w/lib/Service/ShareService.php:105
 msgid "A pending share already exists for this user"
-msgstr ""
+msgstr "En väntande delning finns redan för användaren"
 
 #: /w/lib/Service/ShareService.php:142 /w/lib/Service/ShareService.php:172
 #: /w/lib/Service/ShareService.php:234
 msgid "You are not the recipient of this share"
-msgstr ""
+msgstr "Du är inte mottagare av den här delningen"
 
 #: /w/lib/Service/ShareService.php:146 /w/lib/Service/ShareService.php:176
 msgid "This share is not pending"
-msgstr ""
+msgstr "Delningen väntar inte på godkännande"
 
 #: /w/lib/Service/SharedExpenseService.php:1193
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:65
 msgid "Shared expense"
-msgstr ""
+msgstr "Delad utgift"
 
 #: /w/lib/Service/TransactionService.php:1356
 msgid ""
 "This transaction is still scheduled, so it can't be a bill's payment yet"
 msgstr ""
+"Transaktionen är fortfarande schemalagd och kan ännu inte vara betalning för "
+"en räkning"
 
 #: /w/lib/Service/TransactionService.php:1413
 msgid "This transaction isn't linked to a bill"
-msgstr ""
+msgstr "Transaktionen är inte länkad till en räkning"
 
 #: /w/lib/Service/TransactionService.php:1418
 msgid ""
 "This is the upcoming payment of a bill, so it stays linked to it. Edit or "
 "skip the bill instead."
 msgstr ""
+"Det här är räkningens kommande betalning och den förblir länkad. Redigera "
+"eller hoppa över räkningen i stället."
 
 #: /w/lib/Service/TransactionService.php:1435
 #: /w/src/modules/transactions/TransactionsModule.js:4297
 msgid ""
 "This is the bill's latest payment. Use Mark Unpaid on the bill to undo it."
 msgstr ""
+"Det här är räkningens senaste betalning. Välj Markera som obetald på "
+"räkningen för att ångra den."
 
 #: /w/lib/Service/TransactionService.php:1833
 msgid ""
 "This transaction belongs to an investment. Remove the link on the "
 "Investments page first"
 msgstr ""
+"Transaktionen tillhör en investering. Ta först bort länken på sidan "
+"Investeringar"
 
 #: /w/lib/Service/TransactionService.php:2544
 msgid "The account this would transfer to is closed. Reopen it first"
-msgstr ""
+msgstr "Kontot som pengarna skulle överföras till är stängt. Öppna det först"
 
 #: /w/lib/Service/TransactionService.php:2667
 msgid ""
 "The owner of the other account cannot use this category, so the other side "
 "of the transfer was left uncategorised"
 msgstr ""
+"Ägaren till det andra kontot kan inte använda kategorin, så överföringens "
+"andra sida lämnades utan kategori"
 
 #: /w/lib/Service/TransactionTagService.php:335
 #: /w/lib/Service/TransactionTagService.php:633
 msgid "One or more tags do not exist"
-msgstr ""
+msgstr "En eller flera etiketter finns inte"
 
 #: /w/lib/Service/TransactionTagService.php:640
 #: /w/lib/Service/TransactionTagService.php:661
 msgid "One or more tags are not available for this transaction"
-msgstr ""
+msgstr "En eller flera etiketter är inte tillgängliga för transaktionen"
 
 #: /w/lib/Service/TransactionTagService.php:645
 msgid "Category tags cannot be applied to uncategorized transactions"
-msgstr ""
+msgstr "Kategorietiketter kan inte tillämpas på transaktioner utan kategori"
 
 #: /w/lib/Service/ValidationService.php:85
 #, php-format
 msgid "%1$s must be at least %2$s characters"
-msgstr ""
+msgstr "%1$s måste vara minst %2$s tecken långt"
 
 #: /w/lib/Service/ValidationService.php:93
 #, php-format
 msgid "%1$s must not exceed %2$s characters"
-msgstr ""
+msgstr "%1$s får inte vara längre än %2$s tecken"
 
 #: /w/lib/Service/ValidationService.php:149
 msgid "Invalid regular expression pattern"
@@ -5857,16 +5869,16 @@ msgstr "Ogiltigt reguljärt uttryck"
 
 #: /w/lib/Service/ValidationService.php:175
 msgid "Color must be a valid hex code (e.g., #FFF or #FFFFFF)"
-msgstr ""
+msgstr "Färgen måste vara en giltig hexkod (t.ex. #FFF eller #FFFFFF)"
 
 #: /w/lib/Service/ValidationService.php:219
 #, php-format
 msgid "%1$s exceeds maximum allowed value"
-msgstr ""
+msgstr "%1$s överskrider högsta tillåtna värde"
 
 #: /w/lib/Service/ValidationService.php:232
 msgid "IBAN must be 15-34 characters long"
-msgstr ""
+msgstr "IBAN måste vara 15–34 tecken långt"
 
 #: /w/lib/Service/ValidationService.php:236
 msgid "Invalid IBAN format"
@@ -5878,7 +5890,7 @@ msgstr "Ogiltig IBAN-kontrollsumma"
 
 #: /w/lib/Service/ValidationService.php:268
 msgid "Routing number must be 9 digits"
-msgstr ""
+msgstr "Clearingnumret måste ha 9 siffror"
 
 #: /w/lib/Service/ValidationService.php:280
 msgid "Invalid routing number checksum"
@@ -5886,7 +5898,7 @@ msgstr "Ogiltig kontrollsumma för routingnumret"
 
 #: /w/lib/Service/ValidationService.php:293
 msgid "Sort code must be 6 digits"
-msgstr ""
+msgstr "Sorteringskoden måste ha 6 siffror"
 
 #: /w/lib/Service/ValidationService.php:308
 msgid "Invalid SWIFT/BIC format"
@@ -5894,19 +5906,19 @@ msgstr "Ogiltigt SWIFT/BIC-format"
 
 #: /w/lib/Service/ValidationService.php:312
 msgid "SWIFT/BIC must be 8 or 11 characters"
-msgstr ""
+msgstr "SWIFT/BIC måste ha 8 eller 11 tecken"
 
 #: /w/lib/Service/ValidationService.php:325
 msgid "Account number cannot be empty"
-msgstr ""
+msgstr "Kontonumret får inte vara tomt"
 
 #: /w/lib/Service/ValidationService.php:329
 msgid "Account number too short"
-msgstr ""
+msgstr "Kontonumret är för kort"
 
 #: /w/lib/Service/ValidationService.php:333
 msgid "Account number too long"
-msgstr ""
+msgstr "Kontonumret är för långt"
 
 #: /w/lib/Service/ValidationService.php:346
 msgid "Invalid currency code"
@@ -5931,21 +5943,21 @@ msgstr "Ogiltig transaktionstyp"
 #: /w/src/modules/dashboard/DashboardModule.js:6035
 #: /w/src/utils/categoryIcons.js:90 /w/templates/index.php:6110
 msgid "Other"
-msgstr ""
+msgstr "Annat"
 
 #: /w/lib/SetupChecks/BudgetSchemaCheck.php:35
 msgid "Budget database migrations"
-msgstr ""
+msgstr "Databasmigreringar för Budget"
 
 #: /w/lib/SetupChecks/BudgetSchemaCheck.php:41
 msgid "Budget's database schema is up to date."
-msgstr ""
+msgstr "Budgets databasschema är uppdaterat."
 
 #: /w/lib/SetupChecks/BudgetSchemaCheck.php:52
 #: /w/lib/Traits/ApiErrorHandlerTrait.php:223
 #, php-format
 msgid "An administrator can finish it by running: %1$s"
-msgstr ""
+msgstr "En administratör kan slutföra det genom att köra: %1$s"
 
 #: /w/lib/Traits/ApiErrorHandlerTrait.php:232
 msgid ""
@@ -5953,10 +5965,13 @@ msgid ""
 "the update did not finish. An administrator can complete it by running: occ "
 "app:disable budget && occ app:enable budget"
 msgstr ""
+"Databasen saknar något som den här versionen av Budget behöver, vilket "
+"betyder att uppdateringen inte slutfördes. En administratör kan slutföra den "
+"genom att köra: occ app:disable budget && occ app:enable budget"
 
 #: /w/specialAppInfoFakeDummyForL10nScript.php:3
 msgid "Simple budget tracker and forecaster"
-msgstr ""
+msgstr "Enkel budgetuppföljning och prognostisering"
 
 #: /w/specialAppInfoFakeDummyForL10nScript.php:4
 msgid ""
@@ -6043,15 +6058,15 @@ msgstr "Nettoförmögenhet"
 
 #: /w/src/config/dashboardWidgets.js:9 /w/templates/index.php:394
 msgid "Income This Month"
-msgstr ""
+msgstr "Inkomst den här månaden"
 
 #: /w/src/config/dashboardWidgets.js:10 /w/templates/index.php:407
 msgid "Expenses This Month"
-msgstr ""
+msgstr "Utgifter den här månaden"
 
 #: /w/src/config/dashboardWidgets.js:11 /w/templates/index.php:420
 msgid "Net Savings"
-msgstr ""
+msgstr "Nettosparande"
 
 #: /w/src/config/dashboardWidgets.js:12
 #: /w/src/modules/dashboard/DashboardModule.js:2283
@@ -6059,16 +6074,16 @@ msgstr ""
 #: /w/src/modules/pensions/PensionsModule.js:180
 #: /w/src/modules/pensions/PensionsModule.js:186 /w/templates/index.php:433
 msgid "Pension Worth"
-msgstr ""
+msgstr "Pensionsvärde"
 
 #: /w/src/config/dashboardWidgets.js:13 /w/templates/index.php:446
 msgid "Assets Worth"
-msgstr ""
+msgstr "Tillgångarnas värde"
 
 #: /w/src/config/dashboardWidgets.js:16 /w/templates/index.php:463
 #: /w/templates/index.php:3470
 msgid "Savings Rate"
-msgstr ""
+msgstr "Sparkvot"
 
 #: /w/src/config/dashboardWidgets.js:17 /w/src/modules/reports/moneyFlow.js:83
 #: /w/templates/index.php:476 /w/templates/index.php:3358
@@ -6077,7 +6092,7 @@ msgstr "Kassaflöde"
 
 #: /w/src/config/dashboardWidgets.js:18 /w/templates/index.php:489
 msgid "Budget Remaining"
-msgstr ""
+msgstr "Återstående budget"
 
 #: /w/src/config/dashboardWidgets.js:19 /w/templates/index.php:502
 msgid "Budget Health"
