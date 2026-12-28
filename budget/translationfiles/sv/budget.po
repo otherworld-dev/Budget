@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:56+0000\n"
+"PO-Revision-Date: 2026-12-28 15:57+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -17095,19 +17095,19 @@ msgstr "Redan på eller under noll"
 
 #: /w/src/utils/runway.js:37
 msgid "Not enough history yet"
-msgstr ""
+msgstr "Historik saknas ännu"
 
 #: /w/src/utils/runway.js:39
 msgid "Set category budgets to see this"
-msgstr ""
+msgstr "Ange kategoribudgetar för att se detta"
 
 #: /w/src/utils/runway.js:56
 msgid "until around {month}"
-msgstr ""
+msgstr "till omkring {month}"
 
 #: /w/src/utils/runway.js:69
 msgid "About the same"
-msgstr ""
+msgstr "Ungefär samma"
 
 #: /w/src/utils/runway.js:77
 msgid "About {count} more month on budget"
@@ -17123,35 +17123,35 @@ msgstr[1] "Ungefär {count} månader mindre med budget"
 
 #: /w/templates/bank-sync-callback.php:11
 msgid "Bank connected"
-msgstr ""
+msgstr "Banken anslöts"
 
 #: /w/templates/bank-sync-callback.php:11
 msgid "Bank connection failed"
-msgstr ""
+msgstr "Bankanslutningen misslyckades"
 
 #: /w/templates/bank-sync-callback.php:14
 msgid "Back to bank sync"
-msgstr ""
+msgstr "Tillbaka till banksynkronisering"
 
 #: /w/templates/index.php:8
 msgid "Toggle navigation"
-msgstr ""
+msgstr "Visa eller dölj navigeringen"
 
 #: /w/templates/index.php:20
 msgid "Search here ..."
-msgstr ""
+msgstr "Sök här …"
 
 #: /w/templates/index.php:21
 msgid "Search navigation"
-msgstr ""
+msgstr "Sök i navigeringen"
 
 #: /w/templates/index.php:30
 msgid "Clear search"
-msgstr ""
+msgstr "Rensa sökning"
 
 #: /w/templates/index.php:225
 msgid "Tools & Settings"
-msgstr ""
+msgstr "Verktyg och inställningar"
 
 #: /w/templates/index.php:227 /w/templates/index.php:8472
 msgid "Help"
@@ -17159,92 +17159,94 @@ msgstr "Hjälp"
 
 #: /w/templates/index.php:312
 msgid "This app's update was never finished"
-msgstr ""
+msgstr "Appens uppdatering slutfördes aldrig"
 
 #: /w/templates/index.php:322
 msgid "An administrator can finish it by running:"
-msgstr ""
+msgstr "En administratör kan slutföra den genom att köra:"
 
 #: /w/templates/index.php:343
 msgid "Add tiles"
-msgstr ""
+msgstr "Lägg till rutor"
 
 #: /w/templates/index.php:345
 msgid "Add Tiles"
-msgstr ""
+msgstr "Lägg till rutor"
 
 #: /w/templates/index.php:348
 msgid "Hidden Tiles"
-msgstr ""
+msgstr "Dolda rutor"
 
 #: /w/templates/index.php:355
 msgid "Columns"
-msgstr ""
+msgstr "Kolumner"
 
 #: /w/templates/index.php:360
 msgid "Toggle dashboard lock"
-msgstr ""
+msgstr "Lås eller lås upp instrumentpanelen"
 
 #: /w/templates/index.php:611 /w/templates/index.php:2115
 msgid "Last 6 Months"
-msgstr ""
+msgstr "Senaste 6 månaderna"
 
 #: /w/templates/index.php:612 /w/templates/index.php:2117
 msgid "Last 12 Months"
-msgstr ""
+msgstr "Senaste 12 månaderna"
 
 #: /w/templates/index.php:613 /w/templates/index.php:2116
 #: /w/templates/index.php:3370
 msgid "Last 3 Months"
-msgstr ""
+msgstr "Senaste 3 månaderna"
 
 #: /w/templates/index.php:664
 msgid ""
 "Snapshots are recorded automatically every day. Your first snapshot will "
 "appear within 24 hours."
 msgstr ""
+"Ögonblicksbilder registreras automatiskt varje dag. Din första visas inom 24 "
+"timmar."
 
 #: /w/templates/index.php:665
 msgid "Record snapshot now"
-msgstr ""
+msgstr "Registrera ögonblicksbild nu"
 
 #: /w/templates/index.php:712
 msgid "Configure accounts tile"
-msgstr ""
+msgstr "Konfigurera kontorutan"
 
 #: /w/templates/index.php:715 /w/templates/index.php:759
 #: /w/templates/index.php:770
 msgid "Manage"
-msgstr ""
+msgstr "Hantera"
 
 #: /w/templates/index.php:779 /w/templates/index.php:805
 #: /w/templates/index.php:825
 msgid "Plan"
-msgstr ""
+msgstr "Planera"
 
 #: /w/templates/index.php:792
 msgid "Monthly Min"
-msgstr ""
+msgstr "Lägsta månadsbetalning"
 
 #: /w/templates/index.php:831
 msgid "months until debt free"
-msgstr ""
+msgstr "månader tills skuldfri"
 
 #: /w/templates/index.php:844
 msgid "Next Payoff"
-msgstr ""
+msgstr "Nästa återbetalning"
 
 #: /w/templates/index.php:886
 msgid "All Goals Progress"
-msgstr ""
+msgstr "Utveckling för alla mål"
 
 #: /w/templates/index.php:993
 msgid "Not enough history yet to forecast"
-msgstr ""
+msgstr "Historik saknas ännu för en prognos"
 
 #: /w/templates/index.php:1045
 msgid "Year-over-Year Comparison"
-msgstr ""
+msgstr "Årsjämförelse"
 
 #: /w/templates/index.php:1051
 msgid "No yearly data to compare yet"
@@ -17252,15 +17254,15 @@ msgstr "Inga årsdata att jämföra ännu"
 
 #: /w/templates/index.php:1095
 msgid "Open standalone page (for mobile bookmarks)"
-msgstr ""
+msgstr "Öppna fristående sida (för bokmärken på mobilen)"
 
 #: /w/templates/index.php:1096
 msgid "Standalone"
-msgstr ""
+msgstr "Fristående"
 
 #: /w/templates/index.php:1114
 msgid "Select type"
-msgstr ""
+msgstr "Välj typ"
 
 #: /w/templates/index.php:1135 /w/templates/index.php:1242
 #: /w/templates/index.php:2005 /w/templates/quick-add.php:88
@@ -17269,47 +17271,47 @@ msgstr "Rensa"
 
 #: /w/templates/index.php:1152
 msgid "Tile view"
-msgstr ""
+msgstr "Rutvy"
 
 #: /w/templates/index.php:1155
 msgid "List view"
-msgstr ""
+msgstr "Listvy"
 
 #: /w/templates/index.php:1160
 msgid "Configure accounts display"
-msgstr ""
+msgstr "Konfigurera kontovisning"
 
 #: /w/templates/index.php:1165
 msgid "Show attributes"
-msgstr ""
+msgstr "Visa attribut"
 
 #: /w/templates/index.php:1166
 msgid "Drag to reorder the columns of the list view."
-msgstr ""
+msgstr "Dra för att ordna om kolumnerna i listvyn."
 
 #: /w/templates/index.php:1171
 msgid "Order accounts by"
-msgstr ""
+msgstr "Sortera konton efter"
 
 #: /w/templates/index.php:1178
 msgid "Date added"
-msgstr ""
+msgstr "Datum då de lades till"
 
 #: /w/templates/index.php:1180
 msgid "Sort direction"
-msgstr ""
+msgstr "Sorteringsriktning"
 
 #: /w/templates/index.php:1181
 msgid "Ascending"
-msgstr ""
+msgstr "Stigande"
 
 #: /w/templates/index.php:1182
 msgid "Descending"
-msgstr ""
+msgstr "Fallande"
 
 #: /w/templates/index.php:1185
 msgid "Reset to defaults"
-msgstr ""
+msgstr "Återställ till standard"
 
 #: /w/templates/index.php:1189
 msgid "Add new account"
@@ -17317,35 +17319,35 @@ msgstr "Lägg till nytt konto"
 
 #: /w/templates/index.php:1205 /w/templates/index.php:4150
 msgid "Total Assets"
-msgstr ""
+msgstr "Totala tillgångar"
 
 #: /w/templates/index.php:1216
 msgid "Total Liabilities"
-msgstr ""
+msgstr "Totala skulder"
 
 #: /w/templates/index.php:1272
 msgid "Closed accounts"
-msgstr ""
+msgstr "Stängda konton"
 
 #: /w/templates/index.php:1287
 msgid "Account Details"
-msgstr ""
+msgstr "Kontodetaljer"
 
 #: /w/templates/index.php:1290
 msgid "Edit account"
-msgstr ""
+msgstr "Redigera konto"
 
 #: /w/templates/index.php:1294
 msgid "Reconcile account"
-msgstr ""
+msgstr "Stäm av konto"
 
 #: /w/templates/index.php:1298
 msgid "Create a bill that pays this card's statement each month"
-msgstr ""
+msgstr "Skapa en räkning som betalar kortets kontoutdrag varje månad"
 
 #: /w/templates/index.php:1300
 msgid "Set up payment"
-msgstr ""
+msgstr "Konfigurera betalning"
 
 #: /w/templates/index.php:1314 /w/templates/index.php:6754
 msgid "Account Name"
@@ -17357,59 +17359,59 @@ msgstr "Disponibelt saldo"
 
 #: /w/templates/index.php:1341 /w/templates/index.php:6889
 msgid "Credit Limit"
-msgstr ""
+msgstr "Kreditgräns"
 
 #: /w/templates/index.php:1349
 msgid "Promotional rate"
-msgstr ""
+msgstr "Kampanjränta"
 
 #: /w/templates/index.php:1353 /w/templates/index.php:6905
 msgid "Statement due day"
-msgstr ""
+msgstr "Kontoutdragets förfallodag"
 
 #: /w/templates/index.php:1357
 msgid "Payment due"
-msgstr ""
+msgstr "Betalning förfaller"
 
 #: /w/templates/index.php:1361
 msgid "Accrued Interest"
-msgstr ""
+msgstr "Upplupen ränta"
 
 #: /w/templates/index.php:1365
 msgid "Total (incl. Interest)"
-msgstr ""
+msgstr "Totalt (inkl. ränta)"
 
 #: /w/templates/index.php:1369
 msgid "Net Invested"
-msgstr ""
+msgstr "Nettoinvesterat"
 
 #: /w/templates/index.php:1377
 msgid "Unrealised P&L"
-msgstr ""
+msgstr "Orealiserat resultat"
 
 #: /w/templates/index.php:1392
 msgid "Total Transactions"
-msgstr ""
+msgstr "Totalt antal transaktioner"
 
 #: /w/templates/index.php:1401
 msgid "This Month Income"
-msgstr ""
+msgstr "Inkomst den här månaden"
 
 #: /w/templates/index.php:1410
 msgid "This Month Expenses"
-msgstr ""
+msgstr "Utgifter den här månaden"
 
 #: /w/templates/index.php:1419
 msgid "Avg. Transaction"
-msgstr ""
+msgstr "Genomsnittlig transaktion"
 
 #: /w/templates/index.php:1427
 msgid "Account Information"
-msgstr ""
+msgstr "Kontoinformation"
 
 #: /w/templates/index.php:1430 /w/templates/index.php:6820
 msgid "Account Number"
-msgstr ""
+msgstr "Kontonummer"
 
 #: /w/templates/index.php:1434 /w/templates/index.php:6830
 msgid "Routing Number"
@@ -17417,7 +17419,7 @@ msgstr "Clearingnummer"
 
 #: /w/templates/index.php:1438 /w/templates/index.php:6840
 msgid "IBAN"
-msgstr ""
+msgstr "IBAN"
 
 #: /w/templates/index.php:1442 /w/templates/index.php:6835
 msgid "Sort Code"
@@ -17425,51 +17427,51 @@ msgstr "Sorteringskod"
 
 #: /w/templates/index.php:1446
 msgid "SWIFT/BIC"
-msgstr ""
+msgstr "SWIFT/BIC"
 
 #: /w/templates/index.php:1454
 msgid "Opened Date"
-msgstr ""
+msgstr "Öppningsdatum"
 
 #: /w/templates/index.php:1458
 msgid "Last Reconciled"
-msgstr ""
+msgstr "Senast avstämd"
 
 #: /w/templates/index.php:1467
 msgid "Interest Rate History"
-msgstr ""
+msgstr "Räntehistorik"
 
 #: /w/templates/index.php:1470
 msgid "Add Rate Change"
-msgstr ""
+msgstr "Lägg till ränteändring"
 
 #: /w/templates/index.php:1476
 msgid "Effective Date"
-msgstr ""
+msgstr "Gäller från datum"
 
 #: /w/templates/index.php:1477
 msgid "Rate (APR)"
-msgstr ""
+msgstr "Ränta (årsränta)"
 
 #: /w/templates/index.php:1478
 msgid "Compounding"
-msgstr ""
+msgstr "Ränteberäkning"
 
 #: /w/templates/index.php:1489
 msgid "Reconciliation History"
-msgstr ""
+msgstr "Avstämningshistorik"
 
 #: /w/templates/index.php:1493 /w/templates/index.php:1825
 msgid "Statement Date"
-msgstr ""
+msgstr "Kontoutdragets datum"
 
 #: /w/templates/index.php:1494 /w/templates/index.php:1821
 msgid "Statement Balance"
-msgstr ""
+msgstr "Saldo enligt kontoutdrag"
 
 #: /w/templates/index.php:1509
 msgid "Transaction History"
-msgstr ""
+msgstr "Transaktionshistorik"
 
 #: /w/templates/index.php:1521 /w/templates/index.php:1682
 #: /w/templates/index.php:1968 /w/templates/index.php:2919
@@ -17478,20 +17480,20 @@ msgstr "Exportera"
 
 #: /w/templates/index.php:1523 /w/templates/index.php:1651
 msgid "Toggle advanced filters"
-msgstr ""
+msgstr "Visa eller dölj avancerade filter"
 
 #: /w/templates/index.php:1525 /w/templates/index.php:1653
 msgid "Filters"
-msgstr ""
+msgstr "Filter"
 
 #: /w/templates/index.php:1533 /w/templates/index.php:1692
 #: /w/templates/index.php:7367
 msgid "Filter Transactions"
-msgstr ""
+msgstr "Filtrera transaktioner"
 
 #: /w/templates/index.php:1546 /w/templates/index.php:1712
 msgid "All Types"
-msgstr ""
+msgstr "Alla typer"
 
 #: /w/templates/index.php:1557 /w/templates/index.php:1723
 msgid "Cleared"
@@ -17500,20 +17502,20 @@ msgstr "Avstämd"
 #: /w/templates/index.php:1564 /w/templates/index.php:1739
 #: /w/templates/index.php:7378
 msgid "From Date"
-msgstr ""
+msgstr "Från datum"
 
 #: /w/templates/index.php:1569 /w/templates/index.php:1744
 #: /w/templates/index.php:7383
 msgid "To Date"
-msgstr ""
+msgstr "Till datum"
 
 #: /w/templates/index.php:1574 /w/templates/index.php:1759
 msgid "Min Amount"
-msgstr ""
+msgstr "Minimibelopp"
 
 #: /w/templates/index.php:1579 /w/templates/index.php:1764
 msgid "Max Amount"
-msgstr ""
+msgstr "Maximibelopp"
 
 #: /w/templates/index.php:1584 /w/templates/index.php:1769
 msgid "Search"
@@ -17521,11 +17523,11 @@ msgstr "Sök"
 
 #: /w/templates/index.php:1585 /w/templates/index.php:1770
 msgid "Description, vendor, reference..."
-msgstr ""
+msgstr "Beskrivning, leverantör, referens …"
 
 #: /w/templates/index.php:1595 /w/templates/index.php:1780
 msgid "Apply Filters"
-msgstr ""
+msgstr "Tillämpa filter"
 
 #: /w/templates/index.php:1596 /w/templates/index.php:1781
 msgid "Clear All"
@@ -17533,14 +17535,14 @@ msgstr "Rensa alla"
 
 #: /w/templates/index.php:1597 /w/templates/index.php:1782
 msgid "Save Preset"
-msgstr ""
+msgstr "Spara förinställning"
 
 #: /w/templates/index.php:1620 /w/templates/index.php:1933
 #: /w/templates/index.php:2372 /w/templates/index.php:2397
 #: /w/templates/index.php:2977 /w/templates/index.php:5037
 #: /w/templates/index.php:7273
 msgid "Actions"
-msgstr ""
+msgstr "Åtgärder"
 
 #: /w/templates/index.php:1631 /w/templates/index.php:1891
 #: /w/templates/index.php:1941 /w/templates/index.php:2737
@@ -17551,27 +17553,27 @@ msgstr "Föregående"
 #: /w/templates/index.php:1942
 #, php-format
 msgid "Page %1$s of %2$s"
-msgstr ""
+msgstr "Sida %1$s av %2$s"
 
 #: /w/templates/index.php:1655
 msgid "Bulk actions"
-msgstr ""
+msgstr "Massåtgärder"
 
 #: /w/templates/index.php:1657
 msgid "Bulk Actions"
-msgstr ""
+msgstr "Massåtgärder"
 
 #: /w/templates/index.php:1659
 msgid "Add new transaction"
-msgstr ""
+msgstr "Lägg till ny transaktion"
 
 #: /w/templates/index.php:1668
 msgid "Reconciliation mode"
-msgstr ""
+msgstr "Avstämningsläge"
 
 #: /w/templates/index.php:1672
 msgid "Find suspected duplicate transactions"
-msgstr ""
+msgstr "Hitta misstänkta dubblerade transaktioner"
 
 #: /w/templates/index.php:1674
 msgid "Find Duplicates"
