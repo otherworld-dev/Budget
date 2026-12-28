@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:48+0000\n"
+"PO-Revision-Date: 2026-12-28 15:49+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -11884,30 +11884,33 @@ msgstr "Inköpt för innehav"
 #: /w/src/modules/investments/InvestmentsModule.js:337
 #: /w/src/modules/investments/InvestmentsModule.js:359
 msgid "Realised gain"
-msgstr ""
+msgstr "Realiserad vinst"
 
 #: /w/src/modules/investments/InvestmentsModule.js:225
 #: /w/src/modules/investments/InvestmentsModule.js:359
 msgid "Dividends"
-msgstr ""
+msgstr "Utdelningar"
 
 #: /w/src/modules/investments/InvestmentsModule.js:226
 msgid "Separate fees"
-msgstr ""
+msgstr "Separata avgifter"
 
 #: /w/src/modules/investments/InvestmentsModule.js:227
 msgid "Tax withheld"
-msgstr ""
+msgstr "Innehållen skatt"
 
 #: /w/src/modules/investments/InvestmentsModule.js:230
 msgid "Cash account: {account}"
-msgstr ""
+msgstr "Kontantkonto: {account}"
 
 #: /w/src/modules/investments/InvestmentsModule.js:246
 msgid ""
 "Total return is unrealised gain, realised gain and dividends, less separate "
 "fees and tax withheld. Fees on a trade are already in the gains."
 msgstr ""
+"Total avkastning är orealiserad vinst, realiserad vinst och utdelningar "
+"minus separata avgifter och innehållen skatt. Avgifter för en affär ingår "
+"redan i vinsten."
 
 #: /w/src/modules/investments/InvestmentsModule.js:260
 msgid "No securities yet. Add a transaction, and the security with it."
@@ -11924,20 +11927,20 @@ msgstr "Säkerhet"
 #: /w/src/modules/investments/InvestmentsModule.js:267
 #: /w/src/modules/investments/InvestmentsModule.js:324
 msgid "Average price ({currency})"
-msgstr ""
+msgstr "Genomsnittspris ({currency})"
 
 #: /w/src/modules/investments/InvestmentsModule.js:267
 msgid "Latest price ({currency})"
-msgstr ""
+msgstr "Senaste pris ({currency})"
 
 #: /w/src/modules/investments/InvestmentsModule.js:268
 #: /w/src/modules/investments/InvestmentsModule.js:337
 msgid "Cost"
-msgstr ""
+msgstr "Kostnad"
 
 #: /w/src/modules/investments/InvestmentsModule.js:285
 msgid "Add a price to see what it is worth"
-msgstr ""
+msgstr "Lägg till ett pris för att se värdet"
 
 #: /w/src/modules/investments/InvestmentsModule.js:285
 msgid "No price, valued at cost"
@@ -11945,63 +11948,63 @@ msgstr "Inget pris, värderat till anskaffningsvärdet"
 
 #: /w/src/modules/investments/InvestmentsModule.js:304
 msgid "Add price"
-msgstr ""
+msgstr "Lägg till pris"
 
 #: /w/src/modules/investments/InvestmentsModule.js:305
 msgid "Edit security"
-msgstr ""
+msgstr "Redigera värdepapper"
 
 #: /w/src/modules/investments/InvestmentsModule.js:322
 msgid "Open lots"
-msgstr ""
+msgstr "Öppna poster"
 
 #: /w/src/modules/investments/InvestmentsModule.js:324
 msgid "Bought"
-msgstr ""
+msgstr "Köpt"
 
 #: /w/src/modules/investments/InvestmentsModule.js:324
 msgid "Quantity left"
-msgstr ""
+msgstr "Återstående antal"
 
 #: /w/src/modules/investments/InvestmentsModule.js:324
 msgid "Price paid ({currency})"
-msgstr ""
+msgstr "Inköpspris ({currency})"
 
 #: /w/src/modules/investments/InvestmentsModule.js:324
 msgid "Cost with fees"
-msgstr ""
+msgstr "Kostnad inklusive avgifter"
 
 #: /w/src/modules/investments/InvestmentsModule.js:334
 msgid "Sales"
-msgstr ""
+msgstr "Försäljningar"
 
 #: /w/src/modules/investments/InvestmentsModule.js:335
 msgid "Each sale uses up the shares bought first."
-msgstr ""
+msgstr "Varje försäljning använder de först köpta aktierna."
 
 #: /w/src/modules/investments/InvestmentsModule.js:337
 msgid "Sold"
-msgstr ""
+msgstr "Sålt"
 
 #: /w/src/modules/investments/InvestmentsModule.js:337
 msgid "Proceeds after fees"
-msgstr ""
+msgstr "Likvid efter avgifter"
 
 #: /w/src/modules/investments/InvestmentsModule.js:345
 msgid "From {date}"
-msgstr ""
+msgstr "Från {date}"
 
 #: /w/src/modules/investments/InvestmentsModule.js:346
 msgid "Not covered by any purchase"
-msgstr ""
+msgstr "Täcks inte av något köp"
 
 #: /w/src/modules/investments/InvestmentsModule.js:353
 msgid "Prices"
-msgstr ""
+msgstr "Priser"
 
 #: /w/src/modules/investments/InvestmentsModule.js:356
 msgid "Delete price"
-msgstr ""
+msgstr "Ta bort pris"
 
 #: /w/src/modules/investments/InvestmentsModule.js:367
 msgid "No transactions yet."
@@ -12017,48 +12020,48 @@ msgstr "Detaljer"
 
 #: /w/src/modules/investments/InvestmentsModule.js:376
 msgid "Has its own transaction in the cash account"
-msgstr ""
+msgstr "Har en egen transaktion på kontantkontot"
 
 #: /w/src/modules/investments/InvestmentsModule.js:377
 msgid "Linked to a transaction in the cash account"
-msgstr ""
+msgstr "Länkad till en transaktion på kontantkontot"
 
 #: /w/src/modules/investments/InvestmentsModule.js:383
 #: /w/src/modules/investments/InvestmentsModule.js:753
 #: /w/src/modules/investments/InvestmentsModule.js:767
 msgid "Whole portfolio"
-msgstr ""
+msgstr "Hela portföljen"
 
 #. TRANSLATORS: a stock split, e.g. "4 new for 1 old"
 #: /w/src/modules/investments/InvestmentsModule.js:403
 msgid "{new} new for {old} old"
-msgstr ""
+msgstr "{new} nya för {old} gamla"
 
 #. TRANSLATORS: a number of shares and the price of each, e.g. "10 at 25.50"
 #: /w/src/modules/investments/InvestmentsModule.js:408
 msgid "{quantity} at {price}"
-msgstr ""
+msgstr "{quantity} till {price}"
 
 #: /w/src/modules/investments/InvestmentsModule.js:411
 msgid "before tax {amount}"
-msgstr ""
+msgstr "före skatt {amount}"
 
 #: /w/src/modules/investments/InvestmentsModule.js:414
 msgid "fees {amount}"
-msgstr ""
+msgstr "avgifter {amount}"
 
 #: /w/src/modules/investments/InvestmentsModule.js:417
 msgid "tax {amount}"
-msgstr ""
+msgstr "skatt {amount}"
 
 #: /w/src/modules/investments/InvestmentsModule.js:577
 msgid "Edit Portfolio"
-msgstr ""
+msgstr "Redigera portfölj"
 
 #: /w/src/modules/investments/InvestmentsModule.js:577
 #: /w/templates/index.php:4300 /w/templates/index.php:6176
 msgid "Add Portfolio"
-msgstr ""
+msgstr "Lägg till portfölj"
 
 #: /w/src/modules/investments/InvestmentsModule.js:614
 msgid "Portfolio updated"
@@ -12066,17 +12069,19 @@ msgstr "Portföljen har uppdaterats"
 
 #: /w/src/modules/investments/InvestmentsModule.js:614
 msgid "Portfolio added"
-msgstr ""
+msgstr "Portföljen lades till"
 
 #: /w/src/modules/investments/InvestmentsModule.js:624
 msgid ""
 "Delete {name} with all its securities, prices and transactions? This cannot "
 "be undone."
 msgstr ""
+"Ta bort {name} med alla värdepapper, priser och transaktioner? Det går inte "
+"att ångra."
 
 #: /w/src/modules/investments/InvestmentsModule.js:625
 msgid "Transactions already in your cash account stay there."
-msgstr ""
+msgstr "Transaktioner som redan finns på kontantkontot stannar där."
 
 #: /w/src/modules/investments/InvestmentsModule.js:630
 msgid "Portfolio deleted"
@@ -12088,7 +12093,7 @@ msgstr "Värdepapperet har uppdaterats"
 
 #: /w/src/modules/investments/InvestmentsModule.js:670
 msgid "Delete {name} and its prices?"
-msgstr ""
+msgstr "Ta bort {name} och dess priser?"
 
 #: /w/src/modules/investments/InvestmentsModule.js:675
 msgid "Security deleted"
@@ -12096,38 +12101,38 @@ msgstr "Värdepapperet har tagits bort"
 
 #: /w/src/modules/investments/InvestmentsModule.js:685
 msgid "Price of one ({currency})"
-msgstr ""
+msgstr "Styckpris ({currency})"
 
 #: /w/src/modules/investments/InvestmentsModule.js:700
 msgid "Price saved"
-msgstr ""
+msgstr "Priset sparades"
 
 #: /w/src/modules/investments/InvestmentsModule.js:707
 msgid "Delete this price?"
-msgstr ""
+msgstr "Ta bort det här priset?"
 
 #: /w/src/modules/investments/InvestmentsModule.js:723
 msgid "Edit Transaction"
-msgstr ""
+msgstr "Redigera transaktion"
 
 #: /w/src/modules/investments/InvestmentsModule.js:723
 #: /w/templates/index.php:1134 /w/templates/index.php:1513
 #: /w/templates/index.php:1661 /w/templates/index.php:4363
 #: /w/templates/index.php:6327
 msgid "Add Transaction"
-msgstr ""
+msgstr "Lägg till transaktion"
 
 #: /w/src/modules/investments/InvestmentsModule.js:736
 msgid "All prices and amounts are in {currency}, the portfolio's currency."
-msgstr ""
+msgstr "Alla priser och belopp anges i {currency}, portföljens valuta."
 
 #: /w/src/modules/investments/InvestmentsModule.js:757
 msgid "Add a new security…"
-msgstr ""
+msgstr "Lägg till ett nytt värdepapper …"
 
 #: /w/src/modules/investments/InvestmentsModule.js:778
 msgid "Dividend before tax"
-msgstr ""
+msgstr "Utdelning före skatt"
 
 #: /w/src/modules/investments/InvestmentsModule.js:778
 #: /w/src/modules/investments/investmentMath.js:16 /w/templates/index.php:6339
@@ -12138,38 +12143,42 @@ msgstr "Avgift"
 msgid ""
 "Choose a cash account for this portfolio to add or link transactions there."
 msgstr ""
+"Välj ett kontantkonto för portföljen för att lägga till eller länka "
+"transaktioner där."
 
 #: /w/src/modules/investments/InvestmentsModule.js:793
 #: /w/src/modules/investments/InvestmentsModule.js:796
 #: /w/src/modules/investments/InvestmentsModule.js:797
 msgid "the cash account"
-msgstr ""
+msgstr "kontantkontot"
 
 #: /w/src/modules/investments/InvestmentsModule.js:793
 msgid ""
 "In {account}. Buying and selling only moves money, so it does not count as "
 "spending or income."
 msgstr ""
+"På {account}. Köp och försäljning flyttar bara pengar och räknas därför inte "
+"som utgifter eller inkomster."
 
 #: /w/src/modules/investments/InvestmentsModule.js:796
 msgid "In {account}. A dividend counts as income there."
-msgstr ""
+msgstr "På {account}. En utdelning räknas där som inkomst."
 
 #: /w/src/modules/investments/InvestmentsModule.js:797
 msgid "In {account}. A fee counts as spending there."
-msgstr ""
+msgstr "På {account}. En avgift räknas där som utgift."
 
 #: /w/src/modules/investments/InvestmentsModule.js:826
 msgid "You pay {amount}"
-msgstr ""
+msgstr "Du betalar {amount}"
 
 #: /w/src/modules/investments/InvestmentsModule.js:827
 msgid "You receive {amount}"
-msgstr ""
+msgstr "Du får {amount}"
 
 #: /w/src/modules/investments/InvestmentsModule.js:839
 msgid "Fill in the transaction first"
-msgstr ""
+msgstr "Fyll först i transaktionen"
 
 #: /w/src/modules/investments/InvestmentsModule.js:850
 msgid "No transaction of about this amount within two weeks of the date"
@@ -12177,7 +12186,7 @@ msgstr "Ingen transaktion på ungefär detta belopp inom två veckor från datum
 
 #: /w/src/modules/investments/InvestmentsModule.js:853
 msgid "Choose a transaction"
-msgstr ""
+msgstr "Välj en transaktion"
 
 #: /w/src/modules/investments/InvestmentsModule.js:894
 #: /w/src/modules/transactions/TransactionsModule.js:3449
@@ -12187,21 +12196,23 @@ msgstr "Transaktionen har uppdaterats"
 
 #: /w/src/modules/investments/InvestmentsModule.js:894
 msgid "Transaction added"
-msgstr ""
+msgstr "Transaktionen lades till"
 
 #: /w/src/modules/investments/InvestmentsModule.js:901
 msgid "Delete this transaction?"
-msgstr ""
+msgstr "Ta bort den här transaktionen?"
 
 #: /w/src/modules/investments/InvestmentsModule.js:904
 msgid "Its transaction in the cash account is deleted too."
-msgstr ""
+msgstr "Dess transaktion på kontantkontot tas också bort."
 
 #: /w/src/modules/investments/InvestmentsModule.js:905
 msgid ""
 "The linked transaction in the cash account stays, and counts as an ordinary "
 "one again."
 msgstr ""
+"Den länkade transaktionen på kontantkontot finns kvar och räknas åter som en "
+"vanlig transaktion."
 
 #: /w/src/modules/investments/InvestmentsModule.js:908
 #: /w/src/modules/transactions/TransactionsModule.js:3926
@@ -12209,6 +12220,8 @@ msgid ""
 "This transaction was reconciled against a bank statement. Deleting it will "
 "make past reconciliations no longer match."
 msgstr ""
+"Transaktionen stämdes av mot ett kontoutdrag. Om du tar bort den stämmer "
+"tidigare avstämningar inte längre."
 
 #: /w/src/modules/investments/InvestmentsModule.js:914
 #: /w/src/modules/transactions/TransactionsModule.js:3955
@@ -12217,138 +12230,144 @@ msgstr "Transaktionen har tagits bort"
 
 #: /w/src/modules/investments/investmentMath.js:13 /w/templates/index.php:6339
 msgid "Buy"
-msgstr ""
+msgstr "Köp"
 
 #: /w/src/modules/investments/investmentMath.js:14 /w/templates/index.php:6339
 msgid "Sell"
-msgstr ""
+msgstr "Sälj"
 
 #: /w/src/modules/investments/investmentMath.js:15 /w/templates/index.php:6339
 msgid "Dividend"
-msgstr ""
+msgstr "Utdelning"
 
 #: /w/src/modules/investments/investmentMath.js:17 /w/templates/index.php:6339
 msgid "Stock split"
-msgstr ""
+msgstr "Aktiesplit"
 
 #: /w/src/modules/investments/investmentMath.js:108
 msgid "Keep the cash transaction, and change it with this one"
-msgstr ""
+msgstr "Behåll kontanttransaktionen och ändra den tillsammans med denna"
 
 #: /w/src/modules/investments/investmentMath.js:109
 msgid "Delete the cash transaction"
-msgstr ""
+msgstr "Ta bort kontanttransaktionen"
 
 #: /w/src/modules/investments/investmentMath.js:110
 msgid "Delete it and link one that is already in the account"
-msgstr ""
+msgstr "Ta bort den och länka en som redan finns på kontot"
 
 #: /w/src/modules/investments/investmentMath.js:113
 msgid "Keep the linked transaction"
-msgstr ""
+msgstr "Behåll den länkade transaktionen"
 
 #: /w/src/modules/investments/investmentMath.js:114
 msgid "Remove the link"
-msgstr ""
+msgstr "Ta bort länken"
 
 #: /w/src/modules/investments/investmentMath.js:115
 msgid "Link another transaction"
-msgstr ""
+msgstr "Länka en annan transaktion"
 
 #: /w/src/modules/investments/investmentMath.js:119
 msgid "Do nothing in the cash account"
-msgstr ""
+msgstr "Gör inget på kontantkontot"
 
 #: /w/src/modules/investments/investmentMath.js:120
 msgid "Add a matching transaction to it"
-msgstr ""
+msgstr "Lägg till en matchande transaktion där"
 
 #: /w/src/modules/investments/investmentMath.js:121
 msgid "Link one that is already there"
-msgstr ""
+msgstr "Länka en som redan finns där"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:37
 #: /w/src/modules/onboarding/OnboardingModule.js:71
 msgid "Import a statement"
-msgstr ""
+msgstr "Importera ett kontoutdrag"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:39
 msgid "Connect a bank"
-msgstr ""
+msgstr "Anslut en bank"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:45
 msgid "Set your base currency"
-msgstr ""
+msgstr "Ange din basvaluta"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:46
 msgid "The currency your totals and reports are shown in."
-msgstr ""
+msgstr "Valutan som dina summor och rapporter visas i."
 
 #: /w/src/modules/onboarding/OnboardingModule.js:48
 msgid "Open settings"
-msgstr ""
+msgstr "Öppna inställningar"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:53
 msgid "Create the default categories"
-msgstr ""
+msgstr "Skapa standardkategorierna"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:54
 msgid ""
 "A ready-made set of income and spending categories, which you can change "
 "later."
 msgstr ""
+"En färdig uppsättning inkomst- och utgiftskategorier som du kan ändra senare."
 
 #: /w/src/modules/onboarding/OnboardingModule.js:56
 msgid "Create default categories"
-msgstr ""
+msgstr "Skapa standardkategorier"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:61
 #: /w/src/modules/onboarding/OnboardingModule.js:64
 msgid "Add an account"
-msgstr ""
+msgstr "Lägg till ett konto"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:62
 msgid "A bank account, card or cash wallet to record money in and out of."
 msgstr ""
+"Ett bankkonto, kort eller en kontantkassa för att registrera in- och "
+"utbetalningar."
 
 #: /w/src/modules/onboarding/OnboardingModule.js:70
 msgid "Import a statement or connect your bank"
-msgstr ""
+msgstr "Importera ett kontoutdrag eller anslut banken"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:72
 msgid ""
 "Bring in your transactions from a CSV, OFX or QIF file your bank gives you."
 msgstr ""
+"Hämta in dina transaktioner från en CSV-, OFX- eller QIF-fil från banken."
 
 #: /w/src/modules/onboarding/OnboardingModule.js:79
 msgid "Set a budget for one category"
-msgstr ""
+msgstr "Ange en budget för en kategori"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:80
 msgid "Choose how much you want to spend on something each month."
-msgstr ""
+msgstr "Välj hur mycket du vill spendera på något varje månad."
 
 #: /w/src/modules/onboarding/OnboardingModule.js:153
 msgid "Get started with Budget"
-msgstr ""
+msgstr "Kom igång med Budget"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:156
 msgid ""
 "A few steps to a working budget. Each one ticks itself off once it is done."
 msgstr ""
+"Några steg till en fungerande budget. Varje steg markeras automatiskt när "
+"det är klart."
 
 #: /w/src/modules/onboarding/OnboardingModule.js:162
 #: /w/src/modules/onboarding/OnboardingModule.js:163
 msgid "Hide this checklist"
-msgstr ""
+msgstr "Dölj checklistan"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:174
 msgid "Getting started progress"
-msgstr ""
+msgstr "Förlopp för kom igång"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:181
 msgid "{done} of {total} done"
-msgstr ""
+msgstr "{done} av {total} klara"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:196
 msgid ""
@@ -12356,6 +12375,9 @@ msgid ""
 "budgets to explore, then clear them in one click when you are ready for your "
 "own."
 msgstr ""
+"Vill du bara titta runt? Fyll Budget med exempelkonton, transaktioner och "
+"budgetar att utforska och rensa dem med ett klick när du är redo för dina "
+"egna."
 
 #: /w/src/modules/onboarding/OnboardingModule.js:200
 msgid "Try with sample data"
