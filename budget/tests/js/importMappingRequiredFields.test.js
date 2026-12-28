@@ -13,7 +13,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { rulesMatching, declarationsFor } from './helpers/stylesheet.js';
+import { rulesMatching, declarationsFor, declaredValue } from './helpers/stylesheet.js';
 
 const TEMPLATE = fs.readFileSync(
     path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../templates/index.php'),
@@ -78,7 +78,7 @@ describe('Required-field asterisks elsewhere', () => {
         const asterisks = [...document.querySelectorAll('.required')].filter(el => !el.classList.contains('mapping-field'));
 
         expect(asterisks.length).toBeGreaterThan(20);
-        const notRed = asterisks.filter(el => declarationsFor(el).color !== 'var(--color-error)')
+        const notRed = asterisks.filter(el => declaredValue(el, 'color') !== 'var(--color-error)')
             .map(el => el.closest('label')?.getAttribute('for') || el.parentElement.outerHTML.slice(0, 80));
         expect(notRed).toEqual([]);
     });
