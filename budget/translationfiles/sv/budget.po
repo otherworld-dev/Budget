@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 16:04+0000\n"
+"PO-Revision-Date: 2026-12-28 16:05+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -20459,54 +20459,56 @@ msgstr ""
 
 #: /w/templates/index.php:6099
 msgid "e.g., 42 Maple Street, Tesla Model 3"
-msgstr ""
+msgstr "t.ex. Storgatan 42, Tesla Model 3"
 
 #: /w/templates/index.php:6100
 msgid "A descriptive name for this asset"
-msgstr ""
+msgstr "Ett beskrivande namn för tillgången"
 
 #: /w/templates/index.php:6116
 msgid "Optional notes about this asset"
-msgstr ""
+msgstr "Eventuella anteckningar om tillgången"
 
 #: /w/templates/index.php:6122
 msgid "Valuation"
-msgstr ""
+msgstr "Värdering"
 
 #: /w/templates/index.php:6126
 msgid "Today's estimated market value"
-msgstr ""
+msgstr "Dagens uppskattade marknadsvärde"
 
 #: /w/templates/index.php:6139
 msgid "Original acquisition cost"
-msgstr ""
+msgstr "Ursprunglig anskaffningskostnad"
 
 #: /w/templates/index.php:6148
 msgid "Growth / Depreciation"
-msgstr ""
+msgstr "Värdeökning/värdeminskning"
 
 #: /w/templates/index.php:6150
 #, php-format
 msgid "Annual Change Rate (%%)"
-msgstr ""
+msgstr "Årlig förändring (%%)"
 
 #: /w/templates/index.php:6151
 msgid "e.g., 3.5"
-msgstr ""
+msgstr "t.ex. 3,5"
 
 #: /w/templates/index.php:6152
 msgid ""
 "Positive for appreciation (e.g., 3.5), negative for depreciation (e.g., "
 "-15). Used for value projections."
 msgstr ""
+"Positivt för värdeökning (t.ex. 3,5), negativt för värdeminskning (t.ex. -15)"
+". Används för värdeprognoser."
 
 #: /w/templates/index.php:6159
 msgid "Save Asset"
-msgstr ""
+msgstr "Spara tillgång"
 
 #: /w/templates/index.php:6188
 msgid "e.g., Retirement shares"
-msgstr ""
+msgstr "t.ex. Aktier till pensionen"
 
 #: /w/templates/index.php:6195
 msgid ""
@@ -20514,10 +20516,14 @@ msgid ""
 "at today's rate only for totals over all your portfolios and for net worth. "
 "It cannot change once there are transactions or prices."
 msgstr ""
+"Alla priser och belopp i portföljen anges i denna valuta. Omräkning till "
+"dagens kurs sker bara för totalsummor för alla portföljer och för "
+"nettoförmögenheten. Valutan kan inte ändras när det finns transaktioner "
+"eller priser."
 
 #: /w/templates/index.php:6207 /w/templates/index.php:6411
 msgid "Cash account"
-msgstr ""
+msgstr "Likvidkonto"
 
 #: /w/templates/index.php:6209
 msgid ""
@@ -20525,6 +20531,9 @@ msgid ""
 "transaction can then add its cash there, or link the one your bank import "
 "brought in."
 msgstr ""
+"Valfritt. Kontot som du betalar aktierna från, i samma valuta. Varje "
+"transaktion kan då bokföra likviden där eller kopplas till den som "
+"bankimporten hämtade."
 
 #: /w/templates/index.php:6213
 msgid "Net worth"
@@ -20532,7 +20541,7 @@ msgstr "Nettoförmögenhet"
 
 #: /w/templates/index.php:6215
 msgid "Count in net worth"
-msgstr ""
+msgstr "Räkna med i nettoförmögenheten"
 
 #: /w/templates/index.php:6216
 msgid ""
@@ -20540,134 +20549,145 @@ msgid ""
 "holdings, only one of the two may count: untick this, or exclude or delete "
 "that account."
 msgstr ""
+"Om du redan har ett konto av typen Investering för samma innehav får bara "
+"ett av dem räknas med. Avmarkera detta eller undanta eller radera det kontot."
 
 #: /w/templates/index.php:6223
 msgid "Save Portfolio"
-msgstr ""
+msgstr "Spara portfölj"
 
 #: /w/templates/index.php:6239
 msgid "Edit Security"
-msgstr ""
+msgstr "Redigera värdepapper"
 
 #: /w/templates/index.php:6250 /w/templates/index.php:6352
 msgid "e.g., MSCI World ETF"
-msgstr ""
+msgstr "t.ex. MSCI World ETF"
 
 #: /w/templates/index.php:6253 /w/templates/index.php:6355
 msgid "ISIN"
-msgstr ""
+msgstr "ISIN"
 
 #: /w/templates/index.php:6255 /w/templates/index.php:6357
 msgid ""
 "Optional. The 12 characters on your statement; checked for typing mistakes."
-msgstr ""
+msgstr "Valfritt. De 12 tecknen på ditt kontoutdrag kontrolleras för skrivfel."
 
 #: /w/templates/index.php:6263 /w/templates/index.php:6365
 msgid "e.g., Xetra"
-msgstr ""
+msgstr "t.ex. Xetra"
 
 #: /w/templates/index.php:6270
 msgid "Save Security"
-msgstr ""
+msgstr "Spara värdepapper"
 
 #: /w/templates/index.php:6287
 msgid "Add Price"
-msgstr ""
+msgstr "Lägg till pris"
 
 #: /w/templates/index.php:6304
 msgid ""
 "A second price for the same day replaces the first. After a stock split, "
 "enter the price of one new share."
 msgstr ""
+"Ett andra pris för samma dag ersätter det första. Efter en aktiesplit anger "
+"du priset för en ny aktie."
 
 #: /w/templates/index.php:6311
 msgid "Save Price"
-msgstr ""
+msgstr "Spara pris"
 
 #: /w/templates/index.php:6376
 msgid "Amounts"
-msgstr ""
+msgstr "Antal och belopp"
 
 #: /w/templates/index.php:6381
 msgid "Parts of a share are fine, up to 8 decimals."
-msgstr ""
+msgstr "Delar av en aktie går bra, upp till 8 decimaler."
 
 #: /w/templates/index.php:6384
 msgid "Price of one share"
-msgstr ""
+msgstr "Pris för en aktie"
 
 #: /w/templates/index.php:6400
 msgid "New shares for old shares"
-msgstr ""
+msgstr "Nya aktier per gamla aktier"
 
 #: /w/templates/index.php:6404
 msgid "Old shares"
-msgstr ""
+msgstr "Gamla aktier"
 
 #: /w/templates/index.php:6406
 msgid ""
 "4 : 1 turns every share into four. The split applies before anything else on "
 "that day."
 msgstr ""
+"4 : 1 gör varje aktie till fyra. Spliten tillämpas före allt annat den dagen."
 
 #: /w/templates/index.php:6413
 msgid "Cash transaction"
-msgstr ""
+msgstr "Likvidtransaktion"
 
 #: /w/templates/index.php:6418
 msgid "Transaction to link"
-msgstr ""
+msgstr "Transaktion att koppla"
 
 #: /w/templates/index.php:6421
 msgid ""
 "The cash transaction was reconciled against a bank statement. Changing the "
 "date or the amount here will make past reconciliations no longer match."
 msgstr ""
+"Likvidtransaktionen stämdes av mot ett bankutdrag. Om du ändrar datumet "
+"eller beloppet här stämmer tidigare avstämningar inte längre."
 
 #: /w/templates/index.php:6427 /w/templates/quick-add.php:87
 #: /w/templates/quick-add.php:102
 msgid "Save Transaction"
-msgstr ""
+msgstr "Spara transaktion"
 
 #: /w/templates/index.php:6450
 msgid ""
 "Record a new valuation for this asset. This creates a snapshot in the value "
 "history."
 msgstr ""
+"Registrera en ny värdering av tillgången. Det skapar en ögonblicksbild i "
+"värdehistoriken."
 
 #: /w/templates/index.php:6478
 msgid "Scenario"
-msgstr ""
+msgstr "Scenario"
 
 #: /w/templates/index.php:6480
 msgid "Scenario Name"
-msgstr ""
+msgstr "Scenariots namn"
 
 #: /w/templates/index.php:6481
 msgid "e.g., Aggressive Payoff"
-msgstr ""
+msgstr "t.ex. Snabb återbetalning"
 
 #: /w/templates/index.php:6482
 msgid "A descriptive name for this scenario"
-msgstr ""
+msgstr "Ett beskrivande namn för scenariot"
 
 #: /w/templates/index.php:6486
 msgid "Strategy"
-msgstr ""
+msgstr "Strategi"
 
 #: /w/templates/index.php:6488
 msgid "Avalanche (highest rate first)"
-msgstr ""
+msgstr "Lavinen (högsta räntan först)"
 
 #: /w/templates/index.php:6489
 msgid "Snowball (smallest balance first)"
-msgstr ""
+msgstr "Snöbollen (minsta saldot först)"
 
 #: /w/templates/index.php:6491
 msgid ""
 "Avalanche saves the most interest. Snowball pays off small debts first for "
 "motivation."
 msgstr ""
+"Lavinen sparar mest ränta. Snöbollen betalar av små skulder först för att ge "
+"motivation."
 
 #: /w/templates/index.php:6497
 msgid "Payments"
@@ -20675,91 +20695,91 @@ msgstr "Betalningar"
 
 #: /w/templates/index.php:6499
 msgid "Extra Monthly Payment"
-msgstr ""
+msgstr "Extra månadsbetalning"
 
 #: /w/templates/index.php:6501
 msgid "Additional amount paid each month beyond minimums"
-msgstr ""
+msgstr "Ytterligare belopp som betalas varje månad utöver minimibeloppen"
 
 #: /w/templates/index.php:6505
 msgid "One-Time Lump Sum"
-msgstr ""
+msgstr "Engångsbelopp"
 
 #: /w/templates/index.php:6507
 msgid "A single extra payment applied once"
-msgstr ""
+msgstr "En extra betalning som görs en gång"
 
 #: /w/templates/index.php:6511
 msgid "Apply Lump Sum In Month"
-msgstr ""
+msgstr "Tillämpa engångsbelopp i månad"
 
 #: /w/templates/index.php:6513
 msgid "Which month to apply the lump sum (1 = immediately)"
-msgstr ""
+msgstr "Vilken månad engångsbeloppet ska betalas (1 = omedelbart)"
 
 #: /w/templates/index.php:6521
 msgid "Include Debts"
-msgstr ""
+msgstr "Ta med skulder"
 
 #: /w/templates/index.php:6523
 msgid "Select which debts to include in this scenario"
-msgstr ""
+msgstr "Välj vilka skulder som ska ingå i scenariot"
 
 #: /w/templates/index.php:6527
 msgid "Rate Overrides"
-msgstr ""
+msgstr "Åsidosatta räntor"
 
 #: /w/templates/index.php:6528
 msgid "Optionally override interest rates for what-if analysis"
-msgstr ""
+msgstr "Åsidosätt räntor vid behov för att analysera alternativa scenarier"
 
 #: /w/templates/index.php:6536
 msgid "Save & Calculate"
-msgstr ""
+msgstr "Spara och beräkna"
 
 #: /w/templates/index.php:6565
 msgid "This overrides the automatic rate for your account only."
-msgstr ""
+msgstr "Detta åsidosätter den automatiska kursen endast för ditt konto."
 
 #: /w/templates/index.php:6569
 msgid "Save Rate"
-msgstr ""
+msgstr "Spara kurs"
 
 #: /w/templates/index.php:6598
 msgid "Choose transaction type"
-msgstr ""
+msgstr "Välj transaktionstyp"
 
 #: /w/templates/index.php:6609
 msgid "Destination Amount"
-msgstr ""
+msgstr "Mottagarbelopp"
 
 #: /w/templates/index.php:6611
 msgid "Auto-filled from the exchange rate, editable"
-msgstr ""
+msgstr "Fylls i automatiskt från växelkursen och kan redigeras"
 
 #: /w/templates/index.php:6622
 msgid "Choose destination account"
-msgstr ""
+msgstr "Välj mottagarkonto"
 
 #: /w/templates/index.php:6642
 msgid "Merchant or person"
-msgstr ""
+msgstr "Handlare eller person"
 
 #: /w/templates/index.php:6670
 msgid "More options"
-msgstr ""
+msgstr "Fler alternativ"
 
 #: /w/templates/index.php:6676
 msgid "Scan a receipt"
-msgstr ""
+msgstr "Skanna ett kvitto"
 
 #: /w/templates/index.php:6680
 msgid "Drop a photo here, or click to choose one"
-msgstr ""
+msgstr "Släpp ett foto här eller klicka för att välja ett"
 
 #: /w/templates/index.php:6684 /w/templates/quick-add.php:106
 msgid "Reading the receipt…"
-msgstr ""
+msgstr "Läser kvittot …"
 
 #: /w/templates/index.php:6689
 msgid ""
@@ -20767,42 +20787,48 @@ msgid ""
 "and fills in the form for you to check. It is attached to the transaction "
 "when you save."
 msgstr ""
+"Kvittoskanningen som konfigurerats i Budgets administratörsinställningar "
+"läser fotot och fyller i formuläret för granskning. Fotot bifogas "
+"transaktionen när du sparar."
 
 #: /w/templates/index.php:6696 /w/templates/quick-add.php:22
 msgid "Upload receipt"
-msgstr ""
+msgstr "Ladda upp kvitto"
 
 #: /w/templates/index.php:6698
 msgid "Choose from Files"
-msgstr ""
+msgstr "Välj från Filer"
 
 #: /w/templates/index.php:6700
 msgid ""
 "Receipts are stored in your Files (Budget/Receipts) and linked to this "
 "transaction."
 msgstr ""
+"Kvitton sparas i dina filer (Budget/Receipts) och länkas till transaktionen."
 
 #: /w/templates/index.php:6712
 msgid "Exclude from forecast (extraordinary / one-time)"
-msgstr ""
+msgstr "Undanta från prognos (extraordinärt/engångsbelopp)"
 
 #: /w/templates/index.php:6714
 msgid ""
 "Keeps this one-off amount out of forecast averages. It still affects your "
 "account balance."
 msgstr ""
+"Engångsbeloppet räknas inte med i prognosens genomsnitt. Det påverkar "
+"fortfarande kontosaldot."
 
 #: /w/templates/index.php:6724
 msgid "Split Details"
-msgstr ""
+msgstr "Delningsuppgifter"
 
 #: /w/templates/index.php:6728
 msgid "Add Row"
-msgstr ""
+msgstr "Lägg till rad"
 
 #: /w/templates/index.php:6733
 msgid "Save transaction"
-msgstr ""
+msgstr "Spara transaktion"
 
 #: /w/templates/index.php:6734 /w/templates/index.php:6949
 #: /w/templates/index.php:7183 /w/templates/index.php:7354
@@ -20810,49 +20836,51 @@ msgstr ""
 #: /w/templates/index.php:7680 /w/templates/index.php:7963
 #: /w/templates/index.php:8012 /w/templates/index.php:8070
 msgid "Cancel and close dialog"
-msgstr ""
+msgstr "Avbryt och stäng dialogrutan"
 
 #: /w/templates/index.php:6743
 msgid "Add/Edit Account"
-msgstr ""
+msgstr "Lägg till/redigera konto"
 
 #: /w/templates/index.php:6755
 msgid "e.g. Everyday Current"
-msgstr ""
+msgstr "t.ex. Vardagskonto"
 
 #: /w/templates/index.php:6761
 msgid "Choose account type"
-msgstr ""
+msgstr "Välj kontotyp"
 
 #: /w/templates/index.php:6765
 msgid "Investment Account"
-msgstr ""
+msgstr "Investeringskonto"
 
 #: /w/templates/index.php:6766
 msgid "Loan Account"
-msgstr ""
+msgstr "Lånekonto"
 
 #: /w/templates/index.php:6768
 msgid "Line of Credit"
-msgstr ""
+msgstr "Kreditlina"
 
 #: /w/templates/index.php:6783
 msgid "This account is in credit — you have overpaid it"
-msgstr ""
+msgstr "Kontot har tillgodohavande – du har betalat in för mycket"
 
 #: /w/templates/index.php:6785
 msgid ""
 "Tick this only if the lender owes you money. For a normal debt, leave it "
 "unticked and the app adds the minus sign for you."
 msgstr ""
+"Markera bara om långivaren är skyldig dig pengar. För en vanlig skuld lämnar "
+"du rutan omarkerad så lägger appen till minustecknet."
 
 #: /w/templates/index.php:6804
 msgid "e.g. Chase, NatWest"
-msgstr ""
+msgstr "t.ex. Chase, NatWest"
 
 #: /w/templates/index.php:6813
 msgid "Banking"
-msgstr ""
+msgstr "Bankuppgifter"
 
 #: /w/templates/index.php:6815
 msgid "Account Holder Name"
@@ -20860,40 +20888,40 @@ msgstr "Kontoinnehavarens namn"
 
 #: /w/templates/index.php:6825
 msgid "Opening Date"
-msgstr ""
+msgstr "Öppningsdatum"
 
 #: /w/templates/index.php:6831
 msgid "9 digits (US banks)"
-msgstr ""
+msgstr "9 siffror (amerikanska banker)"
 
 #: /w/templates/index.php:6836
 msgid "6 digits (UK banks)"
-msgstr ""
+msgstr "6 siffror (brittiska banker)"
 
 #: /w/templates/index.php:6845
 msgid "SWIFT/BIC Code"
-msgstr ""
+msgstr "SWIFT/BIC-kod"
 
 #: /w/templates/index.php:6850
 msgid "Wallet Address"
-msgstr ""
+msgstr "Plånboksadress"
 
 #: /w/templates/index.php:6852
 msgid "Stored encrypted"
-msgstr ""
+msgstr "Lagras krypterat"
 
 #: /w/templates/index.php:6861
 msgid "Rates & limits"
-msgstr ""
+msgstr "Räntor och gränser"
 
 #: /w/templates/index.php:6863
 #, php-format
 msgid "Interest Rate (%%)"
-msgstr ""
+msgstr "Räntesats (%%)"
 
 #: /w/templates/index.php:6868
 msgid "Compounding Frequency"
-msgstr ""
+msgstr "Ränteberäkningsintervall"
 
 #: /w/templates/index.php:6873
 msgid "Simple (no compounding)"
