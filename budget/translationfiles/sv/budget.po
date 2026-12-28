@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:49+0000\n"
+"PO-Revision-Date: 2026-12-28 15:50+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -12381,73 +12381,77 @@ msgstr ""
 
 #: /w/src/modules/onboarding/OnboardingModule.js:200
 msgid "Try with sample data"
-msgstr ""
+msgstr "Prova med exempeldata"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:211
 msgid "Read the getting started guide"
-msgstr ""
+msgstr "Läs kom igång-guiden"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:218
 msgid "Hide the dashboard tiles"
-msgstr ""
+msgstr "Dölj instrumentpanelens rutor"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:219
 msgid "Show the dashboard tiles"
-msgstr ""
+msgstr "Visa instrumentpanelens rutor"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:247
 msgid "(done)"
-msgstr ""
+msgstr "(klart)"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:247
 msgid "(not done yet)"
-msgstr ""
+msgstr "(inte klart ännu)"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:273
 msgid "Guide"
-msgstr ""
+msgstr "Guide"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:296
 msgid "You're looking at sample data"
-msgstr ""
+msgstr "Du tittar på exempeldata"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:298
 msgid "None of it is real. Clear it when you are ready to add your own."
 msgstr ""
+"Inget av detta är verkligt. Rensa det när du är redo att lägga till dina "
+"egna uppgifter."
 
 #: /w/src/modules/onboarding/OnboardingModule.js:303
 #: /w/src/modules/onboarding/OnboardingModule.js:390
 msgid "Clear sample data"
-msgstr ""
+msgstr "Rensa exempeldata"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:373
 msgid "Sample data added. Have a look around."
-msgstr ""
+msgstr "Exempeldata har lagts till. Titta gärna runt."
 
 #: /w/src/modules/onboarding/OnboardingModule.js:387
 msgid ""
 "This deletes everything in your budget: the sample data and anything you "
 "added while trying it. Your settings are kept."
 msgstr ""
+"Detta raderar allt i din budget: exempeldata och allt du lade till medan du "
+"provade. Dina inställningar sparas."
 
 #: /w/src/modules/onboarding/OnboardingModule.js:389
 msgid "Clear sample data?"
-msgstr ""
+msgstr "Rensa exempeldata?"
 
 #: /w/src/modules/onboarding/OnboardingModule.js:403
 msgid "Sample data cleared"
-msgstr ""
+msgstr "Exempeldata rensades"
 
 #: /w/src/modules/pensions/PensionsModule.js:27
 msgid "Paused"
-msgstr ""
+msgstr "Pausad"
 
 #: /w/src/modules/pensions/PensionsModule.js:31
 #: /w/src/modules/transfers/TransfersModule.js:149 /w/src/utils/billDates.js:49
 #: /w/src/utils/incomeStatus.js:66 /w/templates/index.php:2834
 #: /w/templates/index.php:2861
 msgid "Overdue"
-msgstr ""
+msgstr "Försenad"
 
 #: /w/src/modules/pensions/PensionsModule.js:61
 #: /w/src/modules/pensions/PensionsModule.js:64
@@ -12457,59 +12461,60 @@ msgstr "Det gick inte att läsa in pensioner"
 #: /w/src/modules/pensions/PensionsModule.js:114
 #: /w/src/modules/pensions/PensionsModule.js:564
 msgid "Workplace"
-msgstr ""
+msgstr "Tjänstepension"
 
 #: /w/src/modules/pensions/PensionsModule.js:115
 #: /w/src/modules/pensions/PensionsModule.js:565
 msgid "Personal"
-msgstr ""
+msgstr "Privat"
 
 #: /w/src/modules/pensions/PensionsModule.js:116
 #: /w/src/modules/pensions/PensionsModule.js:566 /w/templates/index.php:5845
 msgid "SIPP"
-msgstr ""
+msgstr "SIPP"
 
 #: /w/src/modules/pensions/PensionsModule.js:117
 #: /w/src/modules/pensions/PensionsModule.js:567 /w/templates/index.php:5846
 msgid "Defined Benefit"
-msgstr ""
+msgstr "Förmånsbestämd"
 
 #: /w/src/modules/pensions/PensionsModule.js:118
 #: /w/src/modules/pensions/PensionsModule.js:568 /w/templates/index.php:5847
 msgid "State Pension"
-msgstr ""
+msgstr "Statlig pension"
 
 #: /w/src/modules/pensions/PensionsModule.js:126
 #: /w/src/modules/pensions/PensionsModule.js:583
 msgid "{amount}/year"
-msgstr ""
+msgstr "{amount}/år"
 
 #: /w/src/modules/pensions/PensionsModule.js:138
 msgid "{amount}/month"
-msgstr ""
+msgstr "{amount}/månad"
 
 #: /w/src/modules/pensions/PensionsModule.js:141
 msgid "View details"
-msgstr ""
+msgstr "Visa detaljer"
 
 #: /w/src/modules/pensions/PensionsModule.js:182
 msgid "{amount}/yr"
-msgstr ""
+msgstr "{amount}/år"
 
 #: /w/src/modules/pensions/PensionsModule.js:216
 msgid ""
 "Set your date of birth in your Nextcloud profile for accurate retirement "
 "projections."
 msgstr ""
+"Ange ditt födelsedatum i Nextcloud-profilen för korrekta pensionsprognoser."
 
 #: /w/src/modules/pensions/PensionsModule.js:420
 msgid "Edit Pension"
-msgstr ""
+msgstr "Redigera pension"
 
 #: /w/src/modules/pensions/PensionsModule.js:442 /w/templates/index.php:3893
 #: /w/templates/index.php:5823
 msgid "Add Pension"
-msgstr ""
+msgstr "Lägg till pension"
 
 #: /w/src/modules/pensions/PensionsModule.js:516
 msgid "Failed to save pension"
@@ -12521,12 +12526,12 @@ msgstr "Pensionen har uppdaterats"
 
 #: /w/src/modules/pensions/PensionsModule.js:522
 msgid "Pension added"
-msgstr ""
+msgstr "Pensionen lades till"
 
 #: /w/src/modules/pensions/PensionsModule.js:529
 msgid ""
 "Are you sure you want to delete this pension? This action cannot be undone."
-msgstr ""
+msgstr "Vill du ta bort pensionen? Det går inte att ångra."
 
 #: /w/src/modules/pensions/PensionsModule.js:530
 msgid ""
@@ -12535,6 +12540,10 @@ msgid ""
 "still count as money moved to or from a pension rather than spending or "
 "income."
 msgstr ""
+"Dess saldoändringar, inbetalningar och scheman tas bort med den. "
+"Banktransaktioner som betalade in eller ut pengar finns kvar på dina konton "
+"och räknas fortfarande som pensionsöverföringar, inte utgifter eller "
+"inkomster."
 
 #: /w/src/modules/pensions/PensionsModule.js:544
 msgid "Pension deleted"
@@ -12542,16 +12551,16 @@ msgstr "Pensionen har tagits bort"
 
 #: /w/src/modules/pensions/PensionsModule.js:628
 msgid "Balance history is unavailable."
-msgstr ""
+msgstr "Saldohistorik saknas."
 
 #: /w/src/modules/pensions/PensionsModule.js:633
 msgid "Add at least two balance updates to see history."
-msgstr ""
+msgstr "Lägg till minst två saldouppdateringar för att se historiken."
 
 #: /w/src/modules/pensions/PensionsModule.js:685
 #: /w/src/modules/pensions/PensionsModule.js:701
 msgid "Projection is unavailable."
-msgstr ""
+msgstr "Prognos saknas."
 
 #: /w/src/modules/pensions/PensionsModule.js:694
 msgid "No projection available for this pension type."
@@ -12559,25 +12568,25 @@ msgstr "Ingen prognos tillgänglig för denna pensionstyp."
 
 #: /w/src/modules/pensions/PensionsModule.js:718
 msgid "Projected value (today's money)"
-msgstr ""
+msgstr "Beräknat värde (i dagens penningvärde)"
 
 #: /w/src/modules/pensions/PensionsModule.js:718
 msgid "Projected value"
-msgstr ""
+msgstr "Beräknat värde"
 
 #: /w/src/modules/pensions/PensionsModule.js:729
 #: /w/src/modules/rules/components/ActionBuilder.js:206
 msgid "Target"
-msgstr ""
+msgstr "Mål"
 
 #: /w/src/modules/pensions/PensionsModule.js:773
 msgid "Projected {projected} of {target} target ({pct} there)"
-msgstr ""
+msgstr "Beräknat {projected} av målet {target} ({pct} på väg)"
 
 #: /w/src/modules/pensions/PensionsModule.js:787
 #: /w/src/modules/pensions/PensionsModule.js:862
 msgid "Activity is unavailable."
-msgstr ""
+msgstr "Aktivitet saknas."
 
 #: /w/src/modules/pensions/PensionsModule.js:793
 msgid "No activity yet"
@@ -12585,56 +12594,61 @@ msgstr "Ingen aktivitet ännu"
 
 #: /w/src/modules/pensions/PensionsModule.js:800
 msgid "an account"
-msgstr ""
+msgstr "ett konto"
 
 #: /w/src/modules/pensions/PensionsModule.js:811
 msgid "Contribution from {account}"
-msgstr ""
+msgstr "Inbetalning från {account}"
 
 #: /w/src/modules/pensions/PensionsModule.js:818
 msgid "Withdrawal to {account}"
-msgstr ""
+msgstr "Uttag till {account}"
 
 #: /w/src/modules/pensions/PensionsModule.js:819
 msgid "Withdrawal"
-msgstr ""
+msgstr "Uttag"
 
 #: /w/src/modules/pensions/PensionsModule.js:825
 msgid "Balance Update"
-msgstr ""
+msgstr "Saldouppdatering"
 
 #: /w/src/modules/pensions/PensionsModule.js:830
 msgid "Contribution"
-msgstr ""
+msgstr "Inbetalning"
 
 #: /w/src/modules/pensions/PensionsModule.js:838
 msgid "Linked to a bank transaction"
-msgstr ""
+msgstr "Länkad till en banktransaktion"
 
 #: /w/src/modules/pensions/PensionsModule.js:838
 msgid "linked"
-msgstr ""
+msgstr "länkad"
 
 #: /w/src/modules/pensions/PensionsModule.js:870
 msgid "Delete this balance update?"
-msgstr ""
+msgstr "Ta bort den här saldouppdateringen?"
 
 #: /w/src/modules/pensions/PensionsModule.js:871
 msgid ""
 "Delete this entry? A bank transaction the app booked for it is removed too; "
 "one that came from a statement import or bank sync stays in its account."
 msgstr ""
+"Ta bort posten? En banktransaktion som appen bokfört för den tas också bort. "
+"En som kom från ett importerat kontoutdrag eller banksynkronisering stannar "
+"på kontot."
 
 #: /w/src/modules/pensions/PensionsModule.js:874
 msgid ""
 "Its bank transaction was reconciled against a bank statement. Deleting it "
 "will make past reconciliations no longer match."
 msgstr ""
+"Banktransaktionen stämdes av mot ett kontoutdrag. Om du tar bort den stämmer "
+"tidigare avstämningar inte längre."
 
 #: /w/src/modules/pensions/PensionsModule.js:893
 #: /w/src/modules/pensions/PensionsModule.js:1188
 msgid "Deleted"
-msgstr ""
+msgstr "Borttagen"
 
 #: /w/src/modules/pensions/PensionsModule.js:933
 msgid "Failed to update balance"
@@ -12648,7 +12662,7 @@ msgstr "Saldot har uppdaterats"
 #: /w/src/modules/pensions/PensionsModule.js:1141 /w/templates/index.php:5976
 #: /w/templates/index.php:6056
 msgid "Not from a tracked account"
-msgstr ""
+msgstr "Inte från ett spårat konto"
 
 #: /w/src/modules/pensions/PensionsModule.js:998
 msgid "Failed to log contribution"
@@ -12656,15 +12670,15 @@ msgstr "Det gick inte att registrera inbetalningen"
 
 #: /w/src/modules/pensions/PensionsModule.js:1007
 msgid "Contribution logged"
-msgstr ""
+msgstr "Inbetalningen registrerades"
 
 #: /w/src/modules/pensions/PensionsModule.js:1020 /w/templates/index.php:6012
 msgid "Not into a tracked account"
-msgstr ""
+msgstr "Inte till ett spårat konto"
 
 #: /w/src/modules/pensions/PensionsModule.js:1055
 msgid "Withdrawal recorded"
-msgstr ""
+msgstr "Uttaget registrerades"
 
 #: /w/src/modules/pensions/PensionsModule.js:1094
 msgid "No scheduled contributions"
@@ -12672,20 +12686,20 @@ msgstr "Inga schemalagda inbetalningar"
 
 #: /w/src/modules/pensions/PensionsModule.js:1109
 msgid "manual"
-msgstr ""
+msgstr "manuell"
 
 #: /w/src/modules/pensions/PensionsModule.js:1114
 msgid "from {account}"
-msgstr ""
+msgstr "från {account}"
 
 #: /w/src/modules/pensions/PensionsModule.js:1119
 #: /w/src/modules/pensions/PensionsModule.js:1225
 msgid "Post now"
-msgstr ""
+msgstr "Bokför nu"
 
 #: /w/src/modules/pensions/PensionsModule.js:1125
 msgid "Next: {date}"
-msgstr ""
+msgstr "Nästa: {date}"
 
 #: /w/src/modules/pensions/PensionsModule.js:1170
 msgid "Failed to save recurring contribution"
@@ -12693,64 +12707,68 @@ msgstr "Det gick inte att spara återkommande inbetalning"
 
 #: /w/src/modules/pensions/PensionsModule.js:1174
 msgid "Recurring contribution saved"
-msgstr ""
+msgstr "Återkommande inbetalning sparad"
 
 #: /w/src/modules/pensions/PensionsModule.js:1181
 msgid "Delete this scheduled contribution?"
-msgstr ""
+msgstr "Ta bort den schemalagda inbetalningen?"
 
 #: /w/src/modules/pensions/PensionsModule.js:1223
 msgid ""
 "Post the {date} contribution of {amount} from {account} now? It is recorded "
 "with today's date."
 msgstr ""
+"Bokför inbetalningen på {amount} från {account} för {date} nu? Den "
+"registreras med dagens datum."
 
 #: /w/src/modules/pensions/PensionsModule.js:1224
 msgid ""
 "Post the {date} contribution of {amount} now? It is recorded with today's "
 "date."
 msgstr ""
+"Bokför inbetalningen på {amount} för {date} nu? Den registreras med dagens "
+"datum."
 
 #: /w/src/modules/pensions/PensionsModule.js:1235
 msgid "Contribution posted"
-msgstr ""
+msgstr "Inbetalningen bokfördes"
 
 #: /w/src/modules/pensions/PensionsModule.js:1251
 msgid "Contribution undone"
-msgstr ""
+msgstr "Inbetalningen ångrades"
 
 #: /w/src/modules/projects/ProjectsModule.js:87 /w/src/utils/billDates.js:51
 #: /w/src/utils/incomeStatus.js:69
 msgid "Upcoming"
-msgstr ""
+msgstr "Kommande"
 
 #: /w/src/modules/projects/ProjectsModule.js:89 /w/templates/index.php:3195
 msgid "Finished"
-msgstr ""
+msgstr "Avslutad"
 
 #: /w/src/modules/projects/ProjectsModule.js:97
 msgid "From {start}"
-msgstr ""
+msgstr "Från {start}"
 
 #: /w/src/modules/projects/ProjectsModule.js:103
 msgid "{time} of the time gone, {spent} spent"
-msgstr ""
+msgstr "{time} av tiden har gått, {spent} har förbrukats"
 
 #: /w/src/modules/projects/ProjectsModule.js:112
 msgid "{amount} left"
-msgstr ""
+msgstr "{amount} kvar"
 
 #: /w/src/modules/projects/ProjectsModule.js:157
 msgid "Not counted in this project"
-msgstr ""
+msgstr "Räknas inte med i projektet"
 
 #: /w/src/modules/projects/ProjectsModule.js:172
 msgid "Directly in {category}"
-msgstr ""
+msgstr "Direkt i {category}"
 
 #: /w/src/modules/projects/ProjectsModule.js:175
 msgid "Unallocated"
-msgstr ""
+msgstr "Ej fördelat"
 
 #: /w/src/modules/projects/ProjectsModule.js:180
 msgid "No subcategories or amounts yet"
@@ -12761,6 +12779,7 @@ msgid ""
 "Delete the project \"{name}\"? Its categories and transactions are not "
 "changed."
 msgstr ""
+"Ta bort projektet ”{name}”? Dess kategorier och transaktioner ändras inte."
 
 #: /w/src/modules/projects/ProjectsModule.js:206
 msgid "Project deleted"
@@ -12768,16 +12787,16 @@ msgstr "Projektet har tagits bort"
 
 #: /w/src/modules/projects/ProjectsModule.js:259
 msgid "Edit Project"
-msgstr ""
+msgstr "Redigera projekt"
 
 #: /w/src/modules/projects/ProjectsModule.js:259 /w/templates/index.php:3185
 #: /w/templates/index.php:3192 /w/templates/index.php:5666
 msgid "New Project"
-msgstr ""
+msgstr "Nytt projekt"
 
 #: /w/src/modules/projects/ProjectsModule.js:267
 msgid "Choose a category…"
-msgstr ""
+msgstr "Välj en kategori …"
 
 #: /w/src/modules/projects/ProjectsModule.js:301
 msgid "No amount"
@@ -12785,19 +12804,19 @@ msgstr "Inget belopp"
 
 #: /w/src/modules/projects/ProjectsModule.js:313
 msgid "The subcategory amounts are {amount} over the total"
-msgstr ""
+msgstr "Underkategoriernas belopp överstiger totalen med {amount}"
 
 #: /w/src/modules/projects/ProjectsModule.js:314
 msgid "Unallocated: {amount}"
-msgstr ""
+msgstr "Ej fördelat: {amount}"
 
 #: /w/src/modules/projects/ProjectsModule.js:339
 msgid "Choose a category for the project"
-msgstr ""
+msgstr "Välj en kategori för projektet"
 
 #: /w/src/modules/projects/ProjectsModule.js:362
 msgid "Project saved"
-msgstr ""
+msgstr "Projektet sparades"
 
 #: /w/src/modules/projects/ProjectsModule.js:362
 msgid "Project created"
@@ -12805,27 +12824,27 @@ msgstr "Projektet har skapats"
 
 #: /w/src/modules/reports/ReportsModule.js:268
 msgid "1 account"
-msgstr ""
+msgstr "1 konto"
 
 #: /w/src/modules/reports/ReportsModule.js:270
 msgid "{count} accounts"
-msgstr ""
+msgstr "{count} konton"
 
 #: /w/src/modules/reports/ReportsModule.js:346 /w/templates/index.php:3345
 msgid "Saved reports…"
-msgstr ""
+msgstr "Sparade rapporter …"
 
 #: /w/src/modules/reports/ReportsModule.js:426
 msgid "Name this report:"
-msgstr ""
+msgstr "Ge rapporten ett namn:"
 
 #: /w/src/modules/reports/ReportsModule.js:438
 msgid "Report saved"
-msgstr ""
+msgstr "Rapporten sparades"
 
 #: /w/src/modules/reports/ReportsModule.js:460
 msgid "Delete saved report \"{name}\"?"
-msgstr ""
+msgstr "Ta bort den sparade rapporten ”{name}”?"
 
 #: /w/src/modules/reports/ReportsModule.js:463
 msgid "Saved report deleted"
@@ -12837,11 +12856,11 @@ msgstr "Det gick inte att generera rapport"
 
 #: /w/src/modules/reports/ReportsModule.js:784
 msgid "{percentage}% vs prior period"
-msgstr ""
+msgstr "{percentage}% jämfört med föregående period"
 
 #: /w/src/modules/reports/ReportsModule.js:1054
 msgid "Nothing in this period"
-msgstr ""
+msgstr "Inget under den här perioden"
 
 #: /w/src/modules/reports/ReportsModule.js:1134
 msgid "No data for the selected period."
@@ -12852,15 +12871,17 @@ msgid ""
 "You have accounts in more than one currency. Amounts are summed in their "
 "original currency without conversion."
 msgstr ""
+"Du har konton i flera valutor. Beloppen summeras i originalvalutorna utan "
+"omräkning."
 
 #: /w/src/modules/reports/ReportsModule.js:1225
 msgid "Net Cash Flow"
-msgstr ""
+msgstr "Nettokassaflöde"
 
 #: /w/src/modules/reports/ReportsModule.js:1366 /w/templates/index.php:3359
 #: /w/templates/index.php:3677
 msgid "Money Flow"
-msgstr ""
+msgstr "Pengaflöde"
 
 #: /w/src/modules/reports/ReportsModule.js:1492
 msgid "Failed to generate comparison"
@@ -12868,11 +12889,11 @@ msgstr "Det gick inte att generera jämförelse"
 
 #: /w/src/modules/reports/ReportsModule.js:1526
 msgid "YTD"
-msgstr ""
+msgstr "Hittills i år"
 
 #: /w/src/modules/reports/ReportsModule.js:1551
 msgid "{monthName} - Year over Year Comparison"
-msgstr ""
+msgstr "{monthName} – årsjämförelse"
 
 #: /w/src/modules/reports/ReportsModule.js:1552
 msgid "Annual Income & Expenses"
