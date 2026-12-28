@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 16:09+0000\n"
+"PO-Revision-Date: 2026-12-28 22:54+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -14020,7 +14020,9 @@ msgstr "t.ex. amazon"
 #: /w/src/modules/rules/components/CriteriaBuilder.js:412
 msgid ""
 "Cannot remove the last condition from a group. Remove the group instead."
-msgstr "Det gick inte att spara regeln"
+msgstr ""
+"Det går inte att ta bort det sista villkoret i en grupp. Ta bort gruppen i "
+"stället."
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:521
 msgid "root"
@@ -15572,9 +15574,7 @@ msgstr "Kvittoposter"
 #: /w/src/modules/transactions/TransactionsModule.js:2941
 #: /w/src/modules/transactions/TransactionsModule.js:2947
 msgid "Could not save the rule"
-msgstr ""
-"Det går inte att ta bort det sista villkoret i en grupp. Ta bort gruppen i "
-"stället."
+msgstr "Det gick inte att spara regeln"
 
 #: /w/src/modules/transactions/TransactionsModule.js:2944
 msgid "Remembered"
