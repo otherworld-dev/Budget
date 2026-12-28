@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 16:08+0000\n"
+"PO-Revision-Date: 2026-12-28 16:09+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -614,7 +614,7 @@ msgstr "Det gick inte att hämta tillgångar"
 
 #: /w/lib/Controller/AssetController.php:90
 msgid "Asset"
-msgstr ""
+msgstr "Tillgång"
 
 #: /w/lib/Controller/AssetController.php:103
 #: /w/lib/Controller/AssetController.php:193
@@ -1547,7 +1547,7 @@ msgstr "Det gick inte att hämta skuldscenarier"
 #: /w/lib/Controller/DebtScenarioController.php:80
 #: /w/lib/Controller/DebtScenarioController.php:131
 msgid "Scenario name is required"
-msgstr ""
+msgstr "Scenarionamn krävs"
 
 #: /w/lib/Controller/DebtScenarioController.php:83
 #: /w/lib/Controller/DebtScenarioController.php:134
@@ -1654,7 +1654,7 @@ msgstr "Det gick inte att konvertera valutan"
 
 #: /w/lib/Controller/ExchangeRateController.php:180
 msgid "Exchange rates refreshed successfully"
-msgstr ""
+msgstr "Växelkurserna uppdaterades"
 
 #: /w/lib/Controller/ExchangeRateController.php:183
 #: /w/src/modules/exchange-rates/ExchangeRatesModule.js:351
@@ -2661,7 +2661,7 @@ msgstr "Söndag"
 
 #: /w/lib/Controller/SettingController.php:607 /w/templates/index.php:4808
 msgid "Monday"
-msgstr ""
+msgstr "Måndag"
 
 #: /w/lib/Controller/SettingController.php:610
 #: /w/src/modules/bills/BillsModule.js:415
@@ -2724,7 +2724,7 @@ msgstr "Årligen"
 
 #: /w/lib/Controller/SetupController.php:66
 msgid "Budget app initialized successfully"
-msgstr ""
+msgstr "Budget-appen initierades"
 
 #: /w/lib/Controller/SetupController.php:70
 msgid "Failed to initialize budget app"
@@ -4220,7 +4220,7 @@ msgstr "Betalningen kunde inte registreras"
 
 #: /w/lib/Service/BillService.php:3610
 msgid "Bill auto-paid successfully"
-msgstr ""
+msgstr "Räkningen betalades automatiskt"
 
 #: /w/lib/Service/BulkTransferService.php:67
 msgid "No match found, and the account is closed"
@@ -4771,7 +4771,7 @@ msgstr "Det gick inte att bearbeta uppladdningen: %1$s"
 
 #: /w/lib/Service/ImportService.php:419 /w/lib/Service/ImportService.php:428
 msgid "Import file not found"
-msgstr ""
+msgstr "Importfilen hittades inte"
 
 #: /w/lib/Service/ImportService.php:1570 /w/lib/Service/ImportService.php:2211
 msgid "Account ID is required for single-account imports"
@@ -4784,7 +4784,7 @@ msgstr "Raden saknar konto och inget konto har valts för importen"
 #: /w/lib/Service/ImportService.php:2031
 #, php-format
 msgid "Destination account %1$s not found"
-msgstr ""
+msgstr "Målkontot %1$s hittades inte"
 
 #: /w/lib/Service/ImportService.php:2124
 #, php-format
@@ -6049,6 +6049,80 @@ msgid ""
 "* PHP 8.1 or higher\n"
 "* PHP BCMath extension (`php-bcmath`)"
 msgstr ""
+"# Budget – ekonomisk uppföljning för Nextcloud\n"
+"\n"
+"Följ dina utgiftsvanor, hantera sparandet och prognostisera framtida "
+"kontosaldon med hjälp av analyser av din ekonomiska historik.\n"
+"\n"
+"## Funktioner\n"
+"\n"
+"* **Importera kontoutdrag**: Stöd för CSV, kalkylblad från Excel och "
+"LibreOffice (.xls, .xlsx, .ods), OFX, QIF och ISO 20022 camt.053 XML samt "
+"exporter från Firefly III, YNAB, Actual Budget, Mint och Monarch Money\n"
+"* **Importmapp**: Lägg ett kontoutdrag i en mapp i dina filer så importeras "
+"det i bakgrunden eller väntar på granskning\n"
+"* **Banksynkronisering (beta)**: Hämta transaktioner automatiskt via "
+"GoCardless (Storbritannien/EU) eller SimpleFIN (USA)\n"
+"* **Smart kategorisering**: Automatisk leverantörsmatchning och "
+"kategorisering av transaktioner\n"
+"* **Automatiska kategoriseringsregler**: Tillämpa regler på befintliga "
+"transaktioner när som helst med förhandsvisning\n"
+"* **Delade transaktioner**: Fördela en transaktion mellan flera kategorier\n"
+"* **Identifiering av överföringar**: Matcha överföringar mellan konton "
+"automatiskt\n"
+"* **Avstämning av kontoutdrag**: Markera transaktioner mot ett kontoutdrag "
+"tills skillnaden är noll\n"
+"* **Kvittoskanning**: Bifoga kvittofoton till transaktioner och läs av "
+"belopp och poster (OCR) när en administratör har konfigurerat funktionen\n"
+"* **Android-app, snabbtillägg och offentligt API**: Budget Companion för "
+"Android (på Google Play: https://play.google.com/store/apps/"
+"details?id=dev.otherworld.budget) för att fotografera kvitton och "
+"kontrollera saldon, en snabbregistreringssida för mobilen och ett REST-API "
+"för skript och automatisering\n"
+"* **Budgetuppföljning**: Ange utgiftsgränser med varningar när budgeten "
+"närmar sig eller överskrids\n"
+"* **Överföringsbudgetar**: Kuvertbudgetering där oanvända pengar (eller "
+"överskridanden) förs över till nästa månad\n"
+"* **Projektbudgetar**: En budget för ett arbete som pågår i flera månader, "
+"till exempel en renovering eller ett bröllop\n"
+"* **Saldoprognoser**: Förutsäg framtida saldon utifrån historiska data\n"
+"* **Återkommande räkningar**: Följ räkningar med bevakning av förfallodatum "
+"och Nextcloud-meddelanden\n"
+"* **Identifiering av prenumerationer**: Upptäck betalningar som verkar "
+"återkommande men ännu inte följs och skapa räkningar med ett klick\n"
+"* **Återkommande inkomster**: Följ förväntade inkomstkällor och mottagna "
+"betalningar\n"
+"* **Delade utgifter**: Dela utgifter med en eller flera personer och följ "
+"vem som är skyldig vem pengar\n"
+"* **Planerare för skuldbetalning**: Planera återbetalning med lavin- eller "
+"snöbollsmetoden\n"
+"* **Sparmål**: Sätt mål och följ framsteg och prognoser för när de nås\n"
+"* **Pensionsuppföljning**: Följ pensionskonton med tillväxtprognoser\n"
+"* **Förmögenhetshistorik**: Följ tillgångar och skulder över tid\n"
+"* **Årsjämförelser**: Jämför utgifter över flera år\n"
+"* **Penningflödesrapport**: Ett Sankey-diagram visar varifrån periodens "
+"pengar kom och vart de gick\n"
+"* **Sammanfattning och varningar om ovanliga utgifter**: Valfri vecko- eller "
+"månadssammanfattning och en avisering när en kategoris utgifter ligger långt "
+"över det normala\n"
+"* **Schemalagda PDF-rapporter**: Spara automatiskt föregående månads rapport "
+"i dina filer eller skicka den via e-post\n"
+"* **Stöd för flera konton**: Hantera flera bankkonton och valutor\n"
+"* **Egna kategorier**: Skapa en egen kategorihierarki\n"
+"* **Rapporter och diagram**: Visualisera ekonomiska data med interaktiva "
+"diagram\n"
+"* **Checklista för att komma igång**: En checklista vid första starten med "
+"exempeldata att utforska innan du lägger till egna\n"
+"\n"
+"## Dokumentation\n"
+"\n"
+"Fullständig användardokumentation: https://budget.otherworld.dev/docs/\n"
+"\n"
+"## Krav\n"
+"\n"
+"* Nextcloud 30 eller senare\n"
+"* PHP 8.1 eller senare\n"
+"* PHP-tillägget BCMath (`php-bcmath`)"
 
 #: /w/src/config/dashboardWidgets.js:8
 #: /w/src/modules/dashboard/DashboardModule.js:3293 /w/templates/index.php:381
@@ -9039,7 +9113,7 @@ msgstr "Det gick inte att skapa standardkategorier"
 
 #: /w/src/modules/categories/CategoriesModule.js:1764
 msgid "Default categories created successfully"
-msgstr ""
+msgstr "Standardkategorierna skapades"
 
 #: /w/src/modules/categories/CategoriesModule.js:1812
 #: /w/src/modules/rules/RulesModule.js:1437
@@ -9494,28 +9568,33 @@ msgid ""
 "{category} has {amount} left in its envelope. With envelope budgeting off it "
 "no longer carries over. To keep it, move it to another envelope first."
 msgstr ""
+"{category} har {amount} kvar i sitt kuvert. När kuvertbudgetering stängs av "
+"förs det inte längre över. Flytta det först till ett annat kuvert om du vill "
+"behålla det."
 
 #: /w/src/modules/categories/envelopeMoves.js:219
 msgid ""
 "{category} is overdrawn: {amount}. With envelope budgeting off that no "
 "longer carries over."
 msgstr ""
+"{category} är övertrasserat: {amount}. När kuvertbudgetering stängs av förs "
+"det inte längre över."
 
 #: /w/src/modules/categories/envelopeMoves.js:220
 msgid "Turn off envelope budgeting?"
-msgstr ""
+msgstr "Stäng av kuvertbudgetering?"
 
 #: /w/src/modules/categories/envelopeMoves.js:220
 msgid "Turn off"
-msgstr ""
+msgstr "Stäng av"
 
 #: /w/src/modules/categories/envelopeMoves.js:225
 msgid "A category not shared with you"
-msgstr ""
+msgstr "En kategori som inte delats med dig"
 
 #: /w/src/modules/categories/envelopeMoves.js:226
 msgid "Deleted category"
-msgstr ""
+msgstr "Raderad kategori"
 
 #: /w/src/modules/categories/envelopeMoves.js:237
 msgid "%n transfer"
@@ -11325,7 +11404,7 @@ msgstr "Läser filen som {encoding}."
 
 #: /w/src/modules/import/ImportModule.js:1215
 msgid "Unicode (UTF-8)"
-msgstr ""
+msgstr "Unicode (UTF-8)"
 
 #: /w/src/modules/import/ImportModule.js:1214
 msgid ""
@@ -19643,15 +19722,15 @@ msgstr "Önskat format för dataexport"
 
 #: /w/templates/index.php:5116
 msgid "CSV"
-msgstr ""
+msgstr "CSV"
 
 #: /w/templates/index.php:5117 /w/templates/index.php:7199
 msgid "JSON"
-msgstr ""
+msgstr "JSON"
 
 #: /w/templates/index.php:5118
 msgid "PDF"
-msgstr ""
+msgstr "PDF"
 
 #: /w/templates/index.php:5127
 msgid ""
