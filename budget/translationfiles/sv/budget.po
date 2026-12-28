@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:52+0000\n"
+"PO-Revision-Date: 2026-12-28 15:53+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -14054,7 +14054,7 @@ msgstr "Målet har skapats"
 
 #: /w/src/modules/savings/SavingsModule.js:460
 msgid "Are you sure you want to delete this savings goal?"
-msgstr ""
+msgstr "Vill du ta bort sparmålet?"
 
 #: /w/src/modules/savings/SavingsModule.js:467
 msgid "Goal deleted"
@@ -14063,11 +14063,11 @@ msgstr "Målet har tagits bort"
 #: /w/src/modules/savings/SavingsModule.js:481
 #: /w/src/modules/savings/SavingsModule.js:512
 msgid "This goal is auto-tracked via a tag"
-msgstr ""
+msgstr "Det här målet följs automatiskt via en etikett"
 
 #: /w/src/modules/savings/SavingsModule.js:526
 msgid "Added {amount} to goal"
-msgstr ""
+msgstr "{amount} lades till målet"
 
 #: /w/src/modules/savings/SavingsModule.js:530
 msgid "Failed to add money to goal"
@@ -14092,38 +14092,40 @@ msgid ""
 "Files already in {folders} stay where they are: only files added from now on "
 "are imported."
 msgstr ""
+"Filer som redan finns i {folders} ligger kvar där. Bara filer som läggs till "
+"framöver importeras."
 
 #: /w/src/modules/settings/ImportFolders.js:95 /w/templates/index.php:5048
 msgid "Import automatically"
-msgstr ""
+msgstr "Importera automatiskt"
 
 #: /w/src/modules/settings/ImportFolders.js:96 /w/templates/index.php:5049
 msgid "Hold for review"
-msgstr ""
+msgstr "Vänta på granskning"
 
 #: /w/src/modules/settings/ImportFolders.js:103
 msgid "None (OFX, QIF and camt files only)"
-msgstr ""
+msgstr "Ingen (endast OFX-, QIF- och camt-filer)"
 
 #: /w/src/modules/settings/ImportFolders.js:137
 msgid "Account for {folder}"
-msgstr ""
+msgstr "Konto för {folder}"
 
 #: /w/src/modules/settings/ImportFolders.js:142
 msgid "Import template for {folder}"
-msgstr ""
+msgstr "Importmall för {folder}"
 
 #: /w/src/modules/settings/ImportFolders.js:147
 msgid "When a file arrives in {folder}"
-msgstr ""
+msgstr "När en fil kommer till {folder}"
 
 #: /w/src/modules/settings/ImportFolders.js:154
 msgid "Import files dropped into {folder}"
-msgstr ""
+msgstr "Importera filer som läggs i {folder}"
 
 #: /w/src/modules/settings/ImportFolders.js:159
 msgid "Remove {folder}"
-msgstr ""
+msgstr "Ta bort {folder}"
 
 #: /w/src/modules/settings/ImportFolders.js:160
 #: /w/src/modules/transactions/TransactionsModule.js:3646
@@ -14135,6 +14137,8 @@ msgid ""
 "Stop importing from {folder}? The folder stays in your Files, with "
 "everything in it."
 msgstr ""
+"Sluta importera från {folder}? Mappen finns kvar bland dina filer med allt "
+"innehåll."
 
 #: /w/src/modules/settings/ImportFolders.js:263
 #: /w/src/modules/settings/ImportFolders.js:267
@@ -14143,7 +14147,7 @@ msgstr "Det gick inte att ta bort importmappen"
 
 #: /w/src/modules/settings/ImportFolders.js:275
 msgid "Checking…"
-msgstr ""
+msgstr "Kontrollerar …"
 
 #: /w/src/modules/settings/ImportFolders.js:292
 msgid "%n file imported"
@@ -14176,7 +14180,7 @@ msgstr "Det gick inte att läsa in inställningarna"
 #: /w/src/modules/settings/SettingsModule.js:86
 #: /w/src/modules/settings/SettingsModule.js:124
 msgid "Admin settings saved"
-msgstr ""
+msgstr "Administratörsinställningarna sparades"
 
 #: /w/src/modules/settings/SettingsModule.js:90
 #: /w/src/modules/settings/SettingsModule.js:120
@@ -14190,14 +14194,16 @@ msgid ""
 "Remove the stored key? Receipt scanning stops working until a new one is "
 "saved."
 msgstr ""
+"Ta bort den sparade nyckeln? Kvittoskanning slutar fungera tills en ny "
+"sparas."
 
 #: /w/src/modules/settings/SettingsModule.js:227
 msgid "License key"
-msgstr ""
+msgstr "Licensnyckel"
 
 #: /w/src/modules/settings/SettingsModule.js:228
 msgid "API key (leave blank if the endpoint needs none)"
-msgstr ""
+msgstr "API-nyckel (lämna tomt om slutpunkten inte kräver någon)"
 
 #: /w/src/modules/settings/SettingsModule.js:239
 msgid ""
@@ -14216,6 +14222,9 @@ msgid ""
 "is a local model, the image never leaves this server; if it is a cloud "
 "service, the image is sent to that company."
 msgstr ""
+"Kvittobilden skickas till den AI-leverantör som Nextcloud har konfigurerats "
+"att använda. Vart den sedan går beror på leverantören. Med en lokal modell "
+"lämnar bilden aldrig servern. Med en molntjänst skickas den till företaget."
 
 #: /w/src/modules/settings/SettingsModule.js:255
 msgid ""
@@ -14224,6 +14233,10 @@ msgid ""
 "balances, or other transactions. If the endpoint is a machine on your own "
 "network, the image never leaves your network."
 msgstr ""
+"Kvittobilden skickas från servern till slutpunkten nedan, tillsammans med "
+"API-nyckeln om du anger en. Inget annat skickas, inga kontonamn, saldon "
+"eller andra transaktioner. Om slutpunkten är en dator i ditt eget nätverk "
+"lämnar bilden aldrig nätverket."
 
 #: /w/src/modules/settings/SettingsModule.js:257
 msgid ""
@@ -14232,22 +14245,26 @@ msgid ""
 "not stored or used for training. Nothing else is sent: no account names, "
 "balances, or other transactions."
 msgstr ""
+"Kvittobilden skickas från servern till Otherworlds värdtjänst, som läser den "
+"och returnerar siffrorna. Bilderna behandlas och kastas sedan. De lagras "
+"inte och används inte för träning. Inget annat skickas, inga kontonamn, "
+"saldon eller andra transaktioner."
 
 #: /w/src/modules/settings/SettingsModule.js:300
 msgid "Receipt scanning is on"
-msgstr ""
+msgstr "Kvittoskanning är aktiverad"
 
 #: /w/src/modules/settings/SettingsModule.js:301
 msgid "Receipt scanning settings saved"
-msgstr ""
+msgstr "Inställningarna för kvittoskanning sparades"
 
 #: /w/src/modules/settings/SettingsModule.js:368
 msgid "Select receipts folder"
-msgstr ""
+msgstr "Välj kvittomapp"
 
 #: /w/src/modules/settings/SettingsModule.js:372
 msgid "Select import folder"
-msgstr ""
+msgstr "Välj importmapp"
 
 #: /w/src/modules/settings/SettingsModule.js:492
 #: /w/src/modules/settings/SettingsModule.js:508
@@ -14257,7 +14274,7 @@ msgstr "Det gick inte att spara inställningar"
 
 #: /w/src/modules/settings/SettingsModule.js:545
 msgid "Saved"
-msgstr ""
+msgstr "Sparat"
 
 #: /w/src/modules/settings/SettingsModule.js:556
 msgid "Settings saved successfully"
@@ -14268,20 +14285,21 @@ msgid ""
 "Are you sure you want to reset all settings to defaults? This action cannot "
 "be undone."
 msgstr ""
+"Vill du återställa alla inställningar till standard? Det går inte att ångra."
 
 #: /w/src/modules/settings/SettingsModule.js:606
 msgid "Settings reset to defaults"
-msgstr ""
+msgstr "Inställningarna återställdes till standard"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:70
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1416
 msgid "Owes you {amount}"
-msgstr ""
+msgstr "Är skyldig dig {amount}"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:72
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:497
 msgid "you paid"
-msgstr ""
+msgstr "du betalade"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:74
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:180
@@ -14291,29 +14309,29 @@ msgstr ""
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1076
 #: /w/src/modules/transactions/transactionRow.js:113
 msgid "Settled"
-msgstr ""
+msgstr "Reglerat"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:75
 msgid "Outstanding"
-msgstr ""
+msgstr "Utestående"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:80
 msgid "from {owner}"
-msgstr ""
+msgstr "från {owner}"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:170
 #: /w/templates/index.php:4509
 msgid "Add contacts to start splitting expenses"
-msgstr ""
+msgstr "Lägg till kontakter för att börja dela utgifter"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:279
 msgid "Edit Contact"
-msgstr ""
+msgstr "Redigera kontakt"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:279
 #: /w/templates/index.php:4478 /w/templates/index.php:8079
 msgid "Add Contact"
-msgstr ""
+msgstr "Lägg till kontakt"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:342
 msgid "Contact updated"
@@ -14321,7 +14339,7 @@ msgstr "Kontakten har uppdaterats"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:342
 msgid "Contact added"
-msgstr ""
+msgstr "Kontakten lades till"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:347
 msgid "Failed to save contact"
@@ -14333,6 +14351,9 @@ msgid ""
 "shared expense records with them. If they paid an expense, what other people "
 "owe you for it stays."
 msgstr ""
+"Vill du ta bort kontakten? Det tar också bort alla delade utgiftsposter med "
+"personen. Om personen betalade en utgift finns det som andra är skyldiga dig "
+"för den kvar."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:368
 msgid "Contact deleted"
@@ -14349,11 +14370,11 @@ msgstr "Inga delade utgifter"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:453
 msgid "Only {name} can settle the expenses they split with you."
-msgstr ""
+msgstr "Bara {name} kan reglera utgifterna som personen delat med dig."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:461
 msgid "split by {name}"
-msgstr ""
+msgstr "delat av {name}"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:480
 msgid "Open"
@@ -14361,7 +14382,7 @@ msgstr "Öppna"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:505
 msgid "paid by {name}"
-msgstr ""
+msgstr "betalat av {name}"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:511
 #: /w/templates/index.php:8267
@@ -14370,18 +14391,18 @@ msgstr "Inga regleringar ännu"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:520
 msgid "Cancelled out, nothing paid"
-msgstr ""
+msgstr "Kvittat, inget betalades"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:521
 #: /w/src/utils/incomeStatus.js:68 /w/templates/index.php:3060
 msgid "Received"
-msgstr ""
+msgstr "Mottaget"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:521
 #: /w/src/utils/billDates.js:48 /w/src/utils/billsCalendarCell.js:89
 #: /w/templates/index.php:2862
 msgid "Paid"
-msgstr ""
+msgstr "Betalat"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:559
 msgid "No unsettled expenses"
@@ -14393,40 +14414,41 @@ msgstr "Det gick inte att läsa in utgifter"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:616
 msgid "The difference, settling both ways"
-msgstr ""
+msgstr "Skillnaden efter kvittning åt båda håll"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:617
 msgid "{name} pays you"
-msgstr ""
+msgstr "{name} betalar dig"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:618
 msgid "You pay {name}"
-msgstr ""
+msgstr "Du betalar {name}"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:651
 msgid "These cancel out, so there is nothing to pay"
-msgstr ""
+msgstr "Dessa tar ut varandra, så inget behöver betalas"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:655
 msgid "{name} pays you {amount}"
-msgstr ""
+msgstr "{name} betalar dig {amount}"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:656
 msgid "You pay {name} {amount}"
-msgstr ""
+msgstr "Du betalar {name} {amount}"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:694
 msgid "Expenses settled"
-msgstr ""
+msgstr "Utgifterna reglerades"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:705
 msgid ""
 "This will mark all shared expenses with this contact as settled. Continue?"
 msgstr ""
+"Detta markerar alla delade utgifter med kontakten som reglerade. Fortsätta?"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:717
 msgid "All expenses settled"
-msgstr ""
+msgstr "Alla utgifter reglerade"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:739
 msgid "Failed to load the split"
@@ -14435,40 +14457,44 @@ msgstr "Det gick inte att läsa in uppdelningen"
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:757
 #: /w/templates/index.php:8117
 msgid "Share Expense"
-msgstr ""
+msgstr "Dela utgift"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:810
 msgid "Expense paid by someone else"
-msgstr ""
+msgstr "Utgift betald av någon annan"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:811
 msgid "Edit expense paid by someone else"
-msgstr ""
+msgstr "Redigera utgift betald av någon annan"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:826
 msgid "Please add contacts first in Shared Expenses"
-msgstr ""
+msgstr "Lägg först till kontakter under Delade utgifter"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:884
 msgid "Delete expense"
-msgstr ""
+msgstr "Ta bort utgift"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:928
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1057
 msgid "You"
-msgstr ""
+msgstr "Du"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:943
 msgid ""
 "This only changes what you and your contacts owe each other. No account, "
 "report or budget is touched."
 msgstr ""
+"Det här ändrar bara vad du och dina kontakter är skyldiga varandra. Inga "
+"konton, rapporter eller budgetar påverkas."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:944
 msgid ""
 "The transaction stays in its account. This only changes what you and your "
 "contacts owe each other."
 msgstr ""
+"Transaktionen stannar på sitt konto. Det här ändrar bara vad du och dina "
+"kontakter är skyldiga varandra."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:946
 msgid ""
@@ -14476,95 +14502,105 @@ msgid ""
 "expense once: if {name} has already split it with you, leave it out here, or "
 "it counts twice."
 msgstr ""
+"{name} ser detta i sin egen Budget som pengar du är skyldig personen. "
+"Registrera varje utgift en gång. Om {name} redan har delat den med dig, "
+"utelämna den här så att den inte räknas två gånger."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1037
 msgid "Percentage for {name}"
-msgstr ""
+msgstr "Procent för {name}"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1038
 msgid "Amount for {name}"
-msgstr ""
+msgstr "Belopp för {name}"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1050
 msgid "paid"
-msgstr ""
+msgstr "betalat"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1105
 msgid ""
 "{amount} of this has already been settled, so it is left out of the split."
 msgstr ""
+"{amount} av detta har redan reglerats och utelämnas därför från uppdelningen."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1127
 msgid "Nobody is ticked, so saving removes this split."
-msgstr ""
+msgstr "Ingen är markerad, så uppdelningen tas bort när du sparar."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1138
 msgid ""
 "You owe {name} {fronted}, and the others owe you {owed}. Your share is "
 "{mine}."
 msgstr ""
+"Du är skyldig {name} {fronted} och de andra är skyldiga dig {owed}. Din "
+"andel är {mine}."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1139
 msgid "You owe {name} {fronted}. Your share is {mine}."
-msgstr ""
+msgstr "Du är skyldig {name} {fronted}. Din andel är {mine}."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1142
 msgid "You owe the others {owed}. Your part is {mine}."
-msgstr ""
+msgstr "Du är skyldig de andra {owed}. Din andel är {mine}."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1143
 msgid "The others owe you {owed}. Your share is {mine}."
-msgstr ""
+msgstr "De andra är skyldiga dig {owed}. Din andel är {mine}."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1146
 msgid "Enter the amount to see who owes what."
-msgstr ""
+msgstr "Ange beloppet för att se vem som är skyldig vad."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1150
 msgid "Tick someone besides {name}, or nobody owes anything."
-msgstr ""
+msgstr "Markera någon utöver {name}, annars är ingen skyldig något."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1152
 msgid "Tick at least one person to split with."
-msgstr ""
+msgstr "Markera minst en person att dela med."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1154
 msgid "There is not enough to split between this many people."
-msgstr ""
+msgstr "Det finns inte tillräckligt att dela på så många personer."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1157
 msgid "Enter a percentage for everyone ticked."
-msgstr ""
+msgstr "Ange en procentandel för alla markerade."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1158
 msgid "Enter an amount for everyone ticked."
-msgstr ""
+msgstr "Ange ett belopp för alla markerade."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1160
 msgid "The percentages add up to {total} and need to add up to {full}."
-msgstr ""
+msgstr "Procentandelarna summerar till {total} och måste bli {full}."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1165
 msgid "The amounts add up to {amount} more than there is to split."
-msgstr ""
+msgstr "Beloppen summerar till {amount} mer än vad som finns att dela."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1246
 msgid "Expense saved"
-msgstr ""
+msgstr "Utgiften sparades"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1246
 msgid "Split saved"
-msgstr ""
+msgstr "Uppdelningen sparades"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1275
 msgid ""
 "{name} has already recorded what looks like the same expense with you: "
 "{expense}. Saving it here as well would count it twice. Save it anyway?"
 msgstr ""
+"{name} har redan registrerat vad som verkar vara samma utgift med dig: "
+"{expense}. Om du sparar den här också räknas den två gånger. Spara ändå?"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1280
 msgid "Remove this split? Nobody will owe anything for this transaction."
 msgstr ""
+"Ta bort uppdelningen? Ingen kommer då att vara skyldig något för "
+"transaktionen."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1286
 msgid "Split removed"
@@ -14575,6 +14611,8 @@ msgid ""
 "Delete this expense and every split of it? What people owe for it goes too. "
 "Payments already recorded stay in the history."
 msgstr ""
+"Ta bort utgiften och alla dess uppdelningar? Det folk är skyldiga för den "
+"försvinner också. Redan registrerade betalningar finns kvar i historiken."
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1315
 msgid "Expense deleted"
@@ -14582,7 +14620,7 @@ msgstr "Utgiften har tagits bort"
 
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:1417
 msgid "You owe {amount}"
-msgstr ""
+msgstr "Du är skyldig {amount}"
 
 #: /w/src/modules/sharing/SharingModule.js:43
 msgid "Failed to load sharing data"
@@ -14594,6 +14632,9 @@ msgid ""
 "which accounts, categories, bills, income, and savings goals to share, and "
 "whether the other person can view or also edit them."
 msgstr ""
+"Dela delar av din budget med andra Nextcloud-användare. Du väljer exakt "
+"vilka konton, kategorier, räkningar, inkomster och sparmål som delas och om "
+"den andra personen får visa eller även redigera dem."
 
 #: /w/src/modules/sharing/SharingModule.js:68
 msgid ""
@@ -14602,10 +14643,14 @@ msgid ""
 "totals. Transactions in shared accounts count toward shared category budgets "
 "for both users."
 msgstr ""
+"Delade kategorier slås samman med den andra användarens egna kategorier. "
+"Matchande namn kombineras så att ni båda använder samma budgetar och "
+"utgiftssummor. Transaktioner på delade konton räknas in i bådas budgetar för "
+"delade kategorier."
 
 #: /w/src/modules/sharing/SharingModule.js:73
 msgid "Pending Invitations"
-msgstr ""
+msgstr "Väntande inbjudningar"
 
 #: /w/src/modules/sharing/SharingModule.js:79
 #: /w/src/modules/sharing/SharingModule.js:105
@@ -14616,29 +14661,31 @@ msgstr "Väntande"
 
 #: /w/src/modules/sharing/SharingModule.js:82
 msgid "Accept"
-msgstr ""
+msgstr "Acceptera"
 
 #: /w/src/modules/sharing/SharingModule.js:83
 msgid "Decline"
-msgstr ""
+msgstr "Avböj"
 
 #: /w/src/modules/sharing/SharingModule.js:92
 msgid "Share Your Budget"
-msgstr ""
+msgstr "Dela din budget"
 
 #: /w/src/modules/sharing/SharingModule.js:93
 msgid ""
 "Invite a Nextcloud user and then configure which parts of your budget they "
 "can access."
 msgstr ""
+"Bjud in en Nextcloud-användare och konfigurera sedan vilka delar av budgeten "
+"personen får åtkomst till."
 
 #: /w/src/modules/sharing/SharingModule.js:95
 msgid "User to share with"
-msgstr ""
+msgstr "Användare att dela med"
 
 #: /w/src/modules/sharing/SharingModule.js:96
 msgid "Invite"
-msgstr ""
+msgstr "Bjud in"
 
 #: /w/src/modules/sharing/SharingModule.js:108
 #: /w/src/modules/sharing/SharingModule.js:128
