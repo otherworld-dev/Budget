@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:40+0000\n"
+"PO-Revision-Date: 2026-12-28 15:41+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -6739,7 +6739,7 @@ msgstr ""
 #: /w/src/utils/repairFindings.js:153 /w/src/utils/repairFindings.js:158
 #: /w/src/utils/repairFindings.js:188
 msgid "(unnamed)"
-msgstr ""
+msgstr "(namnlös)"
 
 #: /w/src/main.js:1896
 msgid ""
@@ -6747,26 +6747,30 @@ msgid ""
 "date. Bill payments and reconciled transactions marked Check are left as "
 "they are: check their dates on the Transactions page."
 msgstr ""
+"Reparationen markerar dessa som schemalagda, så att de räknas in i saldot "
+"från sitt datum. Räkningarnas betalningar och avstämda transaktioner "
+"markerade Kontrollera lämnas orörda. Kontrollera deras datum på sidan "
+"Transaktioner."
 
 #: /w/src/main.js:1902
 msgid "Future Transactions Not Marked as Scheduled"
-msgstr ""
+msgstr "Framtida transaktioner som inte markerats som schemalagda"
 
 #: /w/src/main.js:1905 /w/src/main.js:1956
 msgid "and {more} more"
-msgstr ""
+msgstr "och {more} till"
 
 #: /w/src/main.js:1919
 msgid "Now: {amount} in credit"
-msgstr ""
+msgstr "Nu: {amount} i överskott"
 
 #: /w/src/main.js:1920
 msgid "After repair: {amount} owed"
-msgstr ""
+msgstr "Efter reparation: {amount} i skuld"
 
 #: /w/src/main.js:1927
 msgid "Debts Recorded as Being in Credit"
-msgstr ""
+msgstr "Skulder registrerade med överskott"
 
 #: /w/src/main.js:1931
 msgid ""
@@ -6774,14 +6778,18 @@ msgid ""
 "you have rather than money you owe. Untick any you really have overpaid — "
 "those are recorded as genuine credits and left out of future scans."
 msgstr ""
+"Dessa skulder har positivt saldo, så appen räknar dem som pengar du har i "
+"stället för pengar du är skyldig. Avmarkera dem som du faktiskt har betalat "
+"för mycket på. De registreras som verkliga tillgodohavanden och utelämnas "
+"från framtida skanningar."
 
 #: /w/src/main.js:1944
 msgid "Listed under {category}"
-msgstr ""
+msgstr "Listad under {category}"
 
 #: /w/src/main.js:1951
 msgid "Split Transactions Carrying a Category"
-msgstr ""
+msgstr "Uppdelade transaktioner med en egen kategori"
 
 #: /w/src/main.js:1955
 msgid ""
@@ -6791,30 +6799,35 @@ msgid ""
 "Repairing removes just that stray category — the split itself, and every "
 "part of it, is left exactly as it is."
 msgstr ""
+"En uppdelad transaktion har sina kategorier på de enskilda delposterna och "
+"ska därför inte ha en egen. Dessa fick en kategori från en äldre version av "
+"massredigering eller från en regel, och den har legat kvar. Reparationen tar "
+"bara bort den överflödiga kategorin. Uppdelningen och alla dess delposter "
+"lämnas oförändrade."
 
 #: /w/src/main.js:1966
 msgid "Stored: {amount}"
-msgstr ""
+msgstr "Sparat: {amount}"
 
 #: /w/src/main.js:1967
 msgid "Expected: {amount}"
-msgstr ""
+msgstr "Förväntat: {amount}"
 
 #: /w/src/main.js:1968
 msgid "Diff: {amount}"
-msgstr ""
+msgstr "Skillnad: {amount}"
 
 #: /w/src/main.js:1975
 msgid "Account Balance Inconsistencies"
-msgstr ""
+msgstr "Skillnader i kontosaldon"
 
 #: /w/src/main.js:1986
 msgid "Data Integrity Report"
-msgstr ""
+msgstr "Rapport om dataintegritet"
 
 #: /w/src/main.js:1995 /w/src/main.js:2121
 msgid "Fix Selected Issues"
-msgstr ""
+msgstr "Åtgärda valda problem"
 
 #: /w/src/main.js:2082
 msgid "No categories selected"
@@ -6822,21 +6835,21 @@ msgstr "Inga kategorier valda"
 
 #: /w/src/main.js:2101
 msgid "Repairing..."
-msgstr ""
+msgstr "Reparerar …"
 
 #: /w/src/main.js:2119
 msgid "Repair failed: {error}"
-msgstr ""
+msgstr "Reparationen misslyckades: {error}"
 
 #: /w/src/main.js:2205 /w/src/modules/settings/SettingsModule.js:849
 #: /w/src/modules/transactions/TransactionsModule.js:6157
 msgid "Deleting..."
-msgstr ""
+msgstr "Raderar …"
 
 #: /w/src/main.js:2234 /w/src/modules/settings/SettingsModule.js:876
 #: /w/templates/index.php:8319
 msgid "Delete Everything"
-msgstr ""
+msgstr "Radera allt"
 
 #: /w/src/main.js:2237 /w/src/modules/settings/SettingsModule.js:879
 msgid "Failed to perform factory reset"
@@ -6844,15 +6857,15 @@ msgstr "Det gick inte att återställa till fabriksinställningarna"
 
 #: /w/src/main.js:2310
 msgid "Exporting..."
-msgstr ""
+msgstr "Exporterar …"
 
 #: /w/src/main.js:2314
 msgid "Export failed"
-msgstr ""
+msgstr "Exporten misslyckades"
 
 #: /w/src/main.js:2338
 msgid "Export completed successfully"
-msgstr ""
+msgstr "Exporten slutfördes"
 
 #: /w/src/main.js:2341
 msgid "Failed to export data: {error}"
@@ -6860,11 +6873,11 @@ msgstr "Det gick inte att exportera data: {error}"
 
 #: /w/src/main.js:2350
 msgid "Please select a ZIP file"
-msgstr ""
+msgstr "Välj en ZIP-fil"
 
 #: /w/src/main.js:2363
 msgid "Validating file..."
-msgstr ""
+msgstr "Validerar filen …"
 
 #: /w/src/main.js:2372 /w/src/main.js:2376
 msgid "Invalid export file"
@@ -6883,27 +6896,29 @@ msgid ""
 "This will PERMANENTLY DELETE all your existing data and replace it with the "
 "imported data."
 msgstr ""
+"Detta RADERAR alla dina befintliga data PERMANENT och ersätter dem med "
+"importerade data."
 
 #: /w/src/main.js:2424
 msgid "Are you absolutely sure you want to continue?"
-msgstr ""
+msgstr "Är du helt säker på att du vill fortsätta?"
 
 #: /w/src/main.js:2434
 msgid "Importing data... This may take a moment."
-msgstr ""
+msgstr "Importerar data … Det kan ta en stund."
 
 #: /w/src/main.js:2444 /w/src/main.js:2450
 #: /w/src/modules/import/ImportModule.js:2657
 msgid "Import failed"
-msgstr ""
+msgstr "Importen misslyckades"
 
 #: /w/src/main.js:2458
 msgid "Import Successful!"
-msgstr ""
+msgstr "Importen lyckades!"
 
 #: /w/src/main.js:2459
 msgid "Your data has been imported successfully."
-msgstr ""
+msgstr "Dina data har importerats."
 
 #: /w/src/main.js:2461
 msgid "categories"
@@ -6931,15 +6946,15 @@ msgstr "inställningar"
 
 #: /w/src/main.js:2478
 msgid "Import completed successfully"
-msgstr ""
+msgstr "Importen slutfördes"
 
 #: /w/src/main.js:2486
 msgid "Import Failed"
-msgstr ""
+msgstr "Importen misslyckades"
 
 #: /w/src/main.js:2488
 msgid "Your existing data has not been modified."
-msgstr ""
+msgstr "Dina befintliga data har inte ändrats."
 
 #: /w/src/main.js:2731
 msgid "Failed to calculate scenario"
@@ -6948,37 +6963,37 @@ msgstr "Det gick inte att beräkna scenario"
 #: /w/src/main.js:2776 /w/src/modules/dashboard/DashboardModule.js:1091
 #: /w/src/modules/reports/ReportsModule.js:1635
 msgid "N/A"
-msgstr ""
+msgstr "Ej tillämpligt"
 
 #: /w/src/main.js:2955
 #, no-javascript-format
 msgid "Promotional rate: {rate}% from {start} until {date}"
-msgstr ""
+msgstr "Kampanjränta: {rate}% från {start} till {date}"
 
 #: /w/src/main.js:2956
 #, no-javascript-format
 msgid "Promotional rate: {rate}% until {date}"
-msgstr ""
+msgstr "Kampanjränta: {rate}% till {date}"
 
 #: /w/src/main.js:2963
 msgid "Min payment rises to {amount} when the promotional rate ends"
-msgstr ""
+msgstr "Minimibetalningen ökar till {amount} när kampanjräntan upphör"
 
 #: /w/src/main.js:2974 /w/templates/index.php:1345
 msgid "Min Payment"
-msgstr ""
+msgstr "Minimibetalning"
 
 #: /w/src/main.js:2977
 msgid "Payoff"
-msgstr ""
+msgstr "Återbetalning"
 
 #: /w/src/main.js:2977
 msgid "month {month}"
-msgstr ""
+msgstr "månad {month}"
 
 #: /w/src/main.js:2978 /w/templates/index.php:4416
 msgid "Total Interest"
-msgstr ""
+msgstr "Total ränta"
 
 #: /w/src/main.js:3001
 msgid "No scenarios yet. Create one to compare strategies."
@@ -6986,11 +7001,11 @@ msgstr "Inga scenarier ännu. Skapa ett för att jämföra strategier."
 
 #: /w/src/main.js:3006 /w/src/main.js:3237
 msgid "Snowball"
-msgstr ""
+msgstr "Snöboll"
 
 #: /w/src/main.js:3006 /w/src/main.js:3226
 msgid "Avalanche"
-msgstr ""
+msgstr "Lavinförfarande"
 
 #: /w/src/main.js:3017 /w/src/modules/accounts/AccountsModule.js:617
 #: /w/src/modules/assets/AssetsModule.js:168
@@ -7009,20 +7024,20 @@ msgstr "Redigera"
 
 #: /w/src/main.js:3019
 msgid "Set as active"
-msgstr ""
+msgstr "Ange som aktivt"
 
 #: /w/src/main.js:3033
 msgid "Edit Scenario"
-msgstr ""
+msgstr "Redigera scenario"
 
 #: /w/src/main.js:3033 /w/templates/index.php:4395 /w/templates/index.php:4397
 #: /w/templates/index.php:6472
 msgid "New Scenario"
-msgstr ""
+msgstr "Nytt scenario"
 
 #: /w/src/main.js:3087
 msgid "Please enter a scenario name"
-msgstr ""
+msgstr "Ange ett namn för scenariot"
 
 #: /w/src/main.js:3141
 msgid "Failed to save scenario"
@@ -7030,7 +7045,7 @@ msgstr "Det gick inte att spara scenario"
 
 #: /w/src/main.js:3146
 msgid "Are you sure you want to delete this scenario?"
-msgstr ""
+msgstr "Vill du ta bort det här scenariot?"
 
 #: /w/src/main.js:3165
 msgid "Failed to delete scenario"
@@ -7042,57 +7057,57 @@ msgstr "Det gick inte att aktivera scenariot"
 
 #: /w/src/main.js:3228 /w/src/main.js:3239
 msgid "Months to payoff"
-msgstr ""
+msgstr "Månader till återbetalning"
 
 #: /w/src/main.js:3232 /w/src/main.js:3243
 msgid "Total interest"
-msgstr ""
+msgstr "Total ränta"
 
 #: /w/src/main.js:3261
 msgid "Avalanche Recommended"
-msgstr ""
+msgstr "Lavinförfarande rekommenderas"
 
 #: /w/src/main.js:3262
 msgid "Snowball Recommended"
-msgstr ""
+msgstr "Snöboll rekommenderas"
 
 #: /w/src/main.js:3262
 msgid "Either Works"
-msgstr ""
+msgstr "Båda fungerar"
 
 #: /w/src/main.js:3265
 msgid "Avalanche saves {amount} in interest"
-msgstr ""
+msgstr "Lavinförfarandet sparar {amount} i ränta"
 
 #: /w/src/main.js:3266
 msgid "Snowball saves {amount} in interest"
-msgstr ""
+msgstr "Snöbollsmetoden sparar {amount} i ränta"
 
 #: /w/src/main.js:3302
 msgid "Hide"
-msgstr ""
+msgstr "Dölj"
 
 #: /w/src/main.js:3302
 msgid "Show"
-msgstr ""
+msgstr "Visa"
 
 #: /w/src/main.js:3412 /w/src/modules/transactions/TransactionsModule.js:4156
 #: /w/src/modules/transactions/transactionRow.js:387
 msgid "Unknown Account"
-msgstr ""
+msgstr "Okänt konto"
 
 #: /w/src/main.js:3457 /w/src/modules/transactions/TransactionsModule.js:4201
 #: /w/templates/index.php:8022 /w/templates/index.php:8024
 msgid "Link as Transfer"
-msgstr ""
+msgstr "Länka som överföring"
 
 #: /w/src/main.js:3466 /w/src/modules/transactions/TransactionsModule.js:4210
 msgid "Failed to search for matches. Please try again."
-msgstr ""
+msgstr "Det gick inte att söka efter matchningar. Försök igen."
 
 #: /w/src/main.js:3476 /w/src/modules/transactions/TransactionsModule.js:4217
 msgid "Transactions linked as transfer"
-msgstr ""
+msgstr "Transaktionerna länkades som överföring"
 
 #: /w/src/main.js:3482 /w/src/modules/transactions/TransactionsModule.js:4223
 #: /w/src/modules/transactions/TransactionsModule.js:4982
@@ -7102,11 +7117,11 @@ msgstr "Det gick inte att länka transaktioner"
 
 #: /w/src/main.js:3506
 msgid "Select an account for the other side of the transfer"
-msgstr ""
+msgstr "Välj ett konto för överföringens andra sida"
 
 #: /w/src/main.js:3511
 msgid "Transfer created and linked"
-msgstr ""
+msgstr "Överföringen skapades och länkades"
 
 #: /w/src/main.js:3517 /w/src/modules/transactions/TransactionsModule.js:3356
 msgid "Failed to create transfer"
@@ -7120,48 +7135,51 @@ msgstr "Det gick inte att navigera till den länkade transaktionen"
 msgid ""
 "Are you sure you want to unlink this transaction from its transfer pair?"
 msgstr ""
+"Vill du ta bort länken mellan transaktionen och dess andra överföringspost?"
 
 #: /w/src/main.js:3617 /w/src/modules/transactions/TransactionsModule.js:4234
 msgid "Transaction unlinked"
-msgstr ""
+msgstr "Transaktionens länk togs bort"
 
 #: /w/src/main.js:3648 /w/src/modules/transactions/TransactionsModule.js:4348
 msgid "Edit Transaction Splits"
-msgstr ""
+msgstr "Redigera transaktionens delposter"
 
 #: /w/src/main.js:3648 /w/src/modules/transactions/TransactionsModule.js:4348
 #: /w/templates/index.php:7915
 msgid "Split Transaction"
-msgstr ""
+msgstr "Dela upp transaktion"
 
 #: /w/src/main.js:3664
 msgid "Total Amount"
-msgstr ""
+msgstr "Totalt belopp"
 
 #: /w/src/main.js:3738 /w/src/modules/transactions/TransactionsModule.js:3641
 #: /w/src/modules/transactions/TransactionsModule.js:4435
 #: /w/templates/index.php:6065
 msgid "Optional note"
-msgstr ""
+msgstr "Valfri anteckning"
 
 #: /w/src/main.js:3742 /w/src/modules/bills/BillsModule.js:1109
 #: /w/src/modules/shared-expenses/SharedExpensesModule.js:884
 #: /w/src/modules/transactions/TransactionsModule.js:4439
 msgid "Remove split"
-msgstr ""
+msgstr "Ta bort uppdelning"
 
 #: /w/src/main.js:3853 /w/src/modules/transactions/TransactionsModule.js:4507
 msgid "A split transaction must have at least 2 parts"
-msgstr ""
+msgstr "En uppdelad transaktion måste ha minst 2 delposter"
 
 #: /w/src/main.js:3859 /w/src/modules/transactions/TransactionsModule.js:4513
 msgid ""
 "Split amounts ({splitTotal}) must equal transaction amount ({totalAmount})"
 msgstr ""
+"Delposternas belopp ({splitTotal}) måste motsvara transaktionens belopp ("
+"{totalAmount})"
 
 #: /w/src/main.js:3870 /w/src/modules/transactions/TransactionsModule.js:4524
 msgid "Transaction split successfully"
-msgstr ""
+msgstr "Transaktionen delades upp"
 
 #: /w/src/main.js:3874 /w/src/modules/transactions/TransactionsModule.js:4528
 msgid "Failed to save splits"
@@ -7170,20 +7188,20 @@ msgstr "Det gick inte att spara uppdelningar"
 #: /w/src/main.js:3885 /w/src/modules/transactions/TransactionsModule.js:4536
 msgid ""
 "Are you sure you want to remove the split and revert to a single transaction?"
-msgstr ""
+msgstr "Vill du ta bort uppdelningen och återgå till en enda transaktion?"
 
 #: /w/src/main.js:3893 /w/src/modules/transactions/TransactionsModule.js:4544
 msgid "Transaction unsplit successfully"
-msgstr ""
+msgstr "Transaktionens uppdelning togs bort"
 
 #: /w/src/main.js:3897 /w/src/modules/transactions/TransactionsModule.js:3399
 #: /w/src/modules/transactions/TransactionsModule.js:4548
 msgid "Failed to unsplit transaction"
-msgstr ""
+msgstr "Det gick inte att ta bort transaktionens uppdelning"
 
 #: /w/src/main.js:4018
 msgid "At least one column must remain visible"
-msgstr ""
+msgstr "Minst en kolumn måste förbli synlig"
 
 #: /w/src/main.js:4038
 msgid "Failed to save column visibility"
@@ -7199,29 +7217,31 @@ msgstr "Kontotyp"
 
 #: /w/src/modules/accounts/AccountsModule.js:31
 msgid "Account number"
-msgstr ""
+msgstr "Kontonummer"
 
 #: /w/src/modules/accounts/AccountsModule.js:32 /w/templates/index.php:1177
 msgid "Last reconciled"
-msgstr ""
+msgstr "Senast avstämd"
 
 #: /w/src/modules/accounts/AccountsModule.js:34
 msgid "Converted balance"
-msgstr ""
+msgstr "Konverterat saldo"
 
 #: /w/src/modules/accounts/AccountsModule.js:35
 msgid "Balance trend (tiles only)"
-msgstr ""
+msgstr "Saldotrend (endast rutor)"
 
 #: /w/src/modules/accounts/AccountsModule.js:36
 msgid "Status (tiles only)"
-msgstr ""
+msgstr "Status (endast rutor)"
 
 #: /w/src/modules/accounts/AccountsModule.js:274
 msgid ""
 "Accounts in {currencies} are excluded from totals because exchange rates are "
 "unavailable. Add rates in Settings > Exchange Rates."
 msgstr ""
+"Konton i {currencies} utelämnas från summorna eftersom växelkurser saknas. "
+"Lägg till kurser under Inställningar > Växelkurser."
 
 #: /w/src/modules/accounts/AccountsModule.js:315
 msgid "No asset accounts yet"
@@ -7229,20 +7249,20 @@ msgstr "Inga tillgångskonton ännu"
 
 #: /w/src/modules/accounts/AccountsModule.js:333
 msgid "Closed accounts ({count})"
-msgstr ""
+msgstr "Stängda konton ({count})"
 
 #: /w/src/modules/accounts/AccountsModule.js:495
 msgid "Never reconciled"
-msgstr ""
+msgstr "Aldrig avstämd"
 
 #: /w/src/modules/accounts/AccountsModule.js:500
 #: /w/src/modules/accounts/AccountsModule.js:583
 msgid "Unnamed Account"
-msgstr ""
+msgstr "Namnlöst konto"
 
 #: /w/src/modules/accounts/AccountsModule.js:517
 msgid "Owed"
-msgstr ""
+msgstr "Utestående"
 
 #: /w/src/modules/accounts/AccountsModule.js:517
 msgid "Credit"
@@ -7250,43 +7270,43 @@ msgstr "Kredit"
 
 #: /w/src/modules/accounts/AccountsModule.js:538
 msgid "Closed: history kept, no new activity"
-msgstr ""
+msgstr "Stängt: historiken sparas, ingen ny aktivitet"
 
 #: /w/src/modules/accounts/AccountsModule.js:538
 #: /w/src/modules/accounts/AccountsModule.js:598
 #: /w/src/modules/categories/combinedBudgets.js:173 /w/templates/index.php:1316
 msgid "Closed"
-msgstr ""
+msgstr "Stängt"
 
 #: /w/src/modules/accounts/AccountsModule.js:539
 msgid "Excluded from reports, dashboard & forecast"
-msgstr ""
+msgstr "Utelämnat från rapporter, instrumentpanel och prognos"
 
 #: /w/src/modules/accounts/AccountsModule.js:539
 msgid "Excluded"
-msgstr ""
+msgstr "Utelämnad"
 
 #: /w/src/modules/accounts/AccountsModule.js:540
 msgid "Spending in this account does not count towards budgets"
-msgstr ""
+msgstr "Utgifter på det här kontot räknas inte in i budgetar"
 
 #: /w/src/modules/accounts/AccountsModule.js:540
 msgid "Not in budgets"
-msgstr ""
+msgstr "Ingår inte i budgetar"
 
 #: /w/src/modules/accounts/AccountsModule.js:569
 #: /w/src/modules/accounts/AccountsModule.js:2858
 msgid "Edit Account"
-msgstr ""
+msgstr "Redigera konto"
 
 #: /w/src/modules/accounts/AccountsModule.js:572
 msgid "Delete Account"
-msgstr ""
+msgstr "Ta bort konto"
 
 #: /w/src/modules/accounts/AccountsModule.js:642
 #: /w/src/modules/accounts/AccountsModule.js:2484 /w/templates/index.php:1108
 msgid "Select account"
-msgstr ""
+msgstr "Välj konto"
 
 #: /w/src/modules/accounts/AccountsModule.js:686
 #: /w/src/modules/categories/CategoriesModule.js:1480
@@ -7313,6 +7333,8 @@ msgstr[1] ""
 msgid ""
 "Any bills, transfers or recurring income that use them are switched off."
 msgstr ""
+"Alla räkningar, överföringar eller återkommande inkomster som använder dem "
+"stängs av."
 
 #: /w/src/modules/accounts/AccountsModule.js:742
 msgid ""
@@ -7351,7 +7373,7 @@ msgstr "Det gick inte att ta bort konton: {error}"
 
 #: /w/src/modules/accounts/AccountsModule.js:898
 msgid "Always shown"
-msgstr ""
+msgstr "Visas alltid"
 
 #: /w/src/modules/accounts/AccountsModule.js:1095
 msgid "Failed to load account details"
