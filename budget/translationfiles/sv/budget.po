@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:44+0000\n"
+"PO-Revision-Date: 2026-12-28 15:45+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -9295,10 +9295,11 @@ msgstr "Ingen budget angiven"
 #: /w/src/modules/categories/CategoriesModule.js:2878
 msgid "Envelope budgeting enabled — unspent budget now carries to next month"
 msgstr ""
+"Kuvertbudgetering aktiverad – oförbrukad budget förs nu över till nästa månad"
 
 #: /w/src/modules/categories/CategoriesModule.js:2879
 msgid "Envelope budgeting disabled"
-msgstr ""
+msgstr "Kuvertbudgetering avstängd"
 
 #: /w/src/modules/categories/CategoriesModule.js:2882
 msgid "Failed to update envelope setting"
@@ -9306,11 +9307,11 @@ msgstr "Det gick inte att uppdatera kuvertinställning"
 
 #: /w/src/modules/categories/CategoriesModule.js:2931
 msgid "This budget now shows in the Bills Calendar"
-msgstr ""
+msgstr "Budgeten visas nu i Räkningskalendern"
 
 #: /w/src/modules/categories/CategoriesModule.js:2932
 msgid "This budget no longer shows in the Bills Calendar"
-msgstr ""
+msgstr "Budgeten visas inte längre i Räkningskalendern"
 
 #: /w/src/modules/categories/CategoriesModule.js:2935
 msgid "Failed to update the Bills Calendar setting"
@@ -9318,31 +9319,31 @@ msgstr "Det gick inte att uppdatera inställningen för räkningskalendern"
 
 #: /w/src/modules/categories/CategoriesModule.js:2948
 msgid "Normally no budget"
-msgstr ""
+msgstr "Normalt ingen budget"
 
 #: /w/src/modules/categories/CategoriesModule.js:2951
 msgid "Normally {amount} a week"
-msgstr ""
+msgstr "Normalt {amount} per vecka"
 
 #: /w/src/modules/categories/CategoriesModule.js:2952
 msgid "Normally {amount} a quarter"
-msgstr ""
+msgstr "Normalt {amount} per kvartal"
 
 #: /w/src/modules/categories/CategoriesModule.js:2953
 msgid "Normally {amount} a year"
-msgstr ""
+msgstr "Normalt {amount} per år"
 
 #: /w/src/modules/categories/CategoriesModule.js:2954
 msgid "Normally {amount}"
-msgstr ""
+msgstr "Normalt {amount}"
 
 #: /w/src/modules/categories/CategoriesModule.js:2978
 msgid "Back to the normal budget"
-msgstr ""
+msgstr "Tillbaka till den vanliga budgeten"
 
 #: /w/src/modules/categories/CategoriesModule.js:2979
 msgid "Budget set for this month only"
-msgstr ""
+msgstr "Budget angiven för bara den här månaden"
 
 #: /w/src/modules/categories/CategoriesModule.js:2982
 #: /w/src/modules/categories/CategoriesModule.js:3064
@@ -9355,11 +9356,11 @@ msgstr "Budgeten har uppdaterats"
 
 #: /w/src/modules/categories/CategoriesModule.js:3160
 msgid "Over-assigned: {income} in, {budgeted} budgeted"
-msgstr ""
+msgstr "Överfördelat: {income} i inkomst, {budgeted} budgeterat"
 
 #: /w/src/modules/categories/CategoriesModule.js:3162
 msgid "{income} in, {budgeted} budgeted"
-msgstr ""
+msgstr "{income} i inkomst, {budgeted} budgeterat"
 
 #: /w/src/modules/categories/combinedBudgets.js:68
 msgid "%n budget"
@@ -9369,28 +9370,28 @@ msgstr[1] "%n budgetar"
 
 #: /w/src/modules/categories/combinedBudgets.js:104
 msgid "Edit {name}"
-msgstr ""
+msgstr "Redigera {name}"
 
 #: /w/src/modules/categories/combinedBudgets.js:122
 msgid "None of its categories are left"
-msgstr ""
+msgstr "Ingen av dess kategorier finns kvar"
 
 #: /w/src/modules/categories/combinedBudgets.js:125
 msgid "{name} (not counted, left out of reports)"
-msgstr ""
+msgstr "{name} (räknas inte med, utelämnas från rapporter)"
 
 #: /w/src/modules/categories/combinedBudgets.js:126
 msgid "None of its accounts are left"
-msgstr ""
+msgstr "Inget av dess konton finns kvar"
 
 #: /w/src/modules/categories/combinedBudgets.js:142
 msgid "Edit combined budget"
-msgstr ""
+msgstr "Redigera samlad budget"
 
 #: /w/src/modules/categories/combinedBudgets.js:142 /w/templates/index.php:2378
 #: /w/templates/index.php:5587
 msgid "New combined budget"
-msgstr ""
+msgstr "Ny samlad budget"
 
 #: /w/src/modules/categories/combinedBudgets.js:153
 #: /w/src/modules/dashboard/DashboardModule.js:1700 /w/templates/index.php:2023
@@ -9414,19 +9415,19 @@ msgstr[1] ""
 
 #: /w/src/modules/categories/combinedBudgets.js:172
 msgid "not counted, left out of reports"
-msgstr ""
+msgstr "räknas inte med, utelämnas från rapporter"
 
 #: /w/src/modules/categories/combinedBudgets.js:248
 msgid "Combined budget saved"
-msgstr ""
+msgstr "Den samlade budgeten sparades"
 
 #: /w/src/modules/categories/combinedBudgets.js:259
 msgid "Your category budgets and transactions stay as they are."
-msgstr ""
+msgstr "Dina kategoribudgetar och transaktioner förblir oförändrade."
 
 #: /w/src/modules/categories/combinedBudgets.js:260
 msgid "Delete {name}?"
-msgstr ""
+msgstr "Ta bort {name}?"
 
 #: /w/src/modules/categories/combinedBudgets.js:269
 msgid "Combined budget deleted"
@@ -9434,49 +9435,55 @@ msgstr "Den samlade budgeten har tagits bort"
 
 #: /w/src/modules/categories/envelopeMoves.js:59
 msgid "Move money from this envelope to another"
-msgstr ""
+msgstr "Flytta pengar från det här kuvertet till ett annat"
 
 #: /w/src/modules/categories/envelopeMoves.js:60
 msgid "Move money from {category}"
-msgstr ""
+msgstr "Flytta pengar från {category}"
 
 #: /w/src/modules/categories/envelopeMoves.js:80
 msgid ""
 "Turn on envelope budgeting for another category first, so there is somewhere "
 "to move the money."
 msgstr ""
+"Aktivera först kuvertbudgetering för en annan kategori så att pengarna har "
+"någonstans att flyttas."
 
 #: /w/src/modules/categories/envelopeMoves.js:94
 msgid ""
 "Counts from {month} onwards. No transaction is made, and your budgets and "
 "reports stay as they are."
 msgstr ""
+"Räknas från {month} och framåt. Ingen transaktion skapas och dina budgetar "
+"och rapporter förblir oförändrade."
 
 #: /w/src/modules/categories/envelopeMoves.js:137
 msgid "{amount} available, {after} after the move"
-msgstr ""
+msgstr "{amount} tillgängligt, {after} efter flytten"
 
 #: /w/src/modules/categories/envelopeMoves.js:138
 msgid "{amount} available"
-msgstr ""
+msgstr "{amount} tillgängligt"
 
 #: /w/src/modules/categories/envelopeMoves.js:146
 msgid ""
 "This is more than {category} has available. You can still move it, but the "
 "envelope will be overdrawn."
 msgstr ""
+"Det här är mer än vad {category} har tillgängligt. Du kan ändå flytta "
+"beloppet, men kuvertet får då underskott."
 
 #: /w/src/modules/categories/envelopeMoves.js:173
 msgid "{amount} moved from {from} to {to}"
-msgstr ""
+msgstr "{amount} flyttades från {from} till {to}"
 
 #: /w/src/modules/categories/envelopeMoves.js:186
 msgid "The {amount} goes back to {category}."
-msgstr ""
+msgstr "{amount} går tillbaka till {category}."
 
 #: /w/src/modules/categories/envelopeMoves.js:189
 msgid "Delete this envelope transfer?"
-msgstr ""
+msgstr "Ta bort den här kuvertöverföringen?"
 
 #: /w/src/modules/categories/envelopeMoves.js:198
 msgid "Envelope transfer deleted"
@@ -9521,25 +9528,27 @@ msgid ""
 "This category has no envelope running over that month now, so this side of "
 "the transfer is not counted."
 msgstr ""
+"Kategorin har nu inget kuvert som löper över den månaden, så den här sidan "
+"av överföringen räknas inte med."
 
 #: /w/src/modules/categories/envelopeMoves.js:242
 msgid "not counted"
-msgstr ""
+msgstr "räknas inte med"
 
 #: /w/src/modules/categories/envelopeMoves.js:247 /w/templates/index.php:2236
 #: /w/templates/index.php:2392
 msgid "Budget month"
-msgstr ""
+msgstr "Budgetmånad"
 
 #: /w/src/modules/categories/envelopeMoves.js:248 /w/templates/index.php:2393
 #: /w/templates/index.php:5636
 msgid "From"
-msgstr ""
+msgstr "Från"
 
 #: /w/src/modules/categories/envelopeMoves.js:249 /w/templates/index.php:2394
 #: /w/templates/index.php:5641
 msgid "To"
-msgstr ""
+msgstr "Till"
 
 #: /w/src/modules/categories/envelopeMoves.js:251 /w/templates/index.php:2396
 #: /w/templates/index.php:5981 /w/templates/index.php:6017
@@ -9549,64 +9558,66 @@ msgstr "Anteckning"
 
 #: /w/src/modules/categories/envelopeMoves.js:251
 msgid "Shared by {name}"
-msgstr ""
+msgstr "Delad av {name}"
 
 #: /w/src/modules/categories/envelopeMoves.js:252
 msgid "Delete the transfer from {from} to {to}"
-msgstr ""
+msgstr "Ta bort överföringen från {from} till {to}"
 
 #: /w/src/modules/categories/yearPlan.js:78
 msgid ""
 "Nothing planned for this year. Add bills, recurring income or budgets and "
 "they show here."
 msgstr ""
+"Inget planerat för året. Lägg till räkningar, återkommande inkomster eller "
+"budgetar så visas de här."
 
 #: /w/src/modules/categories/yearPlan.js:88
 msgid "{income} in, {costs} out"
-msgstr ""
+msgstr "{income} in, {costs} ut"
 
 #: /w/src/modules/categories/yearPlan.js:107 /w/templates/index.php:2312
 msgid "Year plan"
-msgstr ""
+msgstr "Årsplan"
 
 #: /w/src/modules/categories/yearPlan.js:114
 msgid "Total income"
-msgstr ""
+msgstr "Total inkomst"
 
 #: /w/src/modules/categories/yearPlan.js:115
 msgid "Recurring income {due}, rest of the budget {budget}"
-msgstr ""
+msgstr "Återkommande inkomster {due}, resten av budgeten {budget}"
 
 #: /w/src/modules/categories/yearPlan.js:116
 msgid "Costs"
-msgstr ""
+msgstr "Kostnader"
 
 #: /w/src/modules/categories/yearPlan.js:116
 msgid "Total costs"
-msgstr ""
+msgstr "Totala kostnader"
 
 #: /w/src/modules/categories/yearPlan.js:117
 msgid "Bills {due}, rest of the budget {budget}"
-msgstr ""
+msgstr "Räkningar {due}, resten av budgeten {budget}"
 
 #: /w/src/modules/categories/yearPlan.js:119
 msgid "Result"
-msgstr ""
+msgstr "Resultat"
 
 #: /w/src/modules/dashboard/DashboardModule.js:435
 #: /w/src/modules/dashboard/DashboardModule.js:454
 #: /w/src/modules/dashboard/DashboardModule.js:592
 msgid "{percent}% vs last month"
-msgstr ""
+msgstr "{percent}% jämfört med förra månaden"
 
 #: /w/src/modules/dashboard/DashboardModule.js:470
 #, no-javascript-format
 msgid "{percent}% savings rate"
-msgstr ""
+msgstr "{percent}% sparkvot"
 
 #: /w/src/modules/dashboard/DashboardModule.js:541
 msgid "Lowest: {account} at {balance}"
-msgstr ""
+msgstr "Lägst: {account} med {balance}"
 
 #: /w/src/modules/dashboard/DashboardModule.js:546
 msgid "No accounts overdrawn"
@@ -9618,63 +9629,63 @@ msgstr "Inga konton under {amount}"
 
 #: /w/src/modules/dashboard/DashboardModule.js:569
 msgid "Great"
-msgstr ""
+msgstr "Utmärkt"
 
 #: /w/src/modules/dashboard/DashboardModule.js:569
 msgid "Good"
-msgstr ""
+msgstr "Bra"
 
 #: /w/src/modules/dashboard/DashboardModule.js:569
 msgid "Low"
-msgstr ""
+msgstr "Låg"
 
 #: /w/src/modules/dashboard/DashboardModule.js:694
 #: /w/src/modules/dashboard/DashboardModule.js:764
 msgid "Last 7 days"
-msgstr ""
+msgstr "Senaste 7 dagarna"
 
 #: /w/src/modules/dashboard/DashboardModule.js:695
 #: /w/src/modules/dashboard/DashboardModule.js:767
 msgid "Last 30 days"
-msgstr ""
+msgstr "Senaste 30 dagarna"
 
 #: /w/src/modules/dashboard/DashboardModule.js:696
 #: /w/src/modules/dashboard/DashboardModule.js:768
 msgid "Last 90 days"
-msgstr ""
+msgstr "Senaste 90 dagarna"
 
 #: /w/src/modules/dashboard/DashboardModule.js:697
 #: /w/src/modules/dashboard/DashboardModule.js:769
 msgid "Last 6 months"
-msgstr ""
+msgstr "Senaste 6 månaderna"
 
 #: /w/src/modules/dashboard/DashboardModule.js:698
 #: /w/src/modules/dashboard/DashboardModule.js:770
 msgid "Last year"
-msgstr ""
+msgstr "Förra året"
 
 #: /w/src/modules/dashboard/DashboardModule.js:699
 #: /w/src/modules/dashboard/DashboardModule.js:773
 msgid "Current budget period"
-msgstr ""
+msgstr "Aktuell budgetperiod"
 
 #: /w/src/modules/dashboard/DashboardModule.js:781
 #: /w/src/modules/dashboard/DashboardModule.js:782 /w/templates/index.php:2760
 msgid "Date Range"
-msgstr ""
+msgstr "Datumintervall"
 
 #: /w/src/modules/dashboard/DashboardModule.js:803
 msgid "Exclude shared bills"
-msgstr ""
+msgstr "Uteslut delade räkningar"
 
 #: /w/src/modules/dashboard/DashboardModule.js:819
 msgid "Show bills overdue for more than a week"
-msgstr ""
+msgstr "Visa räkningar som är mer än en vecka försenade"
 
 #: /w/src/modules/dashboard/DashboardModule.js:922
 #: /w/src/modules/dashboard/DashboardModule.js:924
 msgid "All accounts"
-msgstr ""
+msgstr "Alla konton"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1041
 msgid "%n category under budget"
@@ -9684,29 +9695,29 @@ msgstr[1] "%n kategorier under budget"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1074
 msgid "{onTrack}/{total} on track"
-msgstr ""
+msgstr "{onTrack}/{total} enligt plan"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1105
 msgid "Debt free by {date}"
-msgstr ""
+msgstr "Skuldfri senast {date}"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1131
 msgid "Rates unavailable for {currencies}"
-msgstr ""
+msgstr "Växelkurser saknas för {currencies}"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1133
 msgid "Converted to {currency} at current rates"
-msgstr ""
+msgstr "Omräknat till {currency} med aktuella kurser"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1178
 #: /w/src/modules/dashboard/DashboardModule.js:2527
 #: /w/src/utils/formatters.js:294
 msgid "Checking"
-msgstr ""
+msgstr "Transaktionskonto"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1208
 msgid "All accounts hidden"
-msgstr ""
+msgstr "Alla konton dolda"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1254
 msgid "No accounts"
@@ -9715,17 +9726,17 @@ msgstr "Inga konton"
 #: /w/src/modules/dashboard/DashboardModule.js:1280
 #: /w/src/modules/rules/components/ActionBuilder.js:150
 msgid "Move up"
-msgstr ""
+msgstr "Flytta upp"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1281
 #: /w/src/modules/rules/components/ActionBuilder.js:151
 msgid "Move down"
-msgstr ""
+msgstr "Flytta ned"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1425
 #: /w/src/modules/transactions/transactionRow.js:108
 msgid "Split transaction"
-msgstr ""
+msgstr "Dela upp transaktion"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1449
 msgid "No recent transactions"
@@ -9744,15 +9755,15 @@ msgstr "Inga budgetaviseringar från de budgetar du har angett."
 #: /w/src/modules/dashboard/DashboardModule.js:1550
 #, no-javascript-format
 msgid "{percent}% over"
-msgstr ""
+msgstr "{percent}% över"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1551
 msgid "{percent}% used"
-msgstr ""
+msgstr "{percent}% använt"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1587
 msgid "(from a bill)"
-msgstr ""
+msgstr "(från en räkning)"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1623
 msgid "No category has a budget yet."
@@ -9764,16 +9775,16 @@ msgstr "Det gick inte att spara filtret för budgetaviseringar"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1774
 msgid "Highest rate: {rate}% APR"
-msgstr ""
+msgstr "Högsta ränta: {rate}% effektiv årsränta"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1805 /w/templates/index.php:784
 #: /w/templates/index.php:4404
 msgid "Total Debt"
-msgstr ""
+msgstr "Total skuld"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1806
 msgid "Debt Free"
-msgstr ""
+msgstr "Skuldfri"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1881
 msgid "remaining"
@@ -9781,15 +9792,15 @@ msgstr "återstår"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1884
 msgid "paid off"
-msgstr ""
+msgstr "återbetald"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1912
 msgid "Ahead of schedule"
-msgstr ""
+msgstr "Före planen"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1913
 msgid "Behind schedule"
-msgstr ""
+msgstr "Efter planen"
 
 #: /w/src/modules/dashboard/DashboardModule.js:1998
 #: /w/src/modules/dashboard/DashboardModule.js:2798
@@ -9802,7 +9813,7 @@ msgstr[1] "Försenad med %n dagar"
 #: /w/src/modules/dashboard/DashboardModule.js:2801
 #: /w/src/modules/pensions/PensionsModule.js:34
 msgid "Due today"
-msgstr ""
+msgstr "Förfaller i dag"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2004
 #: /w/src/modules/dashboard/DashboardModule.js:2804
@@ -9814,7 +9825,7 @@ msgstr[1] "Förfaller om %n dagar"
 #: /w/src/modules/dashboard/DashboardModule.js:2006
 #: /w/src/utils/billLinkDialog.js:95
 msgid "Due {date}"
-msgstr ""
+msgstr "Förfaller {date}"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2026
 #: /w/src/modules/dashboard/DashboardModule.js:2044 /w/templates/index.php:751
@@ -9828,21 +9839,21 @@ msgstr "Inga sparmål ännu"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2181
 msgid "Target: {amount}"
-msgstr ""
+msgstr "Mål: {amount}"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2187
 msgid "{amount} saved"
-msgstr ""
+msgstr "{amount} sparat"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2250
 #: /w/src/modules/projects/ProjectsModule.js:79
 msgid "{spent} of {total}"
-msgstr ""
+msgstr "{spent} av {total}"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2286
 #: /w/src/modules/pensions/PensionsModule.js:183
 msgid "Pension Income"
-msgstr ""
+msgstr "Pensionsinkomst"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2293
 #: /w/src/modules/pensions/PensionsModule.js:190
@@ -9854,11 +9865,11 @@ msgstr[1] "%n pensioner"
 #: /w/src/modules/dashboard/DashboardModule.js:2296
 #: /w/src/modules/pensions/PensionsModule.js:193
 msgid "{amount}/yr income"
-msgstr ""
+msgstr "{amount}/år i inkomst"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2336
 msgid "{amount} ({percent}%) vs 30d ago"
-msgstr ""
+msgstr "{amount} ({percent}%) jämfört med för 30 dagar sedan"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2353
 #: /w/src/modules/dashboard/DashboardModule.js:2360
