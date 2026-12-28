@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:34+0000\n"
+"PO-Revision-Date: 2026-12-28 15:35+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -3842,17 +3842,22 @@ msgid ""
 "reverse), which usually means the wrong template. Import it from the Import "
 "page, where you can check it first."
 msgstr ""
+"Nästan varje rad skulle få fel riktning (inkomst som utgift eller tvärtom), "
+"vilket brukar betyda att mallen är fel. Importera från importsidan där du "
+"kan kontrollera det först."
 
 #: /w/lib/Notification/Notifier.php:755
 #: /w/lib/Service/ImportFolderService.php:772
 msgid "The file is empty."
-msgstr ""
+msgstr "Filen är tom."
 
 #: /w/lib/Notification/Notifier.php:756
 msgid ""
 "This file holds several accounts. Import it from the Import page, where you "
 "can choose an account for each."
 msgstr ""
+"Filen innehåller flera konton. Importera den från importsidan där du kan "
+"välja ett konto för varje."
 
 #: /w/lib/Notification/Notifier.php:757
 #, php-format
@@ -3860,6 +3865,8 @@ msgid ""
 "The file is in %1$s and the account this folder imports into is in %2$s. "
 "Import it from the Import page, where you can choose the account."
 msgstr ""
+"Filen är i %1$s och kontot som mappen importerar till är i %2$s. Importera "
+"den från importsidan där du kan välja konto."
 
 #: /w/lib/Notification/Notifier.php:759
 msgid ""
@@ -3867,6 +3874,9 @@ msgid ""
 "folder has been switched off. Move the file yourself, then switch the folder "
 "back on in Budget's settings."
 msgstr ""
+"Filen importerades men kunde inte flyttas från importmappen, så mappen har "
+"stängts av. Flytta filen själv och aktivera sedan mappen igen i Budgets "
+"inställningar."
 
 #: /w/lib/Notification/Notifier.php:760
 msgid ""
@@ -3874,6 +3884,8 @@ msgid ""
 "been switched off. Move the file yourself, then switch the folder back on in "
 "Budget's settings."
 msgstr ""
+"Den kunde inte heller flyttas från importmappen, så mappen har stängts av. "
+"Flytta filen själv och aktivera sedan mappen igen i Budgets inställningar."
 
 #: /w/lib/Notification/Notifier.php:761
 msgid ""
@@ -3881,19 +3893,21 @@ msgid ""
 "read again. Try it on the Import page, or download the statement from your "
 "bank again."
 msgstr ""
+"Budget stannade när filen lästes, så den lades åt sidan och kommer inte att "
+"läsas igen. Prova på importsidan eller hämta kontoutdraget från banken igen."
 
 #: /w/lib/Notification/Notifier.php:763
 msgid ""
 "Something went wrong while importing it. The server log has the details."
-msgstr ""
+msgstr "Något gick fel vid importen. Detaljer finns i serverloggen."
 
 #: /w/lib/Notification/Notifier.php:766
 msgid "It is in the Failed folder."
-msgstr ""
+msgstr "Den finns i mappen Misslyckade."
 
 #: /w/lib/Search/TransactionSearchProvider.php:39
 msgid "Budget transactions"
-msgstr ""
+msgstr "Budgettransaktioner"
 
 #: /w/lib/Service/AccountClosureService.php:70
 #, php-format
@@ -3901,12 +3915,16 @@ msgid ""
 "This account still has a balance of %1$s. Record the closing withdrawal, or "
 "adjust the opening balance so it reads zero, then close it."
 msgstr ""
+"Kontot har fortfarande ett saldo på %1$s. Registrera slututtaget eller "
+"justera ingående saldo till noll och stäng sedan kontot."
 
 #: /w/lib/Service/AccountClosureService.php:81
 msgid ""
 "This account still has transactions dated after today. Delete or move them, "
 "then close it."
 msgstr ""
+"Kontot har fortfarande transaktioner daterade efter i dag. Ta bort eller "
+"flytta dem och stäng sedan kontot."
 
 #: /w/lib/Service/AccountClosureService.php:93
 #: /w/lib/Service/Bill/BillIcsService.php:55
@@ -3929,19 +3947,19 @@ msgstr "Överföringar"
 
 #: /w/lib/Service/AccountClosureService.php:96
 msgid "Pension contributions"
-msgstr ""
+msgstr "Pensionsinbetalningar"
 
 #: /w/lib/Service/AccountClosureService.php:97
 msgid "Bank sync"
-msgstr ""
+msgstr "Banksynkronisering"
 
 #: /w/lib/Service/AccountClosureService.php:98
 msgid "Import rules"
-msgstr ""
+msgstr "Importregler"
 
 #: /w/lib/Service/AccountClosureService.php:99
 msgid "Import folders"
-msgstr ""
+msgstr "Importmappar"
 
 #: /w/lib/Service/AccountClosureService.php:109
 #, php-format
@@ -3949,23 +3967,29 @@ msgid ""
 "This account is still used by %1$s. Reassign or deactivate them, then close "
 "it."
 msgstr ""
+"Kontot används fortfarande av %1$s. Tilldela dem ett annat konto eller "
+"inaktivera dem och stäng sedan kontot."
 
 #: /w/lib/Service/AccountClosureService.php:114
 msgid ""
 "Items other people set up still use this account. They need to move or "
 "deactivate them before it can be closed."
 msgstr ""
+"Poster som andra har skapat använder fortfarande kontot. De måste flytta "
+"eller inaktivera dem innan det kan stängas."
 
 #: /w/lib/Service/AccountClosureService.php:318
 #, php-format
 msgid "Pension #%1$s"
-msgstr ""
+msgstr "Pension nr %1$s"
 
 #: /w/lib/Service/AccountService.php:104 /w/lib/Service/AccountService.php:416
 msgid ""
 "A promotional rate can only be set on a credit card, loan, mortgage or line "
 "of credit."
 msgstr ""
+"En kampanjränta kan bara anges för ett kreditkort, lån, bolån eller en "
+"kreditlina."
 
 #: /w/lib/Service/AccountService.php:158
 msgid ""
@@ -3977,7 +4001,7 @@ msgstr ""
 
 #: /w/lib/Service/AccountService.php:333
 msgid "This page is out of date. Please reload it before editing this account."
-msgstr ""
+msgstr "Sidan är inaktuell. Läs in den igen innan du redigerar kontot."
 
 #: /w/lib/Service/BankSync/BankSyncService.php:237
 msgid ""
@@ -3993,17 +4017,21 @@ msgid ""
 "Found %1$s account(s). Please open Account Mappings to enable and map them, "
 "then sync again."
 msgstr ""
+"Hittade %1$s konton. Öppna Kontomappningar för att aktivera och mappa dem "
+"och synkronisera sedan igen."
 
 #: /w/lib/Service/BankSync/BankSyncService.php:532
 #, php-format
 msgid "Sync completed with %1$s error(s)"
-msgstr ""
+msgstr "Synkroniseringen slutfördes med %1$s fel"
 
 #: /w/lib/Service/BankSync/BankSyncService.php:1036
 msgid ""
 "The bank did not share any accounts. Link the account in the Enable Banking "
 "control panel, then use Re-authorize."
 msgstr ""
+"Banken delade inga konton. Länka kontot i Enable Bankings kontrollpanel och "
+"välj sedan Auktorisera på nytt."
 
 #: /w/lib/Service/BankSync/SimpleFINProvider.php:57
 #, php-format
@@ -4011,21 +4039,23 @@ msgid ""
 "This setup token is for %1$s, which is not an allowed SimpleFIN address. An "
 "administrator can add it under Admin Settings."
 msgstr ""
+"Konfigurationstoken gäller %1$s, som inte är en tillåten SimpleFIN-adress. "
+"En administratör kan lägga till den under Administratörsinställningar."
 
 #: /w/lib/Service/Bill/BillIcsService.php:147
 #, php-format
 msgid "Bill due: %1$s"
-msgstr ""
+msgstr "Räkning förfaller: %1$s"
 
 #. TRANSLATORS: %1$s is a category name, %2$s the amount its budget plans to spend in the month. A calendar event title.
 #: /w/lib/Service/Bill/BillIcsService.php:190
 #, php-format
 msgid "%1$s budget: %2$s"
-msgstr ""
+msgstr "%1$s budget: %2$s"
 
 #: /w/lib/Service/Bill/BillIcsService.php:191
 msgid "Estimated spending for the month, from your budget."
-msgstr ""
+msgstr "Beräknade utgifter för månaden, utifrån din budget."
 
 #: /w/lib/Service/BillService.php:163 /w/src/modules/bills/BillsModule.js:120
 #: /w/src/utils/billDates.js:61
@@ -4033,59 +4063,70 @@ msgid ""
 "This bill uses an account you can no longer change. Edit the bill and choose "
 "another account."
 msgstr ""
+"Räkningen använder ett konto som du inte längre kan ändra. Redigera "
+"räkningen och välj ett annat konto."
 
 #: /w/lib/Service/BillService.php:220
 msgid "This amount type requires a transfer with a destination account"
-msgstr ""
+msgstr "Den här beloppstypen kräver en överföring med ett mottagarkonto"
 
 #: /w/lib/Service/BillService.php:224
 msgid "This amount type is only available for transfers to a credit card"
 msgstr ""
+"Den här beloppstypen är bara tillgänglig för överföringar till kreditkort"
 
 #: /w/lib/Service/BillService.php:239
 msgid ""
 "The card has no minimum payment set. Set one on the card, or choose another "
 "amount."
 msgstr ""
+"Kortet saknar angiven minimibetalning. Ange en på kortet eller välj ett "
+"annat belopp."
 
 #: /w/lib/Service/BillService.php:501
 msgid ""
 "These two rows can no longer be merged. Reload the list to see where they "
 "stand."
 msgstr ""
+"De här två raderna kan inte längre slås samman. Läs in listan igen för att "
+"se deras status."
 
 #: /w/lib/Service/BillService.php:611
 msgid ""
 "That payment is no longer waiting for the bank. Reload the page to see where "
 "it stands."
 msgstr ""
+"Betalningen väntar inte längre på banken. Läs in sidan igen för att se dess "
+"status."
 
 #: /w/lib/Service/BillService.php:624 /w/lib/Service/BillService.php:680
 msgid "This bill has never been marked as paid"
-msgstr ""
+msgstr "Räkningen har aldrig markerats som betald"
 
 #: /w/lib/Service/BillService.php:627
 msgid "Assign an account to the bill first"
-msgstr ""
+msgstr "Tilldela först ett konto till räkningen"
 
 #: /w/lib/Service/BillService.php:637
 msgid ""
 "The account linked to this bill no longer exists. Edit the bill and choose "
 "an account."
 msgstr ""
+"Kontot som är länkat till räkningen finns inte längre. Redigera räkningen "
+"och välj ett konto."
 
 #: /w/lib/Service/BillService.php:642
 msgid "A transaction for this payment already exists"
-msgstr ""
+msgstr "En transaktion för betalningen finns redan"
 
 #: /w/lib/Service/BillService.php:1132 /w/lib/Service/BillService.php:1240
 msgid "A one-time bill needs its due date"
-msgstr ""
+msgstr "En engångsräkning behöver ett förfallodatum"
 
 #: /w/lib/Service/BillService.php:1566 /w/lib/Service/BillService.php:2136
 #: /w/lib/Service/BillService.php:2232
 msgid "This bill has nothing left to pay"
-msgstr ""
+msgstr "Det finns inget kvar att betala på räkningen"
 
 #: /w/lib/Service/BillService.php:1572 /w/lib/Service/BillService.php:1715
 #: /w/lib/Service/BillService.php:2140 /w/lib/Service/BillService.php:2169
@@ -4096,30 +4137,36 @@ msgstr ""
 msgid ""
 "This date was already paid or skipped. Reload the page to see the next one."
 msgstr ""
+"Datumet har redan betalats eller hoppats över. Läs in sidan igen för att se "
+"nästa datum."
 
 #: /w/lib/Service/BillService.php:1629
 #: /w/lib/Service/TransactionService.php:1369
 msgid "That transaction can't pay this bill"
-msgstr ""
+msgstr "Transaktionen kan inte betala den här räkningen"
 
 #: /w/lib/Service/BillService.php:1729
 #: /w/lib/Service/TransactionService.php:1361
 msgid "That transaction already pays another bill"
-msgstr ""
+msgstr "Transaktionen betalar redan en annan räkning"
 
 #: /w/lib/Service/BillService.php:2066 /w/lib/Service/BillService.php:2086
 msgid "This bill has no recorded payment to undo"
-msgstr ""
+msgstr "Räkningen har ingen registrerad betalning att ångra"
 
 #: /w/lib/Service/BillService.php:2072
 msgid "Undo the skip first: a later date has been skipped since this payment."
 msgstr ""
+"Ångra först överhoppningen. Ett senare datum har hoppats över sedan "
+"betalningen."
 
 #: /w/lib/Service/BillService.php:2095
 msgid ""
 "This payment has been reconciled against a bank statement. Marking the bill "
 "unpaid deletes it, so the account will no longer match that statement."
 msgstr ""
+"Betalningen har stämts av mot ett kontoutdrag. Om du markerar räkningen som "
+"obetald raderas betalningen, så kontot stämmer inte längre med utdraget."
 
 #: /w/lib/Service/BillService.php:2127 /w/lib/Service/BillService.php:2228
 msgid "Cannot skip a one-time bill"
@@ -4131,11 +4178,11 @@ msgstr "Det går inte att hoppa över en inaktiv räkning"
 
 #: /w/lib/Service/BillService.php:2235
 msgid "That date is after the bill's next due date"
-msgstr ""
+msgstr "Datumet ligger efter räkningens nästa förfallodatum"
 
 #: /w/lib/Service/BillService.php:2240
 msgid "That date isn't one of this bill's due dates"
-msgstr ""
+msgstr "Datumet är inte ett av räkningens förfallodatum"
 
 #: /w/lib/Service/BillService.php:2563
 #: /w/lib/Service/RecurringIncomeService.php:1036
@@ -4157,19 +4204,19 @@ msgstr "Namn"
 #: /w/lib/Service/ValidationService.php:206
 #, php-format
 msgid "%1$s is required"
-msgstr ""
+msgstr "%1$s måste anges"
 
 #: /w/lib/Service/BillService.php:3533
 msgid "Auto-pay is not enabled for this bill"
-msgstr ""
+msgstr "Automatisk betalning är inte aktiverad för räkningen"
 
 #: /w/lib/Service/BillService.php:3547
 msgid "Bill has no account associated"
-msgstr ""
+msgstr "Räkningen saknar kopplat konto"
 
 #: /w/lib/Service/BillService.php:3593
 msgid "The payment could not be recorded"
-msgstr ""
+msgstr "Betalningen kunde inte registreras"
 
 #: /w/lib/Service/BillService.php:3610
 msgid "Bill auto-paid successfully"
@@ -4189,46 +4236,46 @@ msgstr "Det gick inte att länka"
 
 #: /w/lib/Service/BulkTransferService.php:93
 msgid "Not found, or in an account you can only view"
-msgstr ""
+msgstr "Hittades inte eller finns på ett konto som du bara kan visa"
 
 #: /w/lib/Service/BulkTransferService.php:102
 msgid "Already in that account"
-msgstr ""
+msgstr "Finns redan på det kontot"
 
 #: /w/lib/Service/BulkTransferService.php:105
 msgid "Already part of a transfer"
-msgstr ""
+msgstr "Ingår redan i en överföring"
 
 #: /w/lib/Service/BulkTransferService.php:108
 msgid "Already a pension contribution"
-msgstr ""
+msgstr "Är redan en pensionsinbetalning"
 
 #: /w/lib/Service/BulkTransferService.php:111
 #: /w/src/modules/transactions/transactionRow.js:122
 msgid "Belongs to an investment"
-msgstr ""
+msgstr "Tillhör en investering"
 
 #: /w/lib/Service/BulkTransferService.php:114
 msgid "Not paid yet"
-msgstr ""
+msgstr "Inte betald ännu"
 
 #: /w/lib/Service/BulkTransferService.php:118
 msgid "The accounts use different currencies"
-msgstr ""
+msgstr "Kontona använder olika valutor"
 
 #: /w/lib/Service/CategoryService.php:181
 #: /w/lib/Service/CategoryService.php:228
 msgid "A category with this name already exists at this level"
-msgstr ""
+msgstr "En kategori med det här namnet finns redan på den här nivån"
 
 #: /w/lib/Service/CategoryService.php:213
 msgid "Category cannot be its own parent"
-msgstr ""
+msgstr "En kategori kan inte vara sin egen överordnade kategori"
 
 #: /w/lib/Service/CategoryService.php:219
 #: /w/lib/Service/CategoryService.php:403
 msgid "A category cannot be nested inside itself"
-msgstr ""
+msgstr "En kategori kan inte placeras inuti sig själv"
 
 #: /w/lib/Service/CategoryService.php:267
 msgid ""
@@ -4240,17 +4287,19 @@ msgstr ""
 
 #: /w/lib/Service/CategoryService.php:374
 msgid "This category has subcategories, so only its owner can delete it"
-msgstr ""
+msgstr "Kategorin har underkategorier, så bara ägaren kan ta bort den"
 
 #: /w/lib/Service/CategoryService.php:377
 msgid "This category has transactions, so only its owner can delete it"
-msgstr ""
+msgstr "Kategorin har transaktioner, så bara ägaren kan ta bort den"
 
 #: /w/lib/Service/CategoryService.php:381
 msgid ""
 "Money has been moved in or out of this category's envelope, so only its "
 "owner can delete it"
 msgstr ""
+"Pengar har flyttats in i eller ut ur kategorins kuvert, så bara ägaren kan "
+"ta bort den"
 
 #: /w/lib/Service/CategoryService.php:491
 #, php-format
@@ -4258,10 +4307,11 @@ msgid ""
 "This category is used by the project \"%1$s\". Change or delete the project "
 "first."
 msgstr ""
+"Kategorin används av projektet ”%1$s”. Ändra eller ta bort projektet först."
 
 #: /w/lib/Service/CategoryService.php:798
 msgid "A budget adjustment already exists for this month"
-msgstr ""
+msgstr "Det finns redan en budgetjustering för den här månaden"
 
 #: /w/lib/Service/CategoryService.php:862
 #: /w/lib/Service/CategoryService.php:888
@@ -4270,7 +4320,7 @@ msgstr "Ingen budgetögonblicksbild hittades för denna kategori och månad"
 
 #: /w/lib/Service/CategoryService.php:931
 msgid "Enter an amount of zero or more"
-msgstr ""
+msgstr "Ange ett belopp på noll eller mer"
 
 #: /w/lib/Service/CategoryTransferService.php:127
 msgid "The file is empty"
@@ -4284,68 +4334,70 @@ msgstr "Inga kategorier hittades i filen"
 
 #: /w/lib/Service/CategoryTransferService.php:147
 msgid "The file is not valid JSON"
-msgstr ""
+msgstr "Filen är inte giltig JSON"
 
 #: /w/lib/Service/CategoryTransferService.php:298
 #, php-format
 msgid "Categories are nested deeper than %1$d levels"
-msgstr ""
+msgstr "Kategorier är nästlade djupare än %1$d nivåer"
 
 #: /w/lib/Service/CategoryTransferService.php:314
 msgid "A category without a name was skipped"
-msgstr ""
+msgstr "En kategori utan namn hoppades över"
 
 #: /w/lib/Service/CategoryTransferService.php:321
 #, php-format
 msgid "\"%1$s\" is listed more than once; the entries were merged"
-msgstr ""
+msgstr "”%1$s” listas flera gånger. Posterna slogs samman."
 
 #: /w/lib/Service/CategoryTransferService.php:332
 #, php-format
 msgid "The file holds more than %1$d categories"
-msgstr ""
+msgstr "Filen innehåller fler än %1$d kategorier"
 
 #: /w/lib/Service/CategoryTransferService.php:344
 #, php-format
 msgid "\"%1$s\" must have the same type as its parent; imported as %2$s"
 msgstr ""
+"”%1$s” måste ha samma typ som sin överordnade kategori och importerades som "
+"%2$s"
 
 #: /w/lib/Service/CategoryTransferService.php:349
 #, php-format
 msgid "\"%1$s\" has no type; imported as an expense category"
-msgstr ""
+msgstr "”%1$s” saknar typ och importerades som utgiftskategori"
 
 #: /w/lib/Service/CategoryTransferService.php:350
 #, php-format
 msgid "\"%1$s\" has the unknown type \"%2$s\"; imported as an expense category"
-msgstr ""
+msgstr "”%1$s” har den okända typen ”%2$s” och importerades som utgiftskategori"
 
 #: /w/lib/Service/CategoryTransferService.php:363
 #, php-format
 msgid "\"%1$s\": the colour \"%2$s\" is not a hex code and was ignored"
-msgstr ""
+msgstr "”%1$s”: färgen ”%2$s” är ingen hexkod och ignorerades"
 
 #: /w/lib/Service/CategoryTransferService.php:373
 #, php-format
 msgid "\"%1$s\": the budget \"%2$s\" is not a number and was ignored"
-msgstr ""
+msgstr "”%1$s”: budgeten ”%2$s” är inget tal och ignorerades"
 
 #: /w/lib/Service/CombinedBudgetService.php:159
 msgid "Enter a name for the budget"
-msgstr ""
+msgstr "Ange ett namn för budgeten"
 
 #: /w/lib/Service/CombinedBudgetService.php:167
 msgid "Choose how often the budget starts again"
-msgstr ""
+msgstr "Välj hur ofta budgeten börjar om"
 
 #: /w/lib/Service/CombinedBudgetService.php:177
 #: /w/src/modules/categories/combinedBudgets.js:237
 msgid "Choose at least one expense category"
-msgstr ""
+msgstr "Välj minst en utgiftskategori"
 
 #: /w/lib/Service/CombinedBudgetService.php:182
 msgid "Choose at least one account, or count all of them"
-msgstr ""
+msgstr "Välj minst ett konto eller räkna med alla"
 
 #: /w/lib/Service/CombinedBudgetService.php:188
 #, php-format
@@ -4353,16 +4405,18 @@ msgid ""
 "%s is left out of reports, so its spending can't be counted. Choose another "
 "account."
 msgstr ""
+"%s är utelämnat från rapporter, så dess utgifter kan inte räknas med. Välj "
+"ett annat konto."
 
 #: /w/lib/Service/DigestService.php:177
 #, php-format
 msgid "Income %1$s, spending %2$s (%3$s net)."
-msgstr ""
+msgstr "Inkomst %1$s, utgifter %2$s (%3$s netto)."
 
 #: /w/lib/Service/DigestService.php:185
 #, php-format
 msgid "%1$s of %2$s spent (%3$s%%) across %4$s budgeted categories."
-msgstr ""
+msgstr "%1$s av %2$s förbrukat (%3$s%%) i %4$s budgeterade kategorier."
 
 #: /w/lib/Service/DigestService.php:193
 msgid "%n category is over budget."
@@ -4378,24 +4432,26 @@ msgstr[1] "och %n till"
 
 #: /w/lib/Service/DigestService.php:209
 msgid "Overdue bills"
-msgstr ""
+msgstr "Förfallna räkningar"
 
 #: /w/lib/Service/DigestService.php:212
 msgid "Upcoming bills"
-msgstr ""
+msgstr "Kommande räkningar"
 
 #: /w/lib/Service/DigestService.php:217
 #, php-format
 msgid "%1$s is %2$s%% above your typical spending (%3$s so far this month)."
 msgstr ""
+"%1$s ligger %2$s%% över dina vanliga utgifter (%3$s hittills den här månaden)"
+"."
 
 #: /w/lib/Service/DigestService.php:222
 msgid "Unusual spending"
-msgstr ""
+msgstr "Ovanliga utgifter"
 
 #: /w/lib/Service/DigestService.php:227
 msgid "Savings goals"
-msgstr ""
+msgstr "Sparmål"
 
 #: /w/lib/Service/DigestService.php:233
 msgid "Budget found %n possible recurring bill you are not tracking yet."
@@ -4407,15 +4463,16 @@ msgstr[1] ""
 
 #: /w/lib/Service/EnvelopeMoveService.php:90
 msgid "Choose two different envelopes"
-msgstr ""
+msgstr "Välj två olika kuvert"
 
 #: /w/lib/Service/EnvelopeMoveService.php:98
 msgid "Money can only be moved between envelopes with the same owner"
-msgstr ""
+msgstr "Pengar kan bara flyttas mellan kuvert med samma ägare"
 
 #: /w/lib/Service/EnvelopeMoveService.php:114
 msgid "Both categories need envelope budgeting turned on in that month"
 msgstr ""
+"Kuvertbudgetering måste vara aktiverad för båda kategorierna den månaden"
 
 #: /w/lib/Service/Export/TransactionCsvExporter.php:31
 #: /w/lib/Service/Runway/RunwayOneOffService.php:82 /w/src/main.js:3660
@@ -4455,7 +4512,7 @@ msgstr "Beskrivning"
 #: /w/templates/index.php:6641 /w/templates/index.php:7238
 #: /w/templates/index.php:7984 /w/templates/quick-add.php:67
 msgid "Vendor"
-msgstr ""
+msgstr "Leverantör"
 
 #: /w/lib/Service/Export/TransactionCsvExporter.php:35
 #: /w/lib/Service/Report/ReportExporter.php:250
@@ -4513,13 +4570,13 @@ msgstr "Status"
 
 #: /w/lib/Service/Export/TransactionCsvExporter.php:43
 msgid "Split of"
-msgstr ""
+msgstr "Del av"
 
 #: /w/lib/Service/Export/TransactionCsvExporter.php:46
 #: /w/templates/index.php:4681 /w/templates/index.php:4995
 #: /w/templates/index.php:6693
 msgid "Receipts"
-msgstr ""
+msgstr "Kvitton"
 
 #: /w/lib/Service/Export/TransactionCsvExporter.php:178
 #: /w/src/modules/categories/CategoriesModule.js:884
@@ -4546,15 +4603,15 @@ msgstr "Ogiltig behörighet: %1$s"
 #: /w/lib/Service/GranularShareService.php:483
 #: /w/lib/Service/ShareService.php:202
 msgid "You are not the owner of this share"
-msgstr ""
+msgstr "Du äger inte den här delningen"
 
 #: /w/lib/Service/GranularShareService.php:490
 msgid "Some entities do not belong to you"
-msgstr ""
+msgstr "Vissa objekt tillhör inte dig"
 
 #: /w/lib/Service/Import/FileValidator.php:76
 msgid "File too large. Maximum size is 10MB."
-msgstr ""
+msgstr "Filen är för stor. Maximal storlek är 10 MB."
 
 #: /w/lib/Service/Import/FileValidator.php:90
 #, php-format
