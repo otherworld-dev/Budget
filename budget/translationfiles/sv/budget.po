@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:51+0000\n"
+"PO-Revision-Date: 2026-12-28 15:52+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -13559,74 +13559,74 @@ msgstr "Bara om tomt"
 #: /w/src/modules/rules/components/ActionBuilder.js:218
 #: /w/templates/index.php:7259
 msgid "Pattern"
-msgstr ""
+msgstr "Mönster"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:219
 msgid "Pattern: /\\d+/"
-msgstr ""
+msgstr "Mönster: /\\d+/"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:220
 msgid "Replacement"
-msgstr ""
+msgstr "Ersättning"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:221
 msgid "Replacement: e.g., X or $1"
-msgstr ""
+msgstr "Ersättning: t.ex. X eller $1"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:230
 #: /w/src/modules/rules/components/ActionBuilder.js:231
 #: /w/src/modules/rules/components/ActionBuilder.js:254
 #: /w/src/modules/rules/components/ActionBuilder.js:255
 msgid "Field:"
-msgstr ""
+msgstr "Fält:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:239
 #: /w/src/modules/rules/components/ActionBuilder.js:240
 msgid "Mode:"
-msgstr ""
+msgstr "Läge:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:241
 msgid "Uppercase"
-msgstr ""
+msgstr "Versaler"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:242
 msgid "Lowercase"
-msgstr ""
+msgstr "Gemener"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:243
 msgid "Title Case"
-msgstr ""
+msgstr "Stor begynnelsebokstav"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:244
 msgid "Sentence case"
-msgstr ""
+msgstr "Stor bokstav i meningsbörjan"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:261
 #: /w/src/modules/rules/components/ActionBuilder.js:262
 msgid "Find:"
-msgstr ""
+msgstr "Sök efter:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:263
 msgid "e.g., ACME"
-msgstr ""
+msgstr "t.ex. ACME"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:266
 #: /w/src/modules/rules/components/ActionBuilder.js:267
 msgid "Replace:"
-msgstr ""
+msgstr "Ersätt med:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:268
 msgid "e.g., Amazon"
-msgstr ""
+msgstr "t.ex. Amazon"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:278
 #: /w/src/modules/rules/components/ActionBuilder.js:279
 msgid "Category:"
-msgstr ""
+msgstr "Kategori:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:280
 msgid "-- Select Category --"
-msgstr ""
+msgstr "– Välj kategori –"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:285
 #: /w/src/modules/rules/components/ActionBuilder.js:286
@@ -13641,57 +13641,57 @@ msgstr ""
 #: /w/src/modules/rules/components/ActionBuilder.js:435
 #: /w/src/modules/rules/components/ActionBuilder.js:436
 msgid "Behavior:"
-msgstr ""
+msgstr "Beteende:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:297
 #: /w/src/modules/rules/components/ActionBuilder.js:298
 msgid "Vendor Name:"
-msgstr ""
+msgstr "Leverantörsnamn:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:299
 msgid "e.g., Amazon, Starbucks"
-msgstr ""
+msgstr "t.ex. Amazon, Starbucks"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:314
 #: /w/src/modules/rules/components/ActionBuilder.js:315
 #: /w/src/modules/transactions/TransactionsModule.js:4360
 #: /w/templates/index.php:7920
 msgid "Description:"
-msgstr ""
+msgstr "Beskrivning:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:316
 msgid "e.g., Grocery purchase, Salary"
-msgstr ""
+msgstr "t.ex. matinköp, lön"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:331
 #: /w/src/modules/rules/components/ActionBuilder.js:332
 msgid "Notes Text:"
-msgstr ""
+msgstr "Anteckningstext:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:333
 msgid "Text to add to transaction notes"
-msgstr ""
+msgstr "Text att lägga till i transaktionens anteckningar"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:338
 msgid "Replace notes"
-msgstr ""
+msgstr "Ersätt anteckningar"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:339
 msgid "Append to notes"
-msgstr ""
+msgstr "Lägg till sist i anteckningarna"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:344
 #: /w/src/modules/rules/components/ActionBuilder.js:345
 msgid "Separator:"
-msgstr ""
+msgstr "Avgränsare:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:346
 msgid "e.g., | or -"
-msgstr ""
+msgstr "t.ex. | eller -"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:359
 msgid "Tags to Add:"
-msgstr ""
+msgstr "Etiketter att lägga till:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:361
 msgid "No tag sets available"
@@ -13700,61 +13700,64 @@ msgstr "Inga etikettuppsättningar tillgängliga"
 #: /w/src/modules/rules/components/ActionBuilder.js:374
 msgid "Category tags are only added to transactions in their own category."
 msgstr ""
+"Kategorietiketter läggs bara till på transaktioner i den egna kategorin."
 
 #: /w/src/modules/rules/components/ActionBuilder.js:380
 msgid "Merge with existing tags"
-msgstr ""
+msgstr "Slå ihop med befintliga etiketter"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:381
 msgid "Replace all tags"
-msgstr ""
+msgstr "Ersätt alla etiketter"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:393
 #: /w/src/modules/rules/components/ActionBuilder.js:394
 msgid "Account:"
-msgstr ""
+msgstr "Konto:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:395
 msgid "-- Select Account --"
-msgstr ""
+msgstr "– Välj konto –"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:402
 msgid "This will reassign the transaction to a different account"
-msgstr ""
+msgstr "Detta tilldelar transaktionen till ett annat konto"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:410
 msgid "Transaction Type:"
-msgstr ""
+msgstr "Transaktionstyp:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:430
 #: /w/src/modules/rules/components/ActionBuilder.js:431
 msgid "Reference Value:"
-msgstr ""
+msgstr "Referensvärde:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:432
 msgid "e.g., CHECK-1234, AUTO"
-msgstr ""
+msgstr "t.ex. CHECK-1234, AUTO"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:448
 #: /w/src/modules/rules/components/ActionBuilder.js:449
 msgid "Forecast:"
-msgstr ""
+msgstr "Prognos:"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:450
 #: /w/templates/index.php:8005
 msgid "Exclude from forecast"
-msgstr ""
+msgstr "Uteslut från prognos"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:451
 #: /w/templates/index.php:8006
 msgid "Include in forecast"
-msgstr ""
+msgstr "Inkludera i prognos"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:455
 msgid ""
 "Extraordinary one-time amounts are left out of the forecast averages (they "
 "still affect your real balance)."
 msgstr ""
+"Extraordinära engångsbelopp utelämnas från prognosens genomsnitt. De "
+"påverkar fortfarande ditt verkliga saldo."
 
 #: /w/src/modules/rules/components/ActionBuilder.js:463
 msgid ""
@@ -13762,91 +13765,94 @@ msgid ""
 "another account as a transfer pair. Matches by amount, opposite type, and "
 "date proximity (within 3 days)."
 msgstr ""
+"Hitta och länka automatiskt en matchande transaktion från ett annat konto "
+"som ett överföringspar efter importen. Matchningen bygger på belopp, motsatt "
+"typ och närhet i datum (inom 3 dagar)."
 
 #: /w/src/modules/rules/components/ActionBuilder.js:651
 msgid "Action {number}: Missing type"
-msgstr ""
+msgstr "Åtgärd {number}: typ saknas"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:658
 msgid "Action {number}: Category not selected"
-msgstr ""
+msgstr "Åtgärd {number}: ingen kategori vald"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:663
 msgid "Action {number}: Vendor name is empty"
-msgstr ""
+msgstr "Åtgärd {number}: leverantörsnamnet är tomt"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:668
 msgid "Action {number}: Description is empty"
-msgstr ""
+msgstr "Åtgärd {number}: beskrivningen är tom"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:673
 msgid "Action {number}: Notes text is empty"
-msgstr ""
+msgstr "Åtgärd {number}: anteckningstexten är tom"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:678
 msgid "Action {number}: No tags selected"
-msgstr ""
+msgstr "Åtgärd {number}: inga etiketter valda"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:683
 msgid "Action {number}: Account not selected"
-msgstr ""
+msgstr "Åtgärd {number}: inget konto valt"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:688
 msgid "Action {number}: Invalid transaction type"
-msgstr ""
+msgstr "Åtgärd {number}: ogiltig transaktionstyp"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:693
 msgid "Action {number}: Reference value is empty"
-msgstr ""
+msgstr "Åtgärd {number}: referensvärdet är tomt"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:698
 msgid "Action {number}: Regex field is invalid"
-msgstr ""
+msgstr "Åtgärd {number}: regex-fältet är ogiltigt"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:701
 msgid "Action {number}: Regex target field is invalid"
-msgstr ""
+msgstr "Åtgärd {number}: målfältet för regex är ogiltigt"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:704
 msgid "Action {number}: Regex pattern is empty"
-msgstr ""
+msgstr "Åtgärd {number}: regex-mönstret är tomt"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:709
 #: /w/src/modules/rules/components/ActionBuilder.js:717
 msgid "Action {number}: Text field is invalid"
-msgstr ""
+msgstr "Åtgärd {number}: textfältet är ogiltigt"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:712
 msgid "Action {number}: Case mode is invalid"
-msgstr ""
+msgstr "Åtgärd {number}: skiftläget är ogiltigt"
 
 #: /w/src/modules/rules/components/ActionBuilder.js:720
 msgid "Action {number}: Replace text target is empty"
-msgstr ""
+msgstr "Åtgärd {number}: målet för textersättningen är tomt"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:155
 msgid "How conditions combine"
-msgstr ""
+msgstr "Hur villkor kombineras"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:156
 msgid "All conditions must match (AND)"
-msgstr ""
+msgstr "Alla villkor måste matcha (OCH)"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:157
 msgid "Any condition can match (OR)"
-msgstr ""
+msgstr "Minst ett villkor måste matcha (ELLER)"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:159
 msgid "Remove this group"
-msgstr ""
+msgstr "Ta bort den här gruppen"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:168
 msgid "+ Add Condition"
-msgstr ""
+msgstr "+ Lägg till villkor"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:169
 msgid "+ Add Group"
-msgstr ""
+msgstr "+ Lägg till grupp"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:191
 #: /w/templates/index.php:2589
@@ -13860,16 +13866,16 @@ msgstr "Kontotyp"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:197
 msgid "Import Source"
-msgstr ""
+msgstr "Importkälla"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:199
 #: /w/templates/index.php:7247
 msgid "Match Type"
-msgstr ""
+msgstr "Matchningstyp"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:203
 msgid "Remove this condition"
-msgstr ""
+msgstr "Ta bort det här villkoret"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:224
 #: /w/src/modules/rules/components/CriteriaBuilder.js:236
@@ -13878,59 +13884,59 @@ msgstr "Inga konton tillgängliga"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:256
 msgid "equals (exact match)"
-msgstr ""
+msgstr "är lika med (exakt matchning)"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:257
 msgid "matches regex"
-msgstr ""
+msgstr "matchar regex"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:262
 msgid "greater than"
-msgstr ""
+msgstr "större än"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:263
 msgid "less than"
-msgstr ""
+msgstr "mindre än"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:268
 msgid "on date"
-msgstr ""
+msgstr "på datum"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:271
 msgid "between dates"
-msgstr ""
+msgstr "mellan datum"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:281
 msgid "is"
-msgstr ""
+msgstr "är"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:292
 msgid "e.g., {\"min\": 10, \"max\": 100}"
-msgstr ""
+msgstr "t.ex. {\"min\": 10, \"max\": 100}"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:294
 msgid "e.g., 50.00"
-msgstr ""
+msgstr "t.ex. 50.00"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:299
 msgid "e.g., {\"min\": \"2024-01-01\", \"max\": \"2024-12-31\"}"
-msgstr ""
+msgstr "t.ex. {\"min\": \"2024-01-01\", \"max\": \"2024-12-31\"}"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:301
 msgid "e.g., 2024-01-15"
-msgstr ""
+msgstr "t.ex. 2024-01-15"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:305
 msgid "e.g., ^ORDER-\\d+"
-msgstr ""
+msgstr "t.ex. ^ORDER-\\d+"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:311
 msgid "e.g., OFX Import"
-msgstr ""
+msgstr "t.ex. OFX Import"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:314
 msgid "e.g., amazon"
-msgstr ""
+msgstr "t.ex. amazon"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:412
 msgid ""
@@ -13939,36 +13945,40 @@ msgstr "Det gick inte att spara regeln"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:521
 msgid "root"
-msgstr ""
+msgstr "rotnivå"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:521
 msgid "Group at {path} has no conditions"
-msgstr ""
+msgstr "Gruppen vid {path} saknar villkor"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:524
 msgid "condition {number}"
-msgstr ""
+msgstr "villkor {number}"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:531
 msgid "Condition at {path} has no field selected"
-msgstr ""
+msgstr "Villkoret vid {path} saknar valt fält"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:534
 msgid "Condition at {path} has no match type selected"
-msgstr ""
+msgstr "Villkoret vid {path} saknar vald matchningstyp"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:538
 msgid "Condition at {path} has no pattern value"
-msgstr ""
+msgstr "Villkoret vid {path} saknar mönstervärde"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:551
 msgid ""
 "Condition at {path} 'between' pattern must have 'min' and 'max' properties"
 msgstr ""
+"Villkoret vid {path} måste ha egenskaperna ”min” och ”max” i mönstret ”"
+"between”"
 
 #: /w/src/modules/rules/components/CriteriaBuilder.js:554
 msgid "Condition at {path} 'between' pattern must be valid JSON with min/max"
 msgstr ""
+"Mönstret ”between” i villkoret vid {path} måste vara giltig JSON med min och "
+"max"
 
 #: /w/src/modules/savings/SavingsModule.js:48
 #: /w/src/modules/savings/SavingsModule.js:51
@@ -13977,11 +13987,11 @@ msgstr "Det gick inte att läsa in sparmål"
 
 #: /w/src/modules/savings/SavingsModule.js:108
 msgid "Target date passed"
-msgstr ""
+msgstr "Måldatumet har passerat"
 
 #: /w/src/modules/savings/SavingsModule.js:110
 msgid "Target date: Today"
-msgstr ""
+msgstr "Måldatum: i dag"
 
 #: /w/src/modules/savings/SavingsModule.js:112
 msgid "%n day left"
@@ -13991,27 +14001,27 @@ msgstr[1] "%n dagar kvar"
 
 #: /w/src/modules/savings/SavingsModule.js:114
 msgid "Target: {date}"
-msgstr ""
+msgstr "Mål: {date}"
 
 #: /w/src/modules/savings/SavingsModule.js:120
 msgid "Goal reached!"
-msgstr ""
+msgstr "Målet nåddes!"
 
 #: /w/src/modules/savings/SavingsModule.js:122
 msgid "Auto-tracked"
-msgstr ""
+msgstr "Följs automatiskt"
 
 #: /w/src/modules/savings/SavingsModule.js:124
 msgid "+ Add money"
-msgstr ""
+msgstr "+ Lägg till pengar"
 
 #: /w/src/modules/savings/SavingsModule.js:160
 msgid "of {amount}"
-msgstr ""
+msgstr "av {amount}"
 
 #: /w/src/modules/savings/SavingsModule.js:256
 msgid "Auto-calculated from tag"
-msgstr ""
+msgstr "Beräknas automatiskt från etikett"
 
 #: /w/src/modules/savings/SavingsModule.js:272 /w/templates/index.php:5749
 msgid "No linked account"
@@ -14023,11 +14033,11 @@ msgstr "Ingen länkad etikett"
 
 #: /w/src/modules/savings/SavingsModule.js:353
 msgid "Edit Savings Goal"
-msgstr ""
+msgstr "Redigera sparmål"
 
 #: /w/src/modules/savings/SavingsModule.js:353 /w/templates/index.php:5714
 msgid "Add Savings Goal"
-msgstr ""
+msgstr "Lägg till sparmål"
 
 #: /w/src/modules/savings/SavingsModule.js:434
 #: /w/src/modules/savings/SavingsModule.js:448
