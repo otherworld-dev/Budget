@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-23 09:39+0000\n"
-"PO-Revision-Date: 2026-12-28 15:45+0000\n"
+"PO-Revision-Date: 2026-12-28 15:46+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -9893,11 +9893,11 @@ msgstr "Inga sparmål"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2529
 msgid "Credit Cards"
-msgstr ""
+msgstr "Kreditkort"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2531
 msgid "Loans"
-msgstr ""
+msgstr "Lån"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2539
 msgid "%n account"
@@ -9911,7 +9911,7 @@ msgstr "Inga konton att stämma av"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2564
 msgid "All accounts reconciled"
-msgstr ""
+msgstr "Alla konton avstämda"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2572
 msgid "Up to date"
@@ -9931,7 +9931,7 @@ msgstr "Inga utgiftsdata för denna period"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2670
 msgid "Daily average"
-msgstr ""
+msgstr "Dagligt genomsnitt"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2681 /w/templates/index.php:4335
 msgid "No investments yet"
@@ -9939,7 +9939,7 @@ msgstr "Inga investeringar ännu"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2689
 msgid "unrealised gain"
-msgstr ""
+msgstr "orealiserad vinst"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2705
 msgid "No pensions to project"
@@ -9949,14 +9949,15 @@ msgstr "Inga pensioner att göra prognoser för"
 msgid ""
 "Set your date of birth in your Nextcloud profile for an accurate horizon"
 msgstr ""
+"Ange ditt födelsedatum i din Nextcloud-profil för en korrekt tidshorisont"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2716
 msgid "Projected at retirement"
-msgstr ""
+msgstr "Prognos vid pension"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2720
 msgid "Projected income / yr"
-msgstr ""
+msgstr "Beräknad årsinkomst"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2732
 msgid "No unmatched transfers"
@@ -9976,15 +9977,15 @@ msgstr "Ingen återkommande inkomst konfigurerad"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2874
 msgid "Monthly income"
-msgstr ""
+msgstr "Månadsinkomst"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2875
 msgid "{received} of {due} received this month"
-msgstr ""
+msgstr "{received} av {due} mottagna den här månaden"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2879
 msgid "Income received this month"
-msgstr ""
+msgstr "Inkomst mottagen den här månaden"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2898
 #: /w/src/modules/import/ImportModule.js:2851
@@ -9997,11 +9998,11 @@ msgstr "Inga importregler konfigurerade"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2932
 msgid "Active rules"
-msgstr ""
+msgstr "Aktiva regler"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2936
 msgid "Total rules"
-msgstr ""
+msgstr "Totalt antal regler"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2947
 msgid "No spending data available"
@@ -10009,16 +10010,16 @@ msgstr "Inga utgiftsdata tillgängliga"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2957
 msgid "Per day"
-msgstr ""
+msgstr "Per dag"
 
 #: /w/src/modules/dashboard/DashboardModule.js:2961
 msgid "Projected monthly"
-msgstr ""
+msgstr "Beräknat per månad"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3096
 #: /w/src/modules/reports/ReportsModule.js:958
 msgid "Click to view transactions"
-msgstr ""
+msgstr "Klicka för att visa transaktioner"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3121
 msgid "%n category hidden"
@@ -10028,11 +10029,11 @@ msgstr[1] "%n kategorier dolda"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3126
 msgid "Total Spending"
-msgstr ""
+msgstr "Totala utgifter"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3229
 msgid "{month} (so far)"
-msgstr ""
+msgstr "{month} (hittills)"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3307 /w/templates/index.php:1263
 msgid "Liabilities"
@@ -10040,19 +10041,19 @@ msgstr "Skulder"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3400
 msgid "Asset Value"
-msgstr ""
+msgstr "Tillgångsvärde"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3423 /w/templates/index.php:6185
 msgid "Portfolio"
-msgstr ""
+msgstr "Portfölj"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3494 /w/templates/index.php:814
 msgid "Now"
-msgstr ""
+msgstr "Nu"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3641
 msgid "just now"
-msgstr ""
+msgstr "nyss"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3643
 msgid "%n hour ago"
@@ -10073,19 +10074,19 @@ msgstr[1] "för %n dagar sedan"
 #: /w/src/modules/dashboard/DashboardModule.js:3651
 #: /w/src/modules/dashboard/DashboardModule.js:3653
 msgid "Snapshots recorded automatically daily"
-msgstr ""
+msgstr "Ögonblicksbilder registreras automatiskt varje dag"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3651
 msgid "Last: {time}"
-msgstr ""
+msgstr "Senast: {time}"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3656
 msgid "Record now"
-msgstr ""
+msgstr "Registrera nu"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3936
 msgid "Net worth snapshot recorded"
-msgstr ""
+msgstr "Ögonblicksbild av nettoförmögenheten registrerad"
 
 #: /w/src/modules/dashboard/DashboardModule.js:3944
 msgid "Failed to record snapshot"
@@ -10101,7 +10102,7 @@ msgstr "Ingen historik över nettoförmögenheten ännu"
 
 #: /w/src/modules/dashboard/DashboardModule.js:4268
 msgid "Snapshots are recorded automatically every day."
-msgstr ""
+msgstr "Ögonblicksbilder registreras automatiskt varje dag."
 
 #: /w/src/modules/dashboard/DashboardModule.js:4282 /w/templates/index.php:687
 msgid "No asset value history yet"
@@ -10110,11 +10111,13 @@ msgstr "Ingen historik över tillgångsvärden ännu"
 #: /w/src/modules/dashboard/DashboardModule.js:4283 /w/templates/index.php:688
 msgid "Add snapshots to your assets to track their combined value over time."
 msgstr ""
+"Lägg till ögonblicksbilder för dina tillgångar för att följa deras "
+"sammanlagda värde över tid."
 
 #: /w/src/modules/dashboard/DashboardModule.js:4291 /w/templates/index.php:701
 #: /w/templates/index.php:737
 msgid "View All"
-msgstr ""
+msgstr "Visa alla"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5258
 msgid "Failed to save dashboard lock state"
@@ -10123,150 +10126,152 @@ msgstr "Det gick inte att spara panelens låsstatus"
 #: /w/src/modules/dashboard/DashboardModule.js:5276
 #: /w/src/modules/dashboard/DashboardModule.js:5287 /w/templates/index.php:362
 msgid "Unlock Dashboard"
-msgstr ""
+msgstr "Lås upp instrumentpanelen"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5276
 #: /w/src/modules/dashboard/DashboardModule.js:5302
 msgid "Lock Dashboard"
-msgstr ""
+msgstr "Lås instrumentpanelen"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5288 /w/templates/index.php:339
 msgid "Dashboard is locked. Click unlock to reorder tiles."
-msgstr ""
+msgstr "Instrumentpanelen är låst. Klicka på Lås upp för att ordna om rutorna."
 
 #: /w/src/modules/dashboard/DashboardModule.js:5304
 msgid "Use the arrows on each tile to reorder your dashboard"
-msgstr ""
+msgstr "Använd pilarna på varje ruta för att ordna om instrumentpanelen"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5305
 msgid "Drag tiles to reorder your dashboard"
-msgstr ""
+msgstr "Dra rutorna för att ordna om instrumentpanelen"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5350
 msgid "Extra small"
-msgstr ""
+msgstr "Extra liten"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5351
 msgid "Small"
-msgstr ""
+msgstr "Liten"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5352
 msgid "Medium"
-msgstr ""
+msgstr "Mellan"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5353
 msgid "Large"
-msgstr ""
+msgstr "Stor"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5380
 msgid "Move earlier"
-msgstr ""
+msgstr "Flytta tidigare"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5380
 msgid "Move later"
-msgstr ""
+msgstr "Flytta senare"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5410
 #: /w/src/modules/dashboard/DashboardModule.js:5514 /w/templates/index.php:8328
 msgid "Tile Settings"
-msgstr ""
+msgstr "Rutinställningar"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5428
 msgid "Remove tile"
-msgstr ""
+msgstr "Ta bort ruta"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5428
 msgid "Hide tile"
-msgstr ""
+msgstr "Dölj ruta"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5544
 msgid "Look ahead"
-msgstr ""
+msgstr "Titta framåt"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5547
 msgid "Next 30 days"
-msgstr ""
+msgstr "Nästa 30 dagar"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5548
 msgid "Next 60 days"
-msgstr ""
+msgstr "Nästa 60 dagar"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5549
 msgid "Next 90 days"
-msgstr ""
+msgstr "Nästa 90 dagar"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5558
 msgid "Forecast horizon"
-msgstr ""
+msgstr "Prognoshorisont"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5561
 msgid "Next 3 months"
-msgstr ""
+msgstr "Nästa 3 månader"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5562
 msgid "Next 6 months"
-msgstr ""
+msgstr "Nästa 6 månader"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5563
 msgid "Next 12 months"
-msgstr ""
+msgstr "Nästa 12 månader"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5572
 msgid "Years to compare"
-msgstr ""
+msgstr "År att jämföra"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5575
 msgid "Last 2 years"
-msgstr ""
+msgstr "Senaste 2 åren"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5576
 msgid "Last 3 years"
-msgstr ""
+msgstr "Senaste 3 åren"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5577
 msgid "Last 5 years"
-msgstr ""
+msgstr "Senaste 5 åren"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5608 /w/templates/index.php:3394
 msgid "Exclude shared accounts"
-msgstr ""
+msgstr "Uteslut delade konton"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5629
 msgid "Show legend"
-msgstr ""
+msgstr "Visa teckenförklaring"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5644
 msgid "Show top-level categories only"
-msgstr ""
+msgstr "Visa bara kategorier på översta nivån"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5659
 #: /w/src/modules/dashboard/DashboardModule.js:5660
 msgid "Chart Type"
-msgstr ""
+msgstr "Diagramtyp"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5670
 #: /w/src/modules/dashboard/DashboardModule.js:5671
 msgid "Rows to show"
-msgstr ""
+msgstr "Rader att visa"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5683
 msgid "Alert below balance"
-msgstr ""
+msgstr "Varna vid saldo under"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5686
 msgid ""
 "Counts open accounts whose balance is below this amount, in each account's "
 "own currency. Leave it at 0 to count overdrawn accounts."
 msgstr ""
+"Räknar öppna konton vars saldo ligger under beloppet, i varje kontos egen "
+"valuta. Lämna det på 0 för att räkna konton med underskott."
 
 #: /w/src/modules/dashboard/DashboardModule.js:5700
 #: /w/src/modules/dashboard/DashboardModule.js:5701
 msgid "Display Format"
-msgstr ""
+msgstr "Visningsformat"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5713
 msgid "Show change indicator"
-msgstr ""
+msgstr "Visa ändringsindikator"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5727
 msgid "No settings available for this tile."
@@ -10274,49 +10279,54 @@ msgstr "Inga inställningar tillgängliga för denna ruta."
 
 #: /w/src/modules/dashboard/DashboardModule.js:5734
 msgid "Drag to reorder. Toggle visibility for each item."
-msgstr ""
+msgstr "Dra för att ändra ordningen. Växla synlighet för varje post."
 
 #: /w/src/modules/dashboard/DashboardModule.js:5752
 msgid "Only categories with a budget I set"
-msgstr ""
+msgstr "Bara kategorier med en budget som jag angett"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5754
 msgid "Leaves out the budgets worked out from your bills and recurring income."
 msgstr ""
+"Utelämnar budgetar som beräknats från dina räkningar och återkommande "
+"inkomster."
 
 #: /w/src/modules/dashboard/DashboardModule.js:5755
 msgid "Untick a category to stop it alerting, here and in notifications."
 msgstr ""
+"Avmarkera en kategori för att stoppa dess varningar här och i aviseringar."
 
 #: /w/src/modules/dashboard/DashboardModule.js:5775
 msgid "Categories to show"
-msgstr ""
+msgstr "Kategorier att visa"
 
 #: /w/src/modules/dashboard/DashboardModule.js:5776
 msgid ""
 "Untick a category to leave it off this tile, along with its subcategories. "
 "Reports and totals still count it."
 msgstr ""
+"Avmarkera en kategori för att utelämna den och dess underkategorier från "
+"rutan. De räknas fortfarande med i rapporter och summor."
 
 #: /w/src/modules/dashboard/DashboardModule.js:6019
 msgid "All tiles are visible"
-msgstr ""
+msgstr "Alla rutor är synliga"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6025
 msgid "Insights & Analytics"
-msgstr ""
+msgstr "Insikter och analys"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6026
 msgid "Budgeting"
-msgstr ""
+msgstr "Budgetering"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6027
 msgid "Forecasting"
-msgstr ""
+msgstr "Prognoser"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6030 /w/templates/index.php:6519
 msgid "Debts"
-msgstr ""
+msgstr "Skulder"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6031
 msgid "Goals"
@@ -10324,32 +10334,32 @@ msgstr "Mål"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6033
 msgid "Alerts"
-msgstr ""
+msgstr "Varningar"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6034
 msgid "Interactive"
-msgstr ""
+msgstr "Interaktiv"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6056
 msgid "Hero"
-msgstr ""
+msgstr "Huvudruta"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6065
 #: /w/src/modules/dashboard/DashboardModule.js:6099
 msgid "Add {name}"
-msgstr ""
+msgstr "Lägg till {name}"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6087
 msgid "Add Another"
-msgstr ""
+msgstr "Lägg till en till"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6161
 msgid "Maximum of {max} instances reached"
-msgstr ""
+msgstr "Högst {max} instanser har uppnåtts"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6231
 msgid "Tile added"
-msgstr ""
+msgstr "Rutan lades till"
 
 #: /w/src/modules/dashboard/DashboardModule.js:6269
 msgid "Tile removed"
@@ -10361,29 +10371,29 @@ msgstr "I dag"
 
 #: /w/src/modules/dashboard/runway/RunwayChart.js:75
 msgid "Nothing to draw yet"
-msgstr ""
+msgstr "Inget att rita ännu"
 
 #: /w/src/modules/dashboard/runway/RunwayChart.js:82
 msgid "Runway forecast chart"
-msgstr ""
+msgstr "Diagram över ekonomisk uthållighet"
 
 #: /w/src/modules/dashboard/runway/RunwayChart.js:97
 msgid "Planned one-off"
-msgstr ""
+msgstr "Planerad engångspost"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:62
 msgid "e.g. Car repair"
-msgstr ""
+msgstr "t.ex. bilreparation"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:67
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:196
 msgid "Money out"
-msgstr ""
+msgstr "Pengar ut"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:67
 #: /w/src/modules/dashboard/runway/RunwayTiles.js:197
 msgid "Money in"
-msgstr ""
+msgstr "Pengar in"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:87
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:147
@@ -10404,11 +10414,11 @@ msgstr "Lägg till"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:94
 msgid "Direction"
-msgstr ""
+msgstr "Riktning"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:108
 msgid "Enter a description"
-msgstr ""
+msgstr "Ange en beskrivning"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:118
 msgid "Choose a date"
@@ -10416,23 +10426,23 @@ msgstr "Välj ett datum"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:165
 msgid "Delete the one-off \"{description}\"?"
-msgstr ""
+msgstr "Ta bort engångsposten ”{description}”?"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:182
 msgid "{date} · past"
-msgstr ""
+msgstr "{date} · tidigare"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:193
 msgid "Edit one-off"
-msgstr ""
+msgstr "Redigera engångspost"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:198
 msgid "Delete one-off"
-msgstr ""
+msgstr "Ta bort engångspost"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:219
 msgid "+ Add one-off"
-msgstr ""
+msgstr "+ Lägg till engångspost"
 
 #: /w/src/modules/dashboard/runway/RunwayOneOffs.js:222
 msgid ""
@@ -10444,19 +10454,19 @@ msgstr ""
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:48
 msgid "{amount} taken off"
-msgstr ""
+msgstr "{amount} borttaget"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:61
 msgid "(closed)"
-msgstr ""
+msgstr "(stängt)"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:89
 msgid "Every runway tile uses this setup."
-msgstr ""
+msgstr "Alla rutor för ekonomisk uthållighet använder den här inställningen."
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:93
 msgid "Accounts to count"
-msgstr ""
+msgstr "Konton att räkna med"
 
 #: /w/src/modules/dashboard/runway/RunwaySetup.js:95
 msgid ""
