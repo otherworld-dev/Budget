@@ -154,6 +154,8 @@ app.feature('choose the accounts, their order and the budgets that warn', ['dash
     await press('accounts', '.tile-gear-btn');
     const row = (name) => page.locator('#tile-settings-modal-list .tile-config-item', { hasText: name });
     const listed = () => page.locator('#tile-settings-modal-list .tile-config-name').allInnerTexts();
+    const before = await listed();
+    assert.deepEqual(before, [...before].sort((a, b) => a.localeCompare(b)), 'by name until an order is set');
     await row('Dollars').locator('input').setChecked(false);
     await saved();
     const last = (await listed()).at(-1);
