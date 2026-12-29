@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-28 17:09+0000\n"
-"PO-Revision-Date: 2026-12-29 14:41+0000\n"
+"PO-Revision-Date: 2026-12-29 14:42+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -17708,7 +17708,7 @@ msgstr "Alla typer"
 
 #: /app/templates/index.php:1557 /app/templates/index.php:1723
 msgid "Cleared"
-msgstr "Avstämd"
+msgstr "Bokförd"
 
 #: /app/templates/index.php:1564 /app/templates/index.php:1739
 #: /app/templates/index.php:7378
