@@ -8,7 +8,8 @@
             "Money can be moved from one envelope to another.",
             "Each part of a split transaction can have its own tags, and rules can sort the parts.",
             "Shared expenses can be paid by someone else.",
-            "Link as Transfer works on a whole selection of transactions."
+            "Link as Transfer works on a whole selection of transactions.",
+            "Transaction filters can be saved, savings goals show when they will be reached, and an account page has a chart of its balance."
         ],
         "link": "https://github.com/otherworld-dev/Budget/blob/main/budget/CHANGELOG.md"
     },

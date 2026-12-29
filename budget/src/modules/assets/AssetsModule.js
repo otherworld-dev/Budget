@@ -12,6 +12,7 @@ import Chart from '../../utils/chart.js';
 import { apiFetch } from '../../utils/api.js';
 import { showLoading, showLoadError } from '../../utils/loading.js';
 import { semanticColour } from '../../utils/amountColours.js';
+import { rateToPercent } from '../../utils/money.js';
 
 export default class AssetsModule {
     constructor(app) {
@@ -335,10 +336,10 @@ export default class AssetsModule {
             document.getElementById('asset-type').value = asset.type;
             document.getElementById('asset-description').value = asset.description || '';
             document.getElementById('asset-currency').value = asset.currency || formatters.getPrimaryCurrency(this.app.accounts, this.settings);
-            document.getElementById('asset-current-value').value = asset.currentValue || '';
-            document.getElementById('asset-purchase-price').value = asset.purchasePrice || '';
+            document.getElementById('asset-current-value').value = asset.currentValue ?? '';
+            document.getElementById('asset-purchase-price').value = asset.purchasePrice ?? '';
             setDateValue('asset-purchase-date', asset.purchaseDate || '');
-            document.getElementById('asset-annual-change-rate').value = asset.annualChangeRate !== null ? (asset.annualChangeRate * 100) : '';
+            document.getElementById('asset-annual-change-rate').value = asset.annualChangeRate !== null ? rateToPercent(asset.annualChangeRate) : '';
         } else {
             title.textContent = t('budget', 'Add Asset');
             document.getElementById('asset-id').value = '';
@@ -517,6 +518,55 @@ export default class AssetsModule {
         if (snapshotCountEl && snapshots) {
             snapshotCountEl.textContent = snapshots.length;
         }
+        this.renderAssetValues(snapshots || [], currency);
+    }
+
+    /** Every value recorded for the open asset, newest first. */
+    renderAssetValues(snapshots, currency) {
+        const section = document.getElementById('asset-values-section');
+        const body = document.getElementById('asset-values-body');
+        if (!section || !body) return;
+
+        section.style.display = snapshots.length > 0 ? '' : 'none';
+        const label = t('budget', 'Delete');
+        body.innerHTML = snapshots.map(snapshot => `
+            <tr>
+                <td>${formatters.formatDate(snapshot.date, this.settings)}</td>
+                <td>${formatters.formatCurrency(snapshot.value, currency, this.settings)}</td>
+                <td>
+                    <button type="button" class="action-btn delete-btn delete-asset-value-btn" data-id="${snapshot.id}" title="${label}" aria-label="${label}">
+                        <span class="icon-delete" aria-hidden="true"></span>
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+        body.onclick = (e) => {
+            const button = e.target.closest('.delete-asset-value-btn');
+            const snapshot = button && snapshots.find(s => s.id === Number(button.dataset.id));
+            if (snapshot) this.deleteAssetValue(snapshot, currency);
+        };
+    }
+
+    async deleteAssetValue(snapshot, currency) {
+        const message = t('budget', 'Delete the value of {amount} recorded on {date}?', {
+            amount: formatters.formatCurrency(snapshot.value, currency, this.settings),
+            date: formatters.formatDate(snapshot.date, this.settings),
+        });
+        if (!await confirmDialog(message, { confirmLabel: t('budget', 'Delete'), destructive: true })) return;
+
+        try {
+            await apiFetch(`/apps/budget/api/assets/snapshots/${snapshot.id}`, {
+                method: 'DELETE',
+                errorMessage: t('budget', 'Failed to delete the value'),
+            });
+            // The current value may have gone back to the one before
+            await this.loadAssets();
+            this.renderAssets();
+            if (this.currentAsset) await this.showAssetDetails(this.currentAsset.id);
+            showSuccess(t('budget', 'Value deleted'));
+        } catch (error) {
+            showError(error.message);
+        }
     }
 
     closeAssetDetails() {
@@ -547,16 +597,17 @@ export default class AssetsModule {
             canvas.style.display = '';
 
             // Snapshots come DESC from API, reverse for chart
-            const sortedSnapshots = [...snapshots].reverse();
+            // Two values of one day are one point, the later one
+            const byDate = new Map([...snapshots].reverse().map(s => [s.date, s.value]));
             const currency = this.currentAsset?.currency || formatters.getPrimaryCurrency(this.app.accounts, this.settings);
 
             this.charts.assetValue = new Chart(ctx, {
                 type: 'line',
                 data: {
-                    labels: sortedSnapshots.map(s => s.date),
+                    labels: [...byDate.keys()],
                     datasets: [{
                         label: t('budget', 'Value'),
-                        data: sortedSnapshots.map(s => s.value),
+                        data: [...byDate.values()],
                         borderColor: '#0082c9',
                         backgroundColor: 'rgba(0, 130, 201, 0.1)',
                         fill: true,

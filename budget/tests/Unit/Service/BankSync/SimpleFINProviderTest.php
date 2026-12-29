@@ -204,7 +204,7 @@ class SimpleFINProviderTest extends TestCase {
 		$this->client->method('post')->willReturn($claimResponse);
 
 		$this->expectException(\Exception::class);
-		$this->expectExceptionMessage('Failed to claim SimpleFIN token');
+		$this->expectExceptionMessage('A setup token only works once');
 
 		$this->provider->initializeConnection(['setupToken' => $setupToken]);
 	}
@@ -364,7 +364,7 @@ class SimpleFINProviderTest extends TestCase {
 			->willThrowException(new \Exception('Connection refused'));
 
 		$this->expectException(\Exception::class);
-		$this->expectExceptionMessage('Failed to fetch accounts from SimpleFIN');
+		$this->expectExceptionMessage('Could not reach the SimpleFIN service.');
 
 		$this->provider->fetchAccounts($accessUrl);
 	}

@@ -899,4 +899,29 @@ class PensionControllerTest extends TestCase {
 		$this->expectException(\TypeError::class);
 		$controller->index();
 	}
+
+	public function testUpdateTellsAnEmptiedFieldFromOneNotSent(): void {
+		$this->mockInput(json_encode(['provider' => null, 'monthlyContribution' => null, 'projectionTarget' => '', 'retirementAge' => 60]));
+		$this->service->expects($this->once())->method('update')
+			->willReturnCallback(function (...$args) {
+				$this->assertSame(['provider', 'monthlyContribution', 'projectionTarget'], $args[13]);
+				return $this->createMock(PensionAccount::class);
+			});
+
+		$this->assertSame(Http::STATUS_OK, $this->controller->update(1)->getStatus());
+	}
+
+	public function testUpdateRecurringRefusesADateThatIsNone(): void {
+		$this->mockInput(json_encode(['nextDueDate' => 'soon']));
+		$vs = $this->createMock(ValidationService::class);
+		$vs->method('validateDate')->willReturn(['valid' => false, 'error' => 'Bad date']);
+		$this->recurringService->expects($this->never())->method('update');
+		$controller = new PensionController(
+			$this->request, $this->service, $this->projector, $vs, $this->createMock(GranularShareService::class),
+			$this->createMock(IAccountManager::class), $this->createMock(IUserManager::class), $this->l, 'user1', $this->logger,
+			$this->recurringService
+		);
+
+		$this->assertSame(Http::STATUS_BAD_REQUEST, $controller->updateRecurring(5)->getStatus());
+	}
 }

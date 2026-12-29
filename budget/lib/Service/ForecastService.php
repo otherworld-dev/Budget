@@ -23,6 +23,8 @@ use OCP\ICacheFactory;
 class ForecastService {
 	private const CACHE_PREFIX = 'budget_forecast_';
 	private const CACHE_TTL = 300; // 5 minutes
+	/** Changes whenever something is written; part of every forecast's key */
+	private const CACHE_GENERATION = 'generation';
 
 	/**
 	 * Complete months of history a trend needs before the live forecast
@@ -536,19 +538,14 @@ class ForecastService {
 	}
 
 	/**
-	 * Invalidate all forecast cache entries for a user.
-	 * Call this when transactions are modified.
+	 * Make every cached forecast out of date, whoever it was made for: money
+	 * in a shared account is in the forecast of everyone who sees it. The
+	 * generation outlives the forecasts stored before it, and nothing is
+	 * cleared, since clearing a prefix empties the whole of some caches.
 	 */
-	public function invalidateCache(string $userId): void {
-		if ($this->cache === null) {
-			return;
-		}
-
-		// Prefix-clear: live keys carry horizon + visibility suffixes, so a
-		// plain remove() of the bare key never matched anything and toggles
-		// (e.g. exclude-from-forecast) appeared to do nothing for 5 minutes.
-		$this->cache->clear("live_{$userId}_");
-		$this->cache->remove("forecast_{$userId}_all");
+	public static function forgetCached(ICacheFactory $cacheFactory): void {
+		$cacheFactory->createDistributed(self::CACHE_PREFIX)
+			->set(self::CACHE_GENERATION, uniqid('', true), 2 * self::CACHE_TTL);
 	}
 
 	/**
@@ -628,7 +625,10 @@ class ForecastService {
 		// The months it counts in are part of the key too, so a change of
 		// the setting shows at once (#457)
 		$monthStartDay = $this->carryoverService?->reportMonthStartDay($userId) ?? 1;
-		$cacheKey = "live_{$userId}_{$forecastMonths}_{$monthStartDay}_" . md5(json_encode($visibleAccountIds ?? []));
+		// The generation is read before the figures: one stored after a write
+		// that came in meanwhile keeps the old key and is never read again
+		$generation = (string)($this->cache?->get(self::CACHE_GENERATION) ?? '');
+		$cacheKey = "live_{$userId}_{$forecastMonths}_{$monthStartDay}_{$generation}_" . md5(json_encode($visibleAccountIds ?? []));
 
 		// Try to get from cache
 		if ($this->cache !== null) {

@@ -132,6 +132,19 @@ describe('installAmountInputs', () => {
         expect(built.value).toBe('7.25');
     });
 
+    it('leaves a checkbox carrying an amount alone', () => {
+        document.body.innerHTML = '<input type="checkbox" id="box" data-amount="10" value="on">';
+        const box = document.getElementById('box');
+        const errors = [];
+        const onError = (e) => { errors.push(e.message); e.preventDefault(); };
+        window.addEventListener('error', onError);
+        box.focus();
+        box.dispatchEvent(new Event('input', { bubbles: true }));
+        window.removeEventListener('error', onError);
+        expect(errors).toEqual([]);
+        expect(box.value).toBe('on');
+    });
+
     it('leaves other inputs alone', () => {
         document.body.innerHTML = '<input type="text" id="plain">';
         const plain = document.getElementById('plain');

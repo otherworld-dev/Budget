@@ -30,6 +30,8 @@ use OCP\AppFramework\Db\Entity;
  * @method void setCurrency(?string $currency)
  * @method float|null getPayerShare() the payer's own part when this contact paid, null for everyone else
  * @method void setPayerShare(?float $payerShare)
+ * @method int|null getSettlementId() the settlement that settled it, null while open or settled before 3.6.0
+ * @method void setSettlementId(?int $settlementId)
  */
 class ExpenseShare extends Entity implements JsonSerializable {
 	protected $userId;
@@ -42,6 +44,7 @@ class ExpenseShare extends Entity implements JsonSerializable {
 	protected $currency;
 	protected $expenseId;
 	protected $payerShare;
+	protected $settlementId;
 
 	public function __construct() {
 		$this->addType('id', 'integer');
@@ -51,6 +54,7 @@ class ExpenseShare extends Entity implements JsonSerializable {
 		$this->addType('amount', 'float');
 		$this->addType('isSettled', 'boolean');
 		$this->addType('payerShare', 'float');
+		$this->addType('settlementId', 'integer');
 	}
 
 	/** Whether this contact paid the expense, so the split is what the user owes them */
@@ -71,6 +75,7 @@ class ExpenseShare extends Entity implements JsonSerializable {
 			'currency' => $this->getCurrency(),
 			'expenseId' => $this->getExpenseId(),
 			'payerShare' => $this->getPayerShare(),
+			'settlementId' => $this->getSettlementId(),
 		];
 	}
 }

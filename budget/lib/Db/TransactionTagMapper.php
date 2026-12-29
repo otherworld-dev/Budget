@@ -214,7 +214,8 @@ class TransactionTagMapper extends QBMapper {
 	}
 
 	/**
-	 * Get tag usage statistics (how many transactions use each tag)
+	 * Get tag usage statistics (how many transactions use each tag, on the
+	 * transaction itself or on a part of its split)
 	 *
 	 * @param string $userId
 	 * @return array<int, int> tagId => count
@@ -236,6 +237,30 @@ class TransactionTagMapper extends QBMapper {
 		foreach ($rows as $row) {
 			$stats[(int)$row['tag_id']] = (int)$row['usage_count'];
 		}
+
+		// On a part only: a tag on both the parts and the transaction is one use
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('st.tag_id')
+			->selectAlias($qb->createFunction('COUNT(DISTINCT s.transaction_id)'), 'usage_count')
+			->from('budget_split_tags', 'st')
+			->innerJoin('st', 'budget_tx_splits', 's', $qb->expr()->eq('st.split_id', 's.id'))
+			->innerJoin('s', 'budget_transactions', 't', $qb->expr()->eq('s.transaction_id', 't.id'))
+			->innerJoin('t', 'budget_accounts', 'a', $qb->expr()->eq('t.account_id', 'a.id'))
+			// From s: a join is written before the joins that hang off its left side
+			->leftJoin('s', $this->getTableName(), 'tt', $qb->expr()->andX(
+				$qb->expr()->eq('tt.transaction_id', 's.transaction_id'),
+				$qb->expr()->eq('tt.tag_id', 'st.tag_id')
+			))
+			->where($qb->expr()->eq('a.user_id', $qb->createNamedParameter($userId)))
+			->andWhere($qb->expr()->isNull('tt.id'))
+			->groupBy('st.tag_id');
+
+		$result = $qb->executeQuery();
+		foreach ($result->fetchAll() as $row) {
+			$tagId = (int)$row['tag_id'];
+			$stats[$tagId] = ($stats[$tagId] ?? 0) + (int)$row['usage_count'];
+		}
+		$result->closeCursor();
 
 		return $stats;
 	}
@@ -328,6 +353,13 @@ class TransactionTagMapper extends QBMapper {
 	}
 
 	/**
+	 * The part of that dated after the given day: what was saved lately.
+	 */
+	public function sumTransactionAmountsByTagSince(int $tagId, string $userId, ?int $accountId, string $after): float {
+		return $this->sumByTag([$tagId], $userId, $accountId, $after)[$tagId] ?? 0.0;
+	}
+
+	/**
 	 * The same for multiple tags at once, with no account linked.
 	 *
 	 * @param int[] $tagIds
@@ -351,7 +383,7 @@ class TransactionTagMapper extends QBMapper {
 	 * @param int[] $tagIds
 	 * @return array<int, float>
 	 */
-	private function sumByTag(array $tagIds, string $userId, ?int $accountId): array {
+	private function sumByTag(array $tagIds, string $userId, ?int $accountId, ?string $after = null): array {
 		$sums = [];
 		foreach ([false, true] as $ofParts) {
 			$qb = $this->db->getQueryBuilder();
@@ -382,6 +414,9 @@ class TransactionTagMapper extends QBMapper {
 				$qb->andWhere(ReportScope::splitParentPredicate($qb))
 					->andWhere('NOT EXISTS (SELECT 1 FROM ' . $qb->getTableName('budget_transaction_tags') . ' ttw'
 						. ' WHERE ttw.transaction_id = t.id AND ttw.tag_id = tt.tag_id)');
+			}
+			if ($after !== null) {
+				$qb->andWhere($qb->expr()->gt('t.date', $qb->createNamedParameter($after)));
 			}
 			$this->scopeGoalContribution($qb, $accountId);
 			$qb->groupBy('tt.tag_id');

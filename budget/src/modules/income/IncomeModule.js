@@ -157,6 +157,9 @@ export default class IncomeModule {
                 </div>
             `;
         }).join('');
+
+        // The new cards follow the tab that is open
+        this.filterIncome(document.querySelector('#income-view .income-tabs .tab-button.active')?.dataset.filter);
     }
 
     filterIncome(filter) {
@@ -170,7 +173,7 @@ export default class IncomeModule {
                     show = true;
                     break;
                 case 'expected':
-                    show = status === 'expected-soon' || status === 'upcoming' || status === 'overdue';
+                    show = status === 'expected-soon';
                     break;
                 case 'received':
                     show = status === 'received' || status === 'completed';

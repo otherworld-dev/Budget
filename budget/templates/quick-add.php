@@ -55,7 +55,7 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
 
         <div class="qa-form-group">
             <label for="qa-amount"><?php p($l->t('Amount')); ?></label>
-            <input type="number" id="qa-amount" step="0.01" min="0" required placeholder="0.00">
+            <input type="text" inputmode="decimal" id="qa-amount" required placeholder="0.00" autocomplete="off">
         </div>
 
         <div class="qa-form-group">
@@ -101,6 +101,7 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
         saving: <?php echo $js($l->t('Saving...')); ?>,
         save: <?php echo $js($l->t('Save Transaction')); ?>,
         saved: <?php echo $js($l->t('Transaction saved!')); ?>,
+        required: <?php echo $js($l->t('Please fill in all required fields')); ?>,
         saveFailed: <?php echo $js($l->t('Failed to save transaction')); ?>,
         readHint: <?php echo $js($l->t('Read receipt fills in the form from it for you to check, using the receipt scanning set up in Budget\'s Admin Settings.')); ?>,
         reading: <?php echo $js($l->t('Reading the receipt…')); ?>,
@@ -419,6 +420,27 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
     accountSelect.addEventListener('change', renderReceipt);
     form.addEventListener('reset', clearReceipt);
 
+    // Today where the user is; toISOString() gives the day in London
+    function localToday() {
+        var now = new Date();
+        return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+    }
+
+    // A number field takes a decimal comma in some browsers only, and pence
+    // at most. As in the main app's amount boxes (amountInput.js, not loaded
+    // here), the last separator is the decimal point and the rest is dropped.
+    var amountInput = document.getElementById('qa-amount');
+    amountInput.addEventListener('input', function() {
+        var text = amountInput.value;
+        var point = Math.max(text.lastIndexOf('.'), text.lastIndexOf(','));
+        var tidy = text.split('').map(function(c, i) {
+            return i === point ? '.' : (c >= '0' && c <= '9' ? c : '');
+        }).join('');
+        if (tidy !== text) {
+            amountInput.value = tidy;
+        }
+    });
+
     form.addEventListener('submit', function(e) {
         e.preventDefault();
         if (saving || reading) {
@@ -437,7 +459,7 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
         };
 
         if (!data.accountId || !data.amount || !data.description) {
-            showStatus('Please fill in all required fields', true);
+            showStatus(strings.required, true);
             return;
         }
 
@@ -478,7 +500,7 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
                 showStatus(strings.receiptNotAttached, true);
             }
             form.reset();
-            document.getElementById('qa-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('qa-date').value = localToday();
             filterCategories();
         })
         .catch(function(err) {

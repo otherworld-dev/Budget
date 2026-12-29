@@ -819,15 +819,15 @@ class SharedExpenseController extends Controller {
 	}
 
 	/**
-	 * Delete a settlement.
+	 * Undo a settlement: delete it and open the splits it settled again.
 	 *
 	 * @NoAdminRequired
 	 */
 	#[UserRateLimit(limit: 30, period: 60)]
 	public function destroySettlement(int $id): DataResponse {
 		try {
-			$this->service->deleteSettlement($id, $this->getEffectiveUserId());
-			return new DataResponse(['status' => 'deleted']);
+			$reopened = $this->service->deleteSettlement($id, $this->getEffectiveUserId());
+			return new DataResponse(['status' => 'deleted', 'reopened' => $reopened]);
 		} catch (DoesNotExistException $e) {
 			return $this->notFound($this->l->t('Settlement not found'));
 		} catch (\Exception $e) {

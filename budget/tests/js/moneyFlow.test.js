@@ -1,8 +1,8 @@
 /**
  * Coverage for the Money Flow (Sankey) report's pure data transform (#366).
  *
- * buildMoneyFlows() turns the two `categories/spending` responses (one per
- * transaction direction, netted and signed) into a flow graph: income
+ * buildMoneyFlows() turns the period's income and expenses by category
+ * (moneyFlowRows(), from the Income & Expenses report) into a flow graph: income
  * categories on the left into a central "Cash Flow" node, fanning back out
  * on the right into expense parent categories and -- where they have their
  * own spending -- their subcategories, with the income/expense gap becoming
@@ -17,7 +17,7 @@ vi.mock('@nextcloud/l10n', () => ({
         String(text).replace(/\{(\w+)\}/g, (m, k) => (k in params ? params[k] : m)),
 }));
 
-import { buildMoneyFlows, CENTER_KEY, SURPLUS_KEY, DEFICIT_KEY } from '../../src/modules/reports/moneyFlow.js';
+import { buildMoneyFlows, moneyFlowRows, CENTER_KEY, SURPLUS_KEY, DEFICIT_KEY } from '../../src/modules/reports/moneyFlow.js';
 
 const categories = [
     // Income tree: Salary has a Bonus subcategory; Freelance is standalone.
@@ -161,10 +161,60 @@ describe('buildMoneyFlows', () => {
         expect(result.totals.expenses).toBe(200);
     });
 
+    it('counts and draws a category however deep it is', () => {
+        const deep = [...categories, { id: 21, name: 'Groceries', type: 'expense', parentId: 20 }, { id: 22, name: 'Treats', type: 'expense', parentId: 21 }];
+
+        const result = buildMoneyFlows([], [{ categoryId: 22, spent: 8.8 }], deep);
+
+        expect(result.flows).toContainEqual({ from: CENTER_KEY, to: 'out:20', flow: 8.8 });
+        expect(result.flows).toContainEqual({ from: 'out:20', to: 'out:21', flow: 8.8 });
+        expect(result.flows).toContainEqual({ from: 'out:21', to: 'out:22', flow: 8.8 });
+        expect(result.totals.expenses).toBe(8.8);
+    });
+
     it('returns an empty flow graph and zero totals for no activity', () => {
         const result = buildMoneyFlows([], [], categories);
 
         expect(result.flows).toEqual([]);
         expect(result.totals).toEqual({ income: 0, expenses: 0, surplus: 0 });
+    });
+});
+
+describe('moneyFlowRows', () => {
+    const flows = (income, expenses) => {
+        const rows = moneyFlowRows({ income: { data: income }, expenses: { data: expenses } }, categories);
+        return buildMoneyFlows(rows.income, rows.expenses, categories);
+    };
+
+    it('takes refunds off what a category cost', () => {
+        const result = flows([{ id: 20, name: 'Food', total: 20.5 }], [{ id: 20, name: 'Food', total: 203.83 }]);
+
+        expect(result.flows).toContainEqual({ from: CENTER_KEY, to: 'out:20', flow: 183.33 });
+        expect(result.totals.surplus).toBe(-183.33);
+    });
+
+    it('gives money with no category a band on its side', () => {
+        const result = flows(
+            [{ id: 1, name: 'Salary', total: 100 }, { id: null, uncategorized: true, total: 40 }],
+            [{ id: null, uncategorized: true, total: 15 }]
+        );
+
+        expect(result.flows).toContainEqual({ from: 'in:none', to: CENTER_KEY, flow: 40 });
+        expect(result.flows).toContainEqual({ from: CENTER_KEY, to: 'out:none', flow: 15 });
+        expect(result.labels['out:none']).toBe('Uncategorized');
+        expect(result.totals.surplus).toBe(125);
+    });
+
+    it('leaves over what came in less what went out, whatever the rows are', () => {
+        const result = flows(
+            // More back on Food than it cost, and a category the viewer can't see
+            [{ id: 1, name: 'Salary', total: 100 }, { id: 20, name: 'Food', total: 30 }],
+            [{ id: 20, name: 'Food', total: 10 }, { id: 99, name: 'Theirs', total: 25 }]
+        );
+
+        expect(result.flows).toContainEqual({ from: 'in:own:20', to: CENTER_KEY, flow: 20 });
+        expect(result.flows).toContainEqual({ from: CENTER_KEY, to: 'out:own:99', flow: 25 });
+        expect(result.labels['out:own:99']).toBe('Theirs');
+        expect(result.totals.surplus).toBe(95);
     });
 });

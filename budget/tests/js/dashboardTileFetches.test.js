@@ -121,7 +121,7 @@ describe('Large Transactions', () => {
 
         await dash.loadWidgetData('largeTransactions', true);
 
-        expect(requested[0]).toContain('dateFrom=2026-07-25');
+        expect(requested[0]).toContain('dateFrom=2026-07-26');
         expect(requested[0]).toContain('dateTo=2026-08-24');
     });
 
@@ -144,7 +144,7 @@ describe('Weekly Spending', () => {
 
         await dash.loadWidgetData('weeklyTrend', true);
 
-        expect(requested[0]).toContain('startDate=2026-07-25');
+        expect(requested[0]).toContain('startDate=2026-07-26');
         expect(requested[0]).toContain('endDate=2026-08-24');
     });
 
@@ -160,7 +160,7 @@ describe('Weekly Spending', () => {
 
         await dash.loadWidgetData('weeklyTrend', true);
 
-        expect(dash.widgetData.weeklyTrend[0]).toMatchObject({ total: 300, days: 31 });
+        expect(dash.widgetData.weeklyTrend[0]).toMatchObject({ total: 300, days: 30 });
     });
 });
 
@@ -172,10 +172,10 @@ describe('Category Trends', () => {
 
         await dash.loadWidgetData('categoryTrends', true);
 
-        expect(requested[0]).toContain('startDate=2026-07-25');
+        expect(requested[0]).toContain('startDate=2026-07-26');
         expect(requested[0]).toContain('endDate=2026-08-24');
-        expect(requested[1]).toContain('startDate=2026-06-24');
-        expect(requested[1]).toContain('endDate=2026-07-24');
+        expect(requested[1]).toContain('startDate=2026-06-26');
+        expect(requested[1]).toContain('endDate=2026-07-25');
     });
 
     /**

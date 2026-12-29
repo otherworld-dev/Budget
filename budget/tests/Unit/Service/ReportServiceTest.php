@@ -285,6 +285,22 @@ class ReportServiceTest extends TestCase {
 		$this->service->exportReport('user1', 'summary', 'pdf', '2025-01-01', '2025-12-31');
 	}
 
+	public function testExportKeepsToTheTagsChosen(): void {
+		$this->exporter->method('export')->willReturn(['stream' => '', 'contentType' => 'text/csv', 'filename' => 'a.csv']);
+		$this->aggregator->expects($this->once())->method('generateSummaryWithComparison')
+			->with('user1', null, '2025-01-01', '2025-12-31', [7], false)->willReturn([]);
+		$this->aggregator->expects($this->once())->method('getCashFlowReport')
+			->with('user1', null, '2025-01-01', '2025-12-31', [7], false)->willReturn([]);
+		$this->calculator->expects($this->exactly(2))->method('getSpendingByCategory')
+			->with('user1', null, '2025-01-01', '2025-12-31', null, [7], false)->willReturn([]);
+		$this->calculator->expects($this->once())->method('getIncomeByCategory')
+			->with('user1', null, '2025-01-01', '2025-12-31', null, [7], false)->willReturn([]);
+
+		foreach (['summary', 'cashflow', 'spending', 'income-expense'] as $type) {
+			$this->service->exportReport('user1', $type, 'csv', '2025-01-01', '2025-12-31', tagIds: [7], includeUntagged: false);
+		}
+	}
+
 	public function testExportReportUnknownTypeThrows(): void {
 		$this->expectException(\InvalidArgumentException::class);
 		$this->service->exportReport('user1', 'invalid', 'csv', '2025-01-01', '2025-12-31');

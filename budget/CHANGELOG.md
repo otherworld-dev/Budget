@@ -23,6 +23,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Projected balances for later years.** The Bills Calendar report shows the projected balance for up to five years ahead, each year carrying on from the December before it. Asked for by @ramoud78 ([#501](https://github.com/otherworld-dev/Budget/discussions/501))
 - **Other SimpleFIN servers.** An administrator can list the servers bank sync may use besides simplefin.org, in the Admin Settings part of Budget's settings. They have to use https and a public host name. Requested by @alfierushby ([#514](https://github.com/otherworld-dev/Budget/issues/514))
 - **Category lists follow the transaction's type.** Choosing **Expense** lists only your expense categories and **Income** only your income ones, so two categories with the same name, such as Donations given and Donations received, can't be mixed up. The list changes as soon as the type does, in the transaction form, the category editor in the transactions list and Quick Add, both the dashboard tile and the standalone page, and a category of the other type is cleared. **No category** is there for both, a transfer still lists every category, and a transaction already filed under a category of the other type keeps it when you open it. Requested by @EtienneLavanant ([#497](https://github.com/otherworld-dev/Budget/issues/497))
+- **Save your filters.** **Save Filters...** on the Transactions page keeps the filters you have set under a name, and picking it from the list sets them all again. It replaces the **Save Preset** button, which never did anything.
+- **When a goal will be reached.** Each savings goal shows the date it will be reached at the pace of the last three months, and whether that is in time for its target date. If it is behind, it says how much a month is needed.
+- **The balance over time on the account page.** A chart of the balance for the last 30 days, 90 days or year.
+- **Full bank details.** **Show full details** on the account page shows the whole account number, IBAN and so on once you have confirmed your password.
+- **Undo a settlement.** A settlement can be undone from the contact's **Settlement History** tab, which opens the expenses it settled again. Settlements made before this version can only be removed, as there is no record of what they settled.
+- **Remove an asset value.** The asset page lists every value recorded, and one entered by mistake can be deleted.
+- **Change a scheduled pension contribution.** A schedule can now be edited, it no longer has to be deleted and added again.
 
 ### Changed
 - **A much smaller download.** The app package goes from about 20 MB to about 4 MB. It carried every font of the library that makes the PDFs, of which Budget uses two, and debugging files.
@@ -37,6 +44,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A transaction with two of the tags you filter by is exported once** in the CSV, not twice.
 - **Shared expenses in crypto keep their decimals.** Splits and settlements were rounded to two decimal places.
 - **A contact you owe in one currency and who owes you in another** now shows each amount in its own colour.
+- **Quick Add takes a decimal comma.** Typing 7,25 on the Quick Add page saved 725 in some browsers. It also takes the small amounts of a crypto account now, and keeps to today's date where you are after a save.
+- **A new interest rate goes to the account that is open.** After looking at one account with interest, **Add rate change** on another added the rate to the first one. **Track interest** is also kept when it is ticked while adding an account, and the interest is rounded instead of cut.
+- **Debts in credit.** Ticking **This account is in credit** on its own saved nothing, and changing a debt in credit to a normal account turned its balance negative. A credit card in credit shows its limit plus what you have paid over, not less.
+- **Account page.** The figures at the top follow when a transaction is added, changed or deleted, the opened date shows, mortgages and lines of credit are no longer labelled Unknown, and going past an agreed overdraft is what gets flagged, not using it.
+- **Bulk actions leave out rows you can't see.** Rows ticked before the filter was changed stayed selected, so **Delete** also took them. The selection is now cleared when the filter changes, and after each bulk action.
+- **The transaction list keeps up.** Changing an amount or date in the row updates the running balances and the total, pressing **Apply Filters** straight after typing uses what you typed, and a transaction moved to a future date becomes scheduled.
+- **Nothing is lost when copying or transferring.** Duplicating a transaction keeps its tags and reference, and a new transfer keeps its receipt and **Exclude from forecast**.
+- **Match All with a window of 0 days** looks for exact dates. It searched three days either way.
+- **Leaving a reconciliation saves the last tick.** A row ticked just before **Leave** was lost, and the warning about changing a reconciled transaction now also comes on the account page.
+- **Splitting a crypto transaction** works the remaining part out to all its decimals.
+- **The tag filter works on Spending by Category, Income & Expenses and Money Flow, and in exports.** It was on the page but did nothing there, so the whole amount was shown as if it belonged to the tag. It is hidden on the two reports that can't use it.
+- **Money Flow shows everything.** Categories three or more levels deep and money without a category were left out, so the surplus was too high.
+- **The list behind a chart slice adds up to the slice.** It also listed transfers and accounts left out of reports. The rows for each account in the Summary report leave out excluded categories, as its totals do.
+- **Dashboard tiles that never worked.** Large Transactions and Unmatched Transfers were always empty, Spending Velocity was always 0, and Reconciliation Status said every account was up to date. Payment Methods, Account Performance and Category Trends also showed the wrong figures.
+- **The PDF of the Income & Expenses report** failed on PostgreSQL and MySQL servers.
+- **A second tile of the same kind on the dashboard** can be moved, changed and removed after opening the dashboard unlocked, not only after locking and unlocking it.
+- **Dashboard layout.** The number of columns is kept after a reload, the two debt tiles stay once added, Account Income and Account Expenses can be added, and **Last 7 days** is seven days, not eight.
+- **The forecast follows changes at once.** A new transaction or bill took up to five minutes to show.
+- **Transfers between currencies use your own rate** when you have set one, and an amount going into a crypto account keeps its decimals.
+- **Rules can be switched on and off from the list.** It failed for every rule made in the rule builder. The preview also shows money going out as negative.
+- **Imports.** QIF files with the day first are read that way throughout, instead of mixing up day and month for the first twelve days. OFX names with an "&" in them come out right, and a CSV amount that isn't a number is reported instead of imported as 0.00. Files you have already imported are still recognised.
+- **Payoff order is the order the debts are paid off in**, comparing strategies follows the chosen scenario, and debt progress counts from what was owed when the plan was made active. Somebody exactly on plan was told they were behind.
+- **Assets.** A value entered for an earlier date no longer replaces the current value.
+- **Pensions.** The details show the balance, contribution, return and retirement age, and the retirement age of a defined benefit pension is saved.
+- **Boxes can be emptied again** on assets, pensions and savings goals. The old value came back.
+- **Categories.** Search finds subcategories under a collapsed parent, the account and period boxes of the category chart are back, and deleting a parent together with its subcategories no longer ends in an error.
+- **Bills, income and transfers.** The open tab stays filtered after a payment, **Expected Soon** lists only the income of the next 7 days, a bill split with a single part is refused instead of being dropped, and marking a transfer as paid can be undone.
+- **Bank sync says why SimpleFIN refused a connection**, instead of only that it failed.
+- **Most Used on the Tags page** is the tag on the most transactions. It was the first one in the list.
+- **Resetting the settings** no longer brings the release notes back up.
+- **Dark theme and phones.** The badges on the Rules and Exchange Rates pages can be read in the dark theme, and System Info fits a phone.
 
 ## [3.5.0] - 2026-12-05
 

@@ -26,6 +26,9 @@ class QifParser {
 	 */
 	private const TRANSACTION_SECTIONS = ['bank', 'cash', 'ccard', 'invst', 'oth a', 'oth l'];
 
+	/** Whether the file being read writes the day before the month */
+	private bool $dayFirst = false;
+
 	/**
 	 * Parse QIF content and return structured data with accounts and transactions.
 	 *
@@ -43,6 +46,7 @@ class QifParser {
 		// Normalize line endings
 		$content = str_replace(["\r\n", "\r"], "\n", $content);
 		$lines = explode("\n", $content);
+		$this->dayFirst = $this->isDayFirst($lines);
 
 		$accounts = [];
 		$currentAccount = null;
@@ -401,10 +405,34 @@ class QifParser {
 	}
 
 	/**
+	 * Whether a file's dates are day first: some day past the 12th comes
+	 * first and none comes second. Read one at a time, a British file's
+	 * 27/03 was 27 March while its 04/03 became 3 April.
+	 *
+	 * @param string[] $lines
+	 */
+	private function isDayFirst(array $lines): bool {
+		$dayFirst = false;
+		foreach ($lines as $line) {
+			$compact = preg_replace('/\s+/', '', str_replace("'", '/', $line));
+			if (preg_match('/^D(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.]\d{1,4}$/', $compact, $parts) !== 1) {
+				continue;
+			}
+			if ((int)$parts[2] > 12) {
+				return false;
+			}
+			$dayFirst = $dayFirst || (int)$parts[1] > 12;
+		}
+		return $dayFirst;
+	}
+
+	/**
 	 * Parse QIF date format.
 	 * Common formats: M/D/YY, M/D'YY, M/D/YYYY, D/M/YYYY, MM-DD-YYYY
+	 *
+	 * @param bool $dayFirst How to read a date whose day and month could each be either
 	 */
-	private function parseQifDate(string $date): string {
+	private function parseQifDate(string $date, bool $dayFirst = false): string {
 		$date = trim($date);
 
 		// Handle M/D'YY format (apostrophe separator for year)
@@ -429,8 +457,8 @@ class QifParser {
 			}
 
 			// Disambiguate based on which values are valid for month (1-12)
-			if ($first > 12 && $second <= 12) {
-				// First number > 12, must be D/M/Y format
+			if ($second <= 12 && ($first > 12 || $dayFirst)) {
+				// First number > 12, or the file's other dates say so: D/M/Y
 				[$month, $day] = [$second, $first];
 			} else {
 				// Second number > 12 means M/D/Y; when both could be a month,
@@ -486,7 +514,7 @@ class QifParser {
 		}
 
 		// parseQifDate blanks a date it cannot make sense of
-		$date = $this->parseQifDate($raw['date']);
+		$date = $this->parseQifDate($raw['date'], $this->dayFirst);
 		if ($date === '') {
 			return null;
 		}
@@ -532,7 +560,9 @@ class QifParser {
 		}
 
 		// Generate a unique ID based on transaction data
-		$transaction['id'] = $this->generateTransactionId($transaction);
+		// The date goes in as it was read before the rest of the file was asked
+		// about the order, so a file imported before is still recognised
+		$transaction['id'] = $this->generateTransactionId(['date' => $this->parseQifDate($raw['date'])] + $transaction);
 
 		return $transaction;
 	}

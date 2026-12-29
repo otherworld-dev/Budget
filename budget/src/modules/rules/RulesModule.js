@@ -1002,7 +1002,7 @@ export default class RulesModule {
             row.innerHTML = `
                 <td>${dom.escapeHtml(this.formatDate(match.date))}</td>
                 <td>${this._ruleRowDescription(match)}</td>
-                <td class="${match.amount >= 0 ? 'amount-positive' : 'amount-negative'}">${this.formatCurrency(match.amount)}</td>
+                ${this._ruleAmountCell(match)}
                 <td>${categoryName}</td>
             `;
             tbody.appendChild(row);
@@ -1026,6 +1026,12 @@ export default class RulesModule {
         return category
             ? dom.escapeHtml(category.name)
             : `<em>${dom.escapeHtml(t('budget', 'Uncategorized'))}</em>`;
+    }
+
+    /** The Amount cell: amounts are stored unsigned, the type says which way. */
+    _ruleAmountCell(row) {
+        const amount = row.type === 'debit' ? 0 - Number(row.amount) : Number(row.amount);
+        return `<td class="${amount >= 0 ? 'amount-positive' : 'amount-negative'}">${this.formatCurrency(amount)}</td>`;
     }
 
     /**
@@ -1232,7 +1238,7 @@ export default class RulesModule {
             row.innerHTML = `
                 <td>${dom.escapeHtml(this.formatDate(item.date))}</td>
                 <td>${this._ruleRowDescription(item)}</td>
-                <td class="${item.amount >= 0 ? 'amount-positive' : 'amount-negative'}">${this.formatCurrency(item.amount)}</td>
+                ${this._ruleAmountCell(item)}
                 <td>${categoryName}</td>
             `;
             tbody.appendChild(row);
@@ -1699,10 +1705,7 @@ export default class RulesModule {
 
             await apiFetch(`/apps/budget/api/import-rules/${ruleId}`, {
                 method: 'PUT',
-                body: {
-                    ...rule,
-                    active: active
-                },
+                body: { active },
                 errorMessage: 'Failed to update rule',
             });
 
@@ -1714,6 +1717,7 @@ export default class RulesModule {
             if (row) {
                 row.classList.toggle('inactive', !active);
             }
+            this.updateRulesSummary();
 
             showSuccess(active ? t('budget', 'Rule enabled') : t('budget', 'Rule disabled'));
         } catch (error) {

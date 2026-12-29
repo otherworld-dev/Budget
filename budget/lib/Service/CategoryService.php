@@ -764,15 +764,15 @@ class CategoryService extends AbstractCrudService {
 	 * @param bool $forBudget the figures are set against budgets, so accounts
 	 *                        left out of budgets don't count (#503)
 	 */
-	public function getAllCategorySpending(string $userId, string $startDate, string $endDate, ?array $visibleAccountIds = null, string $transactionType = 'debit', bool $forBudget = false): array {
+	public function getAllCategorySpending(string $userId, string $startDate, string $endDate, ?array $visibleAccountIds = null, string $transactionType = 'debit', bool $forBudget = false, ?int $accountId = null): array {
 		$query = fn (?array $accountIds): array => $this->transactionMapper->getSpendingSummary(
-			$userId, $startDate, $endDate,
+			$userId, $startDate, $endDate, $accountId,
 			visibleAccountIds: $accountIds,
 			transactionType: $transactionType,
 			netOpposite: true,
 			forBudget: $forBudget
 		);
-		if ($this->currencyTotals === null) {
+		if ($this->currencyTotals === null || $accountId !== null) {
 			$summary = $query($visibleAccountIds);
 		} else {
 			$summary = $this->currencyTotals->rowsInBase($userId, $visibleAccountIds, $query, ['id'], ['total'], ['count']);

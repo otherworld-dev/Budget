@@ -483,10 +483,13 @@ export default class BillsModule {
                 </div>
             `;
         }).join('');
+
+        // The new cards follow the tab that is open
+        this.filterBills(document.querySelector('#bills-view .bills-tabs .tab-button.active')?.dataset.filter);
     }
 
     filterBills(filter) {
-        const billCards = document.querySelectorAll('.bill-card');
+        const billCards = document.querySelectorAll('#bills-list .bill-card');
         billCards.forEach(card => {
             const status = card.dataset.status;
             let show = false;
@@ -604,9 +607,9 @@ export default class BillsModule {
         }
 
         // Bills filter tabs
-        document.querySelectorAll('.bills-tabs .tab-button').forEach(tab => {
+        document.querySelectorAll('#bills-view .bills-tabs .tab-button').forEach(tab => {
             tab.addEventListener('click', (e) => {
-                document.querySelectorAll('.bills-tabs .tab-button').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('#bills-view .bills-tabs .tab-button').forEach(el => el.classList.remove('active'));
                 e.target.classList.add('active');
                 this.filterBills(e.target.dataset.filter);
             });
@@ -1152,7 +1155,6 @@ export default class BillsModule {
             return null;
         }
         const rows = document.querySelectorAll('.bill-split-row');
-        if (rows.length < 2) return null;
 
         const splits = [];
         rows.forEach(row => {
@@ -1165,7 +1167,7 @@ export default class BillsModule {
                 });
             }
         });
-        return splits.length >= 2 ? splits : null;
+        return splits;
     }
 
     /** One at a time: a double click created two (see utils/submitGuard.js) */
@@ -1221,6 +1223,12 @@ export default class BillsModule {
                 billData.dueDay = day;
                 billData.dueMonth = month;
             }
+        }
+
+        // The bill was saved without its split, and said to be created
+        if (billData.splitTemplate && billData.splitTemplate.length < 2) {
+            showWarning(t('budget', 'A split needs at least two parts with an amount.'));
+            return;
         }
 
         // When splits are defined, clear categoryId (splits define their own)

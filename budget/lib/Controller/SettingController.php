@@ -97,6 +97,10 @@ class SettingController extends Controller {
 	/** What the run-out alert remembers between its checks (RunwayAlertService) */
 	private const RUNWAY_ALERT_STATE = [RunwayAlertService::BASELINE_KEY, RunwayAlertService::CHECKS_KEY];
 
+	private const SAVED_FILTERS_KEY = 'transaction_saved_filters';
+	private const MAX_SAVED_FILTERS = 50;
+	private const SAVED_FILTERS_BYTES = 60000;
+
 	/**
 	 * Keys the web app saves beyond those with a default. Together with
 	 * DEFAULTS they are the only keys a client may write: the rest belong to
@@ -108,6 +112,7 @@ class SettingController extends Controller {
 	private const CLIENT_KEYS = [
 		'dashboard_grid_columns',
 		'transaction_columns_visible',
+		self::SAVED_FILTERS_KEY,
 		'whats_new_seen',
 		// The Settings page's "Skip Duplicate Transactions" switch did
 		// nothing and is gone; nothing reads the key. Still accepted, and
@@ -238,6 +243,9 @@ class SettingController extends Controller {
 				if (!self::isClientKey((string)$key)) {
 					return $this->refusedKey((string)$key);
 				}
+				if (self::isRefusedSavedFilters((string)$key, $data[$key])) {
+					return $this->invalidSavedFilters();
+				}
 			}
 			// Same again for the colour settings, so a bad one saves nothing
 			foreach ($data as $key => $value) {
@@ -320,6 +328,9 @@ class SettingController extends Controller {
 			if (!self::isClientKey($key)) {
 				return $this->refusedKey($key);
 			}
+			if (self::isRefusedSavedFilters($key, $value)) {
+				return $this->invalidSavedFilters();
+			}
 			try {
 				$value = $this->validatedSetting($key, $value);
 			} catch (\InvalidArgumentException $e) {
@@ -388,6 +399,22 @@ class SettingController extends Controller {
 			return (string)BillService::matchWindowDays(is_scalar($value) ? (string)$value : null);
 		}
 		return $value;
+	}
+
+	/**
+	 * The saved filters are the page's own JSON: only its shape and size are
+	 * checked (src/utils/savedFilters.js has the same limits).
+	 */
+	private static function isRefusedSavedFilters(string $key, mixed $value): bool {
+		if ($key !== self::SAVED_FILTERS_KEY) {
+			return false;
+		}
+		$saved = is_string($value) && strlen($value) <= self::SAVED_FILTERS_BYTES ? json_decode($value, true) : null;
+		return !is_array($saved) || !array_is_list($saved) || count($saved) > self::MAX_SAVED_FILTERS;
+	}
+
+	private function invalidSavedFilters(): DataResponse {
+		return new DataResponse(['error' => $this->l->t('Invalid saved filters')], Http::STATUS_BAD_REQUEST);
 	}
 
 	private function invalidColourSetting(): DataResponse {
@@ -566,7 +593,9 @@ class SettingController extends Controller {
 	public function reset(): DataResponse {
 		try {
 			$this->leaveImportFilesAlone('');
-			$deleted = $this->mapper->deleteAll($this->getEffectiveUserId(), [...self::HIDDEN_KEYS, ...self::RUNWAY_ALERT_STATE]);
+			// Without its last-seen version, What's new would pop up again
+			$kept = [...self::HIDDEN_KEYS, ...self::RUNWAY_ALERT_STATE, 'whats_new_seen'];
+			$deleted = $this->mapper->deleteAll($this->getEffectiveUserId(), $kept);
 
 			return new DataResponse([
 				'message' => $this->l->t('All settings reset to defaults'),

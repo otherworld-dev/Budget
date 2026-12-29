@@ -48,19 +48,8 @@ class DebtScenarioService extends AbstractCrudService {
 		$scenario->setIsActive(false);
 
 		// Snapshot current total debt for progress tracking
-		if (!empty($params['selectedDebtIds'])) {
-			$debts = $this->payoffService->getDebts($userId);
-			$total = 0;
-			foreach ($debts as $debt) {
-				if (in_array($debt->getId(), $params['selectedDebtIds'])) {
-					$total += abs((float)$debt->getBalance());
-				}
-			}
-			$scenario->setOriginalTotalDebt($total);
-		} else {
-			$summary = $this->payoffService->getSummary($userId);
-			$scenario->setOriginalTotalDebt(abs($summary['totalBalance']));
-		}
+		$summary = $this->payoffService->getSummary($userId, ($params['selectedDebtIds'] ?? null) ?: null);
+		$scenario->setOriginalTotalDebt(abs($summary['totalBalance']));
 
 		$this->setTimestamps($scenario, true);
 
@@ -101,22 +90,12 @@ class DebtScenarioService extends AbstractCrudService {
 		$scenario = $this->mapper->find($id, $userId);
 
 		// Snapshot current total debt, respecting selectedDebtIds if set
-		$parsedIds = $scenario->getParsedSelectedDebtIds();
-		if (!empty($parsedIds)) {
-			$debts = $this->payoffService->getDebts($userId);
-			$total = 0;
-			foreach ($debts as $debt) {
-				if (in_array($debt->getId(), $parsedIds)) {
-					$total += abs((float)$debt->getBalance());
-				}
-			}
-			$scenario->setOriginalTotalDebt($total);
-		} else {
-			$summary = $this->payoffService->getSummary($userId);
-			$scenario->setOriginalTotalDebt(abs($summary['totalBalance']));
-		}
+		$summary = $this->payoffService->getSummary($userId, $scenario->getParsedSelectedDebtIds() ?: null);
+		$scenario->setOriginalTotalDebt(abs($summary['totalBalance']));
 		$scenario->setIsActive(true);
-		$scenario->setUpdatedAt(date('Y-m-d H:i:s'));
+		$now = date('Y-m-d H:i:s');
+		$scenario->setActivatedAt($now);
+		$scenario->setUpdatedAt($now);
 
 		return $this->mapper->update($scenario);
 	}

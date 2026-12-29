@@ -152,6 +152,16 @@ describe('account form liability sign (#353)', () => {
         expect(document.getElementById('account-balance').value).toBe('-800.00');
     });
 
+    it('keeps the money of a debt in credit when it becomes an asset', () => {
+        prefill({ type: 'loan', openingBalance: 60, balance: 60, liabilityInCredit: true });
+        document.getElementById('account-type').value = 'savings';
+
+        mod.renderLiabilityBalanceControl();
+
+        expect(document.getElementById('account-opening-balance').value).toBe('60');
+        expect(document.getElementById('account-balance').value).toBe('60.00');
+    });
+
     it('converts back when the type flips from liability to asset', () => {
         prefill({ type: 'mortgage', openingBalance: -1000, balance: -800 });
         mod.renderLiabilityBalanceControl();

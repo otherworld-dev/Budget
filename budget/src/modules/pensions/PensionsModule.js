@@ -9,9 +9,11 @@ import { confirmDialog } from '../../utils/dialogs.js';
 import { setDateValue } from '../../utils/datepicker.js';
 import Chart from '../../utils/chart.js';
 import { apiFetch } from '../../utils/api.js';
-import { openAccounts } from '../../utils/accounts.js';
+import { openAccounts, selectAccountValue } from '../../utils/accounts.js';
+import { selectPossiblyUnavailable } from '../../utils/formSelects.js';
 import { showLoading, showLoadError } from '../../utils/loading.js';
 import { semanticColour } from '../../utils/amountColours.js';
+import { rateToPercent } from '../../utils/money.js';
 
 /**
  * What a scheduled contribution's row shows. A manual schedule whose date
@@ -377,9 +379,13 @@ export default class PensionsModule {
         if (recurringList) {
             recurringList.onclick = (e) => {
                 const postBtn = e.target.closest('.recurring-post-btn');
+                const editBtn = e.target.closest('.recurring-edit-btn');
                 const deleteBtn = e.target.closest('.recurring-delete-btn');
                 if (postBtn) {
                     this.postRecurringNow(parseInt(postBtn.dataset.id, 10));
+                } else if (editBtn) {
+                    const id = parseInt(editBtn.dataset.id, 10);
+                    this.showRecurringModal((this.recurringSchedules || []).find(s => s.id === id));
                 } else if (deleteBtn) {
                     this.deleteRecurring(parseInt(deleteBtn.dataset.id, 10));
                 }
@@ -425,15 +431,15 @@ export default class PensionsModule {
             document.getElementById('pension-currency').value = pension.currency || formatters.getPrimaryCurrency(this.app.accounts, this.settings);
 
             if (pension.isDefinedContribution) {
-                document.getElementById('pension-balance').value = pension.currentBalance || '';
-                document.getElementById('pension-monthly').value = pension.monthlyContribution || '';
-                document.getElementById('pension-return').value = pension.expectedReturnRate ? (pension.expectedReturnRate * 100) : '';
+                document.getElementById('pension-balance').value = pension.currentBalance ?? '';
+                document.getElementById('pension-monthly').value = pension.monthlyContribution ?? '';
+                document.getElementById('pension-return').value = pension.expectedReturnRate !== null && pension.expectedReturnRate !== undefined ? rateToPercent(pension.expectedReturnRate) : '';
                 document.getElementById('pension-retirement-age').value = pension.retirementAge || '';
                 const targetEl = document.getElementById('pension-target');
                 if (targetEl) targetEl.value = pension.projectionTarget || '';
             } else {
-                document.getElementById('pension-income').value = pension.annualIncome || '';
-                document.getElementById('pension-transfer').value = pension.transferValue || '';
+                document.getElementById('pension-income').value = pension.annualIncome ?? '';
+                document.getElementById('pension-transfer').value = pension.transferValue ?? '';
                 document.getElementById('pension-db-retirement-age').value = pension.retirementAge || '';
             }
 
@@ -502,7 +508,7 @@ export default class PensionsModule {
         } else {
             data.annualIncome = formData.get('annualIncome') ? parseFloat(formData.get('annualIncome')) : null;
             data.transferValue = formData.get('transferValue') ? parseFloat(formData.get('transferValue')) : null;
-            data.retirementAge = formData.get('retirementAge') ? parseInt(formData.get('retirementAge'), 10) : null;
+            data.retirementAge = formData.get('dbRetirementAge') ? parseInt(formData.get('dbRetirementAge'), 10) : null;
         }
 
         try {
@@ -584,6 +590,14 @@ export default class PensionsModule {
         } else {
             valueEl.textContent = '--';
         }
+        const money = amount => (amount === null || amount === undefined ? '--' : formatters.formatCurrency(amount, currency, this.settings));
+        const isDC = pension.isDefinedContribution;
+        document.getElementById('pension-detail-balance').textContent = isDC ? money(pension.currentBalance) : '--';
+        document.getElementById('pension-detail-contribution').textContent = isDC ? money(pension.monthlyContribution) : '--';
+        document.getElementById('pension-detail-return').textContent = isDC && pension.expectedReturnRate !== null && pension.expectedReturnRate !== undefined
+            ? `${rateToPercent(pension.expectedReturnRate)}%`
+            : '--';
+        document.getElementById('pension-detail-age').textContent = pension.retirementAge || '--';
 
         panel.style.display = 'flex';
 
@@ -1126,6 +1140,7 @@ export default class PensionsModule {
                     </div>
                     <div class="recurring-actions">
                         ${postButton}
+                        <button class="icon-button recurring-edit-btn" data-id="${s.id}" title="${t('budget', 'Edit')}" aria-label="${t('budget', 'Edit')}"><span class="icon-rename" aria-hidden="true"></span></button>
                         <button class="icon-button recurring-delete-btn" data-id="${s.id}" title="${t('budget', 'Delete')}" aria-label="${t('budget', 'Delete')}"><span class="icon-delete" aria-hidden="true"></span></button>
                     </div>
                 </div>
@@ -1133,13 +1148,27 @@ export default class PensionsModule {
         }).join('');
     }
 
-    showRecurringModal() {
+    /** @param {object|null} schedule The one to change, or none for a new one */
+    showRecurringModal(schedule = null) {
         if (!this.currentPension) return;
+        this._editedRecurring = schedule;
         const modal = document.getElementById('pension-recurring-modal');
         document.getElementById('pension-recurring-form').reset();
         document.getElementById('recurring-pension-id').value = this.currentPension.id;
+        document.getElementById('recurring-id').value = schedule?.id ?? '';
         this._populateAccountSelect('recurring-source-account', t('budget', 'Not from a tracked account'));
-        setDateValue('recurring-next-date', formatters.getTodayDateString());
+        setDateValue('recurring-next-date', schedule?.nextDueDate ?? formatters.getTodayDateString());
+        if (schedule) {
+            document.getElementById('recurring-amount').value = schedule.amount;
+            document.getElementById('recurring-frequency').value = schedule.frequency;
+            document.getElementById('recurring-note').value = schedule.note || '';
+            modal.querySelector('[name="autoPostEnabled"]').checked = !!schedule.autoPostEnabled;
+            // One that has closed since, or is no longer shared, stays picked
+            const select = document.getElementById('recurring-source-account');
+            if (!selectAccountValue(select, this.app.accounts, schedule.sourceAccountId)) {
+                selectPossiblyUnavailable(select, schedule.sourceAccountId);
+            }
+        }
         modal.style.display = 'flex';
     }
 
@@ -1154,19 +1183,31 @@ export default class PensionsModule {
     async _saveRecurring(form) {
         const formData = new FormData(form);
         const pensionId = formData.get('pensionId');
-        const sourceAccountId = formData.get('sourceAccountId');
+        const recurId = formData.get('recurId');
+        const edited = recurId ? this._editedRecurring : null;
+        // Not from formData, which leaves out a disabled (unavailable) option
+        const sourceAccountId = parseInt(form.querySelector('[name="sourceAccountId"]').value, 10) || null;
+        const body = {
+            amount: parseFloat(formData.get('amount')),
+            frequency: formData.get('frequency'),
+            nextDueDate: formData.get('nextDueDate'),
+            sourceAccountId,
+            autoPostEnabled: !!form.querySelector('[name="autoPostEnabled"]')?.checked,
+            note: formData.get('note') || null,
+        };
+        if (edited) {
+            // A date sent starts the schedule again from there, so only one
+            // the user changed is; the server moves it for a new frequency
+            if (body.nextDueDate === edited.nextDueDate) delete body.nextDueDate;
+            if (sourceAccountId === (edited.sourceAccountId ?? null)) delete body.sourceAccountId;
+        }
 
         try {
-            await apiFetch(`/apps/budget/api/pensions/${pensionId}/recurring`, {
-                method: 'POST',
-                body: {
-                    amount: parseFloat(formData.get('amount')),
-                    frequency: formData.get('frequency'),
-                    nextDueDate: formData.get('nextDueDate'),
-                    sourceAccountId: sourceAccountId ? parseInt(sourceAccountId, 10) : null,
-                    autoPostEnabled: !!form.querySelector('[name="autoPostEnabled"]')?.checked,
-                    note: formData.get('note') || null
-                },
+            await apiFetch(edited
+                ? `/apps/budget/api/pensions/recurring/${edited.id}`
+                : `/apps/budget/api/pensions/${pensionId}/recurring`, {
+                method: edited ? 'PUT' : 'POST',
+                body,
                 errorMessage: t('budget', 'Failed to save recurring contribution'),
             });
             this.closeRecurringModal();

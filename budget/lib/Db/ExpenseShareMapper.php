@@ -159,6 +159,21 @@ class ExpenseShareMapper extends QBMapper {
 	}
 
 	/**
+	 * The splits a settlement settled.
+	 *
+	 * @return ExpenseShare[]
+	 */
+	public function findBySettlement(int $settlementId, string $userId): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('*')
+			->from($this->getTableName())
+			->where($qb->expr()->eq('settlement_id', $qb->createNamedParameter($settlementId, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)));
+
+		return $this->findEntities($qb);
+	}
+
+	/**
 	 * Find unsettled shares for a specific contact.
 	 *
 	 * @return ExpenseShare[]

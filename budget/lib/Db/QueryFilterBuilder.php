@@ -87,7 +87,7 @@ class QueryFilterBuilder {
 		// the parent plus all its subcategories, #317)
 		if (!empty($filters['category'])) {
 			if ($filters['category'] === 'uncategorized') {
-				$qb->andWhere($qb->expr()->isNull("{$alias}.category_id"));
+				$noCategory = $qb->expr()->isNull("{$alias}.category_id");
 				// A split parent's own category is deliberately cleared when
 				// the transaction is split (the categories move to the split
 				// rows), so "category_id IS NULL" alone matches every split
@@ -98,10 +98,24 @@ class QueryFilterBuilder {
 				// (is_split predates its own default) that HAS parts, and
 				// inline categorisation from this very list is how rows
 				// carrying both a category and parts get minted (#360).
-				$qb->andWhere($qb->expr()->orX(
+				$notSplit = $qb->expr()->orX(
 					$qb->expr()->eq("{$alias}.is_split", $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL)),
 					'NOT ' . self::hasSplitPartsExpr($qb, $alias)
-				));
+				);
+				if (empty($filters['inReports'])) {
+					$qb->andWhere($noCategory)->andWhere($notSplit);
+				} else {
+					// A report counts a split's part with no category as
+					// uncategorised money, so the list behind it shows the split
+					$qb->andWhere($qb->expr()->orX(
+						$qb->expr()->andX($noCategory, $notSplit),
+						$qb->expr()->andX(
+							ReportScope::splitParentPredicate($qb, $alias),
+							'EXISTS (SELECT 1 FROM ' . $qb->getTableName('budget_tx_splits') . ' bsu'
+								. ' WHERE bsu.transaction_id = ' . $alias . '.id AND bsu.category_id IS NULL)'
+						)
+					));
+				}
 			} else {
 				$ids = self::parseCategoryIds($filters['category']);
 				if (count($ids) > 1) {
@@ -315,10 +329,32 @@ class QueryFilterBuilder {
 					. ' WHERE bsp.transaction_id = ' . $alias . '.id AND bst.tag_id IN (' . $tagIds . ')'
 					. ($categoryIds === [] ? '' : ' AND bsp.category_id IN (' . implode(', ', $categoryIds) . ')')
 					. ')';
-				$qb->andWhere($qb->expr()->orX(
+				$tagged = $qb->expr()->orX(
 					$onWhole,
 					$qb->expr()->andX($onPart, ReportScope::splitParentPredicate($qb, $alias))
-				));
+				);
+				if (!empty($filters['inReports']) && !empty($filters['includeUntagged'])) {
+					$untaggedPart = 'EXISTS (SELECT 1 FROM ' . $qb->getTableName('budget_tx_splits') . ' bsq'
+						. ' WHERE bsq.transaction_id = ' . $alias . '.id AND ' . ReportScope::partUntagged($qb, 'bsq')
+						. ($categoryIds === [] ? '' : ' AND bsq.category_id IN (' . implode(', ', $categoryIds) . ')')
+						. ')';
+					$tagged = $qb->expr()->orX($tagged, $qb->expr()->andX(
+						ReportScope::wholeUntagged($qb),
+						$qb->expr()->orX(ReportScope::directRowPredicate($qb, $alias), $untaggedPart)
+					));
+				}
+				$qb->andWhere($tagged);
+			}
+		}
+
+		// The list behind a report's slice: only what the reports count, so
+		// that it adds up to the slice. With no single account, as there,
+		// transfers and accounts left out of reports don't count.
+		if (!empty($filters['inReports'])) {
+			ReportScope::excludeScheduledFuture($qb, $alias, $filters['today'] ?? null);
+			if (empty($filters['accountId'])) {
+				ReportScope::excludeReportExcludedAccounts($qb);
+				$qb->andWhere($qb->expr()->isNull("{$alias}.linked_transaction_id"));
 			}
 		}
 	}

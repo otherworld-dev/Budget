@@ -1277,6 +1277,9 @@ class TransactionMapper extends QBMapper {
 	 * @param int[]|null $visibleAccountIds If provided, scope by account IDs instead of userId (for shared access)
 	 */
 	public function findWithFilters(string $userId, array $filters, int $limit, int $offset, ?array $visibleAccountIds = null): array {
+		if (!empty($filters['inReports'])) {
+			$filters['today'] = $this->reportToday($userId);
+		}
 		// Main query
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('t.*')
@@ -1337,6 +1340,9 @@ class TransactionMapper extends QBMapper {
 	 * @return int[]
 	 */
 	public function findOrderedIdsWithFilters(string $userId, array $filters, ?array $visibleAccountIds = null): array {
+		if (!empty($filters['inReports'])) {
+			$filters['today'] = $this->reportToday($userId);
+		}
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('t.id')
 			->from($this->getTableName(), 't')
@@ -1468,6 +1474,9 @@ class TransactionMapper extends QBMapper {
 	 * @return array{ids: int[], billCount: int}
 	 */
 	public function findIdsWithFilters(string $userId, array $filters, ?array $visibleAccountIds = null): array {
+		if (!empty($filters['inReports'])) {
+			$filters['today'] = $this->reportToday($userId);
+		}
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('t.id', 't.bill_id')
 			->from($this->getTableName(), 't')

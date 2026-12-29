@@ -998,4 +998,19 @@ class PensionServiceTest extends TestCase {
 		$c->setSourceAccountId($accountId);
 		return $c;
 	}
+
+	public function testUpdateEmptiesTheFieldsNamed(): void {
+		$pension = $this->makePension();
+		$pension->setProvider('Aviva');
+		$pension->setProjectionTarget(300000.0);
+		$this->pensionMapper->method('find')->willReturn($pension);
+		$this->pensionMapper->method('update')->willReturnArgument(0);
+
+		$this->service->update(1, 'user1', clear: ['provider', 'monthlyContribution', 'projectionTarget']);
+
+		$this->assertNull($pension->getProvider());
+		$this->assertNull($pension->getMonthlyContribution());
+		$this->assertNull($pension->getProjectionTarget());
+		$this->assertSame(0.05, $pension->getExpectedReturnRate(), 'not named, so kept');
+	}
 }

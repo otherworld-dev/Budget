@@ -365,7 +365,7 @@ final class ReportScope {
 	 * tag to its payments, and those rows were neither tagged nor untagged:
 	 * every filtered report lost them.
 	 */
-	private static function wholeUntagged(IQueryBuilder $qb): string {
+	public static function wholeUntagged(IQueryBuilder $qb): string {
 		$tagTable = $qb->getTableName('budget_transaction_tags');
 		$tags = $qb->getTableName('budget_tags');
 		return "NOT EXISTS (SELECT 1 FROM {$tagTable} btu INNER JOIN {$tags} btg ON btg.id = btu.tag_id WHERE btu.transaction_id = t.id)";
@@ -382,7 +382,7 @@ final class ReportScope {
 	}
 
 	/** NOT EXISTS: the split part under $alias carries no tag of its own. */
-	private static function partUntagged(IQueryBuilder $qb, string $alias): string {
+	public static function partUntagged(IQueryBuilder $qb, string $alias): string {
 		$partTags = $qb->getTableName('budget_split_tags');
 		$tags = $qb->getTableName('budget_tags');
 		return "NOT EXISTS (SELECT 1 FROM {$partTags} bsu INNER JOIN {$tags} bsg ON bsg.id = bsu.tag_id WHERE bsu.split_id = {$alias}.id)";

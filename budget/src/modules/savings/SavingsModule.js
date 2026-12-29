@@ -14,6 +14,52 @@ import { pickableAccounts, accountOptionLabel, selectAccountValue } from '../../
 import { showLoading, showLoadError } from '../../utils/loading.js';
 import { apiFetch, ApiError } from '../../utils/api.js';
 
+/**
+ * What a goal's card says about when it will be reached (GoalsService::
+ * forecastFor()), as plain text; '' for one already reached.
+ *
+ * @param {object} goal
+ * @param {object} settings
+ * @returns {string}
+ */
+export function goalForecastText(goal, settings) {
+    const forecast = goal.forecast;
+    if (!forecast || forecast.status === 'reached') {
+        return '';
+    }
+    const plain = [undefined, { escape: false, sanitize: false }];
+    const money = (amount) => formatters.formatCurrency(amount, null, settings);
+    const needed = forecast.monthlyNeeded;
+
+    // One whose target date has passed is behind, whatever was saved
+    if (!(forecast.monthlyRate > 0)) {
+        return needed
+            ? t('budget', 'Nothing saved lately. {amount} a month is needed to reach it in time.', { amount: money(needed) }, ...plain)
+            : t('budget', 'Nothing saved lately, so there is no forecast.');
+    }
+
+    const params = {
+        amount: money(forecast.monthlyRate),
+        date: forecast.projectedDate ? formatters.formatDate(forecast.projectedDate, settings) : '',
+        needed: needed ? money(needed) : '',
+    };
+    if (!forecast.projectedDate) {
+        return t('budget', 'At {amount} a month it is a very long way off.', params, ...plain);
+    }
+    switch (forecast.status) {
+    case 'ahead':
+        return t('budget', 'Ahead: {date} at {amount} a month.', params, ...plain);
+    case 'on_track':
+        return t('budget', 'On track: {date} at {amount} a month.', params, ...plain);
+    case 'behind':
+        return needed
+            ? t('budget', 'Behind: {date} at {amount} a month, {needed} a month is needed.', params, ...plain)
+            : t('budget', 'Behind: {date} at {amount} a month.', params, ...plain);
+    default:
+        return t('budget', 'Reached by {date} at {amount} a month.', params, ...plain);
+    }
+}
+
 export default class SavingsModule {
     constructor(app) {
         this.app = app;
@@ -132,6 +178,8 @@ export default class SavingsModule {
                 ? `<span class="goal-shared-badge" title="${dom.escapeHtml(t('budget', 'Shared by {owner}', { owner }, undefined, { escape: false, sanitize: false }))}"><span class="icon-shared"></span> ${t('budget', 'Shared')}</span>`
                 : '';
 
+            const forecastText = isCompleted ? '' : goalForecastText(goal, this.settings);
+
             return `
                 <div class="goal-card ${isCompleted ? 'completed' : ''}" data-goal-id="${goal.id}">
                     <div class="goal-card-header">
@@ -160,6 +208,8 @@ export default class SavingsModule {
                             <span class="goal-target-amount">${t('budget', 'of {amount}', { amount: formatters.formatCurrency(target, null, this.settings) })}</span>
                         </div>
                     </div>
+
+                    ${forecastText ? `<p class="goal-forecast ${goal.forecast.status}" title="${dom.escapeHtml(t('budget', 'From what was saved in the last three months'))}">${dom.escapeHtml(forecastText)}</p>` : ''}
 
                     <div class="goal-footer">
                         ${targetDateText ? `<span class="goal-target-date"><span class="icon-calendar-dark"></span> ${targetDateText}</span>` : '<span></span>'}

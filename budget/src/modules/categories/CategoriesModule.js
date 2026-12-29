@@ -147,8 +147,8 @@ export default class CategoriesModule {
         }
         this.categoryEventListenersSetup = true;
 
-        // Tab switching
-        document.querySelectorAll('.tab-button').forEach(btn => {
+        // Tab switching (only this page's: Bills and Transfers have tabs too)
+        document.querySelectorAll('.categories-tabs .tab-button').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 const type = e.currentTarget.dataset.tab;
                 this.switchCategoryType(type);
@@ -351,6 +351,10 @@ export default class CategoriesModule {
         // Setup event listeners for category items
         this.setupCategoryItemListeners();
         this.setupDragAndDrop();
+
+        // A search still in the box holds for the tree just drawn
+        const query = document.getElementById('categories-search')?.value;
+        if (query) this.searchCategories(query);
 
         // Auto-select the first editable category — own or write-shared.
         // Read-shared categories stay read-only references and are skipped.
@@ -1151,18 +1155,33 @@ export default class CategoriesModule {
     }
 
     searchCategories(query) {
-        // Simple search implementation
-        const items = document.querySelectorAll('.category-item');
-        const lowerQuery = query.toLowerCase();
+        const lowerQuery = query.trim().toLowerCase();
 
-        items.forEach(item => {
-            const nameEl = item.querySelector('.category-name');
-            if (nameEl) {
-                const categoryName = nameEl.textContent.toLowerCase();
-                const matches = categoryName.includes(lowerQuery);
-                item.style.display = matches ? 'flex' : 'none';
+        // A parent stays, opened, for a match somewhere under it: a match
+        // under a collapsed one was hidden along with the rest of it
+        const filterNode = (node) => {
+            const item = node.querySelector(':scope > .category-item');
+            const children = node.querySelector(':scope > .category-children');
+            const matches = item.querySelector('.category-name').textContent.toLowerCase().includes(lowerQuery);
+            const matchesBelow = children
+                ? [...children.children].map(filterNode).some(Boolean)
+                : false;
+            item.style.display = matches || matchesBelow ? 'flex' : 'none';
+
+            if (children) {
+                const isOpen = lowerQuery
+                    ? matchesBelow
+                    : !!this.expandedCategories?.has(parseInt(item.dataset.categoryId));
+                children.classList.toggle('collapsed', !isOpen);
+                const toggle = item.querySelector('.category-toggle');
+                toggle?.classList.toggle('expanded', isOpen);
+                toggle?.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             }
-        });
+
+            return matches || matchesBelow;
+        };
+
+        document.querySelectorAll('#categories-tree > .category-node').forEach(filterNode);
     }
 
     // Helper methods
@@ -1494,14 +1513,20 @@ export default class CategoriesModule {
         let errors = [];
 
         for (const categoryId of categoryIds) {
+            // Gone already, with the parent deleted before it
+            if (!this.selectedCategoryIds.has(categoryId)) continue;
+
             try {
                 await apiFetch(`/apps/budget/api/categories/${categoryId}`, {
                     method: 'DELETE',
                     errorMessage: t('budget', 'Failed to delete'),
                 });
 
-                deleted++;
-                this.selectedCategoryIds.delete(categoryId);
+                // Its subcategories went with it
+                const category = this.findCategoryById(categoryId);
+                [categoryId, ...this.getAllCategoryIds(category?.children || [])].forEach(id => {
+                    if (this.selectedCategoryIds.delete(id)) deleted++;
+                });
             } catch (error) {
                 const category = this.findCategoryById(categoryId);
                 errors.push(`${category?.name || categoryId}: ${error.message}`);

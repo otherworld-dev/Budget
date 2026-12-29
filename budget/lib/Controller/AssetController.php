@@ -251,6 +251,12 @@ class AssetController extends Controller {
 				}
 			}
 
+			// Sent empty means emptied; not sent means left as it is
+			$clear = array_values(array_filter(
+				['description', 'currentValue', 'purchasePrice', 'purchaseDate', 'annualChangeRate'],
+				static fn (string $field): bool => array_key_exists($field, $data) && ($data[$field] === null || $data[$field] === '')
+			));
+
 			$asset = $this->service->update(
 				$id,
 				$this->getEffectiveUserId(),
@@ -261,7 +267,8 @@ class AssetController extends Controller {
 				$currentValue,
 				$purchasePrice,
 				$purchaseDate,
-				$annualChangeRate
+				$annualChangeRate,
+				$clear
 			);
 			return new DataResponse($asset);
 		} catch (\Exception $e) {

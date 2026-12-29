@@ -121,7 +121,7 @@ class PensionController extends Controller {
 			$currentBalance = isset($data['currentBalance']) ? (float)$data['currentBalance'] : null;
 			$monthlyContribution = isset($data['monthlyContribution']) ? (float)$data['monthlyContribution'] : null;
 			$expectedReturnRate = isset($data['expectedReturnRate']) ? (float)$data['expectedReturnRate'] : null;
-			$retirementAge = isset($data['retirementAge']) ? (int)$data['retirementAge'] : null;
+			$retirementAge = isset($data['retirementAge']) && $data['retirementAge'] !== '' ? (int)$data['retirementAge'] : null;
 			$annualIncome = isset($data['annualIncome']) ? (float)$data['annualIncome'] : null;
 			$transferValue = isset($data['transferValue']) ? (float)$data['transferValue'] : null;
 			$projectionTarget = isset($data['projectionTarget']) && $data['projectionTarget'] !== '' ? (float)$data['projectionTarget'] : null;
@@ -222,7 +222,7 @@ class PensionController extends Controller {
 			$currentBalance = isset($data['currentBalance']) ? (float)$data['currentBalance'] : null;
 			$monthlyContribution = isset($data['monthlyContribution']) ? (float)$data['monthlyContribution'] : null;
 			$expectedReturnRate = isset($data['expectedReturnRate']) ? (float)$data['expectedReturnRate'] : null;
-			$retirementAge = isset($data['retirementAge']) ? (int)$data['retirementAge'] : null;
+			$retirementAge = isset($data['retirementAge']) && $data['retirementAge'] !== '' ? (int)$data['retirementAge'] : null;
 			$annualIncome = isset($data['annualIncome']) ? (float)$data['annualIncome'] : null;
 			$transferValue = isset($data['transferValue']) ? (float)$data['transferValue'] : null;
 			$projectionTarget = isset($data['projectionTarget']) && $data['projectionTarget'] !== '' ? (float)$data['projectionTarget'] : null;
@@ -277,6 +277,12 @@ class PensionController extends Controller {
 				return new DataResponse(['error' => $this->l->t('Transfer value cannot be negative')], Http::STATUS_BAD_REQUEST);
 			}
 
+			// Sent empty means emptied; not sent means left as it is
+			$clear = array_values(array_filter(
+				['provider', 'currentBalance', 'monthlyContribution', 'expectedReturnRate', 'retirementAge', 'annualIncome', 'transferValue', 'projectionTarget'],
+				static fn (string $field): bool => array_key_exists($field, $data) && ($data[$field] === null || $data[$field] === '')
+			));
+
 			$pension = $this->service->update(
 				$id,
 				$this->getEffectiveUserId(),
@@ -290,7 +296,8 @@ class PensionController extends Controller {
 				$retirementAge,
 				$annualIncome,
 				$transferValue,
-				$projectionTarget
+				$projectionTarget,
+				$clear
 			);
 			return new DataResponse($pension);
 		} catch (\InvalidArgumentException $e) {
@@ -627,6 +634,21 @@ class PensionController extends Controller {
 	public function updateRecurring(int $recurId): DataResponse {
 		try {
 			$data = $this->request->getParams();
+
+			if (isset($data['nextDueDate']) && $data['nextDueDate'] !== '') {
+				$dateValidation = $this->validationService->validateDate((string)$data['nextDueDate'], $this->l->t('Next date'), true);
+				if (!$dateValidation['valid']) {
+					return new DataResponse(['error' => $dateValidation['error']], Http::STATUS_BAD_REQUEST);
+				}
+			}
+			if (isset($data['note']) && $data['note'] !== '') {
+				$noteValidation = $this->validationService->validateDescription((string)$data['note'], false);
+				if (!$noteValidation['valid']) {
+					return new DataResponse(['error' => $noteValidation['error']], Http::STATUS_BAD_REQUEST);
+				}
+				$data['note'] = $noteValidation['sanitized'];
+			}
+
 			$recur = $this->recurringService->update($recurId, $this->getEffectiveUserId(), $data);
 			return new DataResponse($recur);
 		} catch (\InvalidArgumentException $e) {

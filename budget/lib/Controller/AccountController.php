@@ -282,6 +282,16 @@ class AccountController extends Controller {
 				filter_var($data['excludedFromBudget'] ?? false, FILTER_VALIDATE_BOOLEAN)
 			);
 
+			// Interest tracking ticked on the form, as update() handles it
+			if (filter_var($data['interestEnabled'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+				$compounding = $data['compoundingFrequency'] ?? null;
+				if (!in_array($compounding, ['simple', 'daily', 'monthly', 'yearly'], true)) {
+					$compounding = 'daily';
+				}
+				$this->interestService->enableInterest($account->getId(), $account->getUserId(), $compounding);
+				$account = $this->service->find($account->getId(), $account->getUserId());
+			}
+
 			// Audit log the account creation
 			$this->auditService->logAccountCreated($this->getEffectiveUserId(), $account->getId(), $name);
 

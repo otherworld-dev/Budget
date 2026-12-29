@@ -31,7 +31,7 @@ vi.mock('../../src/utils/dialogs.js', () => ({
 import BillsModule from '../../src/modules/bills/BillsModule.js';
 import TransfersModule from '../../src/modules/transfers/TransfersModule.js';
 import IncomeModule from '../../src/modules/income/IncomeModule.js';
-import { showError, showWarning, showSuccess, showUndoNotification } from '../../src/utils/notifications.js';
+import { showError, showWarning, showUndoNotification } from '../../src/utils/notifications.js';
 
 const EXISTING = { id: 1350727, date: '2026-09-27', amount: 151.67 };
 
@@ -238,7 +238,7 @@ describe('transfers', () => {
 
         expect(posts('/paid')[1].body).toEqual({ recordPayment: false, paidDate: '2026-09-27', dueDate: '2026-10-28' });
         expect(showWarning).not.toHaveBeenCalled();
-        expect(showSuccess.mock.calls[0][0]).toContain('Marked as paid with the payment of');
+        expect(showUndoNotification.mock.calls[0][0]).toContain('Marked as paid with the payment of');
     });
 
     it('skips the occurrence the row showed', async () => {

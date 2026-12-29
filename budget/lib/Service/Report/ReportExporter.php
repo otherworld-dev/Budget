@@ -785,9 +785,9 @@ class ReportExporter {
 	}
 
 	/**
-	 * Format number for display.
+	 * Format number for display. Sums come from the database as strings.
 	 */
-	private function formatNumber(float $value): string {
-		return number_format($value, 2);
+	private function formatNumber(float|int|string $value): string {
+		return number_format((float)$value, 2);
 	}
 }

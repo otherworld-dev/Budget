@@ -581,6 +581,7 @@ class SharedExpenseServiceTest extends TestCase {
 		$recorded = [];
 		$this->settlementMapper->method('insert')->willReturnCallback(function (Settlement $s) use (&$recorded) {
 			$recorded[] = [$s->getContactId(), $s->getCurrency(), $s->getAmount()];
+			$s->setId($s->getContactId() * 100 + ($s->getCurrency() === 'USD' ? 1 : 0));
 			return $s;
 		});
 
@@ -588,6 +589,7 @@ class SharedExpenseServiceTest extends TestCase {
 
 		$this->assertEqualsCanonicalizing([[5, 'GBP', 30.0], [5, 'USD', 50.0], [4, 'GBP', 40.0]], $recorded);
 		$this->assertTrue($doraGbp->getIsSettled() && $walt->getIsSettled() && $doraUsd->getIsSettled());
+		$this->assertSame([500, 400, 501], [$doraGbp->getSettlementId(), $walt->getSettlementId(), $doraUsd->getSettlementId()], 'each knows its settlement');
 	}
 
 	public function testSettleSelectedChangesNothingWhenOneIsNotTheUsers(): void {
@@ -1025,13 +1027,46 @@ class SharedExpenseServiceTest extends TestCase {
 		];
 	}
 
+	public function testUndoingASettlementOpensTheSplitsItSettled(): void {
+		$settlement = new Settlement();
+		$settlement->setId(9);
+		$shares = [$this->makeShare(1, 10.0, true), $this->makeShare(2, 5.0, true)];
+		foreach ($shares as $share) {
+			$share->setSettlementId(9);
+		}
+		$this->settlementMapper->method('find')->with(9, 'user1')->willReturn($settlement);
+		$this->expenseShareMapper->method('findBySettlement')->with(9, 'user1')->willReturn($shares);
+		$this->expenseShareMapper->expects($this->exactly(2))->method('update')->willReturnArgument(0);
+		$this->settlementMapper->expects($this->once())->method('delete')->with($settlement);
+		$this->db->expects($this->once())->method('commit');
+
+		$this->assertSame(2, $this->service->deleteSettlement(9, 'user1'));
+
+		foreach ($shares as $share) {
+			$this->assertSame([false, null], [$share->getIsSettled(), $share->getSettlementId()]);
+		}
+	}
+
+	public function testAFailedUndoRollsBack(): void {
+		$this->settlementMapper->method('find')->willReturn(new Settlement());
+		$this->settlementMapper->method('delete')->willThrowException(new \RuntimeException('locked'));
+		$this->db->expects($this->once())->method('rollBack');
+		$this->db->expects($this->never())->method('commit');
+
+		$this->expectException(\RuntimeException::class);
+		$this->service->deleteSettlement(9, 'user1');
+	}
+
 	/** Refusing would leave a split from before that nobody could ever settle */
 	public function testASplitInAnOddCurrencyCanStillBeSettled(): void {
 		$share = $this->makeShare(1, 5.0);
 		$share->setCurrency('OLD');
 		$this->contactMapper->method('find')->willReturn($this->makeContact());
 		$this->expenseShareMapper->method('findUnsettledByContact')->willReturn([$share]);
-		$this->settlementMapper->method('insert')->willReturnArgument(0);
+		$this->settlementMapper->method('insert')->willReturnCallback(function (Settlement $s) {
+			$s->setId(3);
+			return $s;
+		});
 
 		$this->assertSame('OLD', $this->service->settleWithContact('user1', 1, '2026-12-01')[0]->getCurrency());
 	}

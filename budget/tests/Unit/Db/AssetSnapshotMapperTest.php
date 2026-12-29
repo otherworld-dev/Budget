@@ -31,7 +31,7 @@ class AssetSnapshotMapperTest extends TestCase {
 		$this->qb->method('getSQL')->willReturn('');
 		$this->qb->method('createNamedParameter')->willReturn(':param');
 
-		foreach (['select', 'from', 'where', 'andWhere', 'orderBy',
+		foreach (['select', 'from', 'where', 'andWhere', 'orderBy', 'addOrderBy',
 			'insert', 'delete', 'update', 'set', 'setValue',
 			'setMaxResults'] as $method) {
 			$this->qb->method($method)->willReturnSelf();
@@ -174,5 +174,15 @@ class AssetSnapshotMapperTest extends TestCase {
 		$count = $this->mapper->deleteAll('user1');
 
 		$this->assertEquals(0, $count);
+	}
+
+	// Two values of one day: the one entered last is the newer
+	public function testFindLatestTellsValuesOfOneDayApartByEntry(): void {
+		$this->result->method('fetch')->willReturnOnConsecutiveCalls($this->makeRow(), false);
+		$this->qb->method('executeQuery')->willReturn($this->result);
+		$this->qb->expects($this->once())->method('orderBy')->with('date', 'DESC')->willReturnSelf();
+		$this->qb->expects($this->once())->method('addOrderBy')->with('id', 'DESC')->willReturnSelf();
+
+		$this->mapper->findLatest(10, 'user1');
 	}
 }

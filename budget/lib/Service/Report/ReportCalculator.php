@@ -107,11 +107,13 @@ class ReportCalculator {
 		string $startDate,
 		string $endDate,
 		?array $visibleAccountIds = null,
+		array $tagIds = [],
+		bool $includeUntagged = true,
 	): array {
 		return $this->inBase(
 			$userId, $accountId, $visibleAccountIds,
 			fn (?array $accountIds): array => $this->transactionMapper->getSpendingSummary(
-				$userId, $startDate, $endDate, $accountId,
+				$userId, $startDate, $endDate, $accountId, $tagIds, $includeUntagged,
 				excludeTransfers: $accountId === null,
 				visibleAccountIds: $accountIds,
 				includeUncategorized: true
@@ -153,10 +155,12 @@ class ReportCalculator {
 		string $startDate,
 		string $endDate,
 		?array $visibleAccountIds = null,
+		array $tagIds = [],
+		bool $includeUntagged = true,
 	): array {
 		return $this->topRowsInBase(
 			$userId, $accountId, $visibleAccountIds,
-			fn (int $limit, ?array $accountIds): array => $this->reportQueries->getSpendingByVendor($userId, $accountId, $startDate, $endDate, $limit, $accountIds)
+			fn (int $limit, ?array $accountIds): array => $this->reportQueries->getSpendingByVendor($userId, $accountId, $startDate, $endDate, $limit, $accountIds, $tagIds, $includeUntagged)
 		);
 	}
 
@@ -197,11 +201,13 @@ class ReportCalculator {
 		string $startDate,
 		string $endDate,
 		?array $visibleAccountIds = null,
+		array $tagIds = [],
+		bool $includeUntagged = true,
 	): array {
 		return $this->inBase(
 			$userId, $accountId, $visibleAccountIds,
 			fn (?array $accountIds): array => $this->transactionMapper->getSpendingSummary(
-				$userId, $startDate, $endDate, $accountId,
+				$userId, $startDate, $endDate, $accountId, $tagIds, $includeUntagged,
 				excludeTransfers: $accountId === null,
 				visibleAccountIds: $accountIds,
 				transactionType: 'credit',

@@ -148,15 +148,17 @@ class TransactionTagMapperTest extends TestCase {
 			['tag_id' => '5', 'usage_count' => '15'],
 			['tag_id' => '10', 'usage_count' => '3'],
 		]);
-		$this->result->method('closeCursor');
-		$this->qb->method('executeQuery')->willReturn($this->result);
+		$parts = $this->createMock(IResult::class);
+		$parts->method('fetchAll')->willReturn([
+			['tag_id' => '10', 'usage_count' => '2'],
+			['tag_id' => '11', 'usage_count' => '1'],
+		]);
+		$this->qb->method('leftJoin')->willReturnSelf();
+		$this->qb->method('executeQuery')->willReturnOnConsecutiveCalls($this->result, $parts);
 
 		$stats = $this->mapper->getTagUsageStats('user1');
 
-		$this->assertArrayHasKey(5, $stats);
-		$this->assertArrayHasKey(10, $stats);
-		$this->assertEquals(15, $stats[5]);
-		$this->assertEquals(3, $stats[10]);
+		$this->assertSame([5 => 15, 10 => 5, 11 => 1], $stats, 'tags on split parts count too');
 	}
 
 	// ===== deleteAll =====

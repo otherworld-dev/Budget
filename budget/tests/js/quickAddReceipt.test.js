@@ -423,3 +423,36 @@ describe('Quick Add receipts (#419)', () => {
         expect(SCRIPT_SOURCE).not.toMatch(/p\(\$l->t\(/);
     });
 });
+
+describe('Quick Add amounts', () => {
+    afterEach(() => {
+        delete globalThis.fetch;
+        delete globalThis.OC;
+        document.body.innerHTML = '';
+    });
+
+    const typed = (text) => {
+        $('qa-amount').value = text;
+        $('qa-amount').dispatchEvent(new Event('input'));
+        return $('qa-amount').value;
+    };
+
+    it('takes a decimal comma, thousands and the eight places of bitcoin', () => {
+        mount(server());
+        expect(typed('7,25')).toBe('7.25');
+        expect(typed('1.250,50')).toBe('1250.50');
+        expect(typed('0.00012345')).toBe('0.00012345');
+        expect($('qa-amount').type).toBe('text');
+    });
+
+    it('goes back to today where the user is after a save', async () => {
+        const offset = vi.spyOn(Date.prototype, 'getTimezoneOffset').mockReturnValue(-720);
+        const today = new Date(Date.now() + 720 * 60000).toISOString().split('T')[0];
+        mount(server());
+        fill();
+        save();
+        await vi.waitFor(() => expect($('qa-status').className).toContain('qa-success'));
+        expect($('qa-date').value).toBe(today);
+        offset.mockRestore();
+    });
+});

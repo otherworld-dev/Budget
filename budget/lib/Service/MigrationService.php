@@ -378,21 +378,24 @@ class MigrationService {
 			'idMap' => 'shared_expenses',
 			'valid' => ['date' => 'date', 'currency' => 'currency', 'amount' => 'total'],
 		],
+		// Before expense_shares, which point at the one that settled them
+		'settlements' => [
+			'table' => 'budget_settlements',
+			'scope' => 'user',
+			'idMap' => 'settlements',
+			'fk' => ['contact_id' => ['map' => 'contacts', 'onMissing' => 'drop']],
+			'valid' => ['currency' => 'optionalCurrency'],
+		],
 		'expense_shares' => [
 			'table' => 'budget_expense_shares',
 			'scope' => 'user',
 			'fk' => [
 				'transaction_id' => ['map' => 'transactions', 'onMissing' => 'drop'],
 				'expense_id' => ['map' => 'shared_expenses', 'onMissing' => 'drop'],
+				'settlement_id' => ['map' => 'settlements', 'onMissing' => 'null'],
 				'contact_id' => ['map' => 'contacts', 'onMissing' => 'drop'],
 			],
 			// Before the column existed, and for a gone transaction, it is empty
-			'valid' => ['currency' => 'optionalCurrency'],
-		],
-		'settlements' => [
-			'table' => 'budget_settlements',
-			'scope' => 'user',
-			'fk' => ['contact_id' => ['map' => 'contacts', 'onMissing' => 'drop']],
 			'valid' => ['currency' => 'optionalCurrency'],
 		],
 		'dismissed_sugg' => [
@@ -2775,7 +2778,7 @@ class MigrationService {
 	 * id itself when it is another user's the rule may keep
 	 * (CrossUserLinks::ruleKeepsReference()); otherwise null.
 	 *
-	 * @param 'accounts'|'categories' $map
+	 * @param 'accounts'|'categories'|'tags' $map
 	 */
 	private function restoredRuleReference(array $ruleData, string $map, mixed $oldId, array $idMaps): ?int {
 		if (!is_numeric($oldId)) {
@@ -2837,6 +2840,8 @@ class MigrationService {
 			// BudgetAlertService and AnomalyDetectionService: what was last
 			// notified, per category
 			'budget_alert_notified', 'anomaly_notified' => $this->remapSettingIdKeys($value, $idMaps),
+			// TransactionsModule: the saved filters of the transactions list
+			'transaction_saved_filters' => $this->remapSavedFilters($value, $idMaps),
 			default => $value,
 		};
 	}
@@ -2898,6 +2903,47 @@ class MigrationService {
 	}
 
 	/**
+	 * The saved filters of the transactions list: each names an account, a
+	 * category (or a parent with its children, "7,8,9") and tags. One whose
+	 * account or category didn't come back is left out: without that part it
+	 * would match far more than it was saved for.
+	 *
+	 * @param array<string, array<int, int>> $idMaps
+	 */
+	private function remapSavedFilters(string $value, array $idMaps): string {
+		$saved = json_decode($value, true);
+		if (!is_array($saved)) {
+			return $value;
+		}
+		$kept = [];
+		foreach ($saved as $entry) {
+			if (!is_array($entry) || !is_array($entry['filters'] ?? null)) {
+				continue;
+			}
+			foreach (['account' => 'accounts', 'category' => 'categories'] as $field => $map) {
+				$ids = explode(',', (string)($entry['filters'][$field] ?? ''));
+				if (!ctype_digit($ids[0])) {
+					continue; // none, or 'uncategorized'
+				}
+				$moved = $this->restoredSettingIds($ids, $map, $idMaps);
+				if ($moved === []) {
+					continue 2;
+				}
+				$entry['filters'][$field] = implode(',', $moved);
+			}
+			if (!empty($entry['filters']['tagIds']) && is_array($entry['filters']['tagIds'])) {
+				$moved = $this->restoredSettingIds($entry['filters']['tagIds'], 'tags', $idMaps);
+				if ($moved === []) {
+					continue;
+				}
+				$entry['filters']['tagIds'] = $moved;
+			}
+			$kept[] = $entry;
+		}
+		return (string)json_encode($kept, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+	}
+
+	/**
 	 * A JSON list of category (or account) ids, moved to the restored ids.
 	 *
 	 * @param array<string, array<int, int>> $idMaps
@@ -2934,7 +2980,7 @@ class MigrationService {
 
 	/**
 	 * @param list<mixed> $ids
-	 * @param 'accounts'|'categories' $map
+	 * @param 'accounts'|'categories'|'tags' $map
 	 * @return list<int>
 	 */
 	private function restoredSettingIds(array $ids, string $map, array $idMaps): array {
@@ -2953,11 +2999,14 @@ class MigrationService {
 	 * itself when it is another user's still shared with this one (as a
 	 * saved report's filter keeps it); null when it didn't come back.
 	 *
-	 * @param 'accounts'|'categories' $map
+	 * @param 'accounts'|'categories'|'tags' $map
 	 */
 	private function restoredSettingId(int $oldId, string $map, array $idMaps): ?int {
 		if (isset($idMaps[$map][$oldId])) {
 			return (int)$idMaps[$map][$oldId];
+		}
+		if ($map === 'tags') {
+			return null; // no share of its own
 		}
 		$type = $map === 'accounts' ? ShareItem::TYPE_ACCOUNT : ShareItem::TYPE_CATEGORY;
 		return $this->crossUserLinks?->isSharedWithUser($type, $oldId) ? $oldId : null;

@@ -3698,8 +3698,32 @@ button.danger:hover {
 
 .filters-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     justify-content: flex-end;
+}
+
+.saved-filters,
+.saved-filters-pick {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.saved-filters {
+    flex-wrap: wrap;
+    margin-inline-end: auto;
+}
+
+.saved-filters select {
+    min-width: 0;
+    max-width: 260px;
+    margin: 0;
+}
+
+.filters-actions .icon-button {
+    padding: 0;
 }
 
 .filters-actions button {
@@ -5722,6 +5746,29 @@ button.danger:hover {
     color: var(--color-main-text);
 }
 
+.account-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.account-section-header h3 {
+    margin: 0;
+}
+
+.account-balance-chart {
+    position: relative;
+    height: 240px;
+}
+
+/* A full IBAN or wallet address has nowhere to break */
+.account-details-section .detail-item span {
+    overflow-wrap: anywhere;
+}
+
 .rate-history-table {
     width: 100%;
     border-collapse: collapse;
@@ -5811,6 +5858,12 @@ button.danger:hover {
     margin-top: 8px;
     font-size: 13px;
     color: var(--color-text-maxcontrast);
+}
+
+.bank-connection-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
 }
 
 .bank-connection-error {
@@ -8788,6 +8841,8 @@ label .required {
 .system-info-value {
     color: var(--color-main-text);
     font-weight: 500;
+    /* Nextcloud's own table cells don't wrap */
+    white-space: normal;
     overflow-wrap: anywhere;
 }
 .system-info-log {
@@ -10220,18 +10275,18 @@ body[data-theme-dark-highcontrast] .bill-status.due-soon .status-badge:not(.badg
 }
 
 .rate-source-floatrates .status-badge {
-    background: rgba(0, 130, 201, 0.12);
-    color: var(--color-primary-element);
+    background: rgba(0, 130, 201, 0.22);
+    color: var(--color-main-text);
 }
 
 .rate-source-coingecko .status-badge {
-    background: rgba(237, 108, 2, 0.12);
-    color: var(--color-warning);
+    background: rgba(237, 108, 2, 0.22);
+    color: var(--color-main-text);
 }
 
 .rate-source-manual .status-badge {
-    background: rgba(245, 157, 0, 0.12);
-    color: var(--color-warning);
+    background: rgba(245, 157, 0, 0.22);
+    color: var(--color-main-text);
 }
 
 .rate-source-ecb .status-badge {
@@ -10918,6 +10973,16 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     font-size: 14px;
     font-weight: 500;
     color: var(--color-text-maxcontrast);
+}
+
+.goal-forecast {
+    font-size: 13px;
+    color: var(--color-text-maxcontrast);
+    margin: 12px 0;
+}
+
+.goal-forecast.behind {
+    color: var(--color-warning-text, var(--color-main-text));
 }
 
 .goal-footer {
@@ -11986,7 +12051,7 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
 }
 
 .reconcile-bar-stats .stat.balanced .reconcile-difference {
-    color: var(--color-success, #46ba61);
+    color: var(--budget-color-positive);
 }
 
 .reconcile-bar-stats .stat.unbalanced .reconcile-difference {
@@ -12789,6 +12854,12 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
    Calendar, which has its own Year and Account (#399). Important, as the
    script sets the custom range's and the shared toggle's display inline. */
 .reports-controls[data-report-type="bills-calendar"] .report-scope-control {
+    display: none !important;
+}
+
+/* Reports that don't filter by tag don't offer it */
+.reports-controls[data-report-type="category-monthly"] .report-tag-control,
+.reports-controls[data-report-type="yoy"] .report-tag-control {
     display: none !important;
 }
 
@@ -17615,6 +17686,28 @@ button.secondary.compact {
     margin-bottom: 8px;
 }
 
+.pension-recurring-section .recurring-actions {
+    display: flex;
+    gap: 4px;
+}
+
+#pension-recurring-form .form-group-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#pension-recurring-form .form-group-checkbox input {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+}
+
+.settlement-item .undo-settlement-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
 .settlement-item .settlement-date {
     font-size: 12px;
     color: var(--color-text-maxcontrast);
@@ -18143,7 +18236,7 @@ button.secondary.compact {
 
 .status-badge.import {
     background: rgba(var(--color-primary-element-rgb, 0, 130, 201), 0.15);
-    color: var(--color-primary-element);
+    color: var(--color-main-text);
     margin-left: 4px;
 }
 
@@ -18218,33 +18311,33 @@ button.secondary.compact {
 }
 
 .action-badge.category {
-    background: rgba(21, 101, 192, 0.12);
-    color: var(--color-primary-element);
+    background: rgba(21, 101, 192, 0.22);
+    color: var(--color-main-text);
 }
 
 .action-badge.vendor {
-    background: rgba(123, 31, 162, 0.12);
-    color: #7b1fa2;
+    background: rgba(123, 31, 162, 0.22);
+    color: var(--color-main-text);
 }
 
 .action-badge.notes {
-    background: rgba(245, 127, 23, 0.12);
-    color: var(--color-warning);
+    background: rgba(245, 127, 23, 0.22);
+    color: var(--color-main-text);
 }
 
 .action-badge.description {
-    background: rgba(233, 30, 99, 0.12);
-    color: #ad1457;
+    background: rgba(233, 30, 99, 0.22);
+    color: var(--color-main-text);
 }
 
 .action-badge.case {
-    background: rgba(0, 150, 136, 0.12);
-    color: #009688;
+    background: rgba(0, 150, 136, 0.22);
+    color: var(--color-main-text);
 }
 
 .action-badge.replace {
-    background: rgba(255, 152, 0, 0.12);
-    color: #f57c00;
+    background: rgba(255, 152, 0, 0.22);
+    color: var(--color-main-text);
 }
 
 .action-badge.none {
@@ -20569,9 +20662,10 @@ button.secondary.compact {
 
 /* ── Toast Notifications ── */
 
+/* Below the page header, so a message does not cover its buttons */
 #budget-toast-container {
     position: fixed;
-    top: 50px;
+    top: 120px;
     right: 10px;
     z-index: 11000;
     display: flex;

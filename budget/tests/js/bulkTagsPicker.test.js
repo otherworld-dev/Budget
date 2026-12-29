@@ -133,6 +133,14 @@ describe('bulk tag picker', () => {
         expect(boxIds('bulk-tags-remove')).toContain(HOLIDAY.id);
     });
 
+    it('says nothing of uncovered rows when only global tags are offered', async () => {
+        const mod = makeModule({ options: { ...defaultOptions(), tagSets: [], unaffectedCount: 2 } });
+
+        await mod.showBulkTagsModal();
+
+        expect(document.getElementById('bulk-tags-unaffected').textContent).toBe('');
+    });
+
     it('offers the tag sets the selection actually contains', async () => {
         const mod = makeModule();
 
