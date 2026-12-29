@@ -192,6 +192,7 @@ class PensionService {
 				'annualIncome' => $pension->setAnnualIncome(null),
 				'transferValue' => $pension->setTransferValue(null),
 				'projectionTarget' => $pension->setProjectionTarget(null),
+				default => null,
 			};
 		}
 

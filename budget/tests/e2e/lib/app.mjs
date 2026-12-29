@@ -120,7 +120,14 @@ export function browserTests(area, options = {}) {
 
     const makeUser = async (name) => {
         const id = `${area}-${name}-${stamp}`;
-        await occ('user:add', '--password-from-env', '--display-name', `${name} ${area}`, id, { env: { OC_PASS: PASSWORD } });
+        const add = () => occ('user:add', '--password-from-env', '--display-name', `${name} ${area}`, id, { env: { OC_PASS: PASSWORD } });
+        // Two test files making a user at the same moment can trip Nextcloud's
+        // own file cache on PostgreSQL
+        await add().catch(async () => {
+            await new Promise((r) => setTimeout(r, 1500));
+            await occ('user:delete', id).catch(() => {});
+            await add();
+        });
         await occ('user:setting', id, 'settings', 'email', `${id}@example.org`);
         return account(id, PASSWORD);
     };

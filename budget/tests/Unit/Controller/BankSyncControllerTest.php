@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace OCA\Budget\Tests\Unit\Controller;
 
 use OCA\Budget\Controller\BankSyncController;
-use OCA\Budget\Exception\BankSyncException;
 use OCA\Budget\Db\BankAccountMapping;
 use OCA\Budget\Db\BankConnection;
+use OCA\Budget\Exception\BankSyncException;
 use OCA\Budget\Service\AdminSettingService;
 use OCA\Budget\Service\BankSync\BankSyncService;
 use OCA\Budget\Service\BankSync\EnableBanking\EnableBankingAuthException;

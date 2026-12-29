@@ -1,6 +1,6 @@
 import { generateKeyPairSync } from 'node:crypto';
-import { assert, browserTests } from '../lib/app.mjs';
-import { fakeRequests, runJob, runQueued } from '../lib/server.mjs';
+import { assert, browserTests, dates } from '../lib/app.mjs';
+import { fakeRequests, php, runJob, runQueued } from '../lib/server.mjs';
 
 // The switch for bank sync is the administrator's, so these run as them
 const app = browserTests('banks', {
@@ -133,7 +133,7 @@ app.feature('GoCardless: connect, choose the bank, map and sync', ['bank.gocardl
     assert.equal(await balance(data.pounds), 1442.5);
 });
 
-app.feature('Enable Banking: keys, sign in, map, sync, sign in again', ['bank.enablebanking'], async ({ $, data, page, click }) => {
+app.feature('Enable Banking: keys, sign in, map and sync', ['bank.enablebanking'], async ({ $, data, page, click }) => {
     const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, privateKeyEncoding: { type: 'pkcs8', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
     const id = '11111111-2222-4333-8444-555555555555';
     await start('enablebanking', 'My Enable');
@@ -184,11 +184,73 @@ app.feature('the nightly job syncs, without adding anything twice', ['jobs.bank-
     assert.deepEqual(await saved(data.pounds), before);
 });
 
+app.feature('a balance that is off is shown, and matched to the bank on request', ['bank.gocardless'], async ({ $, view, data, click }) => {
+    // A payment the bank knows nothing about
+    await app.api.post('/api/transactions', { accountId: data.pounds.id, date: dates.day(-2), amount: 42.5, type: 'debit', description: 'Cash' });
+    assert.equal(await balance(data.pounds), 1400);
+    await view('bank-sync');
+    await card('My GoCardless').locator('.bank-sync-btn').click();
+    await app.toast('Sync complete');
+    await card('My GoCardless').locator('.bank-mappings-btn').click();
+    const row = $('.bank-mapping-row', { hasText: 'GC Current' });
+    assert.match(await row.innerText(), /1,442\.50[\s\S]*1,400\.00[\s\S]*42\.50/);
+    await row.locator('.bank-reconcile-btn').click();
+    await app.toast('Balance matched to the bank');
+    assert.equal(await balance(data.pounds), 1442.5);
+    assert.equal(await row.locator('.bank-reconcile-btn').count(), 0);
+});
+
+app.feature('a permission that ran out is given again, and the account stays connected', ['bank.gocardless', 'bank.enablebanking'], async ({ $, page, data, click }) => {
+    const find = async (name) => (await app.api.get('/api/bank-sync/connections')).find((c) => c.connection.name === name);
+    for (const name of ['My GoCardless', 'My Enable']) {
+        const { connection } = await find(name);
+        await php(`\\OC::$server->get(\\OCP\\IDBConnection::class)->executeStatement("UPDATE oc_budget_bc SET status = 'expired' WHERE id = ${connection.id}");`);
+    }
+    await app.open('bank-sync');
+    const seen = async (bank) => {
+        await $('.bank-institution-tile', { hasText: bank }).click();
+        const since = Math.floor(Date.now() / 1000) - 1;
+        const tab = page.context().waitForEvent('page');
+        await click('#bank-sync-step2-connect');
+        await (await tab).close();
+        return since;
+    };
+    const finish = async () => {
+        await click('#bank-sync-check-auth');
+        assert.match(await app.text('#bank-sync-step3-success'), /1 account\(s\) found/);
+        await click('#bank-sync-check-auth');
+    };
+
+    await card('My GoCardless').locator('.bank-reauth-btn').click();
+    await $('#bank-sync-secret-id').fill('id');
+    await $('#bank-sync-secret-key').fill('key');
+    await click('#bank-sync-step1-next');
+    await $('#bank-sync-country').selectOption('FR');
+    await seen('Fake Bank FR');
+    await finish();
+
+    await card('My Enable').locator('.bank-reauth-btn').click();
+    const since = await seen('Fake Bank DE');
+    const sent = JSON.parse((await fakeRequests(since)).findLast((r) => r.host === 'api.enablebanking.com' && r.path === '/auth').body);
+    const back = await approveAtBank('https://bank.example/');
+    await back.goto(`${sent.redirect_url}?code=eb-code&state=${sent.state}`);
+    await back.close();
+    await finish();
+
+    for (const [name, account] of [['My GoCardless', data.pounds], ['My Enable', data.euros]]) {
+        const { connection, mappings } = await find(name);
+        assert.equal(connection.status, 'active', name);
+        assert.deepEqual(mappings.map((m) => m.budgetAccountId), [account.id], `${name} keeps its account`);
+        await card(name).locator('.bank-sync-btn').click();
+        assert.match(await app.toast('Sync complete'), /0 imported/);
+    }
+});
+
 app.feature('disconnect each bank; its transactions stay', ['bank.disconnect'], async ({ view, data }) => {
     await view('bank-sync');
     for (const name of ['My SimpleFIN', 'My GoCardless', 'My Enable']) if (await card(name).count()) await disconnect(name);
     assert.deepEqual(await app.api.get('/api/bank-sync/connections'), []);
-    assert.equal((await saved(data.pounds)).length, 3);
+    assert.equal((await saved(data.pounds)).length, 4);
     await app.api.del('/api/bank-sync/enablebanking/settings');
     await app.api.put('/api/admin/settings', { bankSyncEnabled: false });
 });
