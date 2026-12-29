@@ -557,6 +557,8 @@ class TransactionServiceTest extends TestCase {
 			'a pending one stays pending' => [['status' => 'pending'], 'pending'],
 			'a bill payment keeps its status' => [['billId' => 4], 'cleared'],
 			'a reconciled one is on a statement' => [['reconciled' => true], 'cleared'],
+			'one side of a transfer stays with the other' => [['linkedTransactionId' => 9], 'cleared'],
+			'one already on that day is not moved' => [['date' => date('Y-m-d', strtotime('+3 days'))], 'cleared'],
 		];
 	}
 

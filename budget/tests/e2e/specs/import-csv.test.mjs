@@ -137,7 +137,7 @@ app.feature('rows that cannot be read are named and left out', ['import.csv'], a
     assert.deepEqual((await ledger(api, data.broken)).filter((r) => !before.includes(r)), [`${d(3)} -1.00 Good`, `${d(2)} -4.00`]);
 });
 
-app.feature('an amount that is no number is left out and named', ['import.csv'], async ({ api, data, text }) => {
+app.feature('an amount that is no number is left out and named', ['import.csv'], async ({ api, data, text, click }) => {
     const before = await ledger(api, data.broken);
     await it.choose('words.csv', csv('Date,Description,Amount', `${d(1)},Fine,-1.50`, `${d(1)},No number,see note`));
     await it.next();
@@ -146,6 +146,7 @@ app.feature('an amount that is no number is left out and named', ['import.csv'],
     await it.run();
     assert.deepEqual((await ledger(api, data.broken)).filter((r) => !before.includes(r)), [`${d(1)} -1.50 Fine`]);
     assert.match(warned, /1 of 2 rows will not be imported/);
+    await click('#import-errors-modal .confirm-btn');
 });
 
 app.feature('without a header row the first line is a transaction', ['import.csv'], async ({ api, data, $ }) => {

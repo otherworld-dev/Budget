@@ -54,6 +54,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Money Flow shows everything.** Categories three or more levels deep and money without a category were left out, so the surplus was too high.
 - **The list behind a chart slice adds up to the slice.** It also listed transfers and accounts left out of reports. The rows for each account in the Summary report leave out excluded categories, as its totals do.
 - **Dashboard tiles that never worked.** Large Transactions and Unmatched Transfers were always empty, Spending Velocity was always 0, and Reconciliation Status said every account was up to date. Payment Methods, Account Performance and Category Trends also showed the wrong figures.
+- **The PDF of the Income & Expenses report** failed on PostgreSQL and MySQL servers.
+- **A second tile of the same kind on the dashboard** can be moved, changed and removed after opening the dashboard unlocked, not only after locking and unlocking it.
 - **Dashboard layout.** The number of columns is kept after a reload, the two debt tiles stay once added, Account Income and Account Expenses can be added, and **Last 7 days** is seven days, not eight.
 - **The forecast follows changes at once.** A new transaction or bill took up to five minutes to show.
 - **Transfers between currencies use your own rate** when you have set one, and an amount going into a crypto account keeps its decimals.

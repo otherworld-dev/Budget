@@ -166,6 +166,7 @@ class AssetServiceTest extends TestCase {
 
 	public function testUpdateKeepsEightDecimalsOfABtcAsset(): void {
 		$this->assetMapper->method('find')->willReturn($this->makeAsset(['currency' => 'BTC', 'currentValue' => 0.075]));
+		$this->snapshotMapper->method('insert')->willReturnArgument(0);
 		$this->assetMapper->expects($this->once())->method('update')->willReturnCallback(fn ($a) => $a);
 
 		$result = $this->service->update(1, 'user1', null, null, null, null, 0.07850000, 0.07230000);
@@ -187,6 +188,21 @@ class AssetServiceTest extends TestCase {
 			});
 
 		$this->service->update(1, 'user1', 'Updated Name');
+	}
+
+	public function testAValueTypedIntoTheFormJoinsTheHistory(): void {
+		$this->assetMapper->method('find')->willReturn($this->makeAsset(['currentValue' => 400.0]));
+		$this->assetMapper->method('update')->willReturnArgument(0);
+		$added = [];
+		$this->snapshotMapper->method('insert')->willReturnCallback(function (AssetSnapshot $s) use (&$added) {
+			$added[] = [$s->getValue(), $s->getDate()];
+			return $s;
+		});
+
+		$this->service->update(1, 'user1', 'New name', currentValue: 400.0);
+		$this->service->update(1, 'user1', currentValue: 500.0);
+
+		$this->assertSame([[500.0, date('Y-m-d')]], $added, 'only a value that changed');
 	}
 
 	// ===== delete =====

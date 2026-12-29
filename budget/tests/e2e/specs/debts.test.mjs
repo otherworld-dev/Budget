@@ -243,10 +243,11 @@ app.feature('the Debt Progress tile shows what is left and what is paid', ['debt
         if (await news.isVisible()) await news.click();
         await click('#toggle-dashboard-lock-btn');
         await click('#add-tiles-btn');
-        await page.locator('.add-tiles-menu-item', { hasText: 'Debt Progress' }).click();
+        await page.locator('.add-tile-btn[data-widget-id="debtProgress"]').click();
         await app.settle();
         // 3,000 with 900 paid
-        assert.ok((await text('#debt-progress-remaining')).startsWith('£2,100.00'));
+        const left = await text('#debt-progress-remaining');
+        assert.ok(left.startsWith('£2,100.00'), left);
         assert.equal(await text('#debt-progress-percent'), '30% paid off');
         assert.equal(await text('#debt-progress-months'), '21');
         assert.equal(await text('#debt-progress-next-name'), 'Family loan');

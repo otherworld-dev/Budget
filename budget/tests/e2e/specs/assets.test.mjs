@@ -126,6 +126,7 @@ app.feature('an asset is edited', ['assets.manage'], async ({ $, click, toast, t
     assert.equal(await text('#asset-detail-projected'), '£101,636.28');
     await click('#asset-edit-detail-btn');
     assert.equal(await $('#asset-annual-change-rate').inputValue(), '-7', 'the rate comes back as it was typed');
+    await click('#asset-modal .cancel-btn');
 });
 
 app.feature('boxes of an asset can be emptied again', ['assets.manage'], async ({ click, toast, view }) => {

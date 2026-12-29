@@ -77,7 +77,7 @@ describe('dashboard tiles', () => {
 
     it('shows transfers the matcher finds, without the next tile waiting', async () => {
         document.body.innerHTML = '<div id="unmatched-transfers-list">Loading...</div>';
-        answers['scan-matches'] = { candidates: [{ transaction: { id: 1, amount: 25, date: '2026-01-05', description: 'To pocket', accountCurrency: 'GBP' }, matches: [{}] }] };
+        answers['unmatched-transfers'] = { candidates: [{ transaction: { id: 1, amount: 25, date: '2026-01-05', description: 'To pocket', accountCurrency: 'GBP' }, matches: [{}] }] };
         const dash = makeDashboard();
 
         await dash.loadWidgetData('unmatchedTransfers', true);

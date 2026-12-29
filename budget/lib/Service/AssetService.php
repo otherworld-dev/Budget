@@ -99,6 +99,7 @@ class AssetService {
 		array $clear = [],
 	): Asset {
 		$asset = $this->assetMapper->find($id, $userId);
+		$oldValue = $asset->getCurrentValue();
 
 		if ($name !== null) {
 			$asset->setName($name);
@@ -142,8 +143,15 @@ class AssetService {
 		}
 
 		$asset->setUpdatedAt(date('Y-m-d H:i:s'));
+		$asset = $this->assetMapper->update($asset);
 
-		return $this->assetMapper->update($asset);
+		// A value typed here is today's, as one on create() is. Without it in
+		// the history, one entered later for an earlier day would replace it
+		if ($currentValue !== null && ($oldValue === null || MoneyCalculator::compare($oldValue, $currentValue, 8) !== 0)) {
+			$this->insertSnapshot($id, $userId, $currentValue, date('Y-m-d'));
+		}
+
+		return $asset;
 	}
 
 	/**
@@ -180,14 +188,7 @@ class AssetService {
 		// Verify asset exists and belongs to user
 		$asset = $this->assetMapper->find($assetId, $userId);
 
-		$snapshot = new AssetSnapshot();
-		$snapshot->setUserId($userId);
-		$snapshot->setAssetId($assetId);
-		$snapshot->setValue($value);
-		$snapshot->setDate($date);
-		$snapshot->setCreatedAt(date('Y-m-d H:i:s'));
-
-		$snapshot = $this->snapshotMapper->insert($snapshot);
+		$snapshot = $this->insertSnapshot($assetId, $userId, $value, $date);
 
 		// The newest value is what the asset is worth now. One entered for an
 		// earlier day only fills in its history
@@ -222,6 +223,17 @@ class AssetService {
 		}
 		$asset->setUpdatedAt(date('Y-m-d H:i:s'));
 		$this->assetMapper->update($asset);
+	}
+
+	private function insertSnapshot(int $assetId, string $userId, float $value, string $date): AssetSnapshot {
+		$snapshot = new AssetSnapshot();
+		$snapshot->setUserId($userId);
+		$snapshot->setAssetId($assetId);
+		$snapshot->setValue($value);
+		$snapshot->setDate($date);
+		$snapshot->setCreatedAt(date('Y-m-d H:i:s'));
+
+		return $this->snapshotMapper->insert($snapshot);
 	}
 
 	private function isLatestSnapshot(AssetSnapshot $snapshot, string $userId): bool {

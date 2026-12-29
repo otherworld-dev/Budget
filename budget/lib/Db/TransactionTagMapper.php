@@ -246,8 +246,9 @@ class TransactionTagMapper extends QBMapper {
 			->innerJoin('st', 'budget_tx_splits', 's', $qb->expr()->eq('st.split_id', 's.id'))
 			->innerJoin('s', 'budget_transactions', 't', $qb->expr()->eq('s.transaction_id', 't.id'))
 			->innerJoin('t', 'budget_accounts', 'a', $qb->expr()->eq('t.account_id', 'a.id'))
-			->leftJoin('st', $this->getTableName(), 'tt', $qb->expr()->andX(
-				$qb->expr()->eq('tt.transaction_id', 't.id'),
+			// From s: a join is written before the joins that hang off its left side
+			->leftJoin('s', $this->getTableName(), 'tt', $qb->expr()->andX(
+				$qb->expr()->eq('tt.transaction_id', 's.transaction_id'),
 				$qb->expr()->eq('tt.tag_id', 'st.tag_id')
 			))
 			->where($qb->expr()->eq('a.user_id', $qb->createNamedParameter($userId)))

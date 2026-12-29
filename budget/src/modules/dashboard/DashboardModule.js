@@ -366,6 +366,8 @@ export default class DashboardModule {
 
             // Create DOM for any saved duplicate instances
             this.createSavedInstances();
+            // The other tiles got theirs when the lock state was applied
+            if (!this.dashboardLocked) this.addTileControls();
 
             // Initialize Gridstack for dashboard layout
             this.initGridstack();
@@ -2757,6 +2759,10 @@ export default class DashboardModule {
             return;
         }
 
+        // One account's figures are in its own currency
+        const accountId = this._validAccountId(this.dashboardConfig?.widgets?.tileSettings?.categoryTrends?.accountId);
+        const currency = accountId ? this.app.accounts?.find(a => Number(a.id) === Number(accountId))?.currency : undefined;
+
         container.innerHTML = data.slice(0, 5).map(cat => {
             const changePercent = cat.previousTotal > 0
                 ? ((cat.currentTotal - cat.previousTotal) / cat.previousTotal * 100).toFixed(1)
@@ -2770,7 +2776,7 @@ export default class DashboardModule {
                         <div class="widget-item-name">${dom.escapeHtml(cat.name)}</div>
                     </div>
                     <div class="widget-item-amount">
-                        ${this.formatCurrency(cat.currentTotal)}
+                        ${this.formatCurrency(cat.currentTotal, currency)}
                         <span class="comparison-change ${changePercent <= 0 ? 'positive' : 'negative'}" style="font-size: 0.8em; margin-left: 4px;">${arrow} ${Math.abs(changePercent)}%</span>
                     </div>
                 </div>
@@ -5078,9 +5084,9 @@ export default class DashboardModule {
                 }
 
                 case 'unmatchedTransfers': {
-                    // The Match Transfers page's own search. It reads the whole
-                    // ledger, so the tiles after this one don't wait for it.
-                    apiFetch('/apps/budget/api/transactions/scan-matches').then((found) => {
+                    // The Match Transfers page's own search over the newest
+                    // transactions. The tiles after this one don't wait for it.
+                    apiFetch('/apps/budget/api/transactions/unmatched-transfers').then((found) => {
                         this.widgetData.unmatchedTransfers = (found?.candidates || []).map(pair => pair.transaction);
                         this.updateUnmatchedTransfersWidget();
                     }).catch(error => console.error('Failed to look for unmatched transfers:', error));

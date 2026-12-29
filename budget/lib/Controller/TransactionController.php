@@ -940,6 +940,21 @@ class TransactionController extends Controller {
 	}
 
 	/**
+	 * Transfers among the newest transactions that look unmatched, for the
+	 * dashboard tile. Matching costs a search per transaction, so the tile
+	 * doesn't go through all of them as Match Transfers does.
+	 *
+	 * @NoAdminRequired
+	 */
+	public function unmatchedTransfers(): DataResponse {
+		try {
+			return new DataResponse($this->service->scanForMatches($this->userId, 3, 50, $this->getWritableAccountIds(), true));
+		} catch (\Exception $e) {
+			return $this->handleError($e, $this->l->t('Failed to scan for matches'));
+		}
+	}
+
+	/**
 	 * Bulk link transaction pairs
 	 *
 	 * @NoAdminRequired

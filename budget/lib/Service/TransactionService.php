@@ -1579,9 +1579,13 @@ class TransactionService {
 		}
 
 		// The other way round, as create() does: moved to a day still to come,
-		// it is scheduled. Not a reconciled row, which is on a statement.
-		if (isset($updates['date']) && $oldStatus === 'cleared' && !isset($updates['status'])
+		// it is scheduled. Not a reconciled row, which is on a statement, nor
+		// one side of a transfer, which would leave the other side's money
+		// moved on its own. The form always sends the date, so only a new one.
+		if (isset($updates['date']) && $updates['date'] !== $transaction->getDate()
+			&& $oldStatus === 'cleared' && !isset($updates['status'])
 			&& $transaction->getBillId() === null && !$transaction->getReconciled()
+			&& $transaction->getLinkedTransactionId() === null
 			&& $this->userClock->isFutureDate($updates['date'], $userId)) {
 			$updates['status'] = 'scheduled';
 		}
@@ -2891,9 +2895,10 @@ class TransactionService {
 	/**
 	 * Scan for potential transfer matches (read-only, no linking)
 	 *
+	 * @param bool $newestOnly look only at the newest $batchSize unlinked transactions
 	 * @return array{candidates: array, stats: array{singleMatchCount: int, multiMatchCount: int, totalCandidates: int}}
 	 */
-	public function scanForMatches(string $userId, int $dateWindowDays = 3, int $batchSize = 100, ?array $visibleAccountIds = null): array {
+	public function scanForMatches(string $userId, int $dateWindowDays = 3, int $batchSize = 100, ?array $visibleAccountIds = null, bool $newestOnly = false): array {
 		$candidates = [];
 		$processedIds = [];
 
@@ -2940,7 +2945,7 @@ class TransactionService {
 
 			$offset += $batchSize;
 
-			if ($offset >= $result['total']) {
+			if ($newestOnly || $offset >= $result['total']) {
 				$hasMore = false;
 			}
 		}
