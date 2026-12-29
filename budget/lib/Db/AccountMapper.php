@@ -115,7 +115,10 @@ class AccountMapper extends QBMapper {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')
 			->from($this->getTableName())
-			->where($qb->expr()->in('id', $qb->createNamedParameter($ids, IQueryBuilder::PARAM_INT_ARRAY)));
+			->where($qb->expr()->in('id', $qb->createNamedParameter($ids, IQueryBuilder::PARAM_INT_ARRAY)))
+			// As findAll() does. Without it Postgres moves a changed row to the end.
+			->orderBy('name', 'ASC')
+			->addOrderBy('id', 'ASC');
 
 		return $this->decryptEntities($this->findEntities($qb));
 	}
