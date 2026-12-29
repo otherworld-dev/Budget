@@ -69,7 +69,9 @@ class CurrencyTotalsTest extends TestCase {
 		$mapper->method('findAll')->willReturn([]);
 		$totals = new CurrencyTotals($this->conversion, $mapper);
 
-		$this->assertSame('BTC', $totals->reportCurrency('alice', 7, [1, 2]));
+		$this->assertSame('BTC', $totals->reportCurrency('alice', 7, [1, 7]));
+		// The currency of an account out of view is not given away
+		$this->assertSame('GBP', $totals->reportCurrency('alice', 7, [1, 2]));
 		// An account kept out of reports doesn't make the rest mixed
 		$this->assertSame('JPY', $totals->reportCurrency('alice', null, [1, 2, 9]));
 		$this->assertSame('GBP', $totals->reportCurrency('alice', null, [1, 3]));

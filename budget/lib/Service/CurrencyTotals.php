@@ -27,7 +27,9 @@ class CurrencyTotals {
 	 * own; across the accounts in view, the base currency when they hold
 	 * more than one (each is converted, as the Cash Flow report converts
 	 * them) and otherwise the one they share; the base currency when there
-	 * are none. Null when the accounts can't be looked up.
+	 * are none. Null when the accounts can't be looked up. An account that
+	 * isn't in view gets the base currency, so nobody is told the currency
+	 * of an account they can't see.
 	 *
 	 * @param int[]|null $visibleAccountIds null = the user's own accounts
 	 */
@@ -37,6 +39,9 @@ class CurrencyTotals {
 		}
 		$baseCurrency = $this->conversionService->getBaseCurrency($userId);
 		if ($accountId !== null) {
+			if ($visibleAccountIds !== null && !in_array($accountId, $visibleAccountIds, true)) {
+				return $baseCurrency;
+			}
 			try {
 				return $this->accountMapper->findById($accountId)->getCurrency() ?: 'USD';
 			} catch (DoesNotExistException $e) {

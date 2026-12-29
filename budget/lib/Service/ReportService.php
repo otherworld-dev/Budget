@@ -26,6 +26,7 @@ class ReportService {
 		TagReportService $tagReportService,
 		AmountColours $amountColours,
 		private ?BudgetCarryoverService $carryoverService = null,
+		private ?CurrencyTotals $currencyTotals = null,
 	) {
 		$this->calculator = $calculator;
 		$this->aggregator = $aggregator;
@@ -44,6 +45,18 @@ class ReportService {
 	}
 
 	/**
+	 * The report with the currency its money is in, for the page to label it
+	 * with: a report on a euro account is in euros, not the base currency.
+	 * Left out when that can't be told.
+	 *
+	 * @param int[]|null $visibleAccountIds
+	 */
+	private function withCurrency(array $report, string $userId, ?int $accountId, ?array $visibleAccountIds): array {
+		$currency = $this->currencyTotals?->reportCurrency($userId, $accountId, $visibleAccountIds);
+		return $currency === null ? $report : $report + ['currency' => $currency];
+	}
+
+	/**
 	 * Generate a comprehensive financial summary.
 	 * @param int[] $tagIds Optional tag filter (OR logic)
 	 * @param bool $includeUntagged Include untagged transactions
@@ -57,7 +70,7 @@ class ReportService {
 		bool $includeUntagged = true,
 		array $visibleAccountIds = [],
 	): array {
-		return $this->aggregator->generateSummary(
+		return $this->withCurrency($this->aggregator->generateSummary(
 			$userId,
 			$accountId,
 			$startDate,
@@ -66,7 +79,7 @@ class ReportService {
 			$includeUntagged,
 			$visibleAccountIds,
 			$this->monthStartDay($userId)
-		);
+		), $userId, $accountId, $visibleAccountIds);
 	}
 
 	/**
@@ -83,7 +96,7 @@ class ReportService {
 		bool $includeUntagged = true,
 		array $visibleAccountIds = [],
 	): array {
-		return $this->aggregator->generateSummaryWithComparison(
+		return $this->withCurrency($this->aggregator->generateSummaryWithComparison(
 			$userId,
 			$accountId,
 			$startDate,
@@ -92,7 +105,7 @@ class ReportService {
 			$includeUntagged,
 			$visibleAccountIds,
 			$this->monthStartDay($userId)
-		);
+		), $userId, $accountId, $visibleAccountIds);
 	}
 
 	/**
@@ -148,7 +161,7 @@ class ReportService {
 
 		$report['totals'] = $this->calculator->calculateTotals($report['data']);
 
-		return $report;
+		return $this->withCurrency($report, $userId, $accountId, $visibleAccountIds);
 	}
 
 	/**
@@ -195,7 +208,7 @@ class ReportService {
 
 		$report['totals'] = $this->calculator->calculateTotals($report['data']);
 
-		return $report;
+		return $this->withCurrency($report, $userId, $accountId, $visibleAccountIds);
 	}
 
 	/**
@@ -207,7 +220,7 @@ class ReportService {
 	 * view) holds here too.
 	 *
 	 * @param int[]|null $visibleAccountIds
-	 * @return array{period: array{startDate: string, endDate: string}, income: array, expenses: array, totals: array{income: float, expenses: float, net: float}}
+	 * @return array{period: array{startDate: string, endDate: string}, currency?: string, income: array, expenses: array, totals: array{income: float, expenses: float, net: float}}
 	 */
 	public function getIncomeExpenseReport(
 		string $userId,
@@ -224,7 +237,7 @@ class ReportService {
 		// Through MoneyCalculator, never a float subtraction (#274)
 		$net = MoneyCalculator::toFloat(MoneyCalculator::subtract($totalIncome, $totalExpenses, 8));
 
-		return [
+		return $this->withCurrency([
 			'period' => [
 				'startDate' => $startDate,
 				'endDate' => $endDate,
@@ -236,7 +249,7 @@ class ReportService {
 				'expenses' => $totalExpenses,
 				'net' => $net,
 			],
-		];
+		], $userId, $accountId, $visibleAccountIds);
 	}
 
 	/**
@@ -260,7 +273,7 @@ class ReportService {
 		bool $includeUntagged = true,
 		?array $visibleAccountIds = null,
 	): array {
-		return $this->aggregator->getCashFlowReport(
+		return $this->withCurrency($this->aggregator->getCashFlowReport(
 			$userId,
 			$accountId,
 			$startDate,
@@ -269,7 +282,7 @@ class ReportService {
 			$includeUntagged,
 			$visibleAccountIds,
 			$this->monthStartDay($userId)
-		);
+		), $userId, $accountId, $visibleAccountIds);
 	}
 
 	/**
@@ -403,7 +416,7 @@ class ReportService {
 		string $sort = 'alpha',
 		?array $visibleAccountIds = null,
 	): array {
-		return $this->aggregator->getCategoryMonthlyReport(
+		return $this->withCurrency($this->aggregator->getCategoryMonthlyReport(
 			$userId,
 			$startDate,
 			$endDate,
@@ -411,7 +424,7 @@ class ReportService {
 			$sort,
 			$visibleAccountIds ?? [],
 			$this->monthStartDay($userId)
-		);
+		), $userId, $accountId, $visibleAccountIds);
 	}
 
 	/**
