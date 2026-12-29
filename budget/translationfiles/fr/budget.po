@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud Budget\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-28 17:09+0000\n"
-"PO-Revision-Date: 2026-12-28 14:32+0000\n"
+"PO-Revision-Date: 2026-12-29 14:40+0000\n"
 "Last-Translator: Christophe <capersys@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/nextcloud-budget/"
 "budget/fr/>\n"
@@ -1662,18 +1662,14 @@ msgstr ""
 
 #: /app/lib/Controller/EnvelopeMoveController.php:47
 #: /app/src/modules/categories/envelopeMoves.js:76
-#, fuzzy
-#| msgid "Failed to load transfers"
 msgid "Failed to load envelope transfers"
-msgstr "Échec du chargement des virements"
+msgstr "Échec du chargement des transferts d'enveloppes"
 
 #: /app/lib/Controller/EnvelopeMoveController.php:65
 #: /app/src/modules/categories/envelopeMoves.js:169
 #: /app/src/modules/categories/envelopeMoves.js:178
-#, fuzzy
-#| msgid "Failed to move the file"
 msgid "Failed to move the money"
-msgstr "Échec du déplacement du fichier"
+msgstr "Impossible de transférer l'argent"
 
 #: /app/lib/Controller/EnvelopeMoveController.php:78
 #, fuzzy
@@ -2020,55 +2016,41 @@ msgstr "Échec de la mise à jour du modèle d'importation"
 #: /app/src/modules/investments/InvestmentsModule.js:62
 #: /app/src/modules/investments/InvestmentsModule.js:63
 #: /app/src/modules/investments/InvestmentsModule.js:72
-#, fuzzy
-#| msgid "Failed to load assets"
 msgid "Failed to load investments"
-msgstr "Échec du chargement des actifs"
+msgstr "Échec du chargement des placements"
 
 #: /app/lib/Controller/InvestmentController.php:82
 #: /app/lib/Controller/InvestmentController.php:93
 #: /app/src/modules/investments/InvestmentsModule.js:610
-#, fuzzy
-#| msgid "Failed to save the split"
 msgid "Failed to save the portfolio"
-msgstr "Échec de l'enregistrement des ventilations"
+msgstr "Échec de l'enregistrement du portefeuille"
 
 #: /app/lib/Controller/InvestmentController.php:105
 #: /app/src/modules/investments/InvestmentsModule.js:628
-#, fuzzy
-#| msgid "Failed to delete the project"
 msgid "Failed to delete the portfolio"
-msgstr "Échec de la suppression du projet"
+msgstr "Échec de la suppression du portefeuille"
 
 #: /app/lib/Controller/InvestmentController.php:117
 #: /app/lib/Controller/InvestmentController.php:128
 #: /app/src/modules/investments/InvestmentsModule.js:658
 #: /app/src/modules/investments/InvestmentsModule.js:875
-#, fuzzy
-#| msgid "Failed to save the split"
 msgid "Failed to save the security"
-msgstr "Échec de l'enregistrement des ventilations"
+msgstr "Échec de l'enregistrement du titre"
 
 #: /app/lib/Controller/InvestmentController.php:140
 #: /app/src/modules/investments/InvestmentsModule.js:672
-#, fuzzy
-#| msgid "Failed to delete the project"
 msgid "Failed to delete the security"
-msgstr "Échec de la suppression du projet"
+msgstr "Échec de la suppression du titre"
 
 #: /app/lib/Controller/InvestmentController.php:150
 #: /app/src/modules/investments/InvestmentsModule.js:696
-#, fuzzy
-#| msgid "Failed to save the project"
 msgid "Failed to save the price"
-msgstr "Échec de l'enregistrement du projet"
+msgstr "Impossible d'enregistrer le prix"
 
 #: /app/lib/Controller/InvestmentController.php:161
 #: /app/src/modules/investments/InvestmentsModule.js:709
-#, fuzzy
-#| msgid "Failed to delete the project"
 msgid "Failed to delete the price"
-msgstr "Échec de la suppression du projet"
+msgstr "Échec de la suppression du prix"
 
 #: /app/lib/Controller/InvestmentController.php:173
 #: /app/lib/Controller/InvestmentController.php:184
@@ -2087,36 +2069,28 @@ msgstr "Échec de la suppression de l'opération"
 
 #: /app/lib/Controller/InvestmentController.php:209
 #: /app/src/modules/investments/InvestmentsModule.js:846
-#, fuzzy
-#| msgid "Failed to load transactions"
 msgid "Failed to load the account's transactions"
-msgstr "Échec du chargement des opérations"
+msgstr "Impossible de charger les opérations du compte"
 
 #: /app/lib/Controller/InvestmentController.php:232
-#, fuzzy
-#| msgid "The file no longer exists in your Files"
 msgid "This no longer exists. Reload the page"
-msgstr "Le fichier n'existe plus dans vos fichiers"
+msgstr "Cette page n'existe plus. Veuillez actualiser la page"
 
 #: /app/lib/Controller/InvestmentController.php:273
 #: /app/lib/Controller/SharedExpenseController.php:462
 #: /app/lib/Controller/SharedExpenseController.php:757
-#, fuzzy
-#| msgid "Choose an account"
 msgid "Choose a currency"
-msgstr "Choisir un compte"
+msgstr "Choisissez une devise"
 
 #: /app/lib/Controller/InvestmentController.php:295
 #: /app/templates/index.php:6258 /app/templates/index.php:6360
 msgid "Ticker"
-msgstr ""
+msgstr "Ticker"
 
 #: /app/lib/Controller/InvestmentController.php:295
 #: /app/templates/index.php:6262 /app/templates/index.php:6364
-#, fuzzy
-#| msgid "Exchange Rates"
 msgid "Exchange"
-msgstr "Taux de change"
+msgstr "Bourse"
 
 #: /app/lib/Controller/MigrationController.php:66
 msgid "Failed to export data"
@@ -3047,26 +3021,24 @@ msgstr "Le total des montants ventilés dépasse le montant de l'opération"
 
 #: /app/lib/Controller/SharedExpenseController.php:457
 msgid "Someone other than the person who paid has to take part"
-msgstr ""
+msgstr "Une personne autre que celle qui a payé doit participer"
 
 #: /app/lib/Controller/SharedExpenseController.php:458
 msgid "Money coming in cannot be marked as paid by someone else"
 msgstr ""
+"Les entrées d'argent ne peuvent pas être marquées comme ayant été payées par "
+"quelqu'un d'autre"
 
 #: /app/lib/Controller/SharedExpenseController.php:459
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:928
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:1148
-#, fuzzy
-#| msgid "Choose a date"
 msgid "Choose who paid"
-msgstr "Choisissez une date"
+msgstr "Choisissez qui a payé"
 
 #: /app/lib/Controller/SharedExpenseController.php:460
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:1215
-#, fuzzy
-#| msgid "Institution ID is required"
 msgid "Description is required"
-msgstr "L'identifiant de l'établissement est requis"
+msgstr "La description est obligatoire"
 
 #: /app/lib/Controller/SharedExpenseController.php:461
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:683
@@ -3092,10 +3064,8 @@ msgid "Failed to save the split"
 msgstr "Échec de l'enregistrement des ventilations"
 
 #: /app/lib/Controller/SharedExpenseController.php:469
-#, fuzzy
-#| msgid "Payment already recorded"
 msgid "This expense is already recorded"
-msgstr "Paiement déjà enregistré"
+msgstr "Cette dépense a déjà été comptabilisée"
 
 #: /app/lib/Controller/SharedExpenseController.php:506
 #: /app/lib/Controller/SharedExpenseController.php:577
@@ -3109,17 +3079,13 @@ msgstr "Dépense partagée introuvable"
 
 #: /app/lib/Controller/SharedExpenseController.php:513
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:778
-#, fuzzy
-#| msgid "Failed to load expenses"
 msgid "Failed to load the expense"
-msgstr "Échec du chargement des dépenses"
+msgstr "Impossible de charger la dépense"
 
 #: /app/lib/Controller/SharedExpenseController.php:598
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:1312
-#, fuzzy
-#| msgid "Failed to settle expenses"
 msgid "Failed to delete the expense"
-msgstr "Échec du règlement des dépenses"
+msgstr "Échec de la suppression de la dépense"
 
 #: /app/lib/Controller/SharedExpenseController.php:620
 msgid "Failed to get shares"
@@ -3560,10 +3526,8 @@ msgstr "Comparaison des dépenses par catégorie"
 
 #: /app/lib/Controller/YearPlanController.php:45
 #: /app/src/modules/categories/yearPlan.js:43
-#, fuzzy
-#| msgid "Failed to load the split"
 msgid "Failed to load the year plan"
-msgstr "Échec du chargement de la ventilation"
+msgstr "Impossible de charger le plan annuel"
 
 #: /app/lib/Dashboard/BudgetOverviewWidget.php:43
 msgid "Budget: Overview"
@@ -4171,6 +4135,9 @@ msgid ""
 "This setup token is for %1$s, which is not an allowed SimpleFIN address. An "
 "administrator can add it under Admin Settings."
 msgstr ""
+"Ce jeton de configuration correspond à %1$s, qui n'est pas une adresse "
+"SimpleFIN autorisée. Un administrateur peut l'ajouter dans les paramètres "
+"d'administration."
 
 #: /app/lib/Service/Bill/BillIcsService.php:147
 #, php-format
@@ -4356,32 +4323,24 @@ msgid "Bill auto-paid successfully"
 msgstr "Facture réglée automatiquement avec succès"
 
 #: /app/lib/Service/BulkTransferService.php:67
-#, fuzzy
-#| msgid "This account is closed"
 msgid "No match found, and the account is closed"
-msgstr "Ce compte est clôturé"
+msgstr "Aucun résultat trouvé, et le compte est clôturé"
 
 #: /app/lib/Service/BulkTransferService.php:68
-#, fuzzy
-#| msgid "No tags found"
 msgid "No match found"
-msgstr "Aucune étiquette trouvée"
+msgstr "Aucun résultat trouvé"
 
 #: /app/lib/Service/BulkTransferService.php:71
-#, fuzzy
-#| msgid "Could not save the rule"
 msgid "Could not be linked"
-msgstr "Impossible d'enregistrer la règle"
+msgstr "Impossible d'établir le lien"
 
 #: /app/lib/Service/BulkTransferService.php:93
 msgid "Not found, or in an account you can only view"
-msgstr ""
+msgstr "Introuvable, ou dans un compte que vous ne pouvez que consulter"
 
 #: /app/lib/Service/BulkTransferService.php:102
-#, fuzzy
-#| msgid "Paid into account"
 msgid "Already in that account"
-msgstr "Versé sur le compte"
+msgstr "Déjà sur ce compte"
 
 #: /app/lib/Service/BulkTransferService.php:105
 #, fuzzy
