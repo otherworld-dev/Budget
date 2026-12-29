@@ -32,6 +32,7 @@ const map = async (name, external, account) => {
     await app.toast('Mapping updated');
     await row.locator('.mapping-enabled-checkbox').check();
     await app.toast('Mapping updated');
+    await app.settle(); // the card's count follows the message
 };
 const disconnect = async (name) => {
     await card(name).locator('.bank-disconnect-btn').click();
