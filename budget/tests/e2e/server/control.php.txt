@@ -3,10 +3,20 @@
 /**
  * Runs a command inside the test server, as the web server's user. The tests
  * need many occ calls and `docker exec` can take seconds each. It exists only
- * in the throwaway container, on a port bound to this machine.
+ * in the throwaway container, on a port bound to this machine, and answers
+ * only requests with the secret made for this server: a web page open on this
+ * machine could otherwise post commands to it.
+ *
+ * Kept as .txt so that no web server runs it from a copy of the source.
  */
 
 declare(strict_types=1);
+
+$secret = trim((string)@file_get_contents('/srv/control-token'));
+if ($secret === '' || !hash_equals($secret, $_SERVER['HTTP_X_E2E_TOKEN'] ?? '')) {
+	http_response_code(404);
+	exit;
+}
 
 set_time_limit(0);
 $in = json_decode(file_get_contents('php://input'), true);

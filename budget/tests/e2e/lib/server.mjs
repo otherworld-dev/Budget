@@ -7,7 +7,7 @@
  * and E2E_IMAGE to test another Nextcloud version.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 export const E2E_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const APP_DIR = resolve(E2E_DIR, '../..');
 export const CACHE = join(E2E_DIR, '.cache');
+/** The secret for control.php on the server that is running */
+const TOKEN = join(CACHE, 'token');
 
 const NAME = process.env.E2E_NAME || 'budget-e2e';
 const PORT = Number(process.env.E2E_PORT || 8090);
@@ -43,8 +45,9 @@ function dockerExec(args, { input, user = 'root' } = {}) {
 /** Run a command in the server, as the web server's user. Throws on failure. */
 export async function inServer(args, { input = '', env = {} } = {}) {
     const response = await fetch(`http://127.0.0.1:${PORT + 2}/index.php`, {
-        method: 'POST', body: JSON.stringify({ args, env, input: Buffer.from(input).toString('base64') }),
+        method: 'POST', headers: { 'X-E2E-Token': readFileSync(TOKEN, 'utf8') }, body: JSON.stringify({ args, env, input: Buffer.from(input).toString('base64') }),
     });
+    if (!response.ok) throw new Error(`The test server refused a command (${response.status})`);
     const { code, out, err } = await response.json();
     const text = (b) => Buffer.from(b, 'base64').toString('utf8');
     if (code !== 0) throw new Error(`${args.join(' ')} ended with ${code}: ${text(err)} ${text(out)}`.slice(0, 3000));
@@ -104,8 +107,11 @@ export function deploy() {
             { cwd: APP_DIR, maxBuffer: 1 << 30 });
         dockerExec(['bash', '-c', `tar -xf - -C ${REMOTE}`], { input: app });
     }
-    dockerExec(['bash', '-c', `chown -R www-data: ${REMOTE}; mkdir -p /srv/fakes /srv/control; tar -xf - -C /srv && mv /srv/fakes.php /srv/fakes/index.php && mv /srv/control.php /srv/control/index.php`],
-        { input: execFileSync('tar', ['-cf', '-', 'fakes.php', 'control.php'], { cwd: join(E2E_DIR, 'server') }) });
+    const token = randomBytes(24).toString('hex');
+    dockerExec(['bash', '-c', `chown -R www-data: ${REMOTE}; mkdir -p /srv/fakes /srv/control; tar -xf - -C /srv
+        cp /srv/fakes.php.txt /srv/fakes/index.php && cp /srv/control.php.txt /srv/control/index.php && echo ${token} > /srv/control-token`],
+    { input: execFileSync('tar', ['-cf', '-', 'fakes.php.txt', 'control.php.txt'], { cwd: join(E2E_DIR, 'server') }) });
+    writeFileSync(TOKEN, token);
     dockerExec(['apachectl', 'graceful']);
 }
 

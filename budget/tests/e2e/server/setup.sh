@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs once inside the test server container: installs Nextcloud on the test
-# database and points every outside host name at fakes.php over https.
+# database and points every outside host name at fakes.php.txt over https.
 set -e
 occ() { runuser -u www-data -- php /var/www/html/occ "$@"; }
 

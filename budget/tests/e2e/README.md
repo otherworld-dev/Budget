@@ -1,6 +1,6 @@
 # Browser tests
 
-These drive the whole app the way a person does, in a real browser, on a throwaway Nextcloud with its own database and mail catcher. Banks, rate feeds and the receipt reader are stand-ins (`server/fakes.php`), so nothing here reaches a real service.
+These drive the whole app the way a person does, in a real browser, on a throwaway Nextcloud with its own database and mail catcher. Banks, rate feeds and the receipt reader are stand-ins (`server/fakes.php.txt`), so nothing here reaches a real service.
 
 ```
 node tests/e2e/run.mjs            # everything, then remove the server
