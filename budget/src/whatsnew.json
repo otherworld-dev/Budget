@@ -1,5 +1,18 @@
 [
     {
+        "version": "3.6.0",
+        "title": "Investments, a year plan and combined budgets",
+        "items": [
+            "A new Investments page keeps track of shares, funds and ETFs, and what each sale gained.",
+            "The Budget page has a Year plan tab, combined budgets over several categories, and budgets for one month only.",
+            "Money can be moved from one envelope to another.",
+            "Each part of a split transaction can have its own tags, and rules can sort the parts.",
+            "Shared expenses can be paid by someone else.",
+            "Link as Transfer works on a whole selection of transactions."
+        ],
+        "link": "https://github.com/otherworld-dev/Budget/blob/main/budget/CHANGELOG.md"
+    },
+    {
         "version": "3.5.0",
         "title": "Forecast: planned payments and What If?",
         "items": [
