@@ -275,6 +275,9 @@ export function browserTests(area, options = {}) {
         }
     });
 
+    /** Something the app doesn't offer: listed as still to do, never run or failed. */
+    app.missing = (name, covers, reason) => test(`${name} [missing: ${covers.join(' ')}]`, { todo: reason });
+
     return app;
 }
 
