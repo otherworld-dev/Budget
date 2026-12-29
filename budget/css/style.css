@@ -5813,6 +5813,12 @@ button.danger:hover {
     color: var(--color-text-maxcontrast);
 }
 
+.bank-connection-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
 .bank-connection-error {
     color: var(--budget-color-negative);
 }
@@ -8788,6 +8794,8 @@ label .required {
 .system-info-value {
     color: var(--color-main-text);
     font-weight: 500;
+    /* Nextcloud's own table cells don't wrap */
+    white-space: normal;
     overflow-wrap: anywhere;
 }
 .system-info-log {
@@ -10220,18 +10228,18 @@ body[data-theme-dark-highcontrast] .bill-status.due-soon .status-badge:not(.badg
 }
 
 .rate-source-floatrates .status-badge {
-    background: rgba(0, 130, 201, 0.12);
-    color: var(--color-primary-element);
+    background: rgba(0, 130, 201, 0.22);
+    color: var(--color-main-text);
 }
 
 .rate-source-coingecko .status-badge {
-    background: rgba(237, 108, 2, 0.12);
-    color: var(--color-warning);
+    background: rgba(237, 108, 2, 0.22);
+    color: var(--color-main-text);
 }
 
 .rate-source-manual .status-badge {
-    background: rgba(245, 157, 0, 0.12);
-    color: var(--color-warning);
+    background: rgba(245, 157, 0, 0.22);
+    color: var(--color-main-text);
 }
 
 .rate-source-ecb .status-badge {
@@ -18143,7 +18151,7 @@ button.secondary.compact {
 
 .status-badge.import {
     background: rgba(var(--color-primary-element-rgb, 0, 130, 201), 0.15);
-    color: var(--color-primary-element);
+    color: var(--color-main-text);
     margin-left: 4px;
 }
 
@@ -18218,33 +18226,33 @@ button.secondary.compact {
 }
 
 .action-badge.category {
-    background: rgba(21, 101, 192, 0.12);
-    color: var(--color-primary-element);
+    background: rgba(21, 101, 192, 0.22);
+    color: var(--color-main-text);
 }
 
 .action-badge.vendor {
-    background: rgba(123, 31, 162, 0.12);
-    color: #7b1fa2;
+    background: rgba(123, 31, 162, 0.22);
+    color: var(--color-main-text);
 }
 
 .action-badge.notes {
-    background: rgba(245, 127, 23, 0.12);
-    color: var(--color-warning);
+    background: rgba(245, 127, 23, 0.22);
+    color: var(--color-main-text);
 }
 
 .action-badge.description {
-    background: rgba(233, 30, 99, 0.12);
-    color: #ad1457;
+    background: rgba(233, 30, 99, 0.22);
+    color: var(--color-main-text);
 }
 
 .action-badge.case {
-    background: rgba(0, 150, 136, 0.12);
-    color: #009688;
+    background: rgba(0, 150, 136, 0.22);
+    color: var(--color-main-text);
 }
 
 .action-badge.replace {
-    background: rgba(255, 152, 0, 0.12);
-    color: #f57c00;
+    background: rgba(255, 152, 0, 0.22);
+    color: var(--color-main-text);
 }
 
 .action-badge.none {
