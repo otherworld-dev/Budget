@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-28 17:09+0000\n"
-"PO-Revision-Date: 2026-12-29 14:45+0000\n"
+"PO-Revision-Date: 2026-12-29 14:47+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -661,7 +661,7 @@ msgstr "Inköpspriset får inte vara negativt"
 #, php-format
 msgid "Annual change rate must be between -1 and 1 (e.g., 0.03 for 3%%)"
 msgstr ""
-"Den årliga förändringstakten måste vara mellan -1 och 1 (t.ex. 0,03 för 3%%)"
+"Den årliga förändringstakten måste vara mellan -1 och 1 (t.ex. 0,03 för 3 %%)"
 
 #: /app/lib/Controller/AssetController.php:161
 #: /app/lib/Controller/AssetController.php:248
@@ -2159,7 +2159,7 @@ msgstr "Månadsinbetalningen får inte vara negativ"
 #: /app/lib/Controller/PensionController.php:268
 #, php-format
 msgid "Expected return rate must be between 0%% and 100%%"
-msgstr "Förväntad avkastning måste vara mellan 0%% och 100%%"
+msgstr "Förväntad avkastning måste vara mellan 0 %% och 100 %%"
 
 #: /app/lib/Controller/PensionController.php:173
 #: /app/lib/Controller/PensionController.php:271
@@ -2534,7 +2534,7 @@ msgstr "Det gick inte att generera korstabell"
 
 #: /app/lib/Controller/ReportController.php:485
 msgid "Failed to generate tag trend report"
-msgstr "Det gick inte att generera rapport över etiketttrender"
+msgstr "Det gick inte att generera en trendrapport för etiketter"
 
 #: /app/lib/Controller/ReportController.php:522
 msgid "Failed to generate tag set breakdown"
@@ -16107,7 +16107,7 @@ msgstr "Skannar efter dubbletter …"
 
 #: /app/src/modules/transactions/TransactionsModule.js:5973
 msgid "No duplicate transactions found."
-msgstr "Inga dubbletttransaktioner hittades."
+msgstr "Inga dubblerade transaktioner hittades."
 
 #: /app/src/modules/transactions/TransactionsModule.js:5984
 msgid "Failed to scan for duplicates. Please try again."
@@ -18708,7 +18708,7 @@ msgstr "Inkomstförändring (%%)"
 #: /app/templates/index.php:3269
 #, php-format
 msgid "-10 for a 10%% pay cut"
-msgstr "-10 för en lönesänkning på 10%%"
+msgstr "-10 för en lönesänkning på 10 %%"
 
 #: /app/templates/index.php:3272
 #, php-format
@@ -18718,7 +18718,7 @@ msgstr "Förändring av utgifter (%%)"
 #: /app/templates/index.php:3274
 #, php-format
 msgid "-5 to spend 5%% less"
-msgstr "-5 för att spendera 5%% mindre"
+msgstr "-5 för att spendera 5 %% mindre"
 
 #: /app/templates/index.php:3277
 msgid "Every month"
@@ -21158,7 +21158,7 @@ msgid ""
 "e.g. 0%% on purchases or balance transfers. The normal rate applies from the "
 "end date."
 msgstr ""
-"t.ex. 0%% på köp eller skuldflytt. Ordinarie ränta gäller från slutdatumet."
+"t.ex. 0 %% på köp eller skuldflytt. Ordinarie ränta gäller från slutdatumet."
 
 #: /app/templates/index.php:6885
 msgid "Remove promotional rate"
