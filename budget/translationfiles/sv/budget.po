@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-28 17:09+0000\n"
-"PO-Revision-Date: 2026-12-28 22:54+0000\n"
+"PO-Revision-Date: 2026-12-29 14:41+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -2909,7 +2909,7 @@ msgstr "Det gick inte att uppdatera kontakt"
 #: /app/lib/Controller/SharedExpenseController.php:241
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:373
 msgid "Failed to delete contact"
-msgstr "Det gick inte att ta bort kontakt"
+msgstr "Det gick inte att ta bort kontakten"
 
 #: /app/lib/Controller/SharedExpenseController.php:265
 msgid "Failed to get contact details"
@@ -11116,21 +11116,14 @@ msgstr ""
 "ögonblicksbilder av värdet över tid."
 
 #: /app/src/modules/help/HelpModule.js:41
-#, fuzzy
-#| msgid ""
-#| "Keep track of shares, funds and ETFs. Make a portfolio for each account "
-#| "you hold them in, enter what you buy and sell, and type in a price now "
-#| "and then. You will see what each holding cost, what it is worth, and what "
-#| "every sale gained. Prices are not downloaded."
 msgid ""
 "Track shares, funds and ETFs. Enter what you buy and sell and type in a "
 "price now and then to see what each holding is worth and what every sale "
 "gained."
 msgstr ""
-"Håll reda på aktier, fonder och börshandlade fonder. Skapa en portfölj för "
-"varje konto där du har dem, registrera köp och försäljningar och ange priser "
-"då och då. Du ser inköpsvärdet och det aktuella värdet för varje innehav "
-"samt vinsten vid varje försäljning. Priser hämtas inte automatiskt."
+"Följ aktier, fonder och börshandlade fonder. Ange vad du köper och säljer "
+"och skriv in ett pris då och då för att se vad varje innehav är värt och "
+"resultatet av varje försäljning."
 
 #: /app/src/modules/help/HelpModule.js:42
 msgid ""
@@ -11600,8 +11593,8 @@ msgid ""
 "{count} split total rows will be skipped; the parts of each split are "
 "imported instead"
 msgstr ""
-"{count} summeringsrader hoppas över. Delposterna i varje uppdelning "
-"importeras i stället."
+"{count} summarader för delade transaktioner hoppas över. Delposterna i varje "
+"uppdelning importeras i stället"
 
 #: /app/src/modules/import/ImportModule.js:2012
 msgid "This import will create %n new account"
@@ -14557,7 +14550,7 @@ msgstr "Kontakten lades till"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:347
 msgid "Failed to save contact"
-msgstr "Det gick inte att spara kontakt"
+msgstr "Det gick inte att spara kontakten"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:359
 msgid ""
@@ -15262,7 +15255,7 @@ msgstr "Rensa markering"
 #: /app/src/modules/transactions/TransactionsModule.js:1070
 msgid "All %n transaction on this page is selected."
 msgid_plural "All %n transactions on this page are selected."
-msgstr[0] "Alla %n transaktioner på den här sidan är markerade."
+msgstr[0] "%n transaktion på den här sidan är markerad."
 msgstr[1] "Alla %n transaktioner på den här sidan är markerade."
 
 #: /app/src/modules/transactions/TransactionsModule.js:1071
@@ -16010,8 +16003,8 @@ msgstr "Det gick inte att skanna efter matchningar. Försök igen."
 #: /app/src/modules/transactions/TransactionsModule.js:4715
 msgid "Linking %n exact match pair..."
 msgid_plural "Linking %n exact match pairs..."
-msgstr[0] "Länkar %n exakt matchande par ..."
-msgstr[1] "Länkar %n exakt matchande par ..."
+msgstr[0] "Länkar %n par med exakt matchning …"
+msgstr[1] "Länkar %n par med exakt matchning …"
 
 #: /app/src/modules/transactions/TransactionsModule.js:4783
 msgid "Exact Matches"
@@ -16207,11 +16200,11 @@ msgid_plural ""
 "%n of these were generated from bill payments. Make sure they are truly "
 "duplicates before deleting."
 msgstr[0] ""
-"%n av dessa skapades från betalningar av räkningar. Kontrollera att det "
-"verkligen är dubbletter innan du tar bort dem."
+"%n av dessa skapades när räkningar betalades. Kontrollera att de verkligen "
+"är dubbletter innan du tar bort dem."
 msgstr[1] ""
-"%n av dessa skapades från betalningar av räkningar. Kontrollera att det "
-"verkligen är dubbletter innan du tar bort dem."
+"%n av dessa skapades när räkningar betalades. Kontrollera att de verkligen "
+"är dubbletter innan du tar bort dem."
 
 #: /app/src/modules/transactions/TransactionsModule.js:6188
 msgid "Deleted %n duplicate transaction"
@@ -22155,7 +22148,7 @@ msgstr "VARNING: Åtgärden kan inte ångras!"
 
 #: /app/templates/index.php:8287
 msgid "A factory reset will permanently delete ALL of your data including:"
-msgstr "En fabriksåterställning raderar permanent ALLA dina data, inklusive"
+msgstr "En fabriksåterställning raderar ALLA dina data permanent, inklusive"
 
 #: /app/templates/index.php:8289
 msgid "All accounts and their balances"
