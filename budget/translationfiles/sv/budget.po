@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-28 17:09+0000\n"
-"PO-Revision-Date: 2026-12-29 14:49+0000\n"
+"PO-Revision-Date: 2026-12-29 14:51+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -209,7 +209,7 @@ msgstr "Räntan måste vara mellan 0 och 999,9999"
 #: /app/lib/Controller/AccountController.php:930
 #: /app/src/modules/accounts/AccountsModule.js:1451
 msgid "Invalid compounding frequency"
-msgstr "Ogiltigt intervall för räntesammansättning"
+msgstr "Ogiltigt ränteberäkningsintervall"
 
 #: /app/lib/Controller/AccountController.php:934
 msgid "Invalid date format. Use YYYY-MM-DD"
@@ -7571,11 +7571,12 @@ msgstr "Ränteändringen borttagen"
 
 #: /app/src/modules/accounts/AccountsModule.js:1437
 msgid "Enter new annual interest rate (%)"
-msgstr "Ange ny årlig ränta (%)"
+msgstr "Ange ny årlig ränta (%, med punkt som decimaltecken)"
 
 #: /app/src/modules/accounts/AccountsModule.js:1442
 msgid "Invalid rate. Must be between 0 and 999.9999"
-msgstr "Ogiltig ränta. Måste vara mellan 0 och 999,9999"
+msgstr ""
+"Ogiltig ränta. Ange ett tal mellan 0 och 999.9999 med punkt som decimaltecken"
 
 #: /app/src/modules/accounts/AccountsModule.js:1446
 msgid "Effective date (YYYY-MM-DD)"
@@ -7583,7 +7584,9 @@ msgstr "Gäller från datum (YYYY-MM-DD)"
 
 #: /app/src/modules/accounts/AccountsModule.js:1449
 msgid "Compounding frequency (daily, monthly, yearly, simple)"
-msgstr "Ränteberäkning (dagligen, månadsvis, årsvis, enkel ränta)"
+msgstr ""
+"Ränteberäkningsintervall (daily = dagligen, monthly = månadsvis, yearly = "
+"årsvis, simple = enkel ränta)"
 
 #: /app/src/modules/accounts/AccountsModule.js:1463
 #: /app/src/modules/accounts/AccountsModule.js:1468
@@ -9940,7 +9943,7 @@ msgstr "Det gick inte att spara filtret för budgetaviseringar"
 
 #: /app/src/modules/dashboard/DashboardModule.js:1774
 msgid "Highest rate: {rate}% APR"
-msgstr "Högsta ränta: {rate}% effektiv årsränta"
+msgstr "Högsta årsränta (APR): {rate} %"
 
 #: /app/src/modules/dashboard/DashboardModule.js:1805
 #: /app/templates/index.php:784 /app/templates/index.php:4404
@@ -17664,7 +17667,7 @@ msgstr "Gäller från datum"
 
 #: /app/templates/index.php:1477
 msgid "Rate (APR)"
-msgstr "Ränta (årsränta)"
+msgstr "Årsränta (APR)"
 
 #: /app/templates/index.php:1478
 msgid "Compounding"
