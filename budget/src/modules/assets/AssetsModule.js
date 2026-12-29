@@ -12,6 +12,7 @@ import Chart from '../../utils/chart.js';
 import { apiFetch } from '../../utils/api.js';
 import { showLoading, showLoadError } from '../../utils/loading.js';
 import { semanticColour } from '../../utils/amountColours.js';
+import { rateToPercent } from '../../utils/money.js';
 
 export default class AssetsModule {
     constructor(app) {
@@ -335,10 +336,10 @@ export default class AssetsModule {
             document.getElementById('asset-type').value = asset.type;
             document.getElementById('asset-description').value = asset.description || '';
             document.getElementById('asset-currency').value = asset.currency || formatters.getPrimaryCurrency(this.app.accounts, this.settings);
-            document.getElementById('asset-current-value').value = asset.currentValue || '';
-            document.getElementById('asset-purchase-price').value = asset.purchasePrice || '';
+            document.getElementById('asset-current-value').value = asset.currentValue ?? '';
+            document.getElementById('asset-purchase-price').value = asset.purchasePrice ?? '';
             setDateValue('asset-purchase-date', asset.purchaseDate || '');
-            document.getElementById('asset-annual-change-rate').value = asset.annualChangeRate !== null ? (asset.annualChangeRate * 100) : '';
+            document.getElementById('asset-annual-change-rate').value = asset.annualChangeRate !== null ? rateToPercent(asset.annualChangeRate) : '';
         } else {
             title.textContent = t('budget', 'Add Asset');
             document.getElementById('asset-id').value = '';
@@ -547,16 +548,17 @@ export default class AssetsModule {
             canvas.style.display = '';
 
             // Snapshots come DESC from API, reverse for chart
-            const sortedSnapshots = [...snapshots].reverse();
+            // Two values of one day are one point, the later one
+            const byDate = new Map([...snapshots].reverse().map(s => [s.date, s.value]));
             const currency = this.currentAsset?.currency || formatters.getPrimaryCurrency(this.app.accounts, this.settings);
 
             this.charts.assetValue = new Chart(ctx, {
                 type: 'line',
                 data: {
-                    labels: sortedSnapshots.map(s => s.date),
+                    labels: [...byDate.keys()],
                     datasets: [{
                         label: t('budget', 'Value'),
-                        data: sortedSnapshots.map(s => s.value),
+                        data: [...byDate.values()],
                         borderColor: '#0082c9',
                         backgroundColor: 'rgba(0, 130, 201, 0.1)',
                         fill: true,

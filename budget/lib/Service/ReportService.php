@@ -120,6 +120,8 @@ class ReportService {
 	 *
 	 * @param int|null $tagSetId Tag set ID when groupBy='tag'
 	 * @param int|null $categoryId Category filter when groupBy='tag'
+	 * @param int[] $tagIds Tag filter (OR logic) for the category and vendor groupings
+	 * @param bool $includeUntagged Include untagged transactions
 	 */
 	public function getSpendingReport(
 		string $userId,
@@ -130,6 +132,8 @@ class ReportService {
 		?int $tagSetId = null,
 		?int $categoryId = null,
 		?array $visibleAccountIds = null,
+		array $tagIds = [],
+		bool $includeUntagged = true,
 	): array {
 		$report = [
 			'period' => [
@@ -145,9 +149,9 @@ class ReportService {
 		];
 
 		$report['data'] = match ($groupBy) {
-			'category' => $this->calculator->getSpendingByCategory($userId, $accountId, $startDate, $endDate, $visibleAccountIds),
+			'category' => $this->calculator->getSpendingByCategory($userId, $accountId, $startDate, $endDate, $visibleAccountIds, $tagIds, $includeUntagged),
 			'month' => $this->calculator->getSpendingByMonth($userId, $accountId, $startDate, $endDate, $visibleAccountIds),
-			'vendor' => $this->calculator->getSpendingByVendor($userId, $accountId, $startDate, $endDate, $visibleAccountIds),
+			'vendor' => $this->calculator->getSpendingByVendor($userId, $accountId, $startDate, $endDate, $visibleAccountIds, $tagIds, $includeUntagged),
 			'account' => $this->calculator->getSpendingByAccount($userId, $startDate, $endDate, $visibleAccountIds, $accountId),
 			'tag' => $tagSetId !== null
 				? $this->calculator->getSpendingByTag($userId, $tagSetId, $startDate, $endDate, $accountId, $categoryId, $visibleAccountIds)
@@ -168,6 +172,8 @@ class ReportService {
 	 * Generate an income report grouped by the specified dimension.
 	 * @param int|null $tagSetId Tag set ID when groupBy='tag'
 	 * @param int|null $categoryId Category filter when groupBy='tag'
+	 * @param int[] $tagIds Tag filter (OR logic) for the category grouping
+	 * @param bool $includeUntagged Include untagged transactions
 	 */
 	public function getIncomeReport(
 		string $userId,
@@ -178,6 +184,8 @@ class ReportService {
 		?int $tagSetId = null,
 		?int $categoryId = null,
 		?array $visibleAccountIds = null,
+		array $tagIds = [],
+		bool $includeUntagged = true,
 	): array {
 		$report = [
 			'period' => [
@@ -193,7 +201,7 @@ class ReportService {
 		];
 
 		$report['data'] = match ($groupBy) {
-			'category' => $this->calculator->getIncomeByCategory($userId, $accountId, $startDate, $endDate, $visibleAccountIds),
+			'category' => $this->calculator->getIncomeByCategory($userId, $accountId, $startDate, $endDate, $visibleAccountIds, $tagIds, $includeUntagged),
 			'month' => $this->calculator->getIncomeByMonth($userId, $accountId, $startDate, $endDate, $visibleAccountIds),
 			'source' => $this->calculator->getIncomeBySource($userId, $accountId, $startDate, $endDate, $visibleAccountIds),
 			'tag' => $tagSetId !== null
@@ -220,6 +228,7 @@ class ReportService {
 	 * view) holds here too.
 	 *
 	 * @param int[]|null $visibleAccountIds
+	 * @param int[] $tagIds Optional tag filter (OR logic)
 	 * @return array{period: array{startDate: string, endDate: string}, currency?: string, income: array, expenses: array, totals: array{income: float, expenses: float, net: float}}
 	 */
 	public function getIncomeExpenseReport(
@@ -228,9 +237,11 @@ class ReportService {
 		string $endDate,
 		?int $accountId = null,
 		?array $visibleAccountIds = null,
+		array $tagIds = [],
+		bool $includeUntagged = true,
 	): array {
-		$income = $this->getIncomeReport($userId, $startDate, $endDate, $accountId, 'category', null, null, $visibleAccountIds);
-		$expenses = $this->getSpendingReport($userId, $startDate, $endDate, $accountId, 'category', null, null, $visibleAccountIds);
+		$income = $this->getIncomeReport($userId, $startDate, $endDate, $accountId, 'category', null, null, $visibleAccountIds, $tagIds, $includeUntagged);
+		$expenses = $this->getSpendingReport($userId, $startDate, $endDate, $accountId, 'category', null, null, $visibleAccountIds, $tagIds, $includeUntagged);
 
 		$totalIncome = (float)($income['totals']['amount'] ?? 0);
 		$totalExpenses = (float)($expenses['totals']['amount'] ?? 0);
@@ -439,6 +450,8 @@ class ReportService {
 	 * @param string|null $lang Language for the labels; null resolves to the
 	 *                          session user's. A background job has no session
 	 *                          and names the recipient's instead (#377).
+	 * @param int[] $tagIds Tag filter (OR logic), for the reports that take one
+	 * @param bool $includeUntagged Include untagged transactions
 	 * @return array{stream: string, contentType: string, filename: string}
 	 */
 	public function exportReport(
@@ -450,16 +463,18 @@ class ReportService {
 		?int $accountId = null,
 		?array $visibleAccountIds = null,
 		?string $lang = null,
+		array $tagIds = [],
+		bool $includeUntagged = true,
 	): array {
 		// Generate the report data
 		$data = match ($type) {
-			'summary' => $this->generateSummaryWithComparison($userId, $startDate, $endDate, $accountId, visibleAccountIds: $visibleAccountIds ?? []),
-			'spending' => $this->getSpendingReport($userId, $startDate, $endDate, $accountId, visibleAccountIds: $visibleAccountIds),
+			'summary' => $this->generateSummaryWithComparison($userId, $startDate, $endDate, $accountId, $tagIds, $includeUntagged, $visibleAccountIds ?? []),
+			'spending' => $this->getSpendingReport($userId, $startDate, $endDate, $accountId, visibleAccountIds: $visibleAccountIds, tagIds: $tagIds, includeUntagged: $includeUntagged),
 			'income' => $this->getIncomeReport($userId, $startDate, $endDate, $accountId, visibleAccountIds: $visibleAccountIds),
-			'cashflow' => $this->getCashFlowReport($userId, $startDate, $endDate, $accountId, visibleAccountIds: $visibleAccountIds),
+			'cashflow' => $this->getCashFlowReport($userId, $startDate, $endDate, $accountId, $tagIds, $includeUntagged, $visibleAccountIds),
 			'budget' => $this->getBudgetReport($userId, $startDate, $endDate, $accountId, $visibleAccountIds),
 			'category-monthly' => $this->getCategoryMonthlyReport($userId, $startDate, $endDate, $accountId, 'alpha', $visibleAccountIds),
-			'income-expense' => $this->getIncomeExpenseReport($userId, $startDate, $endDate, $accountId, $visibleAccountIds),
+			'income-expense' => $this->getIncomeExpenseReport($userId, $startDate, $endDate, $accountId, $visibleAccountIds, $tagIds, $includeUntagged),
 			default => throw new \InvalidArgumentException('Unknown report type: ' . $type),
 		};
 

@@ -76,8 +76,8 @@ class TransactionReportQueries {
 	 * (transactions without a vendor are left out), report-scoped like the
 	 * other groupings (see getSpendingByMonth()).
 	 */
-	public function getSpendingByVendor(string $userId, ?int $accountId, string $startDate, string $endDate, int $limit = 15, ?array $visibleAccountIds = null): array {
-		return $this->getTotalsByVendor($userId, $accountId, $startDate, $endDate, $limit, $visibleAccountIds, 'debit', false, 'Unknown');
+	public function getSpendingByVendor(string $userId, ?int $accountId, string $startDate, string $endDate, int $limit = 15, ?array $visibleAccountIds = null, array $tagIds = [], bool $includeUntagged = true): array {
+		return $this->getTotalsByVendor($userId, $accountId, $startDate, $endDate, $limit, $visibleAccountIds, 'debit', false, 'Unknown', $tagIds, $includeUntagged);
 	}
 
 	/**
@@ -143,10 +143,12 @@ class TransactionReportQueries {
 		string $type,
 		bool $includeUnnamed,
 		string $unnamedLabel,
+		array $tagIds = [],
+		bool $includeUntagged = true,
 	): array {
 		[$direct, $split] = $this->reportHalves(
 			$userId, $accountId, $startDate, $endDate, $visibleAccountIds, $accountId === null,
-			function (IQueryBuilder $qb, string $alloc) use ($type, $includeUnnamed): void {
+			function (IQueryBuilder $qb, string $alloc) use ($type, $includeUnnamed, $tagIds, $includeUntagged): void {
 				$qb->select('t.vendor')
 					->selectAlias($qb->func()->sum("{$alloc}.amount"), 'total')
 					->selectAlias($qb->createFunction('COUNT(DISTINCT t.id)'), 'count')
@@ -156,6 +158,7 @@ class TransactionReportQueries {
 					$qb->andWhere($qb->expr()->isNotNull('t.vendor'))
 						->andWhere($qb->expr()->neq('t.vendor', $qb->createNamedParameter('')));
 				}
+				ReportScope::applyTagFilter($qb, $tagIds, $includeUntagged, $alloc);
 			}
 		);
 

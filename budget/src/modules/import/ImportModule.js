@@ -925,7 +925,8 @@ export default class ImportModule {
         const importAccountSelect = document.getElementById('import-account');
         if (importAccountSelect) {
             importAccountSelect.addEventListener('change', () => {
-                if (importAccountSelect.value && this.currentImportStep === 3) {
+                // With an account column, no account is a choice too: those rows are skipped
+                if ((importAccountSelect.value || this.importAccountOptional) && this.currentImportStep === 3) {
                     this.processImportData();
                 }
             });
@@ -2250,6 +2251,7 @@ export default class ImportModule {
     populateImportAccountSelect(accounts, asFallback) {
         const select = document.getElementById('import-account');
         if (!select) return;
+        this.importAccountOptional = asFallback;
         const current = select.value;
         select.innerHTML = `<option value="">${asFallback ? t('budget', 'Skip rows without an account') : t('budget', 'Select account…')}</option>`;
         importTargetAccounts(accounts).forEach(account => {

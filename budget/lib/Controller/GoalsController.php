@@ -313,6 +313,11 @@ class GoalsController extends Controller {
 			$params = $this->request->getParams();
 			$updateTagId = array_key_exists('tagId', $params);
 			$updateAccountId = array_key_exists('accountId', $params);
+			// Emptied boxes come as null, and so does a field left out: only
+			// one that was sent is cleared
+			$clearDescription = $description === null && array_key_exists('description', $params);
+			$targetDate = $targetDate === '' ? null : $targetDate;
+			$clearTargetDate = $targetDate === null && array_key_exists('targetDate', $params);
 
 			// Write access confirmed above; resolve the owner so the
 			// owner-scoped service lookup succeeds for shared goals too.
@@ -358,7 +363,9 @@ class GoalsController extends Controller {
 				$updateTagId,
 				$accountId,
 				$updateAccountId,
-				$color
+				$color,
+				$clearDescription,
+				$clearTargetDate
 			);
 			return new DataResponse($goal);
 		} catch (\InvalidArgumentException $e) {

@@ -69,6 +69,25 @@ class TransactionController extends Controller {
 	}
 
 	/**
+	 * The accounts a list looks in. The list behind a report's slice
+	 * ($inReports) looks in the ones the report covered, by the reports' own
+	 * rule, and its filters keep to what a report counts.
+	 *
+	 * @param array<string, mixed> $filters
+	 * @param int[]|null $accountIds the accounts ticked on the report
+	 * @return int[]
+	 */
+	private function scopeList(array &$filters, bool $excludeShared, bool $inReports, ?array $accountIds, bool $includeUntagged): array {
+		if (!$inReports) {
+			return $this->getEffectiveAccountIds($excludeShared);
+		}
+		[$filters['accountId'], $visibleAccountIds] = $this->resolveAccountScope($filters['accountId'], $accountIds, $excludeShared);
+		$filters['inReports'] = true;
+		$filters['includeUntagged'] = $includeUntagged;
+		return $visibleAccountIds;
+	}
+
+	/**
 	 * @NoAdminRequired
 	 */
 	public function index(
@@ -90,6 +109,9 @@ class TransactionController extends Controller {
 		?array $tagIds = null,
 		?bool $reconciled = null,
 		?bool $excludeShared = null,
+		?array $accountIds = null,
+		?bool $inReports = null,
+		?bool $includeUntagged = null,
 	): DataResponse {
 		try {
 			$offset = ($page - 1) * $limit;
@@ -112,7 +134,7 @@ class TransactionController extends Controller {
 				'reconciled' => $reconciled,
 			];
 
-			$visibleAccountIds = $this->getEffectiveAccountIds((bool)$excludeShared);
+			$visibleAccountIds = $this->scopeList($filters, (bool)$excludeShared, (bool)$inReports, $accountIds, $includeUntagged ?? true);
 			$result = $this->service->findWithFilters($this->userId, $filters, $limit, $offset, $visibleAccountIds);
 
 			$transactions = TransactionService::hideUnseenLinkedAccounts(
@@ -164,6 +186,9 @@ class TransactionController extends Controller {
 		?array $tagIds = null,
 		?bool $reconciled = null,
 		?bool $excludeShared = null,
+		?array $accountIds = null,
+		?bool $inReports = null,
+		?bool $includeUntagged = null,
 	): DataResponse {
 		try {
 			$filters = [
@@ -182,7 +207,7 @@ class TransactionController extends Controller {
 				'reconciled' => $reconciled,
 			];
 
-			$visibleAccountIds = $this->getEffectiveAccountIds((bool)$excludeShared);
+			$visibleAccountIds = $this->scopeList($filters, (bool)$excludeShared, (bool)$inReports, $accountIds, $includeUntagged ?? true);
 			$result = $this->service->findIdsWithFilters($this->userId, $filters, $visibleAccountIds);
 
 			return new DataResponse([
@@ -223,6 +248,9 @@ class TransactionController extends Controller {
 		?bool $reconciled = null,
 		?bool $excludeShared = null,
 		?string $filename = null,
+		?array $accountIds = null,
+		?bool $inReports = null,
+		?bool $includeUntagged = null,
 	): DataDownloadResponse|DataResponse {
 		try {
 			$filters = [
@@ -243,7 +271,7 @@ class TransactionController extends Controller {
 				'reconciled' => $reconciled,
 			];
 
-			$visibleAccountIds = $this->getEffectiveAccountIds((bool)$excludeShared);
+			$visibleAccountIds = $this->scopeList($filters, (bool)$excludeShared, (bool)$inReports, $accountIds, $includeUntagged ?? true);
 			$batches = $this->service->findAllForExport($this->userId, $filters, $visibleAccountIds);
 
 			$handle = fopen('php://memory', 'w+');
@@ -1363,7 +1391,8 @@ class TransactionController extends Controller {
 				if (!isset($split['amount']) || !is_numeric($split['amount'])) {
 					return new DataResponse(['error' => $this->l->t('Split %1$s: amount is required', [$i])], Http::STATUS_BAD_REQUEST);
 				}
-				if (abs((float)$split['amount']) < 0.005) {
+				// At the column's scale: a part of a bitcoin can be tiny
+				if (abs((float)$split['amount']) < 0.000000005) {
 					return new DataResponse(['error' => $this->l->t('Split %1$s: amount cannot be zero', [$i])], Http::STATUS_BAD_REQUEST);
 				}
 			}

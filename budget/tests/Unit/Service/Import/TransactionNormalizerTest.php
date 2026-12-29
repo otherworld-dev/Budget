@@ -1679,4 +1679,19 @@ class TransactionNormalizerTest extends TestCase {
 		$this->assertSame('hash_' . md5('02/01/2024' . 5.0 . 'Shop' . ''), $this->normalizer->generateImportId('f', 0, $a));
 		$this->assertSame($this->normalizer->generateImportId('f', 0, $a), $this->normalizer->generateImportId('f', 0, $b));
 	}
+
+	public function testAnAmountThatIsWordsIsAnError(): void {
+		$this->expectExceptionMessage('Invalid amount: see note');
+		$this->normalizer->mapRowToTransaction(['2026-03-01', ' see note ', 'Shop'], ['date' => 0, 'amount' => 1, 'description' => 2]);
+	}
+
+	public function testADashIsStillAZeroAmount(): void {
+		foreach (['-', 'EUR -', '0.00 EUR'] as $zero) {
+			$row = $this->normalizer->mapRowToTransaction(['2026-03-01', $zero, 'Shop'], ['date' => 0, 'amount' => 1, 'description' => 2]);
+			$this->assertSame(0.0, $row['amount'], $zero);
+		}
+		// Words beside the money in or out column leave it to the other one
+		$row = $this->normalizer->mapRowToTransaction(['2026-03-01', 'n/a', '4.20'], ['date' => 0, 'incomeColumn' => 1, 'expenseColumn' => 2]);
+		$this->assertSame([4.2, 'debit'], [$row['amount'], $row['type']]);
+	}
 }

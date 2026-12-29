@@ -74,6 +74,22 @@ class TransactionControllerTest extends TestCase {
 
 	// ── index ───────────────────────────────────────────────────────
 
+	public function testTheListBehindAReportSliceLooksWhereTheReportDid(): void {
+		$seen = [];
+		$this->service->method('findWithFilters')->willReturnCallback(function ($user, array $filters, $limit, $offset, ?array $accounts) use (&$seen): array {
+			$seen[] = [$filters['accountId'], $filters['inReports'] ?? false, $filters['includeUntagged'] ?? null, array_values($accounts ?? [])];
+			return ['transactions' => [], 'total' => 0];
+		});
+
+		// Of the accounts ticked, only the ones this user can see; one alone
+		// is that account's own view, transfers included
+		$this->controller->index(excludeShared: true, accountIds: ['2', '3', '77'], inReports: true, includeUntagged: false);
+		$this->controller->index(excludeShared: true, accountIds: ['2'], inReports: true);
+		$this->controller->index(excludeShared: true, accountIds: ['2']);
+
+		$this->assertSame([[null, true, false, [2, 3]], [2, true, true, [2]], [null, false, null, [1, 2, 3]]], $seen);
+	}
+
 	public function testIndexReturnsTransactions(): void {
 		$result = ['transactions' => [['id' => 1]], 'total' => 1];
 		$this->service->method('findWithFilters')->willReturn($result);
@@ -1447,6 +1463,14 @@ class TransactionControllerTest extends TestCase {
 		$response = $this->controller->split(5);
 
 		$this->assertSame(Http::STATUS_CREATED, $response->getStatus());
+	}
+
+	public function testASplitPartMayBeATinyAmountOfBitcoin(): void {
+		$this->requestParams(['splits' => [['amount' => 0.0012], ['amount' => 0.00085]]]);
+		$this->service->method('findForAccounts')->willReturn($this->transactionInAccount(1));
+		$this->splitService->expects($this->once())->method('splitTransaction')->willReturn([]);
+
+		$this->assertSame(Http::STATUS_CREATED, $this->controller->split(5)->getStatus());
 	}
 
 	public function testASplitPartOfZeroIsStillRefused(): void {

@@ -199,7 +199,7 @@ trait FullDataset {
 		$this->insertRow('budget_dscn', [
 			'user_id' => $userId, 'name' => 'Plan', 'strategy' => 'avalanche', 'extra_payment' => '50.00', 'lump_sum' => '0.00',
 			'lump_sum_month' => 1, 'selected_debt_ids' => json_encode([$ids['card']]),
-			'rate_overrides' => json_encode([(string)$ids['card'] => 19.9]), 'original_total_debt' => '120.00',
+			'rate_overrides' => json_encode([(string)$ids['card'] => 19.9]), 'original_total_debt' => '120.00', 'activated_at' => $now,
 			'created_at' => $now, 'updated_at' => $now,
 		]);
 		$this->insertRow('budget_cat_mutes', ['user_id' => $userId, 'category_id' => $ids['takeaway'], 'created_at' => $now]);

@@ -182,4 +182,18 @@ class DebtControllerTest extends TestCase {
 
 		$this->assertSame(Http::STATUS_INTERNAL_SERVER_ERROR, $response->getStatus());
 	}
+
+	public function testCompareOnAScenario(): void {
+		$this->service->expects($this->once())->method('compareStrategies')
+			->with('user1', null, 9)->willReturn([]);
+
+		$this->assertSame(Http::STATUS_OK, $this->controller->compare(null, 9)->getStatus());
+	}
+
+	public function testCompareOnAScenarioThatIsGone(): void {
+		$this->service->method('compareStrategies')
+			->willThrowException(new \OCP\AppFramework\Db\DoesNotExistException(''));
+
+		$this->assertSame(Http::STATUS_NOT_FOUND, $this->controller->compare(null, 9)->getStatus());
+	}
 }

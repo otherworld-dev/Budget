@@ -36,15 +36,16 @@ export default class TagSetsModule {
 
     async loadTagsView() {
         showLoading('global-tags-container');
-        await this.loadGlobalTags();
+        await this.loadGlobalTags(true);
         this.renderGlobalTagsUI();
         this.updateTagsSummary();
         this.setupTagsViewListeners();
     }
 
-    async loadGlobalTags() {
+    /** @param {boolean} withUsage also get the number of transactions each tag is on */
+    async loadGlobalTags(withUsage = false) {
         try {
-            this.globalTags = await apiFetch('/apps/budget/api/tags/global');
+            this.globalTags = await apiFetch(`/apps/budget/api/tags/global${withUsage ? '?usage=1' : ''}`);
         } catch (error) {
             console.error('Failed to load global tags:', error);
         }
@@ -106,9 +107,10 @@ export default class TagSetsModule {
             }
         }
 
-        // Most used requires usage stats — show tag count for now, will enhance later
         if (mostUsedEl) {
-            mostUsedEl.textContent = this.globalTags.length > 0 ? this.globalTags[0].name : '--';
+            const used = this.globalTags.filter(tag => tag.transactionCount > 0);
+            used.sort((a, b) => b.transactionCount - a.transactionCount);
+            mostUsedEl.textContent = used[0]?.name || '--';
         }
     }
 
@@ -250,7 +252,7 @@ export default class TagSetsModule {
             });
 
             this.closeGlobalTagModal();
-            await this.loadGlobalTags();
+            await this.loadGlobalTags(true);
             this.renderGlobalTagsUI();
             this.updateTagsSummary();
             this.setupTagsViewListeners();
@@ -268,7 +270,7 @@ export default class TagSetsModule {
                 method: 'DELETE',
                 errorMessage: t('budget', 'Failed to delete tag'),
             });
-            await this.loadGlobalTags();
+            await this.loadGlobalTags(true);
             this.renderGlobalTagsUI();
             this.updateTagsSummary();
             this.setupTagsViewListeners();
@@ -414,7 +416,7 @@ export default class TagSetsModule {
      */
     setupCategoryTagSetsModalListeners(categoryId) {
         // Add tag set button
-        document.querySelectorAll('.add-tag-set-btn').forEach(btn => {
+        document.querySelectorAll('#category-tag-sets-container .add-tag-set-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const name = await promptDialog(t('budget', 'Enter tag set name (e.g., "Priority", "Status"):'));
                 if (!name) return;
@@ -442,7 +444,7 @@ export default class TagSetsModule {
         });
 
         // Delete tag set buttons
-        document.querySelectorAll('.delete-tag-set-btn').forEach(btn => {
+        document.querySelectorAll('#category-tag-sets-container .delete-tag-set-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const tagSetId = parseInt(btn.dataset.tagSetId);
                 if (!await confirmDialog(t('budget', 'Delete this tag set? All associated tags will be removed from transactions.'), { destructive: true })) return;
@@ -459,7 +461,7 @@ export default class TagSetsModule {
         });
 
         // Add tag buttons
-        document.querySelectorAll('.add-tag-btn').forEach(btn => {
+        document.querySelectorAll('#category-tag-sets-container .add-tag-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const tagSetId = parseInt(btn.dataset.tagSetId);
                 const name = await promptDialog(t('budget', 'Enter tag name:'));
@@ -491,7 +493,7 @@ export default class TagSetsModule {
         });
 
         // Edit tag buttons
-        document.querySelectorAll('.edit-tag-btn').forEach(btn => {
+        document.querySelectorAll('#category-tag-sets-container .edit-tag-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const tagId = parseInt(btn.dataset.tagId);
                 const tagSetId = parseInt(btn.dataset.tagSetId);
@@ -500,7 +502,7 @@ export default class TagSetsModule {
         });
 
         // Delete tag buttons
-        document.querySelectorAll('.delete-tag-btn').forEach(btn => {
+        document.querySelectorAll('#category-tag-sets-container .delete-tag-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const tagId = parseInt(btn.dataset.tagId);
                 const tagSetId = parseInt(btn.dataset.tagSetId);
@@ -808,7 +810,7 @@ export default class TagSetsModule {
         }
 
         // Add Tag buttons
-        document.querySelectorAll('.add-tag-btn').forEach(btn => {
+        document.querySelectorAll('#category-tag-sets-list .add-tag-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const tagSetId = parseInt(btn.dataset.tagSetId);
                 this.showAddTagModal(tagSetId, categoryId);
@@ -816,7 +818,7 @@ export default class TagSetsModule {
         });
 
         // Edit Tag Set buttons
-        document.querySelectorAll('.edit-tag-set-btn').forEach(btn => {
+        document.querySelectorAll('#category-tag-sets-list .edit-tag-set-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const tagSetId = parseInt(btn.dataset.tagSetId);
                 const tagSet = this.selectedCategoryTagSets.find(ts => ts.id === tagSetId);
@@ -827,7 +829,7 @@ export default class TagSetsModule {
         });
 
         // Delete Tag Set buttons
-        document.querySelectorAll('.delete-tag-set-btn').forEach(btn => {
+        document.querySelectorAll('#category-tag-sets-list .delete-tag-set-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 const tagSetId = parseInt(btn.dataset.tagSetId);
                 if (await confirmDialog(t('budget', 'Delete this tag set? All tags in this set will be removed.'), { destructive: true })) {
@@ -844,7 +846,7 @@ export default class TagSetsModule {
         });
 
         // Edit Tag buttons
-        document.querySelectorAll('.edit-tag-btn').forEach(btn => {
+        document.querySelectorAll('#category-tag-sets-list .edit-tag-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
                 e.stopPropagation();
@@ -855,7 +857,7 @@ export default class TagSetsModule {
         });
 
         // Delete Tag buttons
-        document.querySelectorAll('.delete-tag-btn').forEach(btn => {
+        document.querySelectorAll('#category-tag-sets-list .delete-tag-btn').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 e.preventDefault();
                 e.stopPropagation();

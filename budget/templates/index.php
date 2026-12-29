@@ -1594,7 +1594,6 @@ style('budget', 'budget-app');
                             <div class="filters-actions">
                                 <button id="account-apply-filters-btn" class="primary"><?php p($l->t('Apply Filters')); ?></button>
                                 <button id="account-clear-filters-btn" class="secondary"><?php p($l->t('Clear All')); ?></button>
-                                <button id="account-save-filter-preset-btn" class="secondary"><?php p($l->t('Save Preset')); ?></button>
                             </div>
                         </div>
                     </div>
@@ -1779,7 +1778,6 @@ style('budget', 'budget-app');
                     <div class="filters-actions">
                         <button id="apply-filters-btn" class="primary"><?php p($l->t('Apply Filters')); ?></button>
                         <button id="clear-filters-btn" class="secondary"><?php p($l->t('Clear All')); ?></button>
-                        <button id="save-filter-preset-btn" class="secondary"><?php p($l->t('Save Preset')); ?></button>
                     </div>
                 </div>
             </div>
@@ -3395,14 +3393,14 @@ style('budget', 'budget-app');
                     </label>
                 </div>
 
-                <div class="control-group report-scope-control">
+                <div class="control-group report-scope-control report-tag-control">
                     <label for="report-tags-input"><?php p($l->t('Filter by Tags')); ?></label>
                     <div id="report-tags-filter" class="tags-autocomplete">
                         <!-- Populated by JavaScript -->
                     </div>
                 </div>
 
-                <div class="control-group report-scope-control">
+                <div class="control-group report-scope-control report-tag-control">
                     <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                         <input type="checkbox" id="report-include-untagged">
                         <span><?php p($l->t('Include untagged transactions')); ?></span>
@@ -5914,7 +5912,7 @@ style('budget', 'budget-app');
 
                     <div class="form-group">
                     <label for="pension-db-retirement-age"><?php p($l->t('Retirement Age')); ?></label>
-                    <input type="number" id="pension-db-retirement-age" name="retirementAge" min="18" max="100" placeholder="65">
+                    <input type="number" id="pension-db-retirement-age" name="dbRetirementAge" min="18" max="100" placeholder="65">
                     <small class="form-text"><?php p($l->t('Normal retirement age for this scheme')); ?></small>
                     </div>
                   </div>

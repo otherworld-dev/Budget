@@ -107,6 +107,8 @@ class GoalsService {
 		?int $accountId = null,
 		bool $updateAccountId = false,
 		?string $color = null,
+		bool $clearDescription = false,
+		bool $clearTargetDate = false,
 	): SavingsGoal {
 		$goal = $this->mapper->find($id, $userId);
 
@@ -121,9 +123,13 @@ class GoalsService {
 		}
 		if ($description !== null) {
 			$goal->setDescription($description);
+		} elseif ($clearDescription) {
+			$goal->setDescription(null);
 		}
 		if ($targetDate !== null) {
 			$goal->setTargetDate($targetDate);
+		} elseif ($clearTargetDate) {
+			$goal->setTargetDate(null);
 		}
 
 		if ($updateTagId) {

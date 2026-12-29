@@ -30,6 +30,8 @@ use OCP\AppFramework\Db\Entity;
  * @method void setIsActive(?bool $isActive)
  * @method float getOriginalTotalDebt()
  * @method void setOriginalTotalDebt(float $originalTotalDebt)
+ * @method string|null getActivatedAt()
+ * @method void setActivatedAt(?string $activatedAt)
  * @method string getCreatedAt()
  * @method void setCreatedAt(string $createdAt)
  * @method string getUpdatedAt()
@@ -46,6 +48,7 @@ class DebtScenario extends Entity implements JsonSerializable {
 	protected $rateOverrides;
 	protected $isActive;
 	protected $originalTotalDebt;
+	protected $activatedAt;
 	protected $createdAt;
 	protected $updatedAt;
 
@@ -85,6 +88,7 @@ class DebtScenario extends Entity implements JsonSerializable {
 			'rateOverrides' => $this->getParsedRateOverrides(),
 			'isActive' => $this->getIsActive() ?? false,
 			'originalTotalDebt' => $this->getOriginalTotalDebt(),
+			'activatedAt' => $this->getActivatedAt(),
 			'createdAt' => $this->getCreatedAt(),
 			'updatedAt' => $this->getUpdatedAt(),
 		];

@@ -9,6 +9,7 @@ use OCA\Budget\Db\TagMapper;
 use OCA\Budget\Db\TagSet;
 use OCA\Budget\Db\TagSetMapper;
 use OCA\Budget\Db\TransactionReportQueries;
+use OCA\Budget\Service\CurrencyTotals;
 use OCA\Budget\Service\Report\TagReportService;
 use PHPUnit\Framework\TestCase;
 
@@ -44,6 +45,34 @@ class TagReportServiceTest extends TestCase {
 		$tag->setName($name);
 		$tag->setColor($color);
 		return $tag;
+	}
+
+	// ===== getTagTrendReport =====
+
+	public function testTagTrendHasEveryMonthWhateverDayItStartsOn(): void {
+		$this->tagMapper->method('findByIds')->willReturn([7 => $this->makeTag(7, 'Holiday')]);
+		$this->reportQueries->method('getTagTrendByMonth')->willReturn([
+			['month' => '2025-02', 'tagId' => 7, 'tagName' => 'Holiday', 'color' => null, 'total' => 40.0],
+		]);
+
+		$result = $this->service->getTagTrendReport('user1', [7], '2025-01-31', '2025-04-02');
+
+		$trend = $result['tags'][0]['trend'];
+		$this->assertSame(['2025-01', '2025-02', '2025-03', '2025-04'], array_column($trend, 'month'));
+		$this->assertSame(40.0, $trend[1]['total']);
+	}
+
+	public function testTagTrendIsConvertedToTheBaseCurrency(): void {
+		$this->tagMapper->method('findByIds')->willReturn([7 => $this->makeTag(7, 'Holiday')]);
+		$totals = $this->createMock(CurrencyTotals::class);
+		$totals->expects($this->once())->method('rowsInBase')
+			->with('user1', [1, 2], $this->anything(), ['month', 'tagId'], ['total'])
+			->willReturn([['month' => '2025-01', 'tagId' => 7, 'total' => 600.0]]);
+		$service = new TagReportService($this->reportQueries, $this->tagSetMapper, $this->tagMapper, $totals);
+
+		$result = $service->getTagTrendReport('user1', [7], '2025-01-01', '2025-01-31', null, [1, 2]);
+
+		$this->assertSame(600.0, $result['tags'][0]['trend'][0]['total']);
 	}
 
 	// ===== getTagCombinationReport =====

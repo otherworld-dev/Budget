@@ -1803,7 +1803,7 @@ export default class DashboardModule {
             const statsEl = document.getElementById('debt-chart-widget-stats');
             if (statsEl) {
                 const totalDebt = plan.debts.reduce((sum, d) => sum + (parseFloat(d.originalBalance) || 0), 0);
-                const payoffDate = plan.payoffDate ? new Date(plan.payoffDate).toLocaleDateString(formatters.userLocale(), { month: 'short', year: 'numeric' }) : 'N/A';
+                const payoffDate = plan.payoffDate ? formatters.parseLocalDate(plan.payoffDate).toLocaleDateString(formatters.userLocale(), { month: 'short', year: 'numeric' }) : 'N/A';
                 statsEl.innerHTML = `
                     <div style="flex:1;"><div style="font-size:10px;color:var(--color-text-maxcontrast);">${t('budget', 'Total Debt')}</div><div style="font-size:14px;font-weight:bold;color:var(--color-error);">${this.formatCurrency(totalDebt)}</div></div>
                     <div style="flex:1;"><div style="font-size:10px;color:var(--color-text-maxcontrast);">${t('budget', 'Debt Free')}</div><div style="font-size:14px;font-weight:bold;color:var(--color-success);">${payoffDate}</div></div>
@@ -1813,7 +1813,7 @@ export default class DashboardModule {
             // End date label
             const endEl = document.getElementById('debt-chart-widget-end');
             if (endEl && plan.payoffDate) {
-                endEl.textContent = new Date(plan.payoffDate).toLocaleDateString(formatters.userLocale(), { year: 'numeric' });
+                endEl.textContent = formatters.parseLocalDate(plan.payoffDate).toLocaleDateString(formatters.userLocale(), { year: 'numeric' });
             }
 
             // Mini sparkline chart
@@ -1876,7 +1876,8 @@ export default class DashboardModule {
             }
 
             // Progress bar
-            const currentDebt = Math.abs(summary.totalBalance || 0);
+            // An active scenario may cover only some of the debts
+            const currentDebt = progress.hasActiveScenario ? progress.actualBalance : Math.abs(summary.totalBalance || 0);
             const originalDebt = progress.hasActiveScenario ? progress.originalTotalDebt : currentDebt;
             const paidOff = originalDebt > 0 ? Math.max(0, Math.min(100, ((originalDebt - currentDebt) / originalDebt) * 100)) : 0;
 
@@ -1904,7 +1905,7 @@ export default class DashboardModule {
                     if (nextDebt && nextNameEl) {
                         nextNameEl.textContent = nextDebt.name;
                         const payoffDate = new Date();
-                        payoffDate.setMonth(payoffDate.getMonth() + nextDebt.payoffMonth);
+                        formatters.shiftMonthsClamped(payoffDate, nextDebt.payoffMonth);
                         if (nextDateEl) nextDateEl.textContent = payoffDate.toLocaleDateString(formatters.userLocale(), { month: 'short', year: 'numeric' });
                     }
                 }
@@ -2403,12 +2404,9 @@ export default class DashboardModule {
             return;
         }
 
-        // Calculate balance changes (this would ideally use historical data, but we'll use current balance as proxy)
+        // What came in less what went out this month, in the account's currency
         const accountsWithPerformance = accounts
-            .map(acc => ({
-                ...acc,
-                changeAmount: acc.balance || 0  // In future, this could be balance - previousBalance
-            }))
+            .map(acc => ({ ...acc, changeAmount: acc.net || 0 }))
             .sort((a, b) => Math.abs(b.changeAmount) - Math.abs(a.changeAmount))
             .slice(0, 5);
 
@@ -2418,9 +2416,9 @@ export default class DashboardModule {
             return `
                 <div class="account-performance-item">
                     <div class="account-name">${dom.escapeHtml(account.name)}</div>
-                    <div class="account-balance">${this.formatCurrency(account.balance || 0)}</div>
+                    <div class="account-balance">${this.formatCurrency(account.balance || 0, account.currency)}</div>
                     <div class="account-change ${isPositive ? 'positive' : 'negative'}">
-                        ${isPositive ? '↑' : '↓'} ${this.formatCurrency(Math.abs(change))}
+                        ${isPositive ? '↑' : '↓'} ${this.formatCurrency(Math.abs(change), account.currency)}
                     </div>
                 </div>
             `;
@@ -2522,23 +2520,29 @@ export default class DashboardModule {
                 acc[type] = { count: 0, total: 0 };
             }
             acc[type].count++;
-            acc[type].total += (account.balance || 0);
+            // Another currency's balance comes converted as well
+            acc[type].total += (account.convertedBalance ?? account.balance ?? 0);
             return acc;
         }, {});
 
         const typeLabels = {
             'checking': t('budget', 'Checking'),
             'savings': t('budget', 'Savings'),
-            'credit': t('budget', 'Credit Cards'),
+            'cash': t('budget', 'Cash'),
+            'credit_card': t('budget', 'Credit Cards'),
             'investment': t('budget', 'Investments'),
             'loan': t('budget', 'Loans'),
+            'mortgage': t('budget', 'Mortgage'),
+            'line_of_credit': t('budget', 'Line of Credit'),
+            'cryptocurrency': t('budget', 'Cryptocurrency'),
+            'money_market': t('budget', 'Money Market'),
             'Other': t('budget', 'Other')
         };
 
         container.innerHTML = Object.entries(breakdown).map(([type, data]) => `
             <div class="payment-method-item">
                 <div class="payment-method-header">
-                    <span class="payment-method-name">${typeLabels[type] || type}</span>
+                    <span class="payment-method-name">${typeLabels[type] || dom.escapeHtml(type)}</span>
                     <span class="payment-method-count">${n('budget', '%n account', '%n accounts', data.count)}</span>
                 </div>
                 <div class="payment-method-total">${this.formatCurrency(data.total)}</div>
@@ -2555,24 +2559,20 @@ export default class DashboardModule {
             return;
         }
 
-        // In a real implementation, this would track unreconciled transactions
-        // For now, show account status
-        const accountsToReconcile = accounts.map(acc => ({
-            name: acc.name,
-            unreconciledCount: 0,  // Would be fetched from API
-            lastReconciled: null    // Would be fetched from API
-        })).filter(_a => true);  // Would filter to only show accounts needing reconciliation
+        // The summary doesn't say when an account was last reconciled; the
+        // account list does. The longest ago comes first, never before that.
+        const known = new Map((this.accounts || []).map(acc => [Number(acc.id), acc.lastReconciled || '']));
+        const byAge = accounts
+            .map(acc => ({ name: acc.name, lastReconciled: known.get(Number(acc.id)) || '' }))
+            .sort((a, b) => a.lastReconciled.localeCompare(b.lastReconciled));
 
-        if (accountsToReconcile.length === 0) {
-            container.innerHTML = `<div class="empty-state-small">${t('budget', 'All accounts reconciled')}</div>`;
-            return;
-        }
-
-        container.innerHTML = accountsToReconcile.slice(0, 5).map(account => `
+        container.innerHTML = byAge.slice(0, 5).map(account => `
             <div class="reconciliation-item">
                 <div class="reconciliation-name">${dom.escapeHtml(account.name)}</div>
                 <div class="reconciliation-status">
-                    <span class="reconciliation-badge">${t('budget', 'Up to date')}</span>
+                    <span class="reconciliation-badge">${account.lastReconciled
+                        ? formatters.formatDate(account.lastReconciled, this.settings)
+                        : t('budget', 'Never reconciled')}</span>
                 </div>
             </div>
         `).join('');
@@ -2634,7 +2634,7 @@ export default class DashboardModule {
         // Sort by absolute amount descending
         const sorted = [...transactions].sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount));
 
-        container.innerHTML = sorted.slice(0, 5).map(tx => `
+        container.innerHTML = sorted.slice(0, this._tileRowCount('largeTransactions')).map(tx => `
             <div class="widget-list-item">
                 <div class="widget-item-info">
                     <div class="widget-item-name">${dom.escapeHtml(tx.vendor || tx.description || t('budget', 'Unknown'))}</div>
@@ -2731,6 +2731,7 @@ export default class DashboardModule {
         if (!container) return;
 
         const transactions = this.widgetData.unmatchedTransfers;
+        if (!transactions) return; // still looking
         if (!Array.isArray(transactions) || transactions.length === 0) {
             container.innerHTML = `<div class="empty-state-small">${t('budget', 'No unmatched transfers')}</div>`;
             return;
@@ -2740,7 +2741,7 @@ export default class DashboardModule {
             <div class="widget-list-item">
                 <div class="widget-item-info">
                     <div class="widget-item-name">${dom.escapeHtml(tx.vendor || tx.description || t('budget', 'Unknown'))}</div>
-                    <div class="widget-item-meta">${formatters.formatDate(tx.date, this.settings)} · ${this.formatCurrency(tx.amount)}</div>
+                    <div class="widget-item-meta">${formatters.formatDate(tx.date, this.settings)} · ${this.formatCurrency(tx.amount, tx.accountCurrency)}</div>
                 </div>
             </div>
         `).join('');
@@ -3067,6 +3068,7 @@ export default class DashboardModule {
                 dateFrom: range?.dateFrom || '',
                 dateTo: range?.dateTo || '',
                 accountId: tileAccountId || '',
+                report: { excludeShared: !!spendingSettings.excludeShared },
             });
         };
 
@@ -4067,7 +4069,7 @@ export default class DashboardModule {
             }
 
             // Respect conditional widgets — don't override display:none set by data logic
-            const conditionalTiles = ['budgetAlerts', 'debtPayoff', 'debtChart', 'debtProgress', 'projects'];
+            const conditionalTiles = ['budgetAlerts', 'debtPayoff', 'projects'];
             if (visible) {
                 const isConditionallyHidden = conditionalTiles.includes(key) &&
                     element.style.display === 'none';
@@ -4129,6 +4131,11 @@ export default class DashboardModule {
 
         if (!this.dashboardLocked) {
             this.addTileControls();
+        }
+
+        if (widgetId === 'quickAdd' && !this.widgetDataLoaded.quickAdd) {
+            this.app.initQuickAddForm();
+            this.widgetDataLoaded.quickAdd = true;
         }
 
         // Lazy-load + render data for a just-added widget so it populates
@@ -4313,7 +4320,7 @@ export default class DashboardModule {
             const widgetId = card.dataset.widgetId;
             // Use saved visibility config as source of truth, but respect conditional
             // tiles that are hidden by data logic (e.g., budgetAlerts only shows with alerts)
-            const conditionalTiles = ['budgetAlerts', 'debtPayoff', 'debtChart', 'debtProgress', 'projects'];
+            const conditionalTiles = ['budgetAlerts', 'debtPayoff', 'projects'];
             const isConditional = conditionalTiles.includes(widgetId);
             const configVisible = visibility[widgetId] === true || (visibility[widgetId] === undefined && card.style.display !== 'none');
             const isVisible = configVisible && !(isConditional && card.style.display === 'none');
@@ -4963,7 +4970,8 @@ export default class DashboardModule {
 
                 case 'largeTransactions': {
                     const ltRange = this._tileRangeParams(widgetKey);
-                    this.widgetData.largeTransactions = await apiFetch(`/apps/budget/api/transactions?limit=10&sort=amount&dateFrom=${ltRange.startDate}&dateTo=${ltRange.endDate}${this._tileScopeParams(widgetKey)}`);
+                    const largest = await apiFetch(`/apps/budget/api/transactions?limit=${this._tileRowCount(widgetKey)}&sort=amount&dateFrom=${ltRange.startDate}&dateTo=${ltRange.endDate}${this._tileScopeParams(widgetKey)}`);
+                    this.widgetData.largeTransactions = largest?.transactions || [];
                     break;
                 }
 
@@ -5070,8 +5078,12 @@ export default class DashboardModule {
                 }
 
                 case 'unmatchedTransfers': {
-                    const unmatchedData = await apiFetch('/apps/budget/api/transactions?limit=10&unmatched=true');
-                    this.widgetData.unmatchedTransfers = Array.isArray(unmatchedData) ? unmatchedData : [];
+                    // The Match Transfers page's own search. It reads the whole
+                    // ledger, so the tiles after this one don't wait for it.
+                    apiFetch('/apps/budget/api/transactions/scan-matches').then((found) => {
+                        this.widgetData.unmatchedTransfers = (found?.candidates || []).map(pair => pair.transaction);
+                        this.updateUnmatchedTransfersWidget();
+                    }).catch(error => console.error('Failed to look for unmatched transfers:', error));
                     break;
                 }
 
@@ -5091,18 +5103,11 @@ export default class DashboardModule {
                     const ctThisMonth = { start: ctRange.startDate, end: ctRange.endDate };
                     const ctLastMonth = formatters.precedingWindow(ctRange.startDate, ctRange.endDate);
 
-                    // categories/spending only supports excludeShared (no accountId param)
-                    const ctScope = this._tileScopeParams('categoryTrends', { account: false });
-                    const [ctCurrent, ctPrev] = await Promise.all([
+                    const ctScope = this._tileScopeParams('categoryTrends');
+                    const [ctCurrentRows, ctPrevRows] = await Promise.all([
                         apiFetch(`/apps/budget/api/categories/spending?startDate=${ctThisMonth.start}&endDate=${ctThisMonth.end}${ctScope}`),
                         apiFetch(`/apps/budget/api/categories/spending?startDate=${ctLastMonth.start}&endDate=${ctLastMonth.end}${ctScope}`)
                     ]);
-
-                    // Build lookup for previous month
-                    const prevMap = {};
-                    if (Array.isArray(ctPrev)) {
-                        ctPrev.forEach(c => { prevMap[c.categoryId] = parseFloat(c.spent || 0); });
-                    }
 
                     // categories/spending returns netted, signed totals for
                     // ALL categories (income included) since v2.44.2. An
@@ -5116,8 +5121,19 @@ export default class DashboardModule {
                         .filter(cat => cat.type === 'income')
                         .map(cat => Number(cat.id)));
 
-                    this.widgetData.categoryTrends = (Array.isArray(ctCurrent) ? ctCurrent : [])
-                        .filter(c => !ctIncomeIds.has(Number(c.categoryId)))
+                    const ctTopLevel = !!this.dashboardConfig?.widgets?.tileSettings?.categoryTrends?.topLevelOnly;
+                    const ctExpenses = (rows) => {
+                        const expenses = (Array.isArray(rows) ? rows : []).filter(c => !ctIncomeIds.has(Number(c.categoryId)));
+                        return ctTopLevel ? this.aggregateToTopLevel(expenses) : expenses;
+                    };
+                    const ctCurrent = ctExpenses(ctCurrentRows);
+                    const ctPrev = ctExpenses(ctPrevRows);
+
+                    // Build lookup for previous month
+                    const prevMap = {};
+                    ctPrev.forEach(c => { prevMap[c.categoryId] = parseFloat(c.spent || 0); });
+
+                    this.widgetData.categoryTrends = ctCurrent
                         .map(c => ({
                             name: c.name,
                             color: c.color,
@@ -5136,7 +5152,7 @@ export default class DashboardModule {
                     const svDayOfMonth = svNow.getDate();
 
                     const svData = await apiFetch(`/apps/budget/api/reports/summary?startDate=${svMonthStart}&endDate=${svToday}`);
-                    const totalSpent = parseFloat(svData.totalExpenses || 0);
+                    const totalSpent = parseFloat(svData.totals?.totalExpenses || 0);
                     this.widgetData.spendingVelocity = {
                         dailyRate: svDayOfMonth > 0 ? totalSpent / svDayOfMonth : 0,
                     };
@@ -5158,11 +5174,7 @@ export default class DashboardModule {
         const toggleBtn = document.getElementById('toggle-dashboard-lock-btn');
         if (!toggleBtn) return;
 
-        // Load saved lock state
-        const savedLockState = this.settings.dashboard_locked !== 'false'; // Default to locked
-        this.app.dashboardLocked = savedLockState;
-        this.gridColumns = parseInt(this.app.settings?.dashboard_grid_columns) || 3;
-        this.updateDashboardLockUI();
+        this.applySavedLayoutSettings();
 
         toggleBtn.addEventListener('click', () => this.toggleDashboardLock());
 
@@ -5190,6 +5202,19 @@ export default class DashboardModule {
 
         // Setup tile-level config panels
         this.setupAccountsTileConfig();
+    }
+
+    /**
+     * The lock and the number of columns as they were left. The page is wired
+     * up before the settings arrive, so this runs again once they have.
+     */
+    applySavedLayoutSettings() {
+        this.app.dashboardLocked = this.settings.dashboard_locked !== 'false'; // Default to locked
+        this.gridColumns = parseInt(this.app.settings?.dashboard_grid_columns) || 3;
+        this.updateDashboardLockUI();
+        document.querySelectorAll('#dashboard-columns-picker .columns-btn').forEach(btn => {
+            btn.classList.toggle('active', parseInt(btn.dataset.cols) === this.gridColumns);
+        });
     }
 
     setupColumnPicker() {
@@ -5299,7 +5324,7 @@ export default class DashboardModule {
             // Remove all tile controls
             document.querySelectorAll('.widget-tile-controls').forEach(el => el.remove());
             // Inline selectors removed — settings are in the tile settings modal
-            document.querySelectorAll('.card-select, .card-header-controls .period-selector').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('#dashboard-view .card-select, #dashboard-view .card-header-controls .period-selector').forEach(el => el.style.display = 'none');
         } else {
             // Unlocked state
             btnText.textContent = t('budget', 'Lock Dashboard');
@@ -5312,7 +5337,7 @@ export default class DashboardModule {
             if (columnsPicker) columnsPicker.style.display = 'flex';
             document.querySelectorAll('.tile-settings-btn').forEach(b => b.style.display = '');
             // Hide inline selectors when unlocked — use gear icon / settings modal instead
-            document.querySelectorAll('.card-select, .card-header-controls .period-selector').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('#dashboard-view .card-select, #dashboard-view .card-header-controls .period-selector').forEach(el => el.style.display = 'none');
             // Add tile controls to all visible widgets
             this.addTileControls();
         }
@@ -6026,6 +6051,7 @@ export default class DashboardModule {
         // Category display order and labels
         const categoryOrder = [
             { key: 'insights', label: t('budget', 'Insights & Analytics') },
+            { key: 'accounts', label: t('budget', 'Accounts') },
             { key: 'budgeting', label: t('budget', 'Budgeting') },
             { key: 'forecasting', label: t('budget', 'Forecasting') },
             { key: 'transactions', label: t('budget', 'Transactions') },

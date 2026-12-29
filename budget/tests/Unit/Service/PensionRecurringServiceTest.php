@@ -522,4 +522,18 @@ class PensionRecurringServiceTest extends TestCase {
 		$this->assertSame('quarterly', $recur->getFrequency());
 		$this->assertTrue($recur->getAutoPostEnabled());
 	}
+
+	public function testUpdateRefusesAnAmountThatIsNotMoreThanZero(): void {
+		$this->recurringMapper->method('find')->willReturn($this->makeRecur());
+		$this->recurringMapper->expects($this->never())->method('update');
+
+		foreach ([-50, 0] as $amount) {
+			try {
+				$this->service->update(5, 'user1', ['amount' => $amount]);
+				$this->fail("$amount was taken");
+			} catch (\InvalidArgumentException $e) {
+				$this->assertSame('Amount must be greater than zero', $e->getMessage());
+			}
+		}
+	}
 }

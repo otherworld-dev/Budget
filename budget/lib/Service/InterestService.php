@@ -210,8 +210,9 @@ class InterestService {
 			}
 		}
 
-		// Round to 2 decimal places for final output
-		$accruedInterest = bcadd($accruedInterest, '0', 2); // Truncate to 2dp
+		// Round to 2 decimal places for final output. Never negative here, so
+		// half a penny up and a cut is a round.
+		$accruedInterest = bcadd($accruedInterest, '0.005', 2);
 		$isLiability = AccountType::from($account->getType())->isLiability();
 		$principalFloat = MoneyCalculator::toFloat($principal);
 		$interestFloat = MoneyCalculator::toFloat($accruedInterest);

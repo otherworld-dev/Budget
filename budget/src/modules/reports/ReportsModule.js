@@ -2,7 +2,6 @@
  * Reports Module - Financial reporting and analysis
  */
 import * as formatters from '../../utils/formatters.js';
-import { sharedCurrency } from '../../utils/accounts.js';
 import * as dom from '../../utils/dom.js';
 import Chart from '../../utils/chart.js';
 import { SankeyController, Flow } from 'chartjs-chart-sankey';
@@ -11,7 +10,7 @@ import { confirmDialog, promptDialog } from '../../utils/dialogs.js';
 import { setDateValue } from '../../utils/datepicker.js';
 import { translate as t, translatePlural as n } from '@nextcloud/l10n';
 import MultiSelect from '../../utils/multiselect.js';
-import { buildMoneyFlows, CENTER_KEY } from './moneyFlow.js';
+import { buildMoneyFlows, moneyFlowRows, CENTER_KEY } from './moneyFlow.js';
 import { apiFetch } from '../../utils/api.js';
 import { semanticColour } from '../../utils/amountColours.js';
 import { calendarCell, budgetTotalsByMonth } from '../../utils/billsCalendarCell.js';
@@ -761,7 +760,7 @@ export default class ReportsModule {
 
         // Update summary cards
         this.updateReportCard('report-total-income', totals.totalIncome, currency, 'report-income-change', comparison.income);
-        this.updateReportCard('report-total-expenses', totals.totalExpenses, currency, 'report-expenses-change', comparison.expenses);
+        this.updateReportCard('report-total-expenses', totals.totalExpenses, currency, 'report-expenses-change', comparison.expenses, false);
         this.updateReportCard('report-net-income', totals.netIncome, currency, 'report-net-change', comparison.netIncome);
 
         // Savings rate
@@ -780,7 +779,7 @@ export default class ReportsModule {
         this.renderReportAccountsTable(data.accounts || [], currency);
     }
 
-    updateReportCard(valueId, value, currency, changeId, change) {
+    updateReportCard(valueId, value, currency, changeId, change, moreIsBetter = true) {
         const valueEl = document.getElementById(valueId);
         if (valueEl) {
             valueEl.textContent = this.formatCurrency(value || 0, currency);
@@ -789,7 +788,8 @@ export default class ReportsModule {
         const changeEl = document.getElementById(changeId);
         if (changeEl && change) {
             const arrow = change.direction === 'up' ? '↑' : change.direction === 'down' ? '↓' : '';
-            const colorClass = change.direction === 'up' ? 'positive' : change.direction === 'down' ? 'negative' : '';
+            const better = change.direction === (moreIsBetter ? 'up' : 'down');
+            const colorClass = arrow ? (better ? 'positive' : 'negative') : '';
             changeEl.innerHTML = `${arrow} ${t('budget', '{percentage}% vs prior period', { percentage: change.percentage })}`;
             changeEl.className = `summary-change ${colorClass}`;
         } else if (changeEl) {
@@ -892,6 +892,13 @@ export default class ReportsModule {
         this.renderReportSpendingChart(categoryData.data || [], totalSpending, currency, {
             dateFrom: params.get('startDate') || '',
             dateTo: params.get('endDate') || '',
+            // What the slices counted, for the list a click on one opens
+            report: {
+                accountIds: params.getAll('accountIds[]'),
+                excludeShared: params.has('excludeShared'),
+                tagIds: params.getAll('tagIds[]').map(Number),
+                includeUntagged: params.get('includeUntagged') === 'true',
+            },
         });
 
         // Render category table
@@ -948,6 +955,7 @@ export default class ReportsModule {
                         dateFrom: range?.dateFrom || '',
                         dateTo: range?.dateTo || '',
                         accountId: singleAccountId,
+                        report: range?.report || {},
                     });
                 },
                 onHover: (event, elements) => {
@@ -1292,23 +1300,14 @@ export default class ReportsModule {
      * Money Flow (Sankey) report (#366): income categories on the left flow
      * into a central "Cash Flow" node, which fans out on the right into
      * expense parent categories and their subcategories, with the gap
-     * becoming a Surplus or Deficit node. Two calls to the existing
-     * categories/spending endpoint (credit + debit) feed the pure transform
-     * in moneyFlow.js -- no new backend.
-     *
-     * That endpoint has no accountIds parameter (unlike the report#* family
-     * used elsewhere on this page), so -- like the Bills Calendar report --
-     * the account multiselect at the top of the page doesn't scope this one;
-     * only the date range and "Exclude shared accounts" apply.
+     * becoming a Surplus or Deficit node. The Income & Expenses report's
+     * figures feed the pure transform in moneyFlow.js, so the dates,
+     * accounts and tags chosen apply here as they do there and the surplus
+     * is the one Cash Flow gives.
      */
     async generateMoneyFlowReport(params) {
-        const startDate = encodeURIComponent(params.get('startDate') || '');
-        const endDate = encodeURIComponent(params.get('endDate') || '');
-        const excludeSharedQuery = this.excludeShared ? '&excludeShared=1' : '';
-
-        const [incomeRows, expenseRows, freshCategories] = await Promise.all([
-            apiFetch(`/apps/budget/api/categories/spending?startDate=${startDate}&endDate=${endDate}&transactionType=credit${excludeSharedQuery}`),
-            apiFetch(`/apps/budget/api/categories/spending?startDate=${startDate}&endDate=${endDate}&transactionType=debit${excludeSharedQuery}`),
+        const [report, freshCategories] = await Promise.all([
+            apiFetch(`/apps/budget/api/reports/income-expense?${params}`),
             // The transform filters every spending row by its category's
             // type, so a category the app-level list doesn't know yet (made
             // after page load, or by another client) would silently drop its
@@ -1321,11 +1320,11 @@ export default class ReportsModule {
         const section = document.getElementById('report-moneyflow');
         if (section) section.style.display = 'block';
 
-        const result = buildMoneyFlows(incomeRows, expenseRows, categories);
-        this.renderMoneyFlowChart(result);
+        const rows = moneyFlowRows(report, categories);
+        this.renderMoneyFlowChart(buildMoneyFlows(rows.income, rows.expenses, categories), this.getReportCurrency(report));
     }
 
-    renderMoneyFlowChart(result) {
+    renderMoneyFlowChart(result, currency) {
         const canvas = document.getElementById('report-moneyflow-chart');
         const chartContainer = document.getElementById('report-moneyflow-chart-container');
         const emptyEl = document.getElementById('report-moneyflow-empty');
@@ -1343,9 +1342,6 @@ export default class ReportsModule {
         if (!hasFlows) return;
 
         const { labels, colors } = result;
-        // The spending rows don't say their currency, so work it out from the
-        // accounts the report covers, by the server's rule
-        const currency = sharedCurrency(this.accounts, { excludeShared: this.excludeShared }) || this.getPrimaryCurrency();
 
         // Each node's own amount is its total inflow, or -- for a pure source
         // node like an income category or the deficit node, which has no
@@ -1688,6 +1684,7 @@ export default class ReportsModule {
     async exportStandardReport(format, reportType) {
         const startDate = document.getElementById('report-start-date')?.value;
         const endDate = document.getElementById('report-end-date')?.value;
+        const tagIds = this.selectedReportTags ? Array.from(this.selectedReportTags) : [];
 
         return apiFetch('/apps/budget/api/reports/export', {
             method: 'POST',
@@ -1697,7 +1694,11 @@ export default class ReportsModule {
                 startDate,
                 endDate,
                 accountIds: this.getSelectedReportAccountIds(), // multi-select scope (#299)
-                excludeShared: !!this.excludeShared
+                excludeShared: !!this.excludeShared,
+                ...(tagIds.length && {
+                    tagIds,
+                    includeUntagged: document.getElementById('report-include-untagged')?.checked ?? true,
+                })
             },
             responseType: 'blob',
         });

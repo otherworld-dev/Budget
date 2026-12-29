@@ -262,7 +262,8 @@ class ImportRuleController extends Controller {
 				if (!$patternValidation['valid']) {
 					return new DataResponse(['error' => $patternValidation['error']], Http::STATUS_BAD_REQUEST);
 				}
-				$updates['pattern'] = $patternValidation['sanitized'];
+				// A rule made in the builder has none, and the column holds no NULL
+				$updates['pattern'] = $patternValidation['sanitized'] ?? '';
 			}
 
 			// Validate field if provided

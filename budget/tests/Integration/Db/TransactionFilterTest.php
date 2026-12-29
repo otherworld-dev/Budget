@@ -144,4 +144,86 @@ class TransactionFilterTest extends IntegrationTestCase {
 		$this->assertSame(1, $page['total']);
 		$this->assertSame($mine, $page['transactions'][0]['id']);
 	}
+
+	/** What the spending report counts between two dates, by category (0 for none). */
+	private function slices(array $tagIds = [], bool $includeUntagged = true): array {
+		$slices = [];
+		foreach ($this->mapper->getSpendingSummary(
+			$this->userId, '2026-03-01', '2026-03-31', null, $tagIds, $includeUntagged,
+			excludeTransfers: true, includeUncategorized: true
+		) as $row) {
+			$slices[(int)($row['id'] ?? 0)] = [(float)$row['total'], (int)$row['count']];
+		}
+		return $slices;
+	}
+
+	/** The transactions the list behind a slice holds. */
+	private function behindSlice(int $categoryId, array $filters = []): array {
+		$page = $this->mapper->findWithFilters($this->userId, $filters + [
+			'category' => $categoryId === 0 ? 'uncategorized' : (string)$categoryId,
+			'type' => 'debit', 'dateFrom' => '2026-03-01', 'dateTo' => '2026-03-31', 'inReports' => true,
+		], 50, 0);
+		$ids = array_column($page['transactions'], 'id');
+		$this->assertCount($page['total'], $ids);
+		sort($ids);
+		return $ids;
+	}
+
+	public function testTheListBehindAReportSliceHoldsWhatTheSliceCounted(): void {
+		$march = ['date' => '2026-03-05'];
+		$unreported = $this->makeAccount(['excludedFromReports' => true])->getId();
+		$food = $this->makeTransaction($this->accountId, ['category_id' => $this->food, 'amount' => '10.00'] + $march);
+		$none = $this->makeTransaction($this->accountId, ['amount' => '15.00'] + $march);
+		$split = $this->makeSplitTransaction($this->accountId, [[$this->food, '4.00'], [null, '6.00']], $march);
+		foreach ([$this->food, null] as $category) {
+			$this->makeTransaction($unreported, ['category_id' => $category, 'amount' => '99.00'] + $march);
+			$this->makeTransaction($this->accountId, ['category_id' => $category, 'amount' => '300.00', 'linked_transaction_id' => 999999] + $march);
+			$this->makeTransaction($this->accountId, ['category_id' => $category, 'amount' => '50.00', 'pension_contrib_id' => 999999] + $march);
+		}
+
+		$this->assertSame([14.0, 2], $this->slices()[$this->food]);
+		$this->assertSame([$food, $split], $this->behindSlice($this->food));
+		$this->assertSame([21.0, 2], $this->slices()[0]);
+		$this->assertSame([$none, $split], $this->behindSlice(0));
+
+		// The list by itself leaves nothing out
+		$all = $this->mapper->findWithFilters($this->userId, ['category' => (string)$this->food], 50, 0);
+		$this->assertSame(5, $all['total']);
+	}
+
+	public function testTheListBehindASliceFollowsTheReportsTags(): void {
+		$march = ['date' => '2026-03-05', 'category_id' => $this->food];
+		$tag = $this->makeTag(null);
+		$other = $this->makeTag(null);
+		$tagged = $this->makeTransaction($this->accountId, ['amount' => '10.00'] + $march);
+		$this->tagTransaction($tagged, $tag);
+		$otherwise = $this->makeTransaction($this->accountId, ['amount' => '20.00'] + $march);
+		$this->tagTransaction($otherwise, $other);
+		$untagged = $this->makeTransaction($this->accountId, ['amount' => '40.00'] + $march);
+		$split = $this->makeSplitTransaction($this->accountId, [[$this->food, '3.00'], [$this->fuel, '5.00']], ['date' => '2026-03-05']);
+		$this->tagSplit($this->splitIds($split)[0], $tag);
+
+		$this->assertSame([13.0, 2], $this->slices([$tag], false)[$this->food]);
+		$this->assertSame([$tagged, $split], $this->behindSlice($this->food, ['tagIds' => [$tag], 'includeUntagged' => false]));
+
+		$with = $this->slices([$tag], true);
+		$this->assertSame([53.0, 3], $with[$this->food]);
+		$this->assertSame([$tagged, $untagged, $split], $this->behindSlice($this->food, ['tagIds' => [$tag], 'includeUntagged' => true]));
+		$this->assertSame([5.0, 1], $with[$this->fuel], 'the untagged part of the split');
+		$this->assertSame([$split], $this->behindSlice($this->fuel, ['tagIds' => [$tag], 'includeUntagged' => true]));
+	}
+
+	public function testSpendingByVendorTakesTheTagFilter(): void {
+		$tag = $this->makeTag(null);
+		$tagged = $this->makeTransaction($this->accountId, ['amount' => '10.00', 'vendor' => 'Shop', 'date' => '2026-03-05']);
+		$this->tagTransaction($tagged, $tag);
+		$this->makeTransaction($this->accountId, ['amount' => '20.00', 'vendor' => 'Shop', 'date' => '2026-03-05']);
+		$split = $this->makeSplitTransaction($this->accountId, [[$this->food, '3.00'], [$this->fuel, '5.00']], ['vendor' => 'Shop', 'date' => '2026-03-05']);
+		$this->tagSplit($this->splitIds($split)[0], $tag);
+		$reports = $this->service(\OCA\Budget\Db\TransactionReportQueries::class);
+
+		$rows = $reports->getSpendingByVendor($this->userId, null, '2026-03-01', '2026-03-31', 15, null, [$tag], false);
+
+		$this->assertSame([['name' => 'Shop', 'unknown' => false, 'total' => 13.0, 'count' => 2]], $rows);
+	}
 }

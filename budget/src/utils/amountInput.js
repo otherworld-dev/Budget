@@ -96,7 +96,8 @@ export function makeAmountInput(input) {
  */
 function onInput(event) {
     const input = event.target;
-    if (!(input instanceof HTMLInputElement) || !('amount' in input.dataset)) {
+    // A checkbox can carry the amount it stands for (settling shared expenses)
+    if (!(input instanceof HTMLInputElement) || input.type !== 'text' || !('amount' in input.dataset)) {
         return;
     }
     input.pattern = amountPattern(input);

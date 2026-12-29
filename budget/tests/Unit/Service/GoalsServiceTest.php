@@ -233,6 +233,22 @@ class GoalsServiceTest extends TestCase {
 		$this->assertSame('Emergency Fund', $result->getName()); // Unchanged
 	}
 
+	public function testUpdateTakesTheDateAndNotesOffWhenAsked(): void {
+		$goal = $this->makeGoal();
+		$goal->setDescription('For a rainy day');
+		$goal->setTargetDate('2027-01-01');
+		$this->mapper->method('find')->willReturn($goal);
+		$this->mapper->method('update')->willReturnArgument(0);
+
+		$this->service->update(1, 'user1', 'New name');
+		$this->assertSame('For a rainy day', $goal->getDescription(), 'not sent, so left alone');
+		$this->assertSame('2027-01-01', $goal->getTargetDate());
+
+		$this->service->update(1, 'user1', clearDescription: true, clearTargetDate: true);
+		$this->assertNull($goal->getDescription());
+		$this->assertNull($goal->getTargetDate());
+	}
+
 	public function testUpdateTagIdWhenFlagSet(): void {
 		$goal = $this->makeGoal();
 		$this->mapper->method('find')->willReturn($goal);

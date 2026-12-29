@@ -137,6 +137,7 @@ class PensionService {
 		?float $annualIncome = null,
 		?float $transferValue = null,
 		?float $projectionTarget = null,
+		array $clear = [],
 	): PensionAccount {
 		$pension = $this->pensionMapper->find($id, $userId);
 
@@ -179,6 +180,19 @@ class PensionService {
 		}
 		if ($transferValue !== null) {
 			$pension->setTransferValue($transferValue);
+		}
+
+		foreach ($clear as $field) {
+			match ($field) {
+				'provider' => $pension->setProvider(null),
+				'currentBalance' => $pension->setCurrentBalance(null),
+				'monthlyContribution' => $pension->setMonthlyContribution(null),
+				'expectedReturnRate' => $pension->setExpectedReturnRate(null),
+				'retirementAge' => $pension->setRetirementAge(null),
+				'annualIncome' => $pension->setAnnualIncome(null),
+				'transferValue' => $pension->setTransferValue(null),
+				'projectionTarget' => $pension->setProjectionTarget(null),
+			};
 		}
 
 		$pension->setUpdatedAt(date('Y-m-d H:i:s'));

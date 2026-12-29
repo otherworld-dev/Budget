@@ -9,6 +9,7 @@ use OCA\Budget\Service\DebtPayoffService;
 use OCA\Budget\Service\GranularShareService;
 use OCA\Budget\Traits\SharedAccessTrait;
 use OCP\AppFramework\Controller;
+use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\UserRateLimit;
 use OCP\AppFramework\Http\DataResponse;
@@ -140,12 +141,13 @@ class DebtController extends Controller {
 	}
 
 	/**
-	 * Compare avalanche and snowball strategies.
+	 * Compare avalanche and snowball strategies, on a scenario's debts,
+	 * rates and payments when one is given.
 	 *
 	 * @NoAdminRequired
 	 */
 	#[UserRateLimit(limit: 30, period: 60)]
-	public function compare(?float $extraPayment = null): DataResponse {
+	public function compare(?float $extraPayment = null, ?int $scenarioId = null): DataResponse {
 		try {
 			// Validate extra payment
 			if ($extraPayment !== null && $extraPayment < 0) {
@@ -155,8 +157,10 @@ class DebtController extends Controller {
 				);
 			}
 
-			$comparison = $this->service->compareStrategies($this->getEffectiveUserId(), $extraPayment);
+			$comparison = $this->service->compareStrategies($this->getEffectiveUserId(), $extraPayment, $scenarioId);
 			return new DataResponse($comparison);
+		} catch (DoesNotExistException $e) {
+			return new DataResponse(['error' => $this->l->t('Scenario not found')], Http::STATUS_NOT_FOUND);
 		} catch (\Exception $e) {
 			$this->logger->error('Failed to compare strategies', [
 				'exception' => $e,

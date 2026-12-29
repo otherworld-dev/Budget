@@ -140,8 +140,8 @@ export function browserTests(area, options = {}) {
         page.on('requestfailed', done);
         page.on('response', (r) => {
             if (r.status() < 400 || !r.url().includes('/apps/budget/')) return;
-            const i = expected.findIndex((e) => e.status === r.status() && r.url().includes(e.url));
-            if (i >= 0) { expected[i].seen = true; return; }
+            const same = expected.filter((e) => e.status === r.status() && r.url().includes(e.url));
+            if (same.length) { (same.find((e) => !e.seen) || same[0]).seen = true; return; }
             problems.push(`${r.status()} from ${r.request().method()} ${r.url()}`);
         });
     };

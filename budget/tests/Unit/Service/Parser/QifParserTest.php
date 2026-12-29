@@ -626,4 +626,35 @@ QIF;
 
 		$this->assertCount(0, $result['accounts'][0]['transactions'] ?? []);
 	}
+
+	/** @return string[] the date of each transaction */
+	private function datesOf(string ...$dates): array {
+		$rows = $this->rowsOf(...$dates);
+		return array_column($rows, 'date');
+	}
+
+	private function rowsOf(string ...$dates): array {
+		$file = "!Type:Bank\n" . implode('', array_map(static fn ($d) => "D$d\nT-1.00\nPShop\n^\n", $dates));
+		return $this->parser->parse($file)['accounts'][0]['transactions'];
+	}
+
+	public function testOneDatePastThe12thTellsTheOrderOfTheWholeFile(): void {
+		$this->assertSame(['2026-03-04', '2026-03-27'], $this->datesOf('04/03/2026', '27/03/2026'));
+		$this->assertSame(['2026-04-03', '2026-03-27'], $this->datesOf('04/03/2026', '03/27/2026'));
+	}
+
+	public function testWithNothingToTellTheOrderDatesAreMonthFirst(): void {
+		$this->assertSame(['2026-04-03'], $this->datesOf('04/03/2026'));
+		// Both orders in one file: each date for itself, as before
+		$this->assertSame(['2026-04-03', '2026-03-27', '2026-03-27'], $this->datesOf('4/ 3/26', '27/03/26', "3/27'26"));
+	}
+
+	/** A file imported when 04/03 was read as 3 April is still recognised. */
+	public function testReadingTheOrderKeepsTheTransactionId(): void {
+		$alone = $this->rowsOf('04/03/2026')[0];
+		$among = $this->rowsOf('04/03/2026', '27/03/2026')[0];
+
+		$this->assertNotSame($alone['date'], $among['date']);
+		$this->assertSame($alone['id'], $among['id']);
+	}
 }

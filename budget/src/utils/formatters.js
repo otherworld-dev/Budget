@@ -673,7 +673,7 @@ export const TILE_DATE_RANGES = ['7d', '30d', '90d', '6m', '1y', 'period'];
  * @param {Date} date - Mutated in place
  * @param {number} months - Signed month offset
  */
-function shiftMonthsClamped(date, months) {
+export function shiftMonthsClamped(date, months) {
     const day = date.getDate();
     date.setDate(1);
     date.setMonth(date.getMonth() + months);
@@ -716,9 +716,10 @@ export function resolveTileDateRange(dateRange, options = {}) {
 
     const start = new Date(now);
     switch (key) {
-        case '7d': start.setDate(start.getDate() - 7); break;
-        case '30d': start.setDate(start.getDate() - 30); break;
-        case '90d': start.setDate(start.getDate() - 90); break;
+        // Today is one of the days
+        case '7d': start.setDate(start.getDate() - 6); break;
+        case '30d': start.setDate(start.getDate() - 29); break;
+        case '90d': start.setDate(start.getDate() - 89); break;
         case '1y': shiftMonthsClamped(start, -12); break;
         case '6m':
         default: shiftMonthsClamped(start, -6); break;

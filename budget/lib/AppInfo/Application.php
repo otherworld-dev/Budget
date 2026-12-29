@@ -7,6 +7,7 @@ namespace OCA\Budget\AppInfo;
 use OCA\Budget\Dashboard\BudgetOverviewWidget;
 use OCA\Budget\Dashboard\UpcomingBillsWidget;
 use OCA\Budget\Listener\UserDeletedListener;
+use OCA\Budget\Middleware\ForecastCacheMiddleware;
 use OCA\Budget\Notification\Notifier;
 use OCA\Budget\Search\TransactionSearchProvider;
 use OCA\Budget\Service\SchemaVersionService;
@@ -43,6 +44,7 @@ class Application extends App implements IBootstrap {
 		$context->registerDashboardWidget(BudgetOverviewWidget::class);
 		$context->registerSetupCheck(BudgetSchemaCheck::class);
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
+		$context->registerMiddleware(ForecastCacheMiddleware::class);
 
 		// IAppData cannot be autowired — it requires the app ID via factory
 		$context->registerService(IAppData::class, function ($c) {

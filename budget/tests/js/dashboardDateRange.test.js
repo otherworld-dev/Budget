@@ -28,28 +28,28 @@ import { DASHBOARD_WIDGETS } from '../../src/config/dashboardWidgets.js';
 const at = (y, m, d) => new Date(y, m - 1, d);
 
 describe('resolveTileDateRange -- rolling windows', () => {
-    it('spans a real 7 days back from today', () => {
+    it('is 7 days with today as the last', () => {
         const range = resolveTileDateRange('7d', { referenceDate: at(2026, 8, 24) });
 
-        expect(range).toMatchObject({ start: '2026-08-17', end: '2026-08-24' });
+        expect(range).toMatchObject({ start: '2026-08-18', end: '2026-08-24' });
     });
 
-    it('spans a real 30 days back from today', () => {
+    it('is 30 days with today as the last', () => {
         const range = resolveTileDateRange('30d', { referenceDate: at(2026, 8, 24) });
 
-        expect(range).toMatchObject({ start: '2026-07-25', end: '2026-08-24' });
+        expect(range).toMatchObject({ start: '2026-07-26', end: '2026-08-24' });
     });
 
     it('still spans 30 days on the 1st of a month, not one day', () => {
         const range = resolveTileDateRange('30d', { referenceDate: at(2026, 9, 1) });
 
-        expect(range).toMatchObject({ start: '2026-08-02', end: '2026-09-01' });
+        expect(range).toMatchObject({ start: '2026-08-03', end: '2026-09-01' });
     });
 
-    it('spans a real 90 days back from today', () => {
+    it('is 90 days with today as the last', () => {
         const range = resolveTileDateRange('90d', { referenceDate: at(2026, 8, 24) });
 
-        expect(range).toMatchObject({ start: '2026-05-26', end: '2026-08-24' });
+        expect(range).toMatchObject({ start: '2026-05-27', end: '2026-08-24' });
     });
 
     it('goes back six calendar months', () => {
@@ -211,7 +211,7 @@ describe('resolveTileDateRange -- unknown values', () => {
             referenceDate: at(2026, 8, 24),
         });
 
-        expect(range).toMatchObject({ start: '2026-07-25', end: '2026-08-24' });
+        expect(range).toMatchObject({ start: '2026-07-26', end: '2026-08-24' });
     });
 
     it('falls back for a value no longer offered', () => {
@@ -251,7 +251,7 @@ describe('DashboardModule._tileRangeParams', () => {
         const dash = makeDashboard({ spendingChart: { dateRange: '30d' } });
 
         expect(dash._tileRangeParams('spendingChart')).toMatchObject({
-            startDate: '2026-07-25',
+            startDate: '2026-07-26',
             endDate: '2026-08-24',
         });
     });
@@ -287,7 +287,7 @@ describe('DashboardModule._tileRangeParams', () => {
         const dash = makeDashboard({ 'spendingChart__2': { dateRange: '30d' } });
 
         expect(dash._tileRangeParams('spendingChart__2')).toMatchObject({
-            startDate: '2026-07-25',
+            startDate: '2026-07-26',
         });
     });
 

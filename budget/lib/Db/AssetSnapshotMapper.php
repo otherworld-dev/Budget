@@ -31,7 +31,8 @@ class AssetSnapshotMapper extends QBMapper {
 	}
 
 	/**
-	 * Get all snapshots for an asset, ordered by date descending.
+	 * Get all snapshots for an asset, newest first. Two values recorded for
+	 * one day are told apart by the order they were entered in, here and below.
 	 *
 	 * @return AssetSnapshot[]
 	 */
@@ -41,7 +42,8 @@ class AssetSnapshotMapper extends QBMapper {
 			->from($this->getTableName())
 			->where($qb->expr()->eq('asset_id', $qb->createNamedParameter($assetId, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)))
-			->orderBy('date', 'DESC');
+			->orderBy('date', 'DESC')
+			->addOrderBy('id', 'DESC');
 
 		return $this->findEntities($qb);
 	}
@@ -59,7 +61,8 @@ class AssetSnapshotMapper extends QBMapper {
 			->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)))
 			->andWhere($qb->expr()->gte('date', $qb->createNamedParameter($startDate)))
 			->andWhere($qb->expr()->lte('date', $qb->createNamedParameter($endDate)))
-			->orderBy('date', 'ASC');
+			->orderBy('date', 'ASC')
+			->addOrderBy('id', 'ASC');
 
 		return $this->findEntities($qb);
 	}
@@ -76,6 +79,7 @@ class AssetSnapshotMapper extends QBMapper {
 			->where($qb->expr()->eq('asset_id', $qb->createNamedParameter($assetId, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)))
 			->orderBy('date', 'DESC')
+			->addOrderBy('id', 'DESC')
 			->setMaxResults(1);
 
 		return $this->findEntity($qb);
@@ -95,7 +99,8 @@ class AssetSnapshotMapper extends QBMapper {
 			->andWhere($qb->expr()->gte('date', $qb->createNamedParameter($startDate)))
 			->andWhere($qb->expr()->lte('date', $qb->createNamedParameter($endDate)))
 			->orderBy('date', 'ASC')
-			->addOrderBy('asset_id', 'ASC');
+			->addOrderBy('asset_id', 'ASC')
+			->addOrderBy('id', 'ASC');
 
 		return $this->findEntities($qb);
 	}
@@ -114,7 +119,8 @@ class AssetSnapshotMapper extends QBMapper {
 			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($userId)))
 			->andWhere($qb->expr()->lt('date', $qb->createNamedParameter($startDate)))
 			->orderBy('asset_id', 'ASC')
-			->addOrderBy('date', 'DESC');
+			->addOrderBy('date', 'DESC')
+			->addOrderBy('id', 'DESC');
 
 		return $this->findEntities($qb);
 	}

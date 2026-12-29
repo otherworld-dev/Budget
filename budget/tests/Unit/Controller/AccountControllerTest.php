@@ -26,6 +26,7 @@ class AccountControllerTest extends TestCase {
 	private IRequest $request;
 	private LoggerInterface $logger;
 	private IL10N $l;
+	private InterestService $interestService;
 	protected function setUp(): void {
 		$this->request = $this->createMock(IRequest::class);
 		$this->service = $this->createMock(AccountService::class);
@@ -61,7 +62,7 @@ class AccountControllerTest extends TestCase {
 		$granularShareService->method('getSharedAccounts')->willReturn([]);
 		$granularShareService->method('resolveOwner')
 			->willReturnCallback(fn (string $user, string $type, int $id) => in_array($id, [1, 2, 3], true) ? 'user1' : null);
-		$interestService = $this->createMock(InterestService::class);
+		$interestService = $this->interestService = $this->createMock(InterestService::class);
 		$investmentService = $this->createMock(InvestmentService::class);
 
 		$this->controller = new AccountController(
@@ -228,6 +229,30 @@ class AccountControllerTest extends TestCase {
 		$response = $this->controller->create();
 
 		$this->assertSame(Http::STATUS_CREATED, $response->getStatus());
+	}
+
+	public function testCreateSwitchesInterestTrackingOn(): void {
+		$this->mockInput(json_encode([
+			'name' => 'Loan', 'type' => 'loan', 'interestRate' => 5, 'interestEnabled' => true, 'compoundingFrequency' => 'monthly',
+		]));
+		$this->service->method('create')->willReturn($this->makeAccount(['id' => 7]));
+		$tracked = $this->makeAccount(['id' => 7]);
+		$tracked->setInterestEnabled(true);
+		$this->service->expects($this->once())->method('find')->with(7, 'user1')->willReturn($tracked);
+		$this->interestService->expects($this->once())->method('enableInterest')->with(7, 'user1', 'monthly');
+
+		$response = $this->controller->create();
+
+		$this->assertSame(Http::STATUS_CREATED, $response->getStatus());
+		$this->assertTrue($response->getData()->getInterestEnabled());
+	}
+
+	public function testCreateLeavesInterestTrackingOff(): void {
+		$this->mockInput(json_encode(['name' => 'Loan', 'type' => 'loan', 'interestEnabled' => false, 'compoundingFrequency' => 'daily']));
+		$this->service->method('create')->willReturn($this->makeAccount());
+		$this->interestService->expects($this->never())->method('enableInterest');
+
+		$this->assertSame(Http::STATUS_CREATED, $this->controller->create()->getStatus());
 	}
 
 	public function testCreateLogsAudit(): void {

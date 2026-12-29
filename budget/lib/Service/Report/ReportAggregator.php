@@ -233,6 +233,7 @@ class ReportAggregator {
 			$accountEntry = [
 				'id' => $currentAccountId,
 				'name' => $account->getName(),
+				'type' => $account->getType(),
 				'balance' => $currentBalance,
 				'currency' => $account->getCurrency(),
 				'income' => $accountIncome,
@@ -332,6 +333,16 @@ class ReportAggregator {
 				}
 				$excludedIncome = $excluded['income'];
 				$excludedExpenses = $excluded['expenses'];
+				// The account's own row leaves them out as well, in its own
+				// currency, or it says more than the totals above it
+				foreach ($summary['accounts'] as &$entry) {
+					if ((int)$entry['id'] === (int)$accId) {
+						$entry['income'] = MoneyCalculator::toFloat(MoneyCalculator::subtract($entry['income'], $excludedIncome, self::SUM_SCALE));
+						$entry['expenses'] = MoneyCalculator::toFloat(MoneyCalculator::subtract($entry['expenses'], $excludedExpenses, self::SUM_SCALE));
+						$entry['net'] = MoneyCalculator::toFloat(MoneyCalculator::subtract($entry['income'], $entry['expenses'], self::SUM_SCALE));
+					}
+				}
+				unset($entry);
 				if ($needsConversion) {
 					$accCurrency = $currencyMap[$accId] ?? $baseCurrency;
 					if ($accCurrency !== $baseCurrency) {

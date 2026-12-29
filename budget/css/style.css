@@ -11994,7 +11994,7 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
 }
 
 .reconcile-bar-stats .stat.balanced .reconcile-difference {
-    color: var(--color-success, #46ba61);
+    color: var(--budget-color-positive);
 }
 
 .reconcile-bar-stats .stat.unbalanced .reconcile-difference {
@@ -12797,6 +12797,12 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
    Calendar, which has its own Year and Account (#399). Important, as the
    script sets the custom range's and the shared toggle's display inline. */
 .reports-controls[data-report-type="bills-calendar"] .report-scope-control {
+    display: none !important;
+}
+
+/* Reports that don't filter by tag don't offer it */
+.reports-controls[data-report-type="category-monthly"] .report-tag-control,
+.reports-controls[data-report-type="yoy"] .report-tag-control {
     display: none !important;
 }
 
@@ -20577,9 +20583,10 @@ button.secondary.compact {
 
 /* ── Toast Notifications ── */
 
+/* Below the page header, so a message does not cover its buttons */
 #budget-toast-container {
     position: fixed;
-    top: 50px;
+    top: 120px;
     right: 10px;
     z-index: 11000;
     display: flex;

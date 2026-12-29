@@ -12,6 +12,7 @@ import { apiFetch } from '../../utils/api.js';
 import { openAccounts } from '../../utils/accounts.js';
 import { showLoading, showLoadError } from '../../utils/loading.js';
 import { semanticColour } from '../../utils/amountColours.js';
+import { rateToPercent } from '../../utils/money.js';
 
 /**
  * What a scheduled contribution's row shows. A manual schedule whose date
@@ -425,15 +426,15 @@ export default class PensionsModule {
             document.getElementById('pension-currency').value = pension.currency || formatters.getPrimaryCurrency(this.app.accounts, this.settings);
 
             if (pension.isDefinedContribution) {
-                document.getElementById('pension-balance').value = pension.currentBalance || '';
-                document.getElementById('pension-monthly').value = pension.monthlyContribution || '';
-                document.getElementById('pension-return').value = pension.expectedReturnRate ? (pension.expectedReturnRate * 100) : '';
+                document.getElementById('pension-balance').value = pension.currentBalance ?? '';
+                document.getElementById('pension-monthly').value = pension.monthlyContribution ?? '';
+                document.getElementById('pension-return').value = pension.expectedReturnRate !== null && pension.expectedReturnRate !== undefined ? rateToPercent(pension.expectedReturnRate) : '';
                 document.getElementById('pension-retirement-age').value = pension.retirementAge || '';
                 const targetEl = document.getElementById('pension-target');
                 if (targetEl) targetEl.value = pension.projectionTarget || '';
             } else {
-                document.getElementById('pension-income').value = pension.annualIncome || '';
-                document.getElementById('pension-transfer').value = pension.transferValue || '';
+                document.getElementById('pension-income').value = pension.annualIncome ?? '';
+                document.getElementById('pension-transfer').value = pension.transferValue ?? '';
                 document.getElementById('pension-db-retirement-age').value = pension.retirementAge || '';
             }
 
@@ -502,7 +503,7 @@ export default class PensionsModule {
         } else {
             data.annualIncome = formData.get('annualIncome') ? parseFloat(formData.get('annualIncome')) : null;
             data.transferValue = formData.get('transferValue') ? parseFloat(formData.get('transferValue')) : null;
-            data.retirementAge = formData.get('retirementAge') ? parseInt(formData.get('retirementAge'), 10) : null;
+            data.retirementAge = formData.get('dbRetirementAge') ? parseInt(formData.get('dbRetirementAge'), 10) : null;
         }
 
         try {
@@ -584,6 +585,14 @@ export default class PensionsModule {
         } else {
             valueEl.textContent = '--';
         }
+        const money = amount => (amount === null || amount === undefined ? '--' : formatters.formatCurrency(amount, currency, this.settings));
+        const isDC = pension.isDefinedContribution;
+        document.getElementById('pension-detail-balance').textContent = isDC ? money(pension.currentBalance) : '--';
+        document.getElementById('pension-detail-contribution').textContent = isDC ? money(pension.monthlyContribution) : '--';
+        document.getElementById('pension-detail-return').textContent = isDC && pension.expectedReturnRate !== null && pension.expectedReturnRate !== undefined
+            ? `${rateToPercent(pension.expectedReturnRate)}%`
+            : '--';
+        document.getElementById('pension-detail-age').textContent = pension.retirementAge || '--';
 
         panel.style.display = 'flex';
 

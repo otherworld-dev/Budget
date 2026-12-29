@@ -421,6 +421,8 @@ class BudgetApp {
         const inCreditBox = document.getElementById('account-liability-in-credit');
         if (inCreditBox) {
             inCreditBox.addEventListener('change', () => {
+                // The amount means something else now, so it is saved again
+                document.getElementById('account-opening-balance').dataset.dirty = 'true';
                 this.accountsModule.renderLiabilityBalanceControl();
             });
         }
@@ -910,6 +912,7 @@ class BudgetApp {
                 // Parse dashboard config
                 this.dashboardConfig.hero = this.parseDashboardConfig(this.settings.dashboard_hero_config, 'hero');
                 this.dashboardConfig.widgets = this.parseDashboardConfig(this.settings.dashboard_widgets_config, 'widgets');
+                this.dashboardModule.applySavedLayoutSettings();
 
                 // Initialize flatpickr on all date inputs with user's format
                 initDatePickers(this.settings);
@@ -1460,6 +1463,13 @@ class BudgetApp {
             this.transactionFilters.tagIds.forEach(tagId => {
                 params.append('tagIds[]', tagId);
             });
+        }
+        const report = this.transactionFilters?.report;
+        if (report) {
+            params.append('inReports', 'true');
+            (report.accountIds || []).forEach(id => params.append('accountIds[]', id));
+            if (report.excludeShared) params.append('excludeShared', 'true');
+            if (report.tagIds?.length) params.append('includeUntagged', String(!!report.includeUntagged));
         }
 
         return params;
@@ -2766,11 +2776,11 @@ class BudgetApp {
         const dateEl = document.getElementById('debt-payoff-date-value');
         if (dateEl) {
             if (plan.payoffDate) {
-                const date = new Date(plan.payoffDate);
+                const date = formatters.parseLocalDate(plan.payoffDate);
                 dateEl.textContent = date.toLocaleDateString(formatters.userLocale(), { month: 'short', year: 'numeric' });
             } else if (plan.totalMonths) {
                 const now = new Date();
-                now.setMonth(now.getMonth() + plan.totalMonths);
+                formatters.shiftMonthsClamped(now, plan.totalMonths);
                 dateEl.textContent = now.toLocaleDateString(formatters.userLocale(), { month: 'short', year: 'numeric' });
             } else {
                 dateEl.textContent = t('budget', 'N/A');
@@ -2942,7 +2952,7 @@ class BudgetApp {
             let payoffDateStr = '';
             if (debt.payoffMonth) {
                 const payoffDate = new Date();
-                payoffDate.setMonth(payoffDate.getMonth() + debt.payoffMonth);
+                formatters.shiftMonthsClamped(payoffDate, debt.payoffMonth);
                 payoffDateStr = payoffDate.toLocaleDateString(formatters.userLocale(), { month: 'short', year: 'numeric' });
             }
 
@@ -3183,15 +3193,13 @@ class BudgetApp {
     }
 
     async compareStrategies() {
-        // Use selected scenario params or defaults
-        let extraPayment = 0;
-        if (this.selectedScenarioId) {
-            const scenario = this.debtScenarios.find(s => s.id === this.selectedScenarioId);
-            if (scenario) extraPayment = parseFloat(scenario.extraPayment) || 0;
-        }
+        // On the selected scenario's debts, rates and payments, or every debt
+        // as it is
+        const scenario = this.debtScenarios?.find(s => s.id === this.selectedScenarioId);
+        const query = scenario ? `?scenarioId=${scenario.id}` : '';
 
         try {
-            const comparison = await apiFetch(`/apps/budget/api/debts/compare?extraPayment=${extraPayment}`, {
+            const comparison = await apiFetch(`/apps/budget/api/debts/compare${query}`, {
                 errorMessage: t('budget', 'Failed to compare strategies'),
             });
             this.displayComparison(comparison);
@@ -3560,9 +3568,12 @@ class BudgetApp {
      * spending pie charts (#317). categoryId may be a single id, an array of
      * ids (an aggregated top-level slice plus its subcategories), or null
      * for uncategorized spending. The date range mirrors the chart's period
-     * so the listed transactions match the clicked slice.
+     * so the listed transactions match the clicked slice. `report` says the
+     * slice is one of a report's ({accountIds, excludeShared, tagIds,
+     * includeUntagged}): the list then leaves out what reports don't count,
+     * until a filter is changed.
      */
-    openTransactionsForCategory(categoryId, { dateFrom = '', dateTo = '', accountId = '', type = 'debit' } = {}) {
+    openTransactionsForCategory(categoryId, { dateFrom = '', dateTo = '', accountId = '', type = 'debit', report = null } = {}) {
         const category = Array.isArray(categoryId)
             ? categoryId.join(',')
             : (categoryId ? String(categoryId) : 'uncategorized');
@@ -3574,6 +3585,7 @@ class BudgetApp {
             dateFrom: dateFrom || '',
             dateTo: dateTo || '',
             account: accountId ? String(accountId) : '',
+            ...(report ? { report, tagIds: report.tagIds || [] } : {}),
         };
         this.currentPage = 1;
         this.showView('transactions');

@@ -36,7 +36,7 @@ vi.mock('../../src/utils/matchingDialog.js', () => ({
 import BillsModule from '../../src/modules/bills/BillsModule.js';
 import TransfersModule from '../../src/modules/transfers/TransfersModule.js';
 import { showMatchingTransactionDialog } from '../../src/utils/matchingDialog.js';
-import { showError, showWarning, showSuccess, showUndoNotification } from '../../src/utils/notifications.js';
+import { showError, showWarning, showUndoNotification } from '../../src/utils/notifications.js';
 
 /** The Monatsrechnung linked to the new Corner Card SA bill */
 const EXISTING = { id: 1599574, date: '2026-09-28', amount: 100 };
@@ -256,7 +256,7 @@ describe('Mark Paid on a transfer', () => {
 
         expect(showMatchingTransactionDialog).not.toHaveBeenCalled();
         expect(posts()).toEqual([{ recordPayment: false, paidDate: '2026-09-28', dueDate: '2026-10-28' }]);
-        expect(showSuccess).toHaveBeenCalledWith('Marked as paid with the payment of 2026-09-28');
+        expect(showUndoNotification.mock.calls[0][0]).toBe('Marked as paid with the payment of 2026-09-28');
         expect(showWarning).not.toHaveBeenCalled();
     });
 

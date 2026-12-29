@@ -1578,6 +1578,14 @@ class TransactionService {
 			}
 		}
 
+		// The other way round, as create() does: moved to a day still to come,
+		// it is scheduled. Not a reconciled row, which is on a statement.
+		if (isset($updates['date']) && $oldStatus === 'cleared' && !isset($updates['status'])
+			&& $transaction->getBillId() === null && !$transaction->getReconciled()
+			&& $this->userClock->isFutureDate($updates['date'], $userId)) {
+			$updates['status'] = 'scheduled';
+		}
+
 		// Editing a reconciled transaction in a balance-affecting way breaks
 		// past statement reconciliations — allowed (bank-sync corrections are
 		// legitimate) but leaves an audit trail. The UI also warns first.

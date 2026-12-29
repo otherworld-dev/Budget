@@ -28,7 +28,7 @@ import { showError } from '../../src/utils/notifications.js';
 
 function makeModule() {
     const mod = Object.create(TransactionsModule.prototype);
-    mod.app = { transactions: [] };
+    mod.app = { transactions: [], tagSetsModule: { loadTransactionTags: vi.fn(async () => [{ id: 3 }]) } };
     mod.showTransactionModal = vi.fn();
     return mod;
 }
@@ -73,6 +73,6 @@ describe('opening a transaction that is not in the list', () => {
 
         await mod.duplicateTransaction(5372);
 
-        expect(mod.showTransactionModal).toHaveBeenCalledWith({ id: null, description: 'Market' });
+        expect(mod.showTransactionModal).toHaveBeenCalledWith({ id: null, description: 'Market', tagIds: [3] });
     });
 });

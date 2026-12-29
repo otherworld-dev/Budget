@@ -1,20 +1,20 @@
 /**
  * Pure data transform for the Money Flow (Sankey) report (#366).
  *
- * Turns the two `categories/spending` responses (one per transaction
- * direction, netted and signed) into a flow graph a Sankey chart can render
- * directly, Firefly III cashflow style: income categories on the left flow
- * into a central "Cash Flow" node, which fans back out on the right into
- * expense parent categories and -- where they have their own spending --
- * further into their subcategories. The gap between income and expenses
+ * Turns the period's income and expenses by category into a flow graph a
+ * Sankey chart can render directly, Firefly III cashflow style: income
+ * categories on the left flow into a central "Cash Flow" node, which fans
+ * back out on the right into expense parent categories and further into the
+ * subcategories below them that were spent in, however deep. Money with no
+ * category is a band of its own. The gap between income and expenses
  * becomes a Surplus node (income > expenses, flowing out of center) or a
  * Deficit node (expenses > income, flowing into center).
  *
- * No DOM, no Chart.js here -- ReportsModule.js owns fetching both directions
- * and rendering the result.
+ * No DOM, no Chart.js here -- ReportsModule.js owns fetching and rendering.
  */
 import { translate as t } from '@nextcloud/l10n';
 import { semanticColour } from '../../utils/amountColours.js';
+import { roundMoney } from '../../utils/money.js';
 
 export const CENTER_KEY = 'center';
 export const SURPLUS_KEY = 'surplus';
@@ -25,6 +25,7 @@ const defaultIncomeColor = () => semanticColour('positive', '#2e7d32');  // matc
 const defaultExpenseColor = () => semanticColour('negative', '#c62828'); // matches the red used for expenses elsewhere in Reports
 const surplusColor = () => semanticColour('positive', '#2e7d32');
 const deficitColor = () => semanticColour('negative', '#c62828');
+const UNCATEGORISED_COLOR = '#9e9e9e';
 const CENTER_COLOR = '#2196f3';          // matches the blue used for the net cash-flow line
 
 /**
@@ -59,16 +60,54 @@ function topLevelAncestor(category, categoriesById) {
 }
 
 /**
- * @param {Array<{categoryId:number, spent:number|string, name?:string, color?:string|null}>} incomeRows
- *   Response of GET categories/spending?transactionType=credit for the period.
- * @param {Array<{categoryId:number, spent:number|string, name?:string, color?:string|null}>} expenseRows
- *   Response of GET categories/spending?transactionType=debit for the period.
+ * The two sides of the diagram from the Income & Expenses report, which
+ * counts exactly what Cash Flow counts, so the surplus is the same. What came
+ * back to an expense category is taken off its spending, and the other way
+ * round for income. Two kinds of row are marked `own`, to stand alone on the
+ * side they are given: a category that got more back than it cost, and one
+ * the viewer can't see (another user's, in a shared account).
+ *
+ * @param {{income?: {data?: Array}, expenses?: {data?: Array}}} report
+ * @param {Array<{id:number, type:string}>} categories
+ * @returns {{income: Array<object>, expenses: Array<object>}}
+ */
+export function moneyFlowRows(report, categories) {
+    const types = new Map((categories || []).map(cat => [cat.id, cat.type]));
+    const nets = new Map(); // category id -> what came in less what went out
+    const income = [];
+    const expenses = [];
+    const read = (rows, side, sign) => (rows || []).forEach(row => {
+        const amount = parseFloat(row.total) || 0;
+        if (row.uncategorized) {
+            side.push({ uncategorized: true, spent: amount });
+            return;
+        }
+        const id = Number(row.id);
+        const net = nets.get(id) || { name: row.name, color: row.color, amount: 0 };
+        net.amount += sign * amount;
+        nets.set(id, net);
+    });
+    read(report?.income?.data, income, 1);
+    read(report?.expenses?.data, expenses, -1);
+
+    nets.forEach(({ name, color, amount }, categoryId) => {
+        const net = roundMoney(amount, 8);
+        if (net === 0) return;
+        const own = types.get(categoryId) !== (net > 0 ? 'income' : 'expense');
+        (net > 0 ? income : expenses).push({ categoryId, spent: Math.abs(net), name, color, ...(own ? { own } : {}) });
+    });
+    return { income, expenses };
+}
+
+/**
+ * @param {Array<{categoryId:number, spent:number|string, name?:string, color?:string|null, own?:boolean, uncategorized?:boolean}>} incomeRows
+ *   What came in, by category (moneyFlowRows()).
+ * @param {Array<{categoryId:number, spent:number|string, name?:string, color?:string|null, own?:boolean, uncategorized?:boolean}>} expenseRows
+ *   What was spent, by category.
  * @param {Array<{id:number, name:string, type:string, parentId:number|null, color?:string|null}>} categories
  *   The app's flat category list (this.app.categories), used to resolve each
- *   row's category type/parent/name/color and to filter each side by type --
- *   the endpoint returns every category with activity in that direction
- *   regardless of the category's own type (e.g. a refund credit posted
- *   against an expense category).
+ *   row's category type/parent/name/color and to filter each side by type,
+ *   except for the rows marked `own`.
  * @returns {{
  *   flows: Array<{from:string, to:string, flow:number}>,
  *   labels: Record<string,string>,
@@ -83,13 +122,32 @@ export function buildMoneyFlows(incomeRows, expenseRows, categories) {
     const labels = { [CENTER_KEY]: t('budget', 'Cash Flow') };
     const colors = { [CENTER_KEY]: CENTER_COLOR };
 
+    // Rows that belong to no branch of this side's categories: money with no
+    // category, and the ones moneyFlowRows() marks `own`
+    const standAlone = (rows, prefix, defaultColor) => {
+        let total = 0;
+        (rows || []).forEach(row => {
+            if (!row.uncategorized && !row.own) return;
+            const amount = clampSpent(row.spent);
+            if (amount <= 0) return;
+            const key = row.uncategorized ? `${prefix}:none` : `${prefix}:own:${row.categoryId}`;
+            flows.push(prefix === 'in'
+                ? { from: key, to: CENTER_KEY, flow: amount }
+                : { from: CENTER_KEY, to: key, flow: amount });
+            labels[key] = row.uncategorized ? t('budget', 'Uncategorized') : row.name;
+            colors[key] = row.uncategorized ? UNCATEGORISED_COLOR : (row.color || defaultColor());
+            total += amount;
+        });
+        return total;
+    };
+
     // ----- Income: roll every subcategory's spending into its top-level parent -----
     const incomeTotals = new Map(); // top-level categoryId -> amount
     const incomeMeta = new Map();   // top-level categoryId -> { name, color }
 
     (incomeRows || []).forEach(row => {
         const category = categoriesById.get(row.categoryId);
-        if (!category || category.type !== 'income') return; // filter by type (#endpoint returns both directions)
+        if (row.own || !category || category.type !== 'income') return; // filter by type
         const amount = clampSpent(row.spent);
         if (amount <= 0) return;
 
@@ -109,12 +167,13 @@ export function buildMoneyFlows(incomeRows, expenseRows, categories) {
         colors[key] = meta.color || defaultIncomeColor();
         totalIncome += amount;
     });
+    totalIncome += standAlone(incomeRows, 'in', defaultIncomeColor);
 
-    // ----- Expenses: each parent's own spending, fanned out to subcategories with spending -----
+    // ----- Expenses: each parent's own spending, fanned out to the subcategories below it with spending -----
     const expenseSpend = new Map(); // categoryId -> clamped own spending
     (expenseRows || []).forEach(row => {
         const category = categoriesById.get(row.categoryId);
-        if (!category || category.type !== 'expense') return; // filter by type
+        if (row.own || !category || category.type !== 'expense') return; // filter by type
         expenseSpend.set(row.categoryId, clampSpent(row.spent));
     });
 
@@ -136,33 +195,26 @@ export function buildMoneyFlows(incomeRows, expenseRows, categories) {
     });
 
     let totalExpenses = 0;
-    topLevelExpenseCategories.forEach(parent => {
-        const children = childrenByParent.get(parent.id) || [];
-        const spendingChildren = children
-            .map(child => ({ child, amount: expenseSpend.get(child.id) || 0 }))
-            .filter(({ amount }) => amount > 0);
+    const branchTotal = (category) => (expenseSpend.get(category.id) || 0)
+        + (childrenByParent.get(category.id) || []).reduce((sum, child) => sum + branchTotal(child), 0);
+    const drawBranch = (category, fromKey) => {
+        const amount = branchTotal(category);
+        if (amount <= 0) return 0; // no activity anywhere in this branch this period
 
-        const childTotal = spendingChildren.reduce((sum, { amount }) => sum + amount, 0);
-        const ownAmount = expenseSpend.get(parent.id) || 0;
-        const parentTotal = ownAmount + childTotal;
-        if (parentTotal <= 0) return; // no activity anywhere in this branch this period
-
-        const parentKey = `out:${parent.id}`;
-        flows.push({ from: CENTER_KEY, to: parentKey, flow: parentTotal });
-        labels[parentKey] = parent.name;
-        colors[parentKey] = parent.color || defaultExpenseColor();
-        totalExpenses += parentTotal;
-
-        spendingChildren.forEach(({ child, amount }) => {
-            const childKey = `out:${child.id}`;
-            flows.push({ from: parentKey, to: childKey, flow: amount });
-            labels[childKey] = child.name;
-            colors[childKey] = child.color || defaultExpenseColor();
-        });
+        const key = `out:${category.id}`;
+        flows.push({ from: fromKey, to: key, flow: amount });
+        labels[key] = category.name;
+        colors[key] = category.color || defaultExpenseColor();
+        (childrenByParent.get(category.id) || []).forEach(child => drawBranch(child, key));
+        return amount;
+    };
+    topLevelExpenseCategories.forEach(category => {
+        totalExpenses += drawBranch(category, CENTER_KEY);
     });
+    totalExpenses += standAlone(expenseRows, 'out', defaultExpenseColor);
 
     // ----- Surplus / deficit -----
-    const surplus = totalIncome - totalExpenses;
+    const surplus = roundMoney(totalIncome - totalExpenses, 8);
     if (surplus > 0) {
         flows.push({ from: CENTER_KEY, to: SURPLUS_KEY, flow: surplus });
         labels[SURPLUS_KEY] = t('budget', 'Surplus');

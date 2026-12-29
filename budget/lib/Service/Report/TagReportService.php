@@ -7,6 +7,7 @@ namespace OCA\Budget\Service\Report;
 use OCA\Budget\Db\TagMapper;
 use OCA\Budget\Db\TagSetMapper;
 use OCA\Budget\Db\TransactionReportQueries;
+use OCA\Budget\Service\CurrencyTotals;
 
 /**
  * Handles dedicated tag-based reporting and analysis.
@@ -20,6 +21,7 @@ class TagReportService {
 		TransactionReportQueries $reportQueries,
 		TagSetMapper $tagSetMapper,
 		TagMapper $tagMapper,
+		private ?CurrencyTotals $currencyTotals = null,
 	) {
 		$this->reportQueries = $reportQueries;
 		$this->tagSetMapper = $tagSetMapper;
@@ -188,15 +190,14 @@ class TagReportService {
 		// Get tag metadata
 		$tags = $this->tagMapper->findByIds($tagIds);
 
-		// Get trend data
-		$trendData = $this->reportQueries->getTagTrendByMonth(
-			$userId,
-			$tagIds,
-			$startDate,
-			$endDate,
-			$accountId,
-			$visibleAccountIds
+		// Get trend data, in the base currency across accounts in more than
+		// one, as the other reports are
+		$query = fn (?array $accountIds): array => $this->reportQueries->getTagTrendByMonth(
+			$userId, $tagIds, $startDate, $endDate, $accountId, $accountIds
 		);
+		$trendData = $accountId !== null || $this->currencyTotals === null
+			? $query($visibleAccountIds)
+			: $this->currencyTotals->rowsInBase($userId, $visibleAccountIds, $query, ['month', 'tagId'], ['total']);
 
 		// Organize data by tag
 		$tagTrends = [];
@@ -220,7 +221,8 @@ class TagReportService {
 		}
 
 		// Fill in missing months with zeros
-		$start = new \DateTime($startDate);
+		// From the first of the month: a month on from 31 January is 3 March
+		$start = new \DateTime(substr($startDate, 0, 7) . '-01');
 		$end = new \DateTime($endDate);
 		$interval = new \DateInterval('P1M');
 

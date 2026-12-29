@@ -214,7 +214,8 @@ class TransactionTagMapper extends QBMapper {
 	}
 
 	/**
-	 * Get tag usage statistics (how many transactions use each tag)
+	 * Get tag usage statistics (how many transactions use each tag, on the
+	 * transaction itself or on a part of its split)
 	 *
 	 * @param string $userId
 	 * @return array<int, int> tagId => count
@@ -236,6 +237,29 @@ class TransactionTagMapper extends QBMapper {
 		foreach ($rows as $row) {
 			$stats[(int)$row['tag_id']] = (int)$row['usage_count'];
 		}
+
+		// On a part only: a tag on both the parts and the transaction is one use
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('st.tag_id')
+			->selectAlias($qb->createFunction('COUNT(DISTINCT s.transaction_id)'), 'usage_count')
+			->from('budget_split_tags', 'st')
+			->innerJoin('st', 'budget_tx_splits', 's', $qb->expr()->eq('st.split_id', 's.id'))
+			->innerJoin('s', 'budget_transactions', 't', $qb->expr()->eq('s.transaction_id', 't.id'))
+			->innerJoin('t', 'budget_accounts', 'a', $qb->expr()->eq('t.account_id', 'a.id'))
+			->leftJoin('st', $this->getTableName(), 'tt', $qb->expr()->andX(
+				$qb->expr()->eq('tt.transaction_id', 't.id'),
+				$qb->expr()->eq('tt.tag_id', 'st.tag_id')
+			))
+			->where($qb->expr()->eq('a.user_id', $qb->createNamedParameter($userId)))
+			->andWhere($qb->expr()->isNull('tt.id'))
+			->groupBy('st.tag_id');
+
+		$result = $qb->executeQuery();
+		foreach ($result->fetchAll() as $row) {
+			$tagId = (int)$row['tag_id'];
+			$stats[$tagId] = ($stats[$tagId] ?? 0) + (int)$row['usage_count'];
+		}
+		$result->closeCursor();
 
 		return $stats;
 	}

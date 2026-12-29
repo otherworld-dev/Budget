@@ -43,3 +43,14 @@ export function roundMoney(value, decimals = 2) {
     const rounded = Math.round(Number((Math.abs(n) * factor).toPrecision(14))) / factor;
     return n < 0 && rounded !== 0 ? -rounded : rounded;
 }
+
+/**
+ * A stored rate (0.07) as the percentage a form shows (7), without the
+ * floating-point dust 0.07 * 100 carries (7.000000000000001).
+ *
+ * @param {number|string} rate a fraction
+ * @returns {number}
+ */
+export function rateToPercent(rate) {
+    return Number((Number(rate) * 100).toFixed(6));
+}

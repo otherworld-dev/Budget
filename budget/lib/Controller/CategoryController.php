@@ -663,14 +663,14 @@ class CategoryController extends Controller {
 	/**
 	 * @NoAdminRequired
 	 */
-	public function allSpending(string $startDate, string $endDate, string $transactionType = 'debit', ?bool $excludeShared = null, bool $forBudget = false): DataResponse {
+	public function allSpending(string $startDate, string $endDate, string $transactionType = 'debit', ?bool $excludeShared = null, bool $forBudget = false, ?int $accountId = null): DataResponse {
 		try {
 			// Validate transaction type
 			if (!in_array($transactionType, ['debit', 'credit'], true)) {
 				$transactionType = 'debit';
 			}
 			$visibleAccountIds = $this->getEffectiveAccountIds((bool)$excludeShared);
-			$spending = $this->service->getAllCategorySpending($this->userId, $startDate, $endDate, $visibleAccountIds, $transactionType, $forBudget);
+			$spending = $this->service->getAllCategorySpending($this->userId, $startDate, $endDate, $visibleAccountIds, $transactionType, $forBudget, $accountId);
 			return new DataResponse($spending);
 		} catch (\Exception $e) {
 			return $this->handleError($e, $this->l->t('Failed to retrieve category spending'));

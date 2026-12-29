@@ -106,6 +106,9 @@ class PensionRecurringService {
 		$datesChanged = false;
 
 		if (array_key_exists('amount', $fields) && $fields['amount'] !== null) {
+			if ((float)$fields['amount'] <= 0) {
+				throw new \InvalidArgumentException($this->l->t('Amount must be greater than zero'));
+			}
 			$recur->setAmount((float)$fields['amount']);
 		}
 		if (array_key_exists('frequency', $fields) && $fields['frequency'] !== null
