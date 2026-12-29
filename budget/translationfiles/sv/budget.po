@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-29 12:33+0000\n"
-"PO-Revision-Date: 2026-12-29 20:58+0000\n"
+"PO-Revision-Date: 2026-12-29 20:59+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -7181,11 +7181,11 @@ msgstr "Inga scenarier ännu. Skapa ett för att jämföra strategier."
 
 #: /app/src/main.js:3016 /app/src/main.js:3245
 msgid "Snowball"
-msgstr "Snöboll"
+msgstr "Snöbollsmetoden"
 
 #: /app/src/main.js:3016 /app/src/main.js:3234
 msgid "Avalanche"
-msgstr "Lavinförfarande"
+msgstr "Lavinmetoden"
 
 #: /app/src/main.js:3027 /app/src/modules/accounts/AccountsModule.js:628
 #: /app/src/modules/assets/AssetsModule.js:169
@@ -7246,11 +7246,11 @@ msgstr "Total ränta"
 
 #: /app/src/main.js:3269
 msgid "Avalanche Recommended"
-msgstr "Lavinförfarande rekommenderas"
+msgstr "Lavinmetoden rekommenderas"
 
 #: /app/src/main.js:3270
 msgid "Snowball Recommended"
-msgstr "Snöboll rekommenderas"
+msgstr "Snöbollsmetoden rekommenderas"
 
 #: /app/src/main.js:3270
 msgid "Either Works"
@@ -7262,7 +7262,7 @@ msgstr "Lavinmetoden minskar räntekostnaden med {amount}"
 
 #: /app/src/main.js:3274
 msgid "Snowball saves {amount} in interest"
-msgstr "Snöbollsmetoden sparar {amount} i ränta"
+msgstr "Snöbollsmetoden minskar räntekostnaden med {amount}"
 
 #: /app/src/main.js:3310
 msgid "Hide"
@@ -11360,8 +11360,8 @@ msgid ""
 "Every guide, the Quick Add page URL, and the system information to paste "
 "into a bug report."
 msgstr ""
-"Alla guider, webbadressen till Snabblägg till och systeminformationen att "
-"klistra in i en felrapport."
+"Alla guider, webbadressen till sidan för snabbregistrering och "
+"systeminformationen att klistra in i en felrapport."
 
 #: /app/src/modules/help/HelpModule.js:190
 #: /app/src/modules/help/HelpModule.js:194
