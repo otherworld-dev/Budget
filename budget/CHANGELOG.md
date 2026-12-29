@@ -27,6 +27,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - **A much smaller download.** The app package goes from about 20 MB to about 4 MB. It carried every font of the library that makes the PDFs, of which Budget uses two, and debugging files.
 
+### Removed
+- **Save Preset next to the transaction filters.** The button never did anything.
+
 ### Fixed
 - **Bitcoin and other crypto amounts keep their decimals in Assets and reconciliation.** An asset's current value, purchase price and value history were saved to two decimal places, so 0.07500000 BTC came back as 0.08, and so was the statement balance of a reconciliation. Both now keep up to eight decimal places. Reconciling a crypto account also works at its currency's decimals: the amounts on the reconciliation bar and in the account's reconciliation history are shown in the account's currency, and Finish waits for the difference to be zero to the last decimal, where before anything under 0.005 counted as balanced. Accounts in ordinary currencies reconcile to the penny as before. Reported by @OrionOrb ([#511](https://github.com/otherworld-dev/Budget/issues/511))
 - **Your own tags are no longer offered in an account someone shared with you.** The transaction form listed them, but the account's owner can't see them, so the transaction was saved without the tag and an error appeared. It now lists only the tags that can go there, and updates when you change the account or type. Tags you have already ticked stay ticked if they still fit.
@@ -37,6 +40,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A transaction with two of the tags you filter by is exported once** in the CSV, not twice.
 - **Shared expenses in crypto keep their decimals.** Splits and settlements were rounded to two decimal places.
 - **A contact you owe in one currency and who owes you in another** now shows each amount in its own colour.
+- **Quick Add takes a decimal comma.** Typing 7,25 on the Quick Add page saved 725 in some browsers. It also takes the small amounts of a crypto account now, and keeps to today's date where you are after a save.
+- **A new interest rate goes to the account that is open.** After looking at one account with interest, **Add rate change** on another added the rate to the first one. **Track interest** is also kept when it is ticked while adding an account, and the interest is rounded instead of cut.
+- **Debts in credit.** Ticking **This account is in credit** on its own saved nothing, and changing a debt in credit to a normal account turned its balance negative. A credit card in credit shows its limit plus what you have paid over, not less.
+- **Account page.** The figures at the top follow when a transaction is added, changed or deleted, the opened date shows, mortgages and lines of credit are no longer labelled Unknown, and going past an agreed overdraft is what gets flagged, not using it.
+- **Bulk actions leave out rows you can't see.** Rows ticked before the filter was changed stayed selected, so **Delete** also took them. The selection is now cleared when the filter changes, and after each bulk action.
+- **The transaction list keeps up.** Changing an amount or date in the row updates the running balances and the total, pressing **Apply Filters** straight after typing uses what you typed, and a transaction moved to a future date becomes scheduled.
+- **Nothing is lost when copying or transferring.** Duplicating a transaction keeps its tags and reference, and a new transfer keeps its receipt and **Exclude from forecast**.
+- **Match All with a window of 0 days** looks for exact dates. It searched three days either way.
+- **Leaving a reconciliation saves the last tick.** A row ticked just before **Leave** was lost, and the warning about changing a reconciled transaction now also comes on the account page.
+- **Splitting a crypto transaction** works the remaining part out to all its decimals.
+- **The tag filter works on Spending by Category, Income & Expenses and Money Flow, and in exports.** It was on the page but did nothing there, so the whole amount was shown as if it belonged to the tag. It is hidden on the two reports that can't use it.
+- **Money Flow shows everything.** Categories three or more levels deep and money without a category were left out, so the surplus was too high.
+- **The list behind a chart slice adds up to the slice.** It also listed transfers and accounts left out of reports. The rows for each account in the Summary report leave out excluded categories, as its totals do.
+- **Dashboard tiles that never worked.** Large Transactions and Unmatched Transfers were always empty, Spending Velocity was always 0, and Reconciliation Status said every account was up to date. Payment Methods, Account Performance and Category Trends also showed the wrong figures.
+- **Dashboard layout.** The number of columns is kept after a reload, the two debt tiles stay once added, Account Income and Account Expenses can be added, and **Last 7 days** is seven days, not eight.
+- **The forecast follows changes at once.** A new transaction or bill took up to five minutes to show.
+- **Transfers between currencies use your own rate** when you have set one, and an amount going into a crypto account keeps its decimals.
+- **Rules can be switched on and off from the list.** It failed for every rule made in the rule builder. The preview also shows money going out as negative.
+- **Imports.** QIF files with the day first are read that way throughout, instead of mixing up day and month for the first twelve days. OFX names with an "&" in them come out right, and a CSV amount that isn't a number is reported instead of imported as 0.00. Files you have already imported are still recognised.
+- **Payoff order is the order the debts are paid off in**, comparing strategies follows the chosen scenario, and debt progress counts from what was owed when the plan was made active. Somebody exactly on plan was told they were behind.
+- **Assets.** A value entered for an earlier date no longer replaces the current value.
+- **Pensions.** The details show the balance, contribution, return and retirement age, and the retirement age of a defined benefit pension is saved.
+- **Boxes can be emptied again** on assets, pensions and savings goals. The old value came back.
+- **Categories.** Search finds subcategories under a collapsed parent, the account and period boxes of the category chart are back, and deleting a parent together with its subcategories no longer ends in an error.
+- **Bills, income and transfers.** The open tab stays filtered after a payment, **Expected Soon** lists only the income of the next 7 days, a bill split with a single part is refused instead of being dropped, and marking a transfer as paid can be undone.
+- **Bank sync says why SimpleFIN refused a connection**, instead of only that it failed.
+- **Most Used on the Tags page** is the tag on the most transactions. It was the first one in the list.
+- **Resetting the settings** no longer brings the release notes back up.
+- **Dark theme and phones.** The badges on the Rules and Exchange Rates pages can be read in the dark theme, and System Info fits a phone.
 
 ## [3.5.0] - 2026-12-05
 
