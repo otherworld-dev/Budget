@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-28 17:09+0000\n"
-"PO-Revision-Date: 2026-12-29 14:44+0000\n"
+"PO-Revision-Date: 2026-12-29 14:45+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -7195,7 +7195,7 @@ msgstr "Båda fungerar"
 
 #: /app/src/main.js:3265
 msgid "Avalanche saves {amount} in interest"
-msgstr "Lavinförfarandet sparar {amount} i ränta"
+msgstr "Lavinmetoden minskar räntekostnaden med {amount}"
 
 #: /app/src/main.js:3266
 msgid "Snowball saves {amount} in interest"
@@ -20595,7 +20595,7 @@ msgstr "Överföringsvärde"
 
 #: /app/templates/index.php:5912
 msgid "Cash equivalent transfer value (CETV) if known"
-msgstr "Kontant motsvarande överföringsvärde (CETV), om känt"
+msgstr "Kontantvärde vid överföring (CETV), om känt"
 
 #: /app/templates/index.php:5918
 msgid "Normal retirement age for this scheme"
@@ -20898,8 +20898,8 @@ msgid ""
 "Avalanche saves the most interest. Snowball pays off small debts first for "
 "motivation."
 msgstr ""
-"Lavinen sparar mest ränta. Snöbollen betalar av små skulder först för att ge "
-"motivation."
+"Lavinmetoden ger lägst sammanlagd räntekostnad. Snöbollsmetoden betalar av "
+"små skulder först för att ge motivation."
 
 #: /app/templates/index.php:6497
 msgid "Payments"
