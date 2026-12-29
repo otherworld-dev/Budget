@@ -6,6 +6,7 @@ namespace OCA\Budget\Controller;
 
 use OCA\Budget\AppInfo\Application;
 use OCA\Budget\Db\BankAccountMapping;
+use OCA\Budget\Exception\BankSyncException;
 use OCA\Budget\Service\AdminSettingService;
 use OCA\Budget\Service\BankSync\BankSyncService;
 use OCA\Budget\Service\BankSync\EnableBanking\EnableBankingAuthException;
@@ -194,7 +195,7 @@ class BankSyncController extends Controller {
 			if ($r = $this->enableBankingAuthResponse($e)) {
 				return $r;
 			}
-			return $this->handleErrorWithoutTrace($e, $this->l->t('Failed to connect bank'), Http::STATUS_BAD_REQUEST);
+			return $this->handleErrorWithoutTrace($e, $this->reasonFor($e, $this->l->t('Failed to connect bank')), Http::STATUS_BAD_REQUEST);
 		}
 	}
 
@@ -261,7 +262,7 @@ class BankSyncController extends Controller {
 			$result = $this->syncService->sync($this->userId, $id, $force);
 			return new DataResponse($result);
 		} catch (\Throwable $e) {
-			return $this->handleErrorWithoutTrace($e, $this->l->t('Failed to sync bank data'), Http::STATUS_BAD_REQUEST, ['connectionId' => $id]);
+			return $this->handleErrorWithoutTrace($e, $this->reasonFor($e, $this->l->t('Failed to sync bank data')), Http::STATUS_BAD_REQUEST, ['connectionId' => $id]);
 		}
 	}
 
@@ -425,6 +426,11 @@ class BankSyncController extends Controller {
 			}
 			return $this->handleErrorWithoutTrace($e, $this->l->t('Failed to re-authorize'), Http::STATUS_BAD_REQUEST, ['connectionId' => $id]);
 		}
+	}
+
+	/** What to tell the user: the bank's reason where there is one to show */
+	private function reasonFor(\Throwable $e, string $generic): string {
+		return $e instanceof BankSyncException ? $e->getMessage() : $generic;
 	}
 
 	/**

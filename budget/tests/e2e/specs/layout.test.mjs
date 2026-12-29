@@ -4,7 +4,7 @@ import { BASE } from '../lib/server.mjs';
 const app = browserTests('layout', {
     seed: async (api) => {
         await api.post('/api/setup/initialize');
-        const account = await api.post('/api/accounts', { name: 'Everyday account', type: 'checking', currency: 'GBP', openingBalance: 1000 });
+        const account = await api.post('/api/accounts', { name: 'Everyday account', type: 'checking', currency: 'GBP', balance: 1000 });
         for (let i = 0; i < 12; i++) {
             await api.post('/api/transactions', { accountId: account.id, date: dates.day(-i * 9), amount: 10 + i, type: i % 4 ? 'debit' : 'credit', description: `A fairly long description number ${i}`, vendor: 'Some shop' });
         }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Budget\Tests\Unit\Controller;
 
 use OCA\Budget\Controller\BankSyncController;
+use OCA\Budget\Exception\BankSyncException;
 use OCA\Budget\Db\BankAccountMapping;
 use OCA\Budget\Db\BankConnection;
 use OCA\Budget\Service\AdminSettingService;
@@ -786,5 +787,19 @@ class BankSyncControllerTest extends TestCase {
 		$this->assertCount(1, $this->logged);
 		$this->assertArrayNotHasKey('exception', $this->logged[0][1]);
 		$this->assertSame(\TypeError::class, $this->logged[0][1]['exceptionClass']);
+	}
+
+	/** The reason was only logged, so nobody saw what to do about it */
+	public function testTheBanksReasonReachesTheUser(): void {
+		$this->enableBankSync();
+		$this->request->method('getParams')->willReturn(['provider' => 'simplefin', 'name' => 'My Bank', 'setupToken' => 'abc123']);
+		$reason = new BankSyncException('This setup token is for bank.example, which is not allowed.');
+		$this->syncService->method('connect')->willThrowException($reason);
+		$this->syncService->method('sync')->willThrowException($reason);
+
+		foreach ([$this->controller->connect(), $this->controller->sync(1)] as $response) {
+			$this->assertSame(Http::STATUS_BAD_REQUEST, $response->getStatus());
+			$this->assertSame(['error' => 'This setup token is for bank.example, which is not allowed.'], $response->getData());
+		}
 	}
 }
