@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-28 17:09+0000\n"
-"PO-Revision-Date: 2026-12-29 14:47+0000\n"
+"PO-Revision-Date: 2026-12-29 14:48+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -4641,7 +4641,9 @@ msgstr "Filformatet stöds inte. Format som stöds: %1$s"
 #: /app/lib/Service/Import/FileValidator.php:108
 #, php-format
 msgid "Invalid file type. Expected %1$s for .%2$s file, got: %3$s"
-msgstr "Ogiltig filtyp. Förväntade %1$s för filen .%2$s, fick: %3$s"
+msgstr ""
+"Ogiltig filtyp. Förväntad typ för filändelsen ”.%2$s”: %1$s. Faktisk typ: "
+"%3$s"
 
 #: /app/lib/Service/Import/FileValidator.php:120
 msgid "File is empty or unreadable."
@@ -20834,7 +20836,8 @@ msgid ""
 "4 : 1 turns every share into four. The split applies before anything else on "
 "that day."
 msgstr ""
-"4 : 1 gör varje aktie till fyra. Spliten tillämpas före allt annat den dagen."
+"4:1 innebär att varje aktie blir fyra. Aktiespliten tillämpas före allt "
+"annat den dagen."
 
 #: /app/templates/index.php:6413
 msgid "Cash transaction"
