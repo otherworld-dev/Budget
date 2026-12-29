@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-29 12:33+0000\n"
-"PO-Revision-Date: 2026-12-29 14:51+0000\n"
+"PO-Revision-Date: 2026-12-29 20:58+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -2124,11 +2124,11 @@ msgstr "Det gick inte att rensa exempeldata"
 #: /app/src/config/dashboardWidgets.js:100 /app/templates/index.php:1094
 #: /app/templates/quick-add.php:13
 msgid "Quick Add Transaction"
-msgstr "Snabblägg till transaktion"
+msgstr "Snabbregistrera transaktion"
 
 #: /app/lib/Controller/PageController.php:263 /app/templates/quick-add.php:100
 msgid "Quick Add"
-msgstr "Snabblägg till"
+msgstr "Snabbregistrering"
 
 #: /app/lib/Controller/PensionController.php:88
 msgid "Failed to retrieve pensions"
@@ -19983,7 +19983,7 @@ msgstr "Prognosvarningar"
 
 #: /app/templates/index.php:4978
 msgid "Notify about negative cash flow predictions"
-msgstr "Meddela om prognoser för negativt kassaflöde"
+msgstr "Avisera om prognoser för negativt kassaflöde"
 
 #: /app/templates/index.php:4987
 msgid "Runway alerts"
@@ -20270,8 +20270,8 @@ msgid ""
 "Recalculates all account balances from their opening balance and transaction "
 "history. Use this if account balances appear incorrect."
 msgstr ""
-"Beräknar om alla kontosaldon utifrån öppningssaldo och transaktionshistorik. "
-"Använd detta om saldona verkar felaktiga."
+"Beräknar om alla kontosaldon utifrån ingående saldo och "
+"transaktionshistoriken. Använd detta om kontosaldona verkar felaktiga."
 
 #: /app/templates/index.php:5284
 msgid "Recalculate"
@@ -20580,7 +20580,7 @@ msgstr "Visa kortkommandon"
 
 #: /app/templates/index.php:5504
 msgid "Quick Add Page"
-msgstr "Sida för snabbtillägg"
+msgstr "Sida för snabbregistrering"
 
 #: /app/templates/index.php:5505
 msgid ""
@@ -20592,7 +20592,7 @@ msgstr ""
 
 #: /app/templates/index.php:5507
 msgid "Quick Add Page URL"
-msgstr "URL för snabbtillägg"
+msgstr "Webbadress till sidan för snabbregistrering"
 
 #: /app/templates/index.php:5510
 msgid "Copy URL"
@@ -21196,19 +21196,19 @@ msgstr "Strategi"
 
 #: /app/templates/index.php:6532
 msgid "Avalanche (highest rate first)"
-msgstr "Lavinen (högsta räntan först)"
+msgstr "Lavinmetoden (högsta räntan först)"
 
 #: /app/templates/index.php:6533
 msgid "Snowball (smallest balance first)"
-msgstr "Snöbollen (minsta saldot först)"
+msgstr "Snöbollsmetoden (lägsta saldot först)"
 
 #: /app/templates/index.php:6535
 msgid ""
 "Avalanche saves the most interest. Snowball pays off small debts first for "
 "motivation."
 msgstr ""
-"Lavinmetoden ger lägst sammanlagd räntekostnad. Snöbollsmetoden betalar av "
-"små skulder först för att ge motivation."
+"Lavinmetoden sparar mest i ränta. Snöbollsmetoden betalar av små skulder "
+"först för att ge motivation."
 
 #: /app/templates/index.php:6541
 msgid "Payments"
