@@ -67,6 +67,9 @@ trait SharedAccessTrait {
 	 * [effectiveAccountId, visibleAccountIds] to pass to a report service:
 	 *  - multi-select: scope is the selected accounts intersected with the ones
 	 *    the user can actually see; the single accountId is cleared.
+	 *  - multi-select of one account: the same as that single accountId, so the
+	 *    account's own transfers count (#512). The report page always sends the
+	 *    list, however many accounts are ticked.
 	 *  - single accountId: unchanged.
 	 *  - neither: all visible accounts.
 	 *
@@ -79,13 +82,13 @@ trait SharedAccessTrait {
 	protected function resolveAccountScope(?int $accountId, ?array $accountIds, bool $excludeShared = false): array {
 		$visible = $this->getEffectiveAccountIds($excludeShared);
 		if (!empty($accountIds)) {
-			$selected = array_values(array_intersect(
+			$selected = array_values(array_unique(array_intersect(
 				array_map('intval', $accountIds),
 				$visible
-			));
+			)));
 			// Fall back to all visible accounts if the selection resolves to
 			// nothing accessible, rather than scoping to an empty set.
-			return [null, $selected !== [] ? $selected : $visible];
+			return [count($selected) === 1 ? $selected[0] : null, $selected !== [] ? $selected : $visible];
 		}
 		return [$accountId, $visible];
 	}

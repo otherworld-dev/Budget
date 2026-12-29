@@ -2,6 +2,7 @@
  * Reports Module - Financial reporting and analysis
  */
 import * as formatters from '../../utils/formatters.js';
+import { sharedCurrency } from '../../utils/accounts.js';
 import * as dom from '../../utils/dom.js';
 import Chart from '../../utils/chart.js';
 import { SankeyController, Flow } from 'chartjs-chart-sankey';
@@ -65,6 +66,14 @@ export default class ReportsModule {
 
     getPrimaryCurrency() {
         return formatters.getPrimaryCurrency(this.accounts, this.settings);
+    }
+
+    /**
+     * The currency a report's money is in, as the server sent it: the picked
+     * account's own, or the base currency across several currencies.
+     */
+    getReportCurrency(report) {
+        return report?.currency || this.getPrimaryCurrency();
     }
 
     setupReportEventListeners() {
@@ -746,7 +755,7 @@ export default class ReportsModule {
         const section = document.getElementById('report-summary');
         if (section) section.style.display = 'block';
 
-        const currency = this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(data);
         const totals = data.totals || {};
         const comparison = data.comparison?.changes || {};
 
@@ -765,7 +774,7 @@ export default class ReportsModule {
         }
 
         // Render trend chart
-        this.renderReportTrendChart(data.trends);
+        this.renderReportTrendChart(data.trends, currency);
 
         // Render accounts table
         this.renderReportAccountsTable(data.accounts || [], currency);
@@ -788,7 +797,7 @@ export default class ReportsModule {
         }
     }
 
-    renderReportTrendChart(trends) {
+    renderReportTrendChart(trends, currency) {
         const canvas = document.getElementById('report-trend-chart');
         if (!canvas || !trends) return;
         formatters.showMonthGroupingNote(document.getElementById('report-trend-month-note'), trends.monthStartDay || 1);
@@ -798,7 +807,6 @@ export default class ReportsModule {
         }
 
         const ctx = canvas.getContext('2d');
-        const currency = this.getPrimaryCurrency();
 
         this.reportCharts.trend = new Chart(ctx, {
             type: 'bar',
@@ -877,11 +885,11 @@ export default class ReportsModule {
         const section = document.getElementById('report-spending');
         if (section) section.style.display = 'block';
 
-        const currency = this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(categoryData);
         const totalSpending = categoryData.totals?.amount || 0;
 
         // Render category chart
-        this.renderReportSpendingChart(categoryData.data || [], totalSpending, {
+        this.renderReportSpendingChart(categoryData.data || [], totalSpending, currency, {
             dateFrom: params.get('startDate') || '',
             dateTo: params.get('endDate') || '',
         });
@@ -893,7 +901,7 @@ export default class ReportsModule {
         this.renderReportVendorTable(vendorData.data || [], currency);
     }
 
-    renderReportSpendingChart(data, totalSpending, range = null) {
+    renderReportSpendingChart(data, totalSpending, currency, range = null) {
         const canvas = document.getElementById('report-spending-chart');
         if (!canvas) return;
 
@@ -953,7 +961,7 @@ export default class ReportsModule {
                             label: (context) => {
                                 const value = context.raw;
                                 const pct = totalSpending > 0 ? ((value / totalSpending) * 100).toFixed(1) : 0;
-                                return `${context.label}: ${this.formatCurrency(value)} (${pct}%)`;
+                                return `${context.label}: ${this.formatCurrency(value, currency)} (${pct}%)`;
                             },
                             footer: () => t('budget', 'Click to view transactions')
                         }
@@ -963,10 +971,10 @@ export default class ReportsModule {
         });
 
         // Render custom legend
-        this.renderSpendingLegend(sortedData, totalSpending, 'report-spending-legend');
+        this.renderSpendingLegend(sortedData, totalSpending, 'report-spending-legend', currency);
     }
 
-    renderSpendingLegend(data, totalSpending, containerId) {
+    renderSpendingLegend(data, totalSpending, containerId, currency) {
         const container = document.getElementById(containerId);
         if (!container) return;
 
@@ -982,7 +990,7 @@ export default class ReportsModule {
                 <div class="spending-legend-item">
                     <span class="spending-legend-color" style="background: ${dom.escapeHtml(color)}"></span>
                     <span class="spending-legend-name">${dom.escapeHtml(categoryRowName(item))}</span>
-                    <span class="spending-legend-value">${this.formatCurrency(item.total)}</span>
+                    <span class="spending-legend-value">${this.formatCurrency(item.total, currency)}</span>
                     <span class="spending-legend-pct">${pct}%</span>
                 </div>
             `;
@@ -1021,7 +1029,7 @@ export default class ReportsModule {
         const section = document.getElementById('report-income-expense');
         if (section) section.style.display = 'block';
 
-        const currency = this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(data);
         this.renderIncomeExpenseTable('#report-income-table tbody', data.income?.data || [], currency);
         this.renderIncomeExpenseTable('#report-expenses-table tbody', data.expenses?.data || [], currency);
 
@@ -1087,7 +1095,7 @@ export default class ReportsModule {
         const section = document.getElementById('report-cashflow');
         if (section) section.style.display = 'block';
 
-        const currency = this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(data);
         const averages = data.averageMonthly || {};
 
         // Update average cards
@@ -1101,7 +1109,7 @@ export default class ReportsModule {
 
         // Render chart
         formatters.showMonthGroupingNote(document.getElementById('report-cashflow-month-note'), data.period?.monthStartDay || 1);
-        this.renderCashFlowChart(data.data || []);
+        this.renderCashFlowChart(data.data || [], currency);
 
         // Render table
         this.renderCashFlowTable(data.data || [], currency);
@@ -1127,7 +1135,7 @@ export default class ReportsModule {
         if (!container) return;
 
         const months = data.period?.months || [];
-        const currency = data.baseCurrency || this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(data);
         const rows = data.rows || [];
 
         if (rows.length === 0 || months.length === 0) {
@@ -1189,7 +1197,7 @@ export default class ReportsModule {
             </div>`;
     }
 
-    renderCashFlowChart(data) {
+    renderCashFlowChart(data, currency) {
         const canvas = document.getElementById('report-cashflow-chart');
         if (!canvas) return;
 
@@ -1198,7 +1206,6 @@ export default class ReportsModule {
         }
 
         const ctx = canvas.getContext('2d');
-        const currency = this.getPrimaryCurrency();
 
         this.reportCharts.cashflow = new Chart(ctx, {
             type: 'bar',
@@ -1336,7 +1343,9 @@ export default class ReportsModule {
         if (!hasFlows) return;
 
         const { labels, colors } = result;
-        const currency = this.getPrimaryCurrency();
+        // The spending rows don't say their currency, so work it out from the
+        // accounts the report covers, by the server's rule
+        const currency = sharedCurrency(this.accounts, { excludeShared: this.excludeShared }) || this.getPrimaryCurrency();
 
         // Each node's own amount is its total inflow, or -- for a pure source
         // node like an income category or the deficit node, which has no
@@ -1496,7 +1505,7 @@ export default class ReportsModule {
     }
 
     displayYoYComparison(data) {
-        const currency = this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(data);
         const summaryEl = document.getElementById('yoy-summary');
         const cardsEl = document.getElementById('yoy-year-cards');
         const chartContainer = document.getElementById('yoy-chart-container');
@@ -1553,10 +1562,10 @@ export default class ReportsModule {
         }
 
         // Render chart
-        this.renderYoYChart(data.years);
+        this.renderYoYChart(data.years, currency);
     }
 
-    renderYoYChart(years) {
+    renderYoYChart(years, currency) {
         const canvas = document.getElementById('yoy-chart');
         if (!canvas) return;
 
@@ -1565,7 +1574,6 @@ export default class ReportsModule {
         }
 
         const ctx = canvas.getContext('2d');
-        const currency = this.getPrimaryCurrency();
 
         this.reportCharts.yoy = new Chart(ctx, {
             type: 'bar',
@@ -1620,7 +1628,7 @@ export default class ReportsModule {
         if (!tableContainer || !headerRow || !tbody) return;
 
         tableContainer.style.display = '';
-        const currency = this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(data);
 
         // Build header with year columns
         const years = data.categories[0]?.years || [];

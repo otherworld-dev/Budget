@@ -290,6 +290,23 @@ class SharedAccessTraitTest extends TestCase {
 		$this->assertSame([1], $scope);
 	}
 
+	/** The report page sends its account filter as a list even for one account (#512). */
+	public function testResolveScopeTreatsASelectionOfOneAccountAsThatAccount(): void {
+		foreach ([[2], ['2'], [2, 2]] as $selection) {
+			[$accountId, $scope] = $this->controllerFor('alice')->callResolveAccountScope(null, $selection);
+
+			$this->assertSame(2, $accountId);
+			$this->assertSame([2], $scope);
+		}
+	}
+
+	public function testResolveScopeTreatsOneSharedAccountTheSameWay(): void {
+		[$accountId, $scope] = $this->controllerFor('alice')->callResolveAccountScope(null, [10]);
+
+		$this->assertSame(10, $accountId);
+		$this->assertSame([10], $scope);
+	}
+
 	public function testResolveScopeFallsBackToAllVisibleWhenNothingSelectedIsAccessible(): void {
 		[$accountId, $scope] = $this->controllerFor('alice')->callResolveAccountScope(null, [12, 999]);
 

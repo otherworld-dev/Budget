@@ -314,7 +314,7 @@ export default class DashboardModule {
 
             // Phase 1: Update New Widget Tiles (use existing data)
             if (trendData.spending) {
-                this.updateTopCategoriesWidget(trendData.spending);
+                this.updateTopCategoriesWidget(trendData.spending, trendData.currency);
                 this.widgetDataLoaded.topCategories = true;
             }
             this.updateAccountPerformanceWidget(summary.accounts || []);
@@ -330,10 +330,10 @@ export default class DashboardModule {
 
             // Update Charts (using 6-month trend data)
             if (trendData.spending) {
-                this.updateSpendingChart(trendData.spending, 'spendingChart', { dateFrom: sixMonthsAgo, dateTo: endOfMonth });
+                this.updateSpendingChart(trendData.spending, 'spendingChart', { dateFrom: sixMonthsAgo, dateTo: endOfMonth }, trendData.currency);
             }
             if (trendData.trends) {
-                this.updateTrendChart(trendData.trends);
+                this.updateTrendChart(trendData.trends, 'trendChart', trendData.currency);
             }
 
             // Update Net Worth History Chart
@@ -399,7 +399,10 @@ export default class DashboardModule {
 
     updateDashboardHero(summary, pensionSummary = {}, assetSummary = {}, investmentSummary = {}) {
         const totals = summary.totals || {};
-        const currency = summary.baseCurrency || this.getPrimaryCurrency();
+        // The accounts' money is in the currency they share, or the base
+        // currency; pensions, assets and investments are in the base currency
+        const baseCurrency = summary.baseCurrency || this.getPrimaryCurrency();
+        const currency = summary.currency || baseCurrency;
 
         // Show conversion indicator if multi-currency conversion was applied
         this.updateConversionIndicator(summary);
@@ -407,11 +410,11 @@ export default class DashboardModule {
         // Net Worth (accounts + pensions + assets + investments)
         const netWorthEl = document.getElementById('hero-net-worth-value');
         if (netWorthEl) {
-            const netWorth = (totals.currentBalance || 0)
-                + (pensionSummary.totalPensionWorth || 0)
+            const otherWorth = (pensionSummary.totalPensionWorth || 0)
                 + (assetSummary.totalAssetWorth || 0)
                 + (investmentSummary.totalInvestmentWorth || 0);
-            netWorthEl.textContent = this.formatCurrency(netWorth, currency);
+            const netWorth = (totals.currentBalance || 0) + otherWorth;
+            netWorthEl.textContent = this.formatCurrency(netWorth, otherWorth ? baseCurrency : currency);
             netWorthEl.className = `hero-value ${netWorth >= 0 ? '' : 'expenses'}`;
         }
 
@@ -579,7 +582,7 @@ export default class DashboardModule {
         const expenses = summary.totals.totalExpenses || 0;
         const cashFlow = income - expenses;
 
-        el.textContent = this.formatCurrency(cashFlow, summary.baseCurrency || this.getPrimaryCurrency());
+        el.textContent = this.formatCurrency(cashFlow, summary.currency || summary.baseCurrency || this.getPrimaryCurrency());
         el.className = `hero-value ${cashFlow >= 0 ? 'income' : 'expenses'}`;
 
         const changeEl = document.getElementById('hero-cash-flow-change');
@@ -1476,7 +1479,7 @@ export default class DashboardModule {
                         </div>
                     </div>
                     <div class="recent-transaction-amount ${isCredit ? 'credit' : 'debit'}">
-                        ${isCredit ? '+' : '-'}${this.formatCurrency(amount)}
+                        ${isCredit ? '+' : '-'}${this.formatCurrency(amount, tx.accountCurrency)}
                     </div>
                 </div>
             `;
@@ -2142,7 +2145,7 @@ export default class DashboardModule {
                 url += '&excludeShared=1';
             }
             const data = await apiFetch(url, { errorMessage: 'Failed to fetch spending data' });
-            this.updateTopCategoriesWidget(this._categorySpendingRows(data.data || []));
+            this.updateTopCategoriesWidget(this._categorySpendingRows(data.data || []), data.currency);
         } catch (error) {
             console.error('Failed to refresh top categories:', error);
         }
@@ -2342,7 +2345,7 @@ export default class DashboardModule {
     }
 
     // Phase 1: New Widget Tiles
-    updateTopCategoriesWidget(spending) {
+    updateTopCategoriesWidget(spending, currency = null) {
         const container = document.getElementById('top-categories-list');
         if (!container) return;
 
@@ -2385,7 +2388,7 @@ export default class DashboardModule {
                 <div class="top-category-item">
                     <span class="category-dot" style="background: ${color}"></span>
                     <span class="category-name">${dom.escapeHtml(name)}</span>
-                    <span class="category-amount">${this.formatCurrency(Math.abs(amount))}</span>
+                    <span class="category-amount">${this.formatCurrency(Math.abs(amount), currency)}</span>
                 </div>
             `;
         }).join('');
@@ -2607,12 +2610,12 @@ export default class DashboardModule {
             ${data.periodLabel ? `<div class="comparison-period">${dom.escapeHtml(data.periodLabel)}</div>` : ''}
             <div class="comparison-row">
                 <span class="comparison-label">${t('budget', 'Income')}</span>
-                <span class="comparison-value">${this.formatCurrency(currentIncome)}</span>
+                <span class="comparison-value">${this.formatCurrency(currentIncome, data.current.currency)}</span>
                 <span class="comparison-change ${incomeChange >= 0 ? 'positive' : 'negative'}">${incomeArrow} ${Math.abs(incomeChange)}%</span>
             </div>
             <div class="comparison-row">
                 <span class="comparison-label">${t('budget', 'Expenses')}</span>
-                <span class="comparison-value">${this.formatCurrency(currentExpenses)}</span>
+                <span class="comparison-value">${this.formatCurrency(currentExpenses, data.current.currency)}</span>
                 <span class="comparison-change ${expenseChange <= 0 ? 'positive' : 'negative'}">${expenseArrow} ${Math.abs(expenseChange)}%</span>
             </div>
         `;
@@ -2637,7 +2640,7 @@ export default class DashboardModule {
                     <div class="widget-item-name">${dom.escapeHtml(tx.vendor || tx.description || t('budget', 'Unknown'))}</div>
                     <div class="widget-item-meta">${formatters.formatDate(tx.date, this.settings)}</div>
                 </div>
-                <div class="widget-item-amount ${tx.type === 'credit' ? 'positive' : 'negative'}">${this.formatCurrency(tx.amount)}</div>
+                <div class="widget-item-amount ${tx.type === 'credit' ? 'positive' : 'negative'}">${this.formatCurrency(tx.amount, tx.accountCurrency)}</div>
             </div>
         `).join('');
     }
@@ -2662,11 +2665,11 @@ export default class DashboardModule {
 
         container.innerHTML = `
             <div class="widget-stat">
-                <div class="widget-stat-value">${this.formatCurrency(total)}</div>
+                <div class="widget-stat-value">${this.formatCurrency(total, data[0]?.currency)}</div>
                 <div class="widget-stat-label">${dom.escapeHtml(spanLabel)}</div>
             </div>
             <div class="widget-stat">
-                <div class="widget-stat-value">${this.formatCurrency(avgDaily)}</div>
+                <div class="widget-stat-value">${this.formatCurrency(avgDaily, data[0]?.currency)}</div>
                 <div class="widget-stat-label">${t('budget', 'Daily average')}</div>
             </div>
         `;
@@ -2996,7 +2999,7 @@ export default class DashboardModule {
         return ids;
     }
 
-    updateSpendingChart(spending, instanceId = 'spendingChart', range = null) {
+    updateSpendingChart(spending, instanceId = 'spendingChart', range = null, currency = null) {
         let canvas;
         if (this.isDuplicateInstance(instanceId)) {
             const card = this.getWidgetCard(instanceId);
@@ -3092,7 +3095,7 @@ export default class DashboardModule {
                     legend: { display: false },
                     tooltip: {
                         callbacks: {
-                            label: (context) => `${context.label}: ${this.formatCurrency(context.raw)}`,
+                            label: (context) => `${context.label}: ${this.formatCurrency(context.raw, currency)}`,
                             footer: () => t('budget', 'Click to view transactions')
                         }
                     }
@@ -3124,7 +3127,7 @@ export default class DashboardModule {
                 <div class="spending-breakdown">
                     <div class="spending-breakdown-header">
                         <strong>${t('budget', 'Total Spending')}</strong>
-                        <strong>${this.formatCurrency(totalSpending)}</strong>
+                        <strong>${this.formatCurrency(totalSpending, currency)}</strong>
                     </div>
                     ${hiddenNote}
                     ${sortedData.map((item, index) => {
@@ -3138,7 +3141,7 @@ export default class DashboardModule {
                                 </div>
                                 <div class="spending-breakdown-values">
                                     <span class="spending-percentage">${percentage}%</span>
-                                    <span class="spending-amount">${this.formatCurrency(amount)}</span>
+                                    <span class="spending-amount">${this.formatCurrency(amount, currency)}</span>
                                 </div>
                             </div>
                         `;
@@ -3148,7 +3151,7 @@ export default class DashboardModule {
         }
     }
 
-    updateTrendChart(trends, instanceId = 'trendChart') {
+    updateTrendChart(trends, instanceId = 'trendChart', currency = null) {
         let canvas;
         if (this.isDuplicateInstance(instanceId)) {
             const card = this.getWidgetCard(instanceId);
@@ -3229,12 +3232,12 @@ export default class DashboardModule {
                                     ? t('budget', '{month} (so far)', { month: label })
                                     : label;
                             },
-                            label: (context) => `${context.dataset.label}: ${this.formatCurrency(context.raw)}`
+                            label: (context) => `${context.dataset.label}: ${this.formatCurrency(context.raw, currency)}`
                         }
                     }
                 },
                 scales: {
-                    y: { ticks: { callback: (value) => formatters.formatCurrencyCompact(value, null, this.settings) } }
+                    y: { ticks: { callback: (value) => formatters.formatCurrencyCompact(value, currency, this.settings) } }
                 }
             }
         });
@@ -3572,7 +3575,7 @@ export default class DashboardModule {
         canvas.style.display = 'block';
         if (emptyState) emptyState.style.display = 'none';
 
-        const currency = this.getPrimaryCurrency();
+        const currency = payload.currency || this.getPrimaryCurrency();
         const yoySettings = this.dashboardConfig?.widgets?.tileSettings?.[instanceId] || {};
         const yoyShowLegend = yoySettings.showLegend !== false;
 
@@ -3817,7 +3820,7 @@ export default class DashboardModule {
             const data = await apiFetch(url);
 
             if (data.trends) {
-                this.updateTrendChart(data.trends, instanceId);
+                this.updateTrendChart(data.trends, instanceId, data.currency);
             }
         } catch (error) {
             console.error('Failed to refresh trend chart:', error);
@@ -3843,7 +3846,7 @@ export default class DashboardModule {
             const data = await apiFetch(url);
 
             if (data.data) {
-                this.updateSpendingChart(this._categorySpendingRows(data.data), instanceId, { dateFrom: startStr, dateTo: endStr });
+                this.updateSpendingChart(this._categorySpendingRows(data.data), instanceId, { dateFrom: startStr, dateTo: endStr }, data.currency);
             }
         } catch (error) {
             console.error('Failed to refresh spending chart:', error);
@@ -5062,7 +5065,7 @@ export default class DashboardModule {
                     // Inclusive span, so the renderer's daily average matches the
                     // window the user picked rather than assuming a week.
                     const wtDays = formatters.daysBetweenDates(wtRange.startDate, wtRange.endDate) + 1;
-                    this.widgetData.weeklyTrend = [{ total: weekData.totals?.totalExpenses || 0, days: wtDays }];
+                    this.widgetData.weeklyTrend = [{ total: weekData.totals?.totalExpenses || 0, days: wtDays, currency: weekData.currency }];
                     break;
                 }
 

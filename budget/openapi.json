@@ -2415,7 +2415,7 @@
             "items": {
               "$ref": "#/components/schemas/Tag"
             },
-            "description": "The transaction's tags, global ones first, [] when it has none. Always present on a server with tags_available. Tags are on the whole transaction, never on the parts of a split."
+            "description": "The transaction's tags, global ones first, [] when it has none. Always present on a server with tags_available. These are the tags on the whole transaction. In the web app the parts of a split can have tags of their own, which the API does not return."
           },
           "has_receipt": {
             "type": "boolean",

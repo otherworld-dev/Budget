@@ -121,6 +121,7 @@ build: clean composer build-js
 	--exclude="translationtool.phar" \
 	--exclude=".l10nignore" \
 	./ $(build_dir)/$(app_name)
+	sh trim-package.sh $(build_dir)/$(app_name)
 
 # Create tarball for app store
 .PHONY: appstore

@@ -40,14 +40,15 @@ class YearOverYearService {
 	}
 
 	/**
-	 * Decimals of the currency this comparison's money is in (see
-	 * CurrencyTotals::reportCurrency()): eight for a bitcoin account, two
-	 * when the currency can't be told.
+	 * The currency this comparison's money is in (see
+	 * CurrencyTotals::reportCurrency()), null when it can't be told. Its
+	 * decimals are what the figures are rounded to: eight for a bitcoin
+	 * account, two when the currency isn't known.
 	 *
 	 * @param int[]|null $visibleAccountIds
 	 */
-	private function decimals(string $userId, ?int $accountId, ?array $visibleAccountIds): int {
-		return Currency::decimalsFor($this->currencyTotals?->reportCurrency($userId, $accountId, $visibleAccountIds));
+	private function currency(string $userId, ?int $accountId, ?array $visibleAccountIds): ?string {
+		return $this->currencyTotals?->reportCurrency($userId, $accountId, $visibleAccountIds);
 	}
 
 	/**
@@ -61,7 +62,8 @@ class YearOverYearService {
 	 */
 	public function compareMonth(string $userId, int $month, int $years = 3, ?int $accountId = null, ?array $visibleAccountIds = null): array {
 		$currentYear = (int)substr($this->today($userId), 0, 4);
-		$decimals = $this->decimals($userId, $accountId, $visibleAccountIds);
+		$currency = $this->currency($userId, $accountId, $visibleAccountIds);
+		$decimals = Currency::decimalsFor($currency);
 		$results = [];
 
 		for ($i = 0; $i < $years; $i++) {
@@ -89,6 +91,7 @@ class YearOverYearService {
 
 		return [
 			'type' => 'month',
+			'currency' => $currency,
 			'month' => $month,
 			'monthName' => date('F', mktime(0, 0, 0, $month, 1)),
 			'years' => $results,
@@ -106,7 +109,8 @@ class YearOverYearService {
 	public function compareYears(string $userId, int $years = 3, ?int $accountId = null, ?array $visibleAccountIds = null): array {
 		$today = $this->today($userId);
 		$currentYear = (int)substr($today, 0, 4);
-		$decimals = $this->decimals($userId, $accountId, $visibleAccountIds);
+		$currency = $this->currency($userId, $accountId, $visibleAccountIds);
+		$decimals = Currency::decimalsFor($currency);
 		$results = [];
 
 		for ($i = 0; $i < $years; $i++) {
@@ -138,6 +142,7 @@ class YearOverYearService {
 
 		return [
 			'type' => 'year',
+			'currency' => $currency,
 			'years' => $results,
 		];
 	}
@@ -210,7 +215,8 @@ class YearOverYearService {
 			};
 		}
 
-		$decimals = $this->decimals($userId, $accountId, $visibleAccountIds);
+		$currency = $this->currency($userId, $accountId, $visibleAccountIds);
+		$decimals = Currency::decimalsFor($currency);
 		foreach ($expenseCategories as $category) {
 			$categoryYears = [];
 			$anySpending = false;
@@ -257,6 +263,7 @@ class YearOverYearService {
 
 		return [
 			'type' => 'category',
+			'currency' => $currency,
 			'categories' => $categoryData,
 		];
 	}
@@ -273,7 +280,8 @@ class YearOverYearService {
 		$today = $this->today($userId);
 		$currentYear = (int)substr($today, 0, 4);
 		$currentMonth = (int)substr($today, 5, 2);
-		$decimals = $this->decimals($userId, $accountId, $visibleAccountIds);
+		$currency = $this->currency($userId, $accountId, $visibleAccountIds);
+		$decimals = Currency::decimalsFor($currency);
 		$result = [];
 
 		for ($i = 0; $i < $years; $i++) {
@@ -314,6 +322,7 @@ class YearOverYearService {
 
 		return [
 			'type' => 'monthly_trends',
+			'currency' => $currency,
 			'years' => $result,
 		];
 	}
