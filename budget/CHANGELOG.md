@@ -23,12 +23,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Projected balances for later years.** The Bills Calendar report shows the projected balance for up to five years ahead, each year carrying on from the December before it. Asked for by @ramoud78 ([#501](https://github.com/otherworld-dev/Budget/discussions/501))
 - **Other SimpleFIN servers.** An administrator can list the servers bank sync may use besides simplefin.org, in the Admin Settings part of Budget's settings. They have to use https and a public host name. Requested by @alfierushby ([#514](https://github.com/otherworld-dev/Budget/issues/514))
 - **Category lists follow the transaction's type.** Choosing **Expense** lists only your expense categories and **Income** only your income ones, so two categories with the same name, such as Donations given and Donations received, can't be mixed up. The list changes as soon as the type does, in the transaction form, the category editor in the transactions list and Quick Add, both the dashboard tile and the standalone page, and a category of the other type is cleared. **No category** is there for both, a transfer still lists every category, and a transaction already filed under a category of the other type keeps it when you open it. Requested by @EtienneLavanant ([#497](https://github.com/otherworld-dev/Budget/issues/497))
+- **Save your filters.** **Save Filters...** on the Transactions page keeps the filters you have set under a name, and picking it from the list sets them all again. It replaces the **Save Preset** button, which never did anything.
+- **When a goal will be reached.** Each savings goal shows the date it will be reached at the pace of the last three months, and whether that is in time for its target date. If it is behind, it says how much a month is needed.
+- **The balance over time on the account page.** A chart of the balance for the last 30 days, 90 days or year.
+- **Full bank details.** **Show full details** on the account page shows the whole account number, IBAN and so on once you have confirmed your password.
+- **Undo a settlement.** A settlement can be undone from the contact's **Settlement History** tab, which opens the expenses it settled again. Settlements made before this version can only be removed, as there is no record of what they settled.
+- **Remove an asset value.** The asset page lists every value recorded, and one entered by mistake can be deleted.
+- **Change a scheduled pension contribution.** A schedule can now be edited, it no longer has to be deleted and added again.
 
 ### Changed
 - **A much smaller download.** The app package goes from about 20 MB to about 4 MB. It carried every font of the library that makes the PDFs, of which Budget uses two, and debugging files.
-
-### Removed
-- **Save Preset next to the transaction filters.** The button never did anything.
 
 ### Fixed
 - **Bitcoin and other crypto amounts keep their decimals in Assets and reconciliation.** An asset's current value, purchase price and value history were saved to two decimal places, so 0.07500000 BTC came back as 0.08, and so was the statement balance of a reconciliation. Both now keep up to eight decimal places. Reconciling a crypto account also works at its currency's decimals: the amounts on the reconciliation bar and in the account's reconciliation history are shown in the account's currency, and Finish waits for the difference to be zero to the last decimal, where before anything under 0.005 counted as balanced. Accounts in ordinary currencies reconcile to the penny as before. Reported by @OrionOrb ([#511](https://github.com/otherworld-dev/Budget/issues/511))

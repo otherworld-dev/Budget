@@ -55,7 +55,30 @@ app.feature('the figures of an account', ['accounts.details'], async ({ text, sh
     assert.ok(await app.$('#accounts-view').isVisible());
 });
 
-app.missing('a chart of the balance on the account page', ['accounts.details'], 'The docs promise one; the history is only drawn as the small line on the account cards.');
+app.feature('a chart of the balance, over 30 days, 90 days and a year', ['accounts.details'], async ({ page, shot }) => {
+    await details('Main');
+    const drawn = (count) => page.waitForFunction((n) => window.budgetApp.charts.accountBalance?.data.labels.length === n, count);
+    const values = () => page.evaluate(() => [...window.budgetApp.charts.accountBalance.data.datasets[0].data]);
+    await drawn(30);
+    const month = await values();
+    assert.deepEqual([month.at(-1), month.at(-2)], [1354.75, 1379.5], 'today last, and the evening before');
+    await page.waitForTimeout(1200); // it draws itself in
+    await shot('chart');
+    await page.locator('#account-balance-periods [data-days="365"]').click();
+    await drawn(365);
+    const year = await values();
+    assert.deepEqual([year[0], year.at(-1)], [1000, 1354.75]);
+    assert.ok(year.includes(1500) && year.includes(1379.5), 'the salary, then the groceries');
+    assert.equal(await page.locator('#account-balance-periods [aria-pressed="true"]').innerText(), '1 year');
+
+    // Another account gets its own line, over the same period
+    await app.click('#back-to-accounts-btn');
+    await app.page.locator('.account-card, .account-row').filter({ hasText: 'Busy' }).locator('.account-name, .account-row-name').first().click();
+    await page.waitForFunction(() => window.budgetApp.charts.accountBalance?.data.datasets[0].data.at(-1) === 1431);
+    await drawn(365);
+    await page.locator('#account-balance-periods [data-days="30"]').click();
+    await drawn(30);
+});
 
 app.feature('the account page says when the account was opened', ['accounts.details'], async ({ text }) => {
     await details('Main');

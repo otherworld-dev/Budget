@@ -224,7 +224,44 @@ app.feature('scheduled contributions are added, recorded, undone and deleted', [
     assert.ok(await $('#add-recurring-btn').isVisible());
 });
 
-app.missing('change a scheduled contribution on the page', ['pensions.recurring'], 'The page can only delete a schedule and add it again; changing one works through the API.');
+app.feature('a scheduled contribution is changed on the page', ['pensions.recurring'], async ({ $, page, click, toast, text, settle, api, data, shot }) => {
+    await openPension('Works pension');
+    const due = dates.day(12);
+    await record('pension-recurring-modal', '#add-recurring-btn', 'Recurring contribution saved', { 'recurring-amount': '250', 'recurring-frequency': 'monthly', 'recurring-next-date': due, 'recurring-source-account': String(data.bank.id), 'recurring-note': 'Standing order' });
+    const { id: pensionId } = await pension('Works pension');
+    const only = async () => { const all = await api.get(`/api/pensions/${pensionId}/recurring`); assert.equal(all.length, 1); return all[0]; };
+    const first = await only();
+
+    await click('.recurring-edit-btn');
+    assert.deepEqual(await page.evaluate(() => ['recurring-amount', 'recurring-frequency', 'recurring-next-date', 'recurring-source-account', 'recurring-note'].map((id) => document.getElementById(id).value)),
+        ['250', 'monthly', due, String(data.bank.id), 'Standing order']);
+    await shot('edit-schedule');
+    await page.fill('#recurring-amount', '275.50');
+    await page.check('#pension-recurring-form [name="autoPostEnabled"]');
+    await click('#pension-recurring-modal [type=submit]');
+    await toast('Recurring contribution saved');
+    await settle();
+    const second = await only();
+    assert.deepEqual([second.id, Number(second.amount), second.nextDueDate, second.sourceAccountId, second.autoPostEnabled, second.note], [first.id, 275.5, due, data.bank.id, true, 'Standing order']);
+
+    await click('.recurring-edit-btn');
+    assert.ok(await page.isChecked('#pension-recurring-form [name="autoPostEnabled"]'));
+    await page.selectOption('#recurring-source-account', '');
+    await page.fill('#recurring-note', '');
+    await app.setDate('#recurring-next-date', dates.day(20));
+    await click('#pension-recurring-modal [type=submit]');
+    await toast('Recurring contribution saved');
+    await settle();
+    const third = await only();
+    assert.deepEqual([third.nextDueDate, third.sourceAccountId, third.note || null], [dates.day(20), null, null]);
+    assert.ok((await text('#pension-recurring-list')).includes(`Next: ${dates.day(20)}`));
+
+    // A new one starts empty, not from the one just changed
+    await click('#add-recurring-btn');
+    assert.deepEqual([await $('#recurring-amount').inputValue(), await $('#recurring-id').inputValue()], ['', '']);
+    await click('#pension-recurring-modal .modal-actions .cancel-btn');
+    await api.del(`/api/pensions/recurring/${first.id}`);
+});
 
 app.feature('a schedule changed through the API shows', ['pensions.recurring'], async ({ api, text }) => {
     const { id } = await pension('My own');

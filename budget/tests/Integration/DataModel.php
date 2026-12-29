@@ -90,7 +90,7 @@ final class DataModel {
 		'budget_split_tags' => ['split_id' => 'budget_tx_splits', 'tag_id' => 'budget_tags'],
 		'budget_transaction_tags' => ['transaction_id' => 'budget_transactions', 'tag_id' => 'budget_tags'],
 		'budget_attachments' => ['transaction_id' => 'budget_transactions'],
-		'budget_expense_shares' => ['transaction_id' => 'budget_transactions', 'expense_id' => 'budget_shared_expenses', 'contact_id' => 'budget_contacts'],
+		'budget_expense_shares' => ['transaction_id' => 'budget_transactions', 'expense_id' => 'budget_shared_expenses', 'settlement_id' => 'budget_settlements', 'contact_id' => 'budget_contacts'],
 		'budget_transactions' => [
 			'account_id' => 'budget_accounts',
 			'category_id' => 'budget_categories',

@@ -54,7 +54,7 @@ class GoalsController extends Controller {
 	public function index(): DataResponse {
 		try {
 			$goals = array_map(
-				fn ($g) => $g->jsonSerialize(),
+				fn ($g) => $g->jsonSerialize() + ['forecast' => $this->service->forecastFor($g)],
 				$this->service->findAll($this->userId)
 			);
 

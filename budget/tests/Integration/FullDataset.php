@@ -90,9 +90,12 @@ trait FullDataset {
 			'user_id' => $userId, 'description' => 'Rehearsal room', 'date' => '2026-03-18', 'amount' => '100.00',
 			'currency' => 'GBP', 'created_at' => $now,
 		]);
+		$ids['settlement'] = $this->insertRow('budget_settlements', [
+			'user_id' => $userId, 'contact_id' => $ids['contact'], 'amount' => '5.00', 'date' => '2026-03-25', 'created_at' => $now,
+		]);
 		$this->insertRow('budget_expense_shares', [
 			'user_id' => $userId, 'expense_id' => $ids['shared_expense'], 'contact_id' => $ids['contact'],
-			'amount' => '-75.00', 'payer_share' => '25.00', 'currency' => 'GBP', 'is_settled' => false, 'created_at' => $now,
+			'amount' => '-75.00', 'payer_share' => '25.00', 'currency' => 'GBP', 'is_settled' => true, 'settlement_id' => $ids['settlement'], 'created_at' => $now,
 		]);
 		$this->makeAttachment($ids['tx_plain'], $userId);
 
@@ -110,7 +113,7 @@ trait FullDataset {
 		]);
 		$this->insertRow('budget_savings_goals', [
 			'user_id' => $userId, 'name' => 'Holiday', 'target_amount' => '1000.00', 'current_amount' => '100.00',
-			'created_at' => $now, 'tag_id' => $ids['tag'], 'account_id' => $ids['current'],
+			'created_at' => $now, 'tag_id' => $ids['tag'], 'account_id' => $ids['current'], 'saved_log' => '[["2026-03-01",100]]',
 		]);
 		$ids['asset'] = $this->insertRow('budget_assets', [
 			'user_id' => $userId, 'name' => 'Car', 'type' => 'vehicle', 'currency' => 'GBP',
@@ -203,9 +206,6 @@ trait FullDataset {
 			'created_at' => $now, 'updated_at' => $now,
 		]);
 		$this->insertRow('budget_cat_mutes', ['user_id' => $userId, 'category_id' => $ids['takeaway'], 'created_at' => $now]);
-		$this->insertRow('budget_settlements', [
-			'user_id' => $userId, 'contact_id' => $ids['contact'], 'amount' => '5.00', 'date' => '2026-03-25', 'created_at' => $now,
-		]);
 		$this->insertRow('budget_dismissed_sugg', [
 			'user_id' => $userId, 'suggestion_type' => 'bill', 'pattern_hash' => md5('netflix'), 'pattern' => 'netflix', 'dismissed_at' => $now,
 		]);

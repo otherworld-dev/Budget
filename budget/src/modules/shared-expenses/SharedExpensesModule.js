@@ -1,7 +1,7 @@
 /**
  * Shared Expenses Module - Split expenses and settlements tracking
  */
-import { translate as t } from '@nextcloud/l10n';
+import { translate as t, translatePlural as n } from '@nextcloud/l10n';
 import * as formatters from '../../utils/formatters.js';
 import * as dom from '../../utils/dom.js';
 import { showSuccess, showError, showWarning } from '../../utils/notifications.js';
@@ -399,7 +399,7 @@ export default class SharedExpensesModule {
 
             // Render shares
             this.renderContactShares(data.shares, data.contact);
-            this.renderContactSettlements(data.settlements);
+            this.renderContactSettlements(data.settlements, data);
 
             // Settling only reaches your own splits; ones the contact split
             // with you are theirs to settle (#390)
@@ -505,7 +505,7 @@ export default class SharedExpensesModule {
         return t('budget', 'paid by {name}', { name });
     }
 
-    renderContactSettlements(settlements) {
+    renderContactSettlements(settlements, details = {}) {
         const container = document.getElementById('contact-settlements-list');
         if (!settlements || settlements.length === 0) {
             container.innerHTML = `<div class="empty-state-small">${t('budget', 'No settlements yet')}</div>`;
@@ -521,8 +521,46 @@ export default class SharedExpensesModule {
         : `${settlement.amount >= 0 ? t('budget', 'Received') : t('budget', 'Paid')} ${this._moneyHtml(Math.abs(settlement.amount), settlement.currency)}`}
                 </div>
                 ${settlement.notes ? `<div class="settlement-notes">${dom.escapeHtml(settlement.notes)}</div>` : ''}
+                <button type="button" class="secondary undo-settlement-btn" data-id="${settlement.id}">${t('budget', 'Undo')}</button>
             </div>
         `).join('');
+
+        container.querySelectorAll('.undo-settlement-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.undoSettlement(Number(btn.dataset.id), details));
+        });
+    }
+
+    /**
+     * Remove a settlement and open the expenses it settled again. One made
+     * before Budget kept track of them only goes itself, so it says so.
+     */
+    async undoSettlement(settlementId, { contact, shares = [] }) {
+        const settled = shares.filter(item => !item.incoming && item.share.settlementId === settlementId).length;
+        const message = settled > 0
+            ? n('budget',
+                'Undo this settlement? %n expense it settled will be open again.',
+                'Undo this settlement? %n expenses it settled will be open again.',
+                settled)
+            : t('budget', 'Remove this settlement? Budget has no record of which expenses it settled, so they stay settled.');
+        if (!await confirmDialog(message, {
+            confirmLabel: settled > 0 ? t('budget', 'Undo settlement') : t('budget', 'Remove'),
+            destructive: true,
+        })) {
+            return;
+        }
+
+        try {
+            await apiFetch(`/apps/budget/api/shared/settlements/${settlementId}`, {
+                method: 'DELETE',
+                errorMessage: t('budget', 'Failed to undo the settlement'),
+            });
+            showSuccess(settled > 0 ? t('budget', 'Settlement undone') : t('budget', 'Settlement removed'));
+            await this.loadBalanceSummary();
+            await this.app.loadSharedTransactionIds();
+            await this.showContactDetails(contact.id);
+        } catch (error) {
+            showError(error.message);
+        }
     }
 
     async showSettlementModal(contactId, contactName, _balance) {

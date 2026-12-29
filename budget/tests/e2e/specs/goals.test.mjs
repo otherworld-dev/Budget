@@ -190,4 +190,40 @@ app.feature('what is left and what is needed each month', ['goals.forecast'], as
     assert.deepEqual([done.remaining, done.monthlyRequired, done.onTrack], [0, 0, true]);
 });
 
-app.missing('when a goal will be reached, from what was saved lately', ['goals.forecast'], 'The docs promise a projected date and whether you are on track at the pace of the last 3 months; the page shows neither, and the API calls every future date on track.');
+app.feature('when a goal will be reached, from what was saved lately', ['goals.forecast'], async ({ page, api, view, data, toast, shot }) => {
+    const forecastOf = async (name) => (await goalNamed(name)).forecast;
+    const line = async (name) => (await card(name).locator('.goal-forecast').innerText()).trim();
+    const goal = (name, more) => api.post('/api/savings-goals', { name, targetAmount: 1000, ...more });
+    const boat = await goal('Rowing club', { currentAmount: 100 });
+    await goal('Piano', { currentAmount: 100, targetDate: dates.inMonth(12, 15) });
+    await goal('Garden', { tagId: data.roof.id, targetDate: dates.day(40) });
+    await goal('Kitchen', { tagId: data.roof.id, targetAmount: 200, targetDate: dates.inMonth(12, 15) });
+    await view('savings-goals');
+    assert.equal(await line('Rowing club'), 'Nothing saved lately, so there is no forecast.', 'what it started with is no pace');
+    assert.match(await line('Piano'), /^Nothing saved lately\. £[\d.]+ a month is needed to reach it in time\.$/);
+
+    // 200 put in: 700 left at 200 in the last month
+    await card('Rowing club').locator('.goal-add-money-btn').click();
+    await page.fill('#add-amount', '200');
+    await page.press('#add-amount', 'Enter');
+    await toast(/./);
+    await app.settle();
+    const boats = await forecastOf('Rowing club');
+    assert.ok(boats.monthlyRate > 190 && boats.monthlyRate < 220, `${boats.monthlyRate}`);
+    const days = Math.round((new Date(boats.projectedDate) - new Date(dates.today())) / 86400000);
+    assert.ok(days > 95 && days < 112, `${days} days`);
+    assert.match(await line('Rowing club'), /^Reached by .+ at £\d+\.\d\d a month\.$/);
+
+    // 150 came in with the tag ten days ago
+    assert.equal((await forecastOf('Garden')).status, 'behind');
+    assert.match(await line('Garden'), /^Behind: .+ a month, £850\.00 a month is needed\.$/);
+    assert.equal((await forecastOf('Kitchen')).status, 'ahead');
+    assert.match(await line('Kitchen'), /^Ahead: /);
+    await shot('forecast');
+
+    const progress = await api.get(`/api/savings-goals/${boat.id}/progress`);
+    assert.deepEqual([progress.onTrack, progress.projectedCompletion], [true, boats.projectedDate]);
+    await api.put(`/api/savings-goals/${boat.id}`, { currentAmount: 1000 });
+    await view('savings-goals');
+    assert.equal(await card('Rowing club').locator('.goal-forecast').count(), 0, 'nothing to forecast once reached');
+});

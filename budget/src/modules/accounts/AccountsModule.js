@@ -15,6 +15,7 @@ import { apiFetch, ApiError } from '../../utils/api.js';
 import { renderTransactionRow } from '../transactions/transactionRow.js';
 import { showRowsOf } from '../../utils/rowsScroll.js';
 import { categoryTypeFor } from '../../utils/formSelects.js';
+import Chart from '../../utils/chart.js';
 
 // Which account attributes are rendered in the accounts view (tiles + list).
 // User-configurable through the gear menu in the accounts header, stored in
@@ -54,6 +55,16 @@ const ACCOUNT_SORT_DEFAULTS = { field: 'name', direction: 'asc' };
 // The account page's reconciliation history opens on this many of its
 // newest rows; a toggle under the table shows the rest (#418).
 const RECON_HISTORY_COLLAPSED_ROWS = 2;
+
+/** The bank details the server masks, and where the account page shows them. */
+const BANK_DETAILS = {
+    accountNumber: 'account-number',
+    routingNumber: 'routing-number',
+    iban: 'account-iban',
+    sortCode: 'sort-code',
+    swiftBic: 'swift-bic',
+    walletAddress: 'wallet-address',
+};
 
 export default class AccountsModule {
     constructor(app) {
@@ -1086,6 +1097,7 @@ export default class AccountsModule {
             await this.loadAccountTransactions(accountId);
             await this.loadAccountMetrics(accountId);
             this.loadReconciliationHistory(accountId);
+            this.loadBalanceHistory(accountId);
 
             // Setup account details event listeners
             this.setupAccountDetailsEventListeners();
@@ -1123,6 +1135,7 @@ export default class AccountsModule {
         await Promise.all([
             this.loadAccountTransactions(updatedAccount.id),
             this.loadAccountMetrics(updatedAccount.id),
+            this.loadBalanceHistory(updatedAccount.id),
         ]);
     }
 
@@ -1281,14 +1294,124 @@ export default class AccountsModule {
         }
 
         // Update account details
-        document.getElementById('account-number').textContent = account.accountNumber ? '***' + account.accountNumber.slice(-4) : t('budget', 'Not provided');
-        document.getElementById('routing-number').textContent = account.routingNumber || t('budget', 'Not provided');
-        document.getElementById('account-iban').textContent = account.iban || t('budget', 'Not provided');
-        document.getElementById('sort-code').textContent = account.sortCode || t('budget', 'Not provided');
-        document.getElementById('swift-bic').textContent = account.swiftBic || t('budget', 'Not provided');
+        this.showMaskedBankDetails(account);
         document.getElementById('account-display-currency').textContent = currency;
         document.getElementById('account-opened').textContent = account.openingDate ? this.formatDate(account.openingDate) : t('budget', 'Not provided');
         document.getElementById('last-reconciled').textContent = account.lastReconciled ? this.formatDate(account.lastReconciled) : t('budget', 'Never');
+    }
+
+    /** @param {object} details An account, masked or in full */
+    _writeBankDetails(details) {
+        for (const [field, id] of Object.entries(BANK_DETAILS)) {
+            const element = document.getElementById(id);
+            if (element) element.textContent = details[field] || t('budget', 'Not provided');
+        }
+        const wallet = document.getElementById('wallet-address-item');
+        if (wallet) wallet.style.display = details.walletAddress ? '' : 'none';
+    }
+
+    showMaskedBankDetails(account) {
+        this._writeBankDetails({
+            ...account,
+            accountNumber: account.accountNumber ? '***' + account.accountNumber.slice(-4) : '',
+        });
+
+        // Only the account's owner may see them in full
+        const button = document.getElementById('reveal-bank-details-btn');
+        this._bankDetailsShown = false;
+        if (!button) return;
+        const hasAny = Object.keys(BANK_DETAILS).some(field => account[field]);
+        button.style.display = hasAny && !account._shared ? '' : 'none';
+        button.textContent = t('budget', 'Show full details');
+    }
+
+    /**
+     * Show the bank details in full, or masked again. The server asks for the
+     * user's password first, unless it was given a short while ago.
+     */
+    async toggleBankDetails() {
+        const account = this.currentAccount;
+        if (!account) return;
+        if (this._bankDetailsShown) {
+            this.showMaskedBankDetails(account);
+            return;
+        }
+
+        try {
+            await new Promise((resolve, reject) => {
+                OC.PasswordConfirmation.requirePasswordConfirmation(resolve, {}, reject);
+            });
+        } catch {
+            return; // the password dialog was closed
+        }
+
+        try {
+            const details = await apiFetch(`/apps/budget/api/accounts/${account.id}/reveal`, {
+                errorMessage: t('budget', 'Failed to show the full details'),
+            });
+            // Another account may have been opened meanwhile
+            if (this.currentAccount?.id !== account.id) return;
+            this._writeBankDetails(details);
+            document.getElementById('reveal-bank-details-btn').textContent = t('budget', 'Hide full details');
+            this._bankDetailsShown = true;
+        } catch (error) {
+            showError(error.message);
+        }
+    }
+
+    /** Draw the account's balance over the period picked above the chart. */
+    async loadBalanceHistory(accountId) {
+        const section = document.getElementById('account-balance-history-section');
+        const canvas = document.getElementById('account-balance-chart');
+        if (!section || !canvas) return;
+
+        const days = Number(section.querySelector('.period-btn.active')?.dataset.days) || 30;
+        const history = await apiFetch(`/apps/budget/api/accounts/${accountId}/balance-history?days=${days}`).catch(() => null);
+        // A slower answer for an account or period no longer shown
+        const shown = Number(section.querySelector('.period-btn.active')?.dataset.days) || 30;
+        if (this.currentAccount?.id !== accountId || shown !== days) return;
+
+        this.app.charts.accountBalance?.destroy();
+        this.app.charts.accountBalance = null;
+        section.style.display = Array.isArray(history) && history.length > 0 ? '' : 'none';
+        if (section.style.display === 'none') return;
+
+        const currency = this.currentAccount.currency || null;
+        const points = [...history].sort((a, b) => a.date.localeCompare(b.date));
+        this.app.charts.accountBalance = new Chart(canvas.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: points.map(point => this.formatDate(point.date)),
+                datasets: [{
+                    label: t('budget', 'Balance'),
+                    data: points.map(point => point.balance),
+                    borderColor: '#0082c9',
+                    backgroundColor: 'rgba(0, 130, 201, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0,
+                    pointRadius: 0,
+                    pointHitRadius: 8,
+                }],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        displayColors: false,
+                        callbacks: { label: (context) => this.formatCurrency(context.parsed.y, currency) },
+                    },
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0 } },
+                    // In full: a month's changes are often too small to show in thousands
+                    y: { ticks: { maxTicksLimit: 7, callback: (value) => this.formatCurrency(value, currency) } },
+                },
+            },
+        });
     }
 
     async loadReconciliationHistory(accountId) {
@@ -1838,6 +1961,20 @@ export default class AccountsModule {
         if (backBtn) {
             backBtn.addEventListener('click', () => this.hideAccountDetails());
         }
+
+        document.getElementById('reveal-bank-details-btn')
+            ?.addEventListener('click', () => this.toggleBankDetails());
+
+        const periods = document.getElementById('account-balance-periods');
+        periods?.addEventListener('click', (e) => {
+            const picked = e.target.closest('.period-btn');
+            if (!picked) return;
+            periods.querySelectorAll('.period-btn').forEach(button => {
+                button.classList.toggle('active', button === picked);
+                button.setAttribute('aria-pressed', String(button === picked));
+            });
+            this.loadBalanceHistory(this.currentAccount.id);
+        });
 
         // Edit account button
         const editBtn = document.getElementById('edit-account-btn');

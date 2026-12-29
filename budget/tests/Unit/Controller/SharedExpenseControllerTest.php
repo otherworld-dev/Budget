@@ -802,12 +802,12 @@ class SharedExpenseControllerTest extends TestCase {
 	// ── destroySettlement ───────────────────────────────────────────
 
 	public function testDestroySettlementReturnsDeleted(): void {
-		$this->service->expects($this->once())->method('deleteSettlement')->with(1, 'user1');
+		$this->service->expects($this->once())->method('deleteSettlement')->with(1, 'user1')->willReturn(2);
 
 		$response = $this->controller->destroySettlement(1);
 
 		$this->assertSame(Http::STATUS_OK, $response->getStatus());
-		$this->assertSame('deleted', $response->getData()['status']);
+		$this->assertSame(['status' => 'deleted', 'reopened' => 2], $response->getData());
 	}
 
 	/**

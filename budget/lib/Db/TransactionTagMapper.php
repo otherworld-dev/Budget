@@ -353,6 +353,13 @@ class TransactionTagMapper extends QBMapper {
 	}
 
 	/**
+	 * The part of that dated after the given day: what was saved lately.
+	 */
+	public function sumTransactionAmountsByTagSince(int $tagId, string $userId, ?int $accountId, string $after): float {
+		return $this->sumByTag([$tagId], $userId, $accountId, $after)[$tagId] ?? 0.0;
+	}
+
+	/**
 	 * The same for multiple tags at once, with no account linked.
 	 *
 	 * @param int[] $tagIds
@@ -376,7 +383,7 @@ class TransactionTagMapper extends QBMapper {
 	 * @param int[] $tagIds
 	 * @return array<int, float>
 	 */
-	private function sumByTag(array $tagIds, string $userId, ?int $accountId): array {
+	private function sumByTag(array $tagIds, string $userId, ?int $accountId, ?string $after = null): array {
 		$sums = [];
 		foreach ([false, true] as $ofParts) {
 			$qb = $this->db->getQueryBuilder();
@@ -407,6 +414,9 @@ class TransactionTagMapper extends QBMapper {
 				$qb->andWhere(ReportScope::splitParentPredicate($qb))
 					->andWhere('NOT EXISTS (SELECT 1 FROM ' . $qb->getTableName('budget_transaction_tags') . ' ttw'
 						. ' WHERE ttw.transaction_id = t.id AND ttw.tag_id = tt.tag_id)');
+			}
+			if ($after !== null) {
+				$qb->andWhere($qb->expr()->gt('t.date', $qb->createNamedParameter($after)));
 			}
 			$this->scopeGoalContribution($qb, $accountId);
 			$qb->groupBy('tt.tag_id');

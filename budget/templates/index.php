@@ -1422,9 +1422,27 @@ style('budget', 'budget-app');
                     </div>
                 </div>
 
+                <!-- Balance History -->
+                <div class="account-details-section" id="account-balance-history-section">
+                    <div class="account-section-header">
+                        <h3><?php p($l->t('Balance History')); ?></h3>
+                        <div class="period-selector" id="account-balance-periods" role="group" aria-label="<?php p($l->t('Period')); ?>">
+                            <button type="button" class="period-btn active" data-days="30" aria-pressed="true"><?php p($l->t('30 days')); ?></button>
+                            <button type="button" class="period-btn" data-days="90" aria-pressed="false"><?php p($l->t('90 days')); ?></button>
+                            <button type="button" class="period-btn" data-days="365" aria-pressed="false"><?php p($l->t('1 year')); ?></button>
+                        </div>
+                    </div>
+                    <div class="account-balance-chart">
+                        <canvas id="account-balance-chart" role="img" aria-label="<?php p($l->t('Balance History')); ?>"></canvas>
+                    </div>
+                </div>
+
                 <!-- Account Details Information -->
                 <div class="account-details-section">
-                    <h3><?php p($l->t('Account Information')); ?></h3>
+                    <div class="account-section-header">
+                        <h3><?php p($l->t('Account Information')); ?></h3>
+                        <button type="button" class="secondary" id="reveal-bank-details-btn" style="display: none;"><?php p($l->t('Show full details')); ?></button>
+                    </div>
                     <div class="details-grid">
                         <div class="detail-item">
                             <label><?php p($l->t('Account Number')); ?></label>
@@ -1445,6 +1463,10 @@ style('budget', 'budget-app');
                         <div class="detail-item">
                             <label><?php p($l->t('SWIFT/BIC')); ?></label>
                             <span id="swift-bic"><?php p($l->t('Not provided')); ?></span>
+                        </div>
+                        <div class="detail-item" id="wallet-address-item" style="display: none;">
+                            <label><?php p($l->t('Wallet Address')); ?></label>
+                            <span id="wallet-address"></span>
                         </div>
                         <div class="detail-item">
                             <label><?php p($l->t('Currency')); ?></label>
@@ -1776,6 +1798,13 @@ style('budget', 'budget-app');
                     </div>
 
                     <div class="filters-actions">
+                        <div class="saved-filters">
+                            <div class="saved-filters-pick" id="saved-filters-pick" style="display: none;">
+                                <select id="saved-filters-select" aria-label="<?php p($l->t('Saved filters')); ?>"></select>
+                                <button type="button" id="delete-saved-filter-btn" class="icon-button" title="<?php p($l->t('Delete saved filter')); ?>" aria-label="<?php p($l->t('Delete saved filter')); ?>" disabled><span class="icon-delete" aria-hidden="true"></span></button>
+                            </div>
+                            <button type="button" id="save-filters-btn" class="secondary"><?php p($l->t('Save Filters...')); ?></button>
+                        </div>
                         <button id="apply-filters-btn" class="primary"><?php p($l->t('Apply Filters')); ?></button>
                         <button id="clear-filters-btn" class="secondary"><?php p($l->t('Clear All')); ?></button>
                     </div>
@@ -4286,6 +4315,22 @@ style('budget', 'budget-app');
                         </div>
                     </div>
                 </div>
+
+                <!-- Every value recorded, so a wrong one can be removed -->
+                <div class="account-details-section" id="asset-values-section" style="display: none;">
+                    <h3><?php p($l->t('Recorded Values')); ?></h3>
+                    <table class="rate-history-table">
+                        <thead>
+                            <tr>
+                                <th scope="col"><?php p($l->t('Date')); ?></th>
+                                <th scope="col"><?php p($l->t('Value')); ?></th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="asset-values-body">
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
@@ -6063,6 +6108,7 @@ style('budget', 'budget-app');
                 <input type="text" id="recurring-note" name="note" placeholder="<?php p($l->t('Optional note')); ?>">
             </div>
             <input type="hidden" id="recurring-pension-id" name="pensionId" value="">
+            <input type="hidden" id="recurring-id" name="recurId" value="">
             <div class="modal-actions">
                 <button type="button" class="cancel-btn"><?php p($l->t('Cancel')); ?></button>
                 <button type="submit" class="primary"><?php p($l->t('Save')); ?></button>

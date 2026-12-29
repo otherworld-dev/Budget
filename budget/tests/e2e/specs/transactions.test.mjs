@@ -330,7 +330,80 @@ app.feature('typing and pressing Apply straight away filters by what was typed',
     assert.deepEqual(await names(), ['Train']);
 });
 
-app.missing('save a set of filters', ['transactions.filters'], 'The Save Preset buttons never did anything and are gone; saving filters was never built.');
+app.feature('filters are saved by name, used again and deleted', ['transactions.filters'], async ({ open, $, page, data, api, toast, confirm, click, shot }) => {
+    const stored = async () => JSON.parse((await api.get('/api/settings')).transaction_saved_filters || '[]').map((f) => f.name);
+    const saveAs = async (name) => {
+        await click('#save-filters-btn');
+        const box = page.locator('.budget-dialog-panel input');
+        await box.fill(name);
+        await box.press('Enter');
+    };
+    const options = async () => (await $('#saved-filters-select option').allInnerTexts()).slice(1);
+    const use = async (name) => { await page.selectOption('#saved-filters-select', name); await app.settle(); };
+    await open('transactions');
+    await openFilters();
+    await click('#clear-filters-btn');
+    assert.ok(!await $('#saved-filters-select').isVisible(), 'none yet');
+    await click('#save-filters-btn');
+    await toast('Set at least one filter first');
+
+    await filter({ account: String(data.accounts.Side), category: String(data.cats.Travel) });
+    const travel = await names();
+    await saveAs('Travel & trips');
+    await toast('Filters saved');
+    assert.equal(await $('#saved-filters-select').inputValue(), 'Travel & trips');
+    await click('#clear-filters-btn');
+    assert.equal(await $('#saved-filters-select').inputValue(), '', 'the list shows something else now');
+    await click('#filter-tags');
+    await page.locator('#filter-tags input').first().fill('Holi');
+    await page.locator('#filter-tags .tags-autocomplete-item', { hasText: 'Holiday' }).click();
+    await page.fill('#filter-amount-min', '10');
+    await saveAs('Holiday');
+    await toast('Filters saved');
+    assert.deepEqual(await options(), ['Holiday', 'Travel & trips']);
+    await shot('saved-filters');
+
+    // Still there after a reload, and they fill in the panel
+    await page.reload();
+    await open('transactions');
+    await openFilters();
+    await use('Travel & trips');
+    assert.deepEqual(await names(), travel);
+    assert.deepEqual([await $('#filter-account').inputValue(), await $('#filter-category').inputValue()], [String(data.accounts.Side), String(data.cats.Travel)]);
+    await use('Holiday');
+    assert.deepEqual(await names(), ['Train']);
+    assert.equal(await $('#filter-amount-min').inputValue(), '10');
+    assert.equal(await $('#filter-account').inputValue(), '', 'nothing left from the one before');
+
+    // The same name replaces it, after asking
+    await filter({ search: 'rail' });
+    await saveAs('holiday');
+    assert.match(await confirm(), /Replace the saved filter "Holiday"\?/);
+    await toast('Filters saved');
+    assert.deepEqual(await stored(), ['holiday', 'Travel & trips']);
+
+    await click('#delete-saved-filter-btn');
+    await confirm();
+    await toast('Saved filter deleted');
+    assert.deepEqual(await stored(), ['Travel & trips']);
+
+    // One for a category deleted since says so instead of listing everything
+    const { id } = await api.post('/api/categories', { name: 'Brief', type: 'expense', color: '#118833' });
+    await api.put('/api/settings', { transaction_saved_filters: JSON.stringify([{ name: 'Brief', filters: { category: String(id) } }]) });
+    await api.del(`/api/categories/${id}`);
+    await page.reload();
+    await open('transactions');
+    await openFilters();
+    await filter({ search: 'rail' });
+    await use('Brief');
+    await toast('no longer exists');
+    assert.deepEqual(await names(), ['Train']);
+    await click('#delete-saved-filter-btn');
+    await confirm();
+    await toast('Saved filter deleted');
+    assert.deepEqual(await stored(), []);
+    await click('#clear-filters-btn');
+});
 
 app.feature('pages, page size and sorting', ['transactions.paging'], async ({ open, click, text, page, data }) => {
     await open('transactions');

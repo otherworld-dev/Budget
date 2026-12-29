@@ -13,7 +13,7 @@
 import * as formatters from '../../utils/formatters.js';
 import * as dom from '../../utils/dom.js';
 import { showSuccess, showError, showWarning } from '../../utils/notifications.js';
-import { confirmDialog, alertDialog } from '../../utils/dialogs.js';
+import { confirmDialog, alertDialog, promptDialog } from '../../utils/dialogs.js';
 import { setDateValue } from '../../utils/datepicker.js';
 import { downloadTransactionsCsv } from '../../utils/helpers.js';
 import { apiFetch, ApiError } from '../../utils/api.js';
@@ -30,6 +30,10 @@ import { rememberedRulePayload, findRememberedRule } from '../../utils/receiptIt
 import flatpickr from 'flatpickr';
 import { translate as t, translatePlural as n } from '@nextcloud/l10n';
 import { makeAmountInput } from '../../utils/amountInput.js';
+import {
+    SAVED_FILTERS_SETTING, MAX_SAVED_FILTERS, MAX_NAME_LENGTH, activeFilters, parseSavedFilters,
+    findSavedFilter, withSavedFilter, withoutSavedFilter, matchingSavedFilter, usableFilters,
+} from '../../utils/savedFilters.js';
 
 /** Width at which the transactions table turns into cards (shared with the account register). */
 const PHONE_CARD_QUERY = dom.PHONE_CARD_QUERY;
@@ -166,6 +170,12 @@ export default class TransactionsModule {
                 this.clearFilters();
             });
         }
+
+        document.getElementById('save-filters-btn')?.addEventListener('click', () => this.saveFilters());
+        document.getElementById('saved-filters-select')
+            ?.addEventListener('change', (e) => this.applySavedFilter(e.target.value));
+        document.getElementById('delete-saved-filter-btn')
+            ?.addEventListener('click', () => this.deleteSavedFilter());
 
         // Bulk actions
         const bulkActionsBtn = document.getElementById('bulk-actions-btn');
@@ -490,6 +500,123 @@ export default class TransactionsModule {
         setValue('filter-amount-min', filters.amountMin);
         setValue('filter-amount-max', filters.amountMax);
         setValue('filter-search', filters.search);
+        this.renderSavedFilters();
+    }
+
+    get savedFilters() {
+        return parseSavedFilters(this.app.settings?.[SAVED_FILTERS_SETTING]);
+    }
+
+    /** The picker beside Save Filters, on the one the list shows now. */
+    renderSavedFilters() {
+        const select = document.getElementById('saved-filters-select');
+        if (!select) return;
+        const saved = this.savedFilters;
+        select.replaceChildren(
+            new Option(t('budget', 'Saved filters'), ''),
+            ...saved.map(({ name }) => new Option(name, name)),
+        );
+        select.value = matchingSavedFilter(saved, this.app.transactionFilters);
+        document.getElementById('saved-filters-pick').style.display = saved.length > 0 ? '' : 'none';
+        document.getElementById('delete-saved-filter-btn').disabled = select.value === '';
+    }
+
+    async _storeSavedFilters(saved) {
+        const value = JSON.stringify(saved);
+        await apiFetch('/apps/budget/api/settings', {
+            method: 'PUT',
+            body: { [SAVED_FILTERS_SETTING]: value },
+            errorMessage: t('budget', 'Failed to save the filters'),
+        });
+        this.app.settings[SAVED_FILTERS_SETTING] = value;
+        this.renderSavedFilters();
+    }
+
+    async saveFilters() {
+        // What the panel shows is what is saved, a box typed in a moment ago too
+        clearTimeout(this.filterTimeout);
+        this.updateFilters();
+        const filters = { ...this.app.transactionFilters };
+        if (Object.keys(activeFilters(filters)).length === 0) {
+            showWarning(t('budget', 'Set at least one filter first'));
+            return;
+        }
+
+        const answer = await promptDialog(t('budget', 'Name for these filters'), {
+            title: t('budget', 'Save Filters'),
+            defaultValue: matchingSavedFilter(this.savedFilters, filters),
+            confirmLabel: t('budget', 'Save'),
+        });
+        const name = (answer || '').trim().slice(0, MAX_NAME_LENGTH);
+        if (!name) return;
+
+        const saved = this.savedFilters;
+        const existing = findSavedFilter(saved, name);
+        if (existing && !await confirmDialog(
+            t('budget', 'Replace the saved filter "{name}"?', { name: existing.name }, undefined, { escape: false, sanitize: false }),
+            { confirmLabel: t('budget', 'Replace') }
+        )) {
+            return;
+        }
+        if (!existing && saved.length >= MAX_SAVED_FILTERS) {
+            showWarning(t('budget', 'You can save up to {count} filters. Delete one first.', { count: MAX_SAVED_FILTERS }));
+            return;
+        }
+
+        try {
+            await this._storeSavedFilters(withSavedFilter(saved, name, filters));
+            showSuccess(t('budget', 'Filters saved'));
+        } catch (error) {
+            showError(error.message);
+        }
+    }
+
+    async applySavedFilter(name) {
+        const entry = findSavedFilter(this.savedFilters, name);
+        if (!entry) {
+            this.renderSavedFilters();
+            return;
+        }
+        clearTimeout(this.filterTimeout);
+
+        if (entry.filters.tagIds) {
+            await this.loadFilterTags();
+        }
+        const filters = usableFilters(entry.filters, {
+            accounts: this.accounts || [],
+            categories: this.categories || [],
+            tags: (this.allFilterTagSets || []).flatMap(set => set.tags || []),
+        });
+        if (!filters) {
+            showWarning(t('budget', 'The account, category or tag of this filter no longer exists'));
+            // Left picked, so its delete button takes it away
+            document.getElementById('delete-saved-filter-btn').disabled = false;
+            return;
+        }
+
+        this.resetSelectionOnFilterChange();
+        this.app.transactionFilters = filters;
+        this.syncFilterControlsFromState();
+        this.refreshFilterTags();
+        this.app.currentPage = 1;
+        this.app.loadTransactions();
+        this._maybeCheckReconcileSession(filters.account || '');
+    }
+
+    async deleteSavedFilter() {
+        const name = document.getElementById('saved-filters-select').value;
+        if (!name || !await confirmDialog(
+            t('budget', 'Delete the saved filter "{name}"?', { name }, undefined, { escape: false, sanitize: false }),
+            { confirmLabel: t('budget', 'Delete'), destructive: true }
+        )) {
+            return;
+        }
+        try {
+            await this._storeSavedFilters(withoutSavedFilter(this.savedFilters, name));
+            showSuccess(t('budget', 'Saved filter deleted'));
+        } catch (error) {
+            showError(error.message);
+        }
     }
 
     /**

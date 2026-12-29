@@ -214,7 +214,41 @@ app.feature('settle one of three, then the rest', ['expenses.settle'], async ({ 
     assert.ok(await line(one).locator('.shared-settled-indicator').isVisible());
 });
 
-app.missing('undo a settlement', ['expenses.settle'], 'The page only lists settlements: one made by mistake can be taken away through the API, which leaves its expenses settled.');
+app.feature('undo a settlement', ['expenses.settle'], async ({ page, click, toast, confirm, api, shot }) => {
+    const a = await contact();
+    const [one, two] = [await add(20, 'Pizza'), await add(30, 'Taxi')];
+    await owe(one, a.id, 10);
+    await owe(two, a.id, 12);
+    await api.post(`/api/shared/contacts/${a.id}/settle`, { date: dates.today() });
+    assert.deepEqual(await balance(a.id), {});
+    // One from before Budget noted which expenses a settlement settled
+    await api.post('/api/shared/settlements', { contactId: a.id, amount: 3, date: dates.day(-400), currency: 'GBP' });
+
+    const settlements = async () => { await details(a.id); await page.click('#contact-details-modal [data-tab="settlements"]'); };
+    const undo = (sum) => page.locator('.settlement-item', { hasText: sum }).locator('.undo-settlement-btn').click();
+    await settlements();
+    await shot('settlements');
+    await undo('£22.00');
+    await confirm(false);
+    assert.deepEqual(await balance(a.id), {});
+    await undo('£22.00');
+    assert.match(await confirm(), /2 expenses it settled will be open again/);
+    await toast('Settlement undone');
+    await app.settle();
+    assert.deepEqual(await balance(a.id), { GBP: 22 });
+    assert.match(await page.locator('#contact-details-balance').innerText(), /22\.00/);
+    assert.equal(await page.locator('.share-item .share-status', { hasText: 'Open' }).count(), 2);
+
+    await page.click('#contact-details-modal [data-tab="settlements"]');
+    await undo('£3.00');
+    assert.match(await confirm(), /no record of which expenses/);
+    await toast('Settlement removed');
+    await app.settle();
+    assert.deepEqual(await balance(a.id), { GBP: 22 });
+    assert.equal(await page.locator('.settlement-item').count(), 0);
+    await app.open('transactions');
+    assert.equal(await line(one).locator('.shared-settled-indicator').count(), 0);
+});
 
 app.feature('what a friend splits with you, from both sides', ['expenses.with-me', 'expenses.contacts'], async (all) => {
     const { page, $, click, toast, api, others } = all;

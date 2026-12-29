@@ -109,7 +109,30 @@ app.feature('a value removed through the API is not the current one any more', [
     assert.equal(Number((await asset('Stamps')).currentValue), 99.5, 'the value goes back to the one that is left');
 });
 
-app.missing('remove a value on the page', ['assets.values'], 'A value typed wrong can only be taken away through the API; the details page lists no values and has no button for it.');
+app.feature('a value typed wrong is removed on the page', ['assets.values'], async ({ $, text, click, confirm, toast, settle, shot }) => {
+    await openAsset('Old van');
+    const listed = async () => (await $('#asset-values-body tr').allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim());
+    const before = await listed();
+    await setValue('72000', dates.today());
+    assert.equal(await text('#asset-detail-value'), '£72,000.00');
+    assert.equal((await listed()).length, before.length + 1);
+    assert.match((await listed())[0], /£72,000\.00/, 'the newest first');
+    await $('#asset-values-section').scrollIntoViewIfNeeded();
+    await shot('values');
+
+    await $('#asset-values-body .delete-asset-value-btn').first().click();
+    await confirm(false);
+    assert.equal((await listed()).length, before.length + 1);
+    await $('#asset-values-body .delete-asset-value-btn').first().click();
+    assert.match(await confirm(), /Delete the value of £72,000\.00/);
+    await toast('Value deleted');
+    await settle();
+    assert.deepEqual(await listed(), before);
+    assert.equal(await text('#asset-detail-value'), '£7,200.00', 'back to the one before');
+    assert.equal(await text('#asset-detail-snapshots'), String(before.length));
+    await click('#back-to-assets-btn');
+    assert.ok((await card('Old van').innerText()).includes('£7,200.00'));
+});
 
 app.feature('an asset is edited', ['assets.manage'], async ({ $, click, toast, text, view }) => {
     await view('assets');

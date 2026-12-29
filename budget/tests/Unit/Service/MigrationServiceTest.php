@@ -1628,6 +1628,29 @@ class MigrationServiceTest extends TestCase {
 		$this->assertSame('6', $settings['runway_window_months']);
 	}
 
+	/**
+	 * A saved filter keeps to what it was saved for: one whose account,
+	 * category or tags didn't come back would match everything else too.
+	 */
+	public function testSavedFiltersFollowTheRestoredIds(): void {
+		$idMaps = ['accounts' => [3 => 30], 'categories' => [7 => 70, 8 => 80], 'tags' => [5 => 50]];
+		$saved = static fn (string $name, array $filters): array => ['name' => $name, 'filters' => $filters];
+
+		$settings = $this->importedSettings(['transaction_saved_filters' => json_encode([
+			$saved('All', ['account' => '3', 'category' => '7,8,9', 'tagIds' => [5, 6], 'search' => 'é/3']),
+			$saved('Loose', ['category' => 'uncategorized', 'type' => 'debit']),
+			$saved('Account gone', ['account' => '4']),
+			$saved('Category gone', ['category' => '9']),
+			$saved('Tags gone', ['tagIds' => [6]]),
+			'nonsense',
+		])], $idMaps);
+
+		$this->assertSame([
+			$saved('All', ['account' => '30', 'category' => '70,80', 'tagIds' => [50], 'search' => 'é/3']),
+			$saved('Loose', ['category' => 'uncategorized', 'type' => 'debit']),
+		], json_decode($settings['transaction_saved_filters'], true));
+	}
+
 	public function testNoRunwayAccountsChosenIsRestoredAsItWas(): void {
 		$settings = $this->importedSettings(['runway_account_ids' => ''], ['accounts' => [], 'categories' => []]);
 

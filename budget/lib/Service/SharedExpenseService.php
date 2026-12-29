@@ -863,14 +863,16 @@ class SharedExpenseService {
 		$settlements = [];
 		$this->db->beginTransaction();
 		try {
-			foreach ($shares as $share) {
-				$share->setIsSettled(true);
-				$this->expenseShareMapper->update($share);
-			}
+			$madeFor = [];
 			foreach ($totals as $contactId => $byCurrency) {
 				foreach ($byCurrency as $currency => $total) {
-					$settlements[] = $this->insertSettlement($userId, (int)$contactId, MoneyCalculator::toFloat($total), $date, $notes, (string)$currency);
+					$settlement = $this->insertSettlement($userId, (int)$contactId, MoneyCalculator::toFloat($total), $date, $notes, (string)$currency);
+					$madeFor[$contactId][$currency] = $settlement->getId();
+					$settlements[] = $settlement;
 				}
+			}
+			foreach ($shares as $share) {
+				$this->settleShare($share, $madeFor[$share->getContactId()][$share->getCurrency() ?? 'USD']);
 			}
 			$this->db->commit();
 		} catch (\Throwable $e) {
@@ -905,12 +907,14 @@ class SharedExpenseService {
 		$settlements = [];
 		$this->db->beginTransaction();
 		try {
-			foreach ($shares as $share) {
-				$share->setIsSettled(true);
-				$this->expenseShareMapper->update($share);
-			}
+			$madeFor = [];
 			foreach ($byCurrency as $currency => $total) {
-				$settlements[] = $this->insertSettlement($userId, $contactId, MoneyCalculator::toFloat($total), $date, $notes, (string)$currency);
+				$settlement = $this->insertSettlement($userId, $contactId, MoneyCalculator::toFloat($total), $date, $notes, (string)$currency);
+				$madeFor[$currency] = $settlement->getId();
+				$settlements[] = $settlement;
+			}
+			foreach ($shares as $share) {
+				$this->settleShare($share, $madeFor[$share->getCurrency() ?? 'USD']);
 			}
 			$this->db->commit();
 		} catch (\Throwable $e) {
@@ -940,13 +944,37 @@ class SharedExpenseService {
 	}
 
 	/**
-	 * Delete a settlement.
+	 * Undo a settlement: delete it and open the splits it settled again. One
+	 * made before 3.6.0 doesn't know its splits, which then stay settled.
 	 *
+	 * @return int the number of splits opened again
 	 * @throws DoesNotExistException
 	 */
-	public function deleteSettlement(int $id, string $userId): Settlement {
+	public function deleteSettlement(int $id, string $userId): int {
 		$settlement = $this->settlementMapper->find($id, $userId);
-		return $this->settlementMapper->delete($settlement);
+		$shares = $this->expenseShareMapper->findBySettlement($id, $userId);
+
+		$this->db->beginTransaction();
+		try {
+			foreach ($shares as $share) {
+				$share->setIsSettled(false);
+				$share->setSettlementId(null);
+				$this->expenseShareMapper->update($share);
+			}
+			$this->settlementMapper->delete($settlement);
+			$this->db->commit();
+		} catch (\Throwable $e) {
+			$this->db->rollBack();
+			throw $e;
+		}
+
+		return count($shares);
+	}
+
+	private function settleShare(ExpenseShare $share, int $settlementId): void {
+		$share->setIsSettled(true);
+		$share->setSettlementId($settlementId);
+		$this->expenseShareMapper->update($share);
 	}
 
 	/**

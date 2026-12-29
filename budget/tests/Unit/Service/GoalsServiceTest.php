@@ -8,6 +8,7 @@ use OCA\Budget\Db\SavingsGoal;
 use OCA\Budget\Db\SavingsGoalMapper;
 use OCA\Budget\Db\TransactionTagMapper;
 use OCA\Budget\Service\GoalsService;
+use OCA\Budget\Service\UserClock;
 use OCP\AppFramework\Db\DoesNotExistException;
 use PHPUnit\Framework\TestCase;
 
@@ -353,24 +354,118 @@ class GoalsServiceTest extends TestCase {
 
 	// ── getForecast ─────────────────────────────────────────────────
 
-	public function testGetForecastOnTrack(): void {
-		$goal = $this->makeGoal(['targetAmount' => 5000.0, 'currentAmount' => 4000.0]);
-		$this->mapper->method('find')->willReturn($goal);
-
-		$forecast = $this->service->getForecast(1, 'user1');
-
-		$this->assertSame(1, $forecast['goalId']);
-		$this->assertStringContainsString('On track', $forecast['currentProjection']);
-		$this->assertEquals(85.0, $forecast['probabilityOfSuccess']);
-		$this->assertContains('Great progress! Keep up the current savings rate', $forecast['recommendations']);
+	private function serviceOn(string $today): GoalsService {
+		$clock = $this->createMock(UserClock::class);
+		$clock->method('today')->willReturn($today);
+		return new GoalsService($this->mapper, $this->transactionTagMapper, null, $clock);
 	}
 
-	public function testGetForecastLowProgress(): void {
-		$goal = $this->makeGoal(['targetAmount' => 10000.0, 'currentAmount' => 500.0]);
+	/**
+	 * The pace is what went in over the last three months: here 300 since 30
+	 * March (92 days), so 99.25 a month, whatever was saved before.
+	 */
+	#[\PHPUnit\Framework\Attributes\DataProvider('forecasts')]
+	public function testForecastGoesByThePaceOfTheLastThreeMonths(array $goal, array $expected): void {
+		$goal = $this->makeGoal($goal + ['targetAmount' => 1000.0, 'currentAmount' => 400.0]);
+		$goal->setSavedLog('[["2026-03-01",100],["2026-05-01",400]]');
+
+		$forecast = $this->serviceOn('2026-06-30')->forecastFor($goal);
+
+		$this->assertSame($expected, [$forecast['status'], $forecast['monthlyRate'], $forecast['projectedDate'], $forecast['monthlyNeeded']]);
+	}
+
+	public static function forecasts(): array {
+		// 600 to go at 99.25 a month is 184 days
+		return [
+			'no target date' => [[], ['no_target', 99.25, '2026-12-31', null]],
+			'just in time' => [['targetDate' => '2026-12-31'], ['on_track', 99.25, '2026-12-31', 100.0]],
+			'a day late' => [['targetDate' => '2026-12-30'], ['behind', 99.25, '2026-12-31', 100.0]],
+			'a month early' => [['targetDate' => '2027-01-31'], ['ahead', 99.25, '2026-12-31', 85.71]],
+			'the date has passed' => [['targetDate' => '2026-06-01'], ['behind', 99.25, '2026-12-31', null]],
+			'already there' => [['targetAmount' => 400.0], ['reached', 0.0, null, null]],
+			'past any date there is' => [['targetAmount' => 1.0e30], ['no_target', 99.25, null, null]],
+			'longer than anybody lives' => [['targetAmount' => 1000000.0], ['no_target', 99.25, null, null]],
+		];
+	}
+
+	public function testNothingSavedLatelyIsNoPaceToGoBy(): void {
+		$goal = $this->makeGoal(['currentAmount' => 400.0, 'targetDate' => '2027-06-30']);
+		$service = $this->serviceOn('2026-06-30');
+
+		$this->assertSame('no_pace', $service->forecastFor($goal)['status'], 'a goal from before the log');
+
+		$goal->setSavedLog('[["2026-01-01",400]]');
+		$this->assertSame('no_pace', $service->forecastFor($goal)['status'], 'nothing in three months');
+
+		$goal->setSavedLog('[["2026-05-01",900]]');
+		$forecast = $service->forecastFor($goal);
+		$this->assertSame(['no_pace', 0.0, null], [$forecast['status'], $forecast['monthlyRate'], $forecast['projectedDate']], 'more taken out than put in');
+	}
+
+	public function testATagGoalGoesByItsTransactionsSinceItWasMade(): void {
+		$goal = $this->makeGoal(['tagId' => 5, 'accountId' => 7, 'targetAmount' => 1000.0, 'currentAmount' => 400.0]);
+		$goal->setCreatedAt('2026-04-30 10:00:00');
+		$this->transactionTagMapper->expects($this->once())->method('sumTransactionAmountsByTagSince')
+			->with(5, 'user1', 7, '2026-04-30')->willReturn(200.0);
+
+		// 200 in 61 days
+		$this->assertSame(99.8, $this->serviceOn('2026-06-30')->forecastFor($goal)['monthlyRate']);
+	}
+
+	public function testOnePaymentInTheFirstWeekCountsAsAMonthsSaving(): void {
+		$goal = $this->makeGoal(['currentAmount' => 100.0]);
+		$goal->setSavedLog('[["2026-06-28",0],["2026-06-29",100]]');
+
+		// 30 May to 30 June is 31 days
+		$this->assertSame(98.19, $this->serviceOn('2026-06-30')->forecastFor($goal)['monthlyRate']);
+	}
+
+	public function testChangingTheAmountIsNotedOncePerDay(): void {
+		$goal = $this->makeGoal(['currentAmount' => 100.0]);
 		$this->mapper->method('find')->willReturn($goal);
+		$this->mapper->method('update')->willReturnArgument(0);
 
-		$forecast = $this->service->getForecast(1, 'user1');
+		$this->serviceOn('2026-01-10')->update(1, 'user1', currentAmount: 150.0, updateTagId: true);
+		$this->assertSame('[["2026-01-09",100],["2026-01-10",150]]', $goal->getSavedLog(), 'and what it held before');
 
-		$this->assertContains('Consider automating transfers to build momentum', $forecast['recommendations']);
+		$this->serviceOn('2026-01-10')->update(1, 'user1', currentAmount: 175.0);
+		$this->serviceOn('2026-02-01')->update(1, 'user1', name: 'Renamed', currentAmount: 175.0);
+		$this->assertSame('[["2026-01-09",100],["2026-01-10",175]]', $goal->getSavedLog());
+
+		// Only the newest of those from before the three months stays
+		$this->serviceOn('2026-06-01')->update(1, 'user1', currentAmount: 200.0);
+		$this->assertSame('[["2026-01-10",175],["2026-06-01",200]]', $goal->getSavedLog());
+	}
+
+	public function testANewGoalStartsFromWhatItHolds(): void {
+		$this->mapper->method('insert')->willReturnArgument(0);
+		$service = $this->serviceOn('2026-06-30');
+
+		$goal = $service->create('user1', 'Car', 1000.0, currentAmount: 250.0);
+
+		$this->assertSame('[["2026-06-29",250],["2026-06-30",250]]', $goal->getSavedLog());
+		$this->assertSame('no_pace', $service->forecastFor($goal)['status'], 'money it started with is no pace');
+
+		$this->mapper->method('find')->willReturn($goal);
+		$this->mapper->method('update')->willReturnArgument(0);
+		$service->update(1, 'user1', currentAmount: 350.0);
+		$this->assertSame(98.19, $service->forecastFor($goal)['monthlyRate'], 'money put in the same day is');
+		$this->assertArrayNotHasKey('savedLog', $goal->jsonSerialize());
+	}
+
+	public function testAGoalThatLosesItsTagStartsAgain(): void {
+		$goal = $this->makeGoal(['tagId' => 5, 'currentAmount' => 0.0]);
+		$this->mapper->method('find')->willReturn($goal);
+		$this->mapper->method('update')->willReturnArgument(0);
+
+		$this->serviceOn('2026-06-30')->update(1, 'user1', currentAmount: 900.0, tagId: null, updateTagId: true);
+
+		$this->assertSame('[["2026-06-29",900],["2026-06-30",900]]', $goal->getSavedLog());
+	}
+
+	public function testGetForecastNamesTheGoal(): void {
+		$this->mapper->method('find')->willReturn($this->makeGoal());
+
+		$this->assertSame(1, $this->service->getForecast(1, 'user1')['goalId']);
 	}
 }

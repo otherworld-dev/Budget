@@ -265,7 +265,38 @@ app.feature('bank details stay hidden', ['accounts.bank-fields'], async ({ page,
     assert.equal(await text('#account-number'), shown);
 });
 
-app.missing('reveal the full bank details', ['accounts.bank-fields'], 'The server gives them after a password check, but no page asks for them.');
+app.feature('the full bank details after the password', ['accounts.bank-fields'], async ({ page, $, text, shot, api }) => {
+    await cards();
+    await card('Private too').locator('.account-name').click();
+    await app.settle();
+    const masked = await text('#account-number');
+    // Nextcloud asks again once half an hour has gone by since the sign-in
+    await page.evaluate(() => { window.nc_lastLogin = 0; });
+    await app.click('#reveal-bank-details-btn');
+    const box = page.getByRole('textbox', { name: 'Password', exact: true });
+    await box.waitFor();
+    await page.locator('[role="dialog"]').filter({ has: box }).getByRole('button', { name: 'Close' }).click();
+    await box.waitFor({ state: 'detached' });
+    assert.equal(await text('#account-number'), masked, 'nothing shows without it');
+
+    await app.click('#reveal-bank-details-btn');
+    await box.fill(api.password);
+    await box.press('Enter');
+    await page.waitForFunction(() => document.getElementById('account-number').textContent === '12345678');
+    await shot('bank-details');
+    assert.equal(await text('#reveal-bank-details-btn'), 'Hide full details');
+    await app.click('#reveal-bank-details-btn');
+    assert.equal(await text('#account-number'), masked);
+
+    // Not carried over to another account, nor offered where there is none
+    await app.click('#reveal-bank-details-btn');
+    await page.waitForFunction(() => document.getElementById('account-number').textContent === '12345678');
+    await cards();
+    await card('Everyday').locator('.account-name').click();
+    await app.settle();
+    assert.equal(await text('#account-number'), 'Not provided');
+    assert.ok(!await $('#reveal-bank-details-btn').isVisible());
+});
 
 app.feature('the grid, the list, what they show and their order', ['accounts.views'], async ({ page, $, open, click, shot, settle }) => {
     await cards();

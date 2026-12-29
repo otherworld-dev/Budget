@@ -11,11 +11,27 @@ use OCA\Budget\Db\TransactionTagMapper;
 use OCP\AppFramework\Db\DoesNotExistException;
 
 class GoalsService {
+	/** Reached, or how the pace of saving compares with the target date */
+	public const REACHED = 'reached';
+	public const AHEAD = 'ahead';
+	public const ON_TRACK = 'on_track';
+	public const BEHIND = 'behind';
+	public const NO_TARGET = 'no_target';
+	/** Nothing was saved lately, so there is no pace to go by */
+	public const NO_PACE = 'no_pace';
+
+	private const DAYS_PER_MONTH = 30.4375;
+
 	private SavingsGoalMapper $mapper;
 	private TransactionTagMapper $transactionTagMapper;
 	private ?AutoShareService $autoShareService;
 
-	public function __construct(SavingsGoalMapper $mapper, TransactionTagMapper $transactionTagMapper, ?AutoShareService $autoShareService = null) {
+	public function __construct(
+		SavingsGoalMapper $mapper,
+		TransactionTagMapper $transactionTagMapper,
+		?AutoShareService $autoShareService = null,
+		private ?UserClock $userClock = null,
+	) {
 		$this->mapper = $mapper;
 		$this->transactionTagMapper = $transactionTagMapper;
 		$this->autoShareService = $autoShareService;
@@ -54,7 +70,7 @@ class GoalsService {
 		$goals = $this->mapper->findByIds($ids);
 		return array_map(function (SavingsGoal $goal) {
 			$this->enrichGoalWithTagAmount($goal);
-			return array_merge($goal->jsonSerialize(), ['_shared' => true]);
+			return array_merge($goal->jsonSerialize(), ['_shared' => true, 'forecast' => $this->forecastFor($goal)]);
 		}, $goals);
 	}
 
@@ -82,6 +98,10 @@ class GoalsService {
 		$goal->setAccountId($accountId);
 		$goal->setColor($color);
 		$goal->setCreatedAt(date('Y-m-d H:i:s'));
+
+		if ($tagId === null) {
+			$this->logSaved($goal, null);
+		}
 
 		$inserted = $this->mapper->insert($goal);
 		if ($this->autoShareService !== null) {
@@ -132,7 +152,13 @@ class GoalsService {
 			$goal->setTargetDate(null);
 		}
 
+		$tagChanged = false;
 		if ($updateTagId) {
+			$tagChanged = $goal->getTagId() !== $tagId;
+			if ($tagChanged) {
+				// Its amount comes from elsewhere from now on
+				$goal->setSavedLog(null);
+			}
 			$goal->setTagId($tagId);
 		}
 
@@ -146,7 +172,11 @@ class GoalsService {
 
 		// Only update currentAmount if goal is not tag-linked
 		if ($goal->getTagId() === null && $currentAmount !== null) {
+			$was = $goal->getCurrentAmount();
 			$goal->setCurrentAmount($currentAmount);
+			if ($tagChanged || $was !== $currentAmount) {
+				$this->logSaved($goal, $tagChanged ? null : $was);
+			}
 		}
 
 		$updated = $this->mapper->update($goal);
@@ -162,70 +192,155 @@ class GoalsService {
 	}
 
 	/**
+	 * How far along a goal is, and what it takes to make its target date.
+	 *
+	 * @return array{goalId: int, percentage: float, remaining: float, monthlyRequired: float, onTrack: bool, projectedCompletion: ?string}
 	 * @throws DoesNotExistException
 	 */
 	public function getProgress(int $id, string $userId): array {
 		$goal = $this->find($id, $userId);
+		$forecast = $this->forecastFor($goal);
 
 		$targetAmount = $goal->getTargetAmount();
 		$currentAmount = $goal->getCurrentAmount();
 		$remaining = $targetAmount - $currentAmount;
-		$percentage = $targetAmount > 0 ? ($currentAmount / $targetAmount) * 100 : 0;
 
-		$monthlyRequired = 0.0;
-		$onTrack = true;
-		$projectedCompletion = null;
-
-		if ($goal->getTargetDate() && $remaining > 0) {
-			$targetDate = new \DateTime($goal->getTargetDate());
-			$now = new \DateTime();
-			$monthsRemaining = max(1, (int)$now->diff($targetDate)->format('%m') + ((int)$now->diff($targetDate)->format('%y') * 12));
-
-			if ($targetDate > $now) {
-				$monthlyRequired = $remaining / $monthsRemaining;
-			} else {
-				$onTrack = false;
-			}
-		} elseif ($goal->getTargetMonths() && $remaining > 0) {
-			$monthlyRequired = $remaining / $goal->getTargetMonths();
+		$monthlyRequired = $forecast['monthlyNeeded'] ?? 0.0;
+		if ($goal->getTargetDate() === null && $goal->getTargetMonths() && $remaining > 0) {
+			$monthlyRequired = round($remaining / $goal->getTargetMonths(), 2);
 		}
 
 		return [
 			'goalId' => $id,
-			'percentage' => round($percentage, 2),
+			'percentage' => round($targetAmount > 0 ? ($currentAmount / $targetAmount) * 100 : 0, 2),
 			'remaining' => $remaining,
-			'monthlyRequired' => round($monthlyRequired, 2),
-			'onTrack' => $onTrack,
-			'projectedCompletion' => $projectedCompletion,
+			'monthlyRequired' => $monthlyRequired,
+			'onTrack' => $forecast['status'] !== self::BEHIND,
+			'projectedCompletion' => $forecast['projectedDate'],
 		];
 	}
 
 	/**
+	 * @return array{goalId: int, status: string, monthlyRate: float, projectedDate: ?string, monthlyNeeded: ?float}
 	 * @throws DoesNotExistException
 	 */
 	public function getForecast(int $id, string $userId): array {
-		$goal = $this->find($id, $userId);
-		$progress = $this->getProgress($id, $userId);
+		return ['goalId' => $id] + $this->forecastFor($this->find($id, $userId));
+	}
 
-		$recommendations = [];
-		if (!$progress['onTrack']) {
-			$recommendations[] = 'Increase monthly savings to meet target date';
-		}
-		if ($progress['percentage'] < 25) {
-			$recommendations[] = 'Consider automating transfers to build momentum';
-		}
-		if ($progress['percentage'] >= 75) {
-			$recommendations[] = 'Great progress! Keep up the current savings rate';
+	/**
+	 * When a goal will be reached if saving carries on at the pace of the last
+	 * three months (or since the goal was made, if that is shorter; a month at
+	 * least, so one payment in the first week isn't taken for a weekly one).
+	 *
+	 * @param SavingsGoal $goal with its current amount filled in (find())
+	 * @return array{status: string, monthlyRate: float, projectedDate: ?string, monthlyNeeded: ?float}
+	 */
+	public function forecastFor(SavingsGoal $goal): array {
+		$today = new \DateTimeImmutable($this->today($goal->getUserId()));
+		$remaining = $goal->getTargetAmount() - $goal->getCurrentAmount();
+		$target = $goal->getTargetDate() ? new \DateTimeImmutable($goal->getTargetDate()) : null;
+		$result = ['status' => self::REACHED, 'monthlyRate' => 0.0, 'projectedDate' => null, 'monthlyNeeded' => null];
+		if ($remaining <= 0) {
+			return $result;
 		}
 
-		return [
-			'goalId' => $id,
-			'currentProjection' => $progress['onTrack'] ? 'On track to complete by target date' : 'Behind schedule',
-			'estimatedCompletion' => $goal->getTargetDate(),
-			'monthlyContribution' => $progress['monthlyRequired'],
-			'probabilityOfSuccess' => $progress['onTrack'] ? 85.0 : 50.0,
-			'recommendations' => $recommendations,
-		];
+		if ($target !== null && $target > $today) {
+			$left = $today->diff($target);
+			$result['monthlyNeeded'] = round($remaining / max(1, $left->y * 12 + $left->m), 2);
+		}
+
+		$start = $this->paceStart($goal, $today);
+		$months = (int)$start->diff($today)->days / self::DAYS_PER_MONTH;
+		$rate = $this->savedSince($goal, $start->format('Y-m-d')) / $months;
+		$result['monthlyRate'] = round(max(0.0, $rate), 2);
+
+		if ($rate > 0) {
+			$days = ceil($remaining / $rate * self::DAYS_PER_MONTH);
+			// Further off than anybody plans for is no date at all
+			if ($days <= 36525) {
+				$result['projectedDate'] = $today->modify('+' . (int)$days . ' days')->format('Y-m-d');
+			}
+		}
+
+		$result['status'] = match (true) {
+			$target !== null && $target < $today => self::BEHIND,
+			$rate <= 0 => self::NO_PACE,
+			$target === null => self::NO_TARGET,
+			$result['projectedDate'] === null, $result['projectedDate'] > $target->format('Y-m-d') => self::BEHIND,
+			$result['projectedDate'] <= $target->modify('-1 month')->format('Y-m-d') => self::AHEAD,
+			default => self::ON_TRACK,
+		};
+		return $result;
+	}
+
+	private function today(string $userId): string {
+		return $this->userClock?->today($userId) ?? date('Y-m-d');
+	}
+
+	/** The first day the pace of saving is measured from. */
+	private function paceStart(SavingsGoal $goal, \DateTimeImmutable $today): \DateTimeImmutable {
+		$known = $goal->getTagId() === null ? ($this->savedLog($goal)[0][0] ?? null) : $goal->getCreatedAt();
+		$known = new \DateTimeImmutable(substr($known ?: $today->format('Y-m-d'), 0, 10));
+		return max($today->modify('-3 months'), min($known, $today->modify('-1 month')));
+	}
+
+	/** What went into a goal after the given day, less what came out. */
+	private function savedSince(SavingsGoal $goal, string $day): float {
+		if ($goal->getTagId() !== null) {
+			return $this->transactionTagMapper->sumTransactionAmountsByTagSince($goal->getTagId(), $goal->getUserId(), $goal->getAccountId(), $day);
+		}
+		$log = $this->savedLog($goal);
+		if ($log === []) {
+			return 0.0;
+		}
+		$before = $log[0][1];
+		foreach ($log as [$date, $amount]) {
+			if ($date <= $day) {
+				$before = $amount;
+			}
+		}
+		return $goal->getCurrentAmount() - $before;
+	}
+
+	/**
+	 * Note what a goal without a tag holds from today on. The app keeps no
+	 * payments for such a goal, only its amount, so this is what its pace is
+	 * read from. One entry a day; those before the last three months go,
+	 * except the newest of them, which says where the period started.
+	 *
+	 * @param float|null $was what it held until now, null for one starting now
+	 */
+	private function logSaved(SavingsGoal $goal, ?float $was): void {
+		$today = new \DateTimeImmutable($this->today($goal->getUserId()));
+		$day = $today->format('Y-m-d');
+		$log = $this->savedLog($goal);
+		if ($log === []) {
+			// What it starts from goes down as the day before's, so that money
+			// put in later the same day still counts as saved
+			$log[] = [$today->modify('-1 day')->format('Y-m-d'), $was ?? $goal->getCurrentAmount()];
+		}
+		$log = array_values(array_filter($log, static fn (array $entry): bool => $entry[0] < $day));
+		$log[] = [$day, $goal->getCurrentAmount()];
+
+		$from = $today->modify('-3 months')->format('Y-m-d');
+		while (count($log) > 1 && $log[1][0] <= $from) {
+			array_shift($log);
+		}
+		$goal->setSavedLog(json_encode($log, JSON_THROW_ON_ERROR));
+	}
+
+	/**
+	 * @return list<array{0: string, 1: float}> oldest first
+	 */
+	private function savedLog(SavingsGoal $goal): array {
+		$log = [];
+		foreach ((array)json_decode($goal->getSavedLog() ?? '', true) as $entry) {
+			if (is_array($entry) && is_string($entry[0] ?? null) && is_numeric($entry[1] ?? null)) {
+				$log[] = [$entry[0], (float)$entry[1]];
+			}
+		}
+		return $log;
 	}
 
 	/**

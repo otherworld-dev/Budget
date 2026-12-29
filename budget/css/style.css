@@ -3698,8 +3698,32 @@ button.danger:hover {
 
 .filters-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     justify-content: flex-end;
+}
+
+.saved-filters,
+.saved-filters-pick {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.saved-filters {
+    flex-wrap: wrap;
+    margin-inline-end: auto;
+}
+
+.saved-filters select {
+    min-width: 0;
+    max-width: 260px;
+    margin: 0;
+}
+
+.filters-actions .icon-button {
+    padding: 0;
 }
 
 .filters-actions button {
@@ -5720,6 +5744,29 @@ button.danger:hover {
     font-size: 18px;
     font-weight: 600;
     color: var(--color-main-text);
+}
+
+.account-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.account-section-header h3 {
+    margin: 0;
+}
+
+.account-balance-chart {
+    position: relative;
+    height: 240px;
+}
+
+/* A full IBAN or wallet address has nowhere to break */
+.account-details-section .detail-item span {
+    overflow-wrap: anywhere;
 }
 
 .rate-history-table {
@@ -10926,6 +10973,16 @@ body[data-theme-dark-highcontrast] .income-status.expected-soon .status-badge:no
     font-size: 14px;
     font-weight: 500;
     color: var(--color-text-maxcontrast);
+}
+
+.goal-forecast {
+    font-size: 13px;
+    color: var(--color-text-maxcontrast);
+    margin: 12px 0;
+}
+
+.goal-forecast.behind {
+    color: var(--color-warning-text, var(--color-main-text));
 }
 
 .goal-footer {
@@ -17627,6 +17684,28 @@ button.secondary.compact {
     background: var(--color-background-hover);
     border-radius: 6px;
     margin-bottom: 8px;
+}
+
+.pension-recurring-section .recurring-actions {
+    display: flex;
+    gap: 4px;
+}
+
+#pension-recurring-form .form-group-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#pension-recurring-form .form-group-checkbox input {
+    width: auto;
+    min-height: 0;
+    margin: 0;
+}
+
+.settlement-item .undo-settlement-btn {
+    padding: 4px 10px;
+    font-size: 12px;
 }
 
 .settlement-item .settlement-date {
