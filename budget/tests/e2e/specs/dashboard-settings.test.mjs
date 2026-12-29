@@ -159,7 +159,7 @@ app.feature('choose the accounts, their order and the budgets that warn', ['dash
     const last = (await listed()).at(-1);
     await row(last).locator('.tile-config-move-btn[data-direction="-1"]').click();
     await saved();
-    const first = (await listed()).filter((name) => name !== last).at(-1);
+    const first = (await listed()).filter((name) => name !== last && name !== 'Dollars').at(-1);
     await row(first).dragTo(page.locator('#tile-settings-modal-list .tile-config-item').first(), { targetPosition: { x: 40, y: 2 } });
     await saved();
     const now = (await listed()).filter((name) => name !== 'Dollars');
