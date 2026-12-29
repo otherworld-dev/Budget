@@ -388,6 +388,19 @@ class GoalsServiceTest extends TestCase {
 		];
 	}
 
+	/** From a backup somebody edited: the rest of the list still has to load */
+	public function testDatesThatAreNotDatesAreLeftOut(): void {
+		$service = $this->serviceOn('2026-06-30');
+		foreach (['[["nonsense",1],["2026-02-31",5],["2026-05-01","1e999"],[[],2],7]', '{"a":["x"]}', 'not json', '7'] as $log) {
+			$goal = $this->makeGoal(['targetDate' => 'soon']);
+			$goal->setSavedLog($log);
+			$this->assertSame('no_pace', $service->forecastFor($goal)['status'], $log);
+		}
+		$goal = $this->makeGoal(['tagId' => 5]);
+		$goal->setCreatedAt('whenever');
+		$this->assertSame('no_pace', $service->forecastFor($goal)['status']);
+	}
+
 	public function testNothingSavedLatelyIsNoPaceToGoBy(): void {
 		$goal = $this->makeGoal(['currentAmount' => 400.0, 'targetDate' => '2027-06-30']);
 		$service = $this->serviceOn('2026-06-30');

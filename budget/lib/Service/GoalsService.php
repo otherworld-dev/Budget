@@ -239,7 +239,7 @@ class GoalsService {
 	public function forecastFor(SavingsGoal $goal): array {
 		$today = new \DateTimeImmutable($this->today($goal->getUserId()));
 		$remaining = $goal->getTargetAmount() - $goal->getCurrentAmount();
-		$target = $goal->getTargetDate() ? new \DateTimeImmutable($goal->getTargetDate()) : null;
+		$target = self::day($goal->getTargetDate());
 		$result = ['status' => self::REACHED, 'monthlyRate' => 0.0, 'projectedDate' => null, 'monthlyNeeded' => null];
 		if ($remaining <= 0) {
 			return $result;
@@ -281,8 +281,20 @@ class GoalsService {
 	/** The first day the pace of saving is measured from. */
 	private function paceStart(SavingsGoal $goal, \DateTimeImmutable $today): \DateTimeImmutable {
 		$known = $goal->getTagId() === null ? ($this->savedLog($goal)[0][0] ?? null) : $goal->getCreatedAt();
-		$known = new \DateTimeImmutable(substr($known ?: $today->format('Y-m-d'), 0, 10));
-		return max($today->modify('-3 months'), min($known, $today->modify('-1 month')));
+		return max($today->modify('-3 months'), min(self::day($known) ?? $today, $today->modify('-1 month')));
+	}
+
+	/**
+	 * The day a stored date starts with, null for one that isn't a date: a
+	 * restored backup can hold anything, and one bad goal would take down the
+	 * list of everybody it is shared with.
+	 */
+	private static function day(?string $date): ?\DateTimeImmutable {
+		$day = substr($date ?? '', 0, 10);
+		if (!preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $day, $part) || !checkdate((int)$part[2], (int)$part[3], (int)$part[1])) {
+			return null;
+		}
+		return new \DateTimeImmutable($day);
 	}
 
 	/** What went into a goal after the given day, less what came out. */
@@ -336,7 +348,8 @@ class GoalsService {
 	private function savedLog(SavingsGoal $goal): array {
 		$log = [];
 		foreach ((array)json_decode($goal->getSavedLog() ?? '', true) as $entry) {
-			if (is_array($entry) && is_string($entry[0] ?? null) && is_numeric($entry[1] ?? null)) {
+			if (is_array($entry) && is_string($entry[0] ?? null) && self::day($entry[0]) !== null
+				&& is_numeric($entry[1] ?? null) && is_finite((float)$entry[1])) {
 				$log[] = [$entry[0], (float)$entry[1]];
 			}
 		}
