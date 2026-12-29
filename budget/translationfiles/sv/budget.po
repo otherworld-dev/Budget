@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-28 17:09+0000\n"
-"PO-Revision-Date: 2026-12-29 14:48+0000\n"
+"PO-Revision-Date: 2026-12-29 14:49+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/nextcloud-budget/"
@@ -2769,8 +2769,8 @@ msgid ""
 "Factory reset requires confirmed=true parameter. This will permanently "
 "delete ALL your data."
 msgstr ""
-"Fabriksåterställning kräver parametern confirmed=true. Detta raderar ALLA "
-"dina data permanent."
+"Fabriksåterställning kräver parametern confirmed=true. Då raderas ALLA dina "
+"data permanent."
 
 #: /app/lib/Controller/SetupController.php:158 /app/src/main.js:2220
 #: /app/src/modules/settings/SettingsModule.js:862
@@ -6659,7 +6659,7 @@ msgid ""
 "page to restore them."
 msgstr ""
 "Sessionen har löpt ut, så kontonamnen kunde inte läsas in. Läs in sidan igen "
-"för att återställa dem."
+"för att hämta dem."
 
 #: /app/src/main.js:976
 msgid ""
@@ -6667,7 +6667,7 @@ msgid ""
 "to restore them."
 msgstr ""
 "Sessionen har löpt ut, så kategorierna kunde inte läsas in. Läs in sidan "
-"igen för att återställa dem."
+"igen för att hämta dem."
 
 #: /app/src/main.js:981
 msgid ""
@@ -20210,7 +20210,7 @@ msgid ""
 "compliance. This action cannot be undone."
 msgstr ""
 "Radera permanent ALLA dina data, inklusive konton, transaktioner, räkningar, "
-"kategorier och inställningar. Endast granskningsloggar sparas för "
+"kategorier, inställningar och annat. Endast granskningsloggar sparas för "
 "regelefterlevnad. Åtgärden kan inte ångras."
 
 #: /app/templates/index.php:5398
