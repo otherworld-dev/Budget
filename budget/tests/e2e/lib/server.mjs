@@ -74,11 +74,12 @@ export async function runJob(className) {
     return occ('background-job:execute', '--force-execute', String(rows[0].id));
 }
 
-/** Run every waiting job of a class that another job queues, e.g. one per user. */
-export async function runQueued(className) {
+/** Run the waiting jobs of a class that another job queues, one user's or everybody's. */
+export async function runQueued(className, user = null) {
     const rows = JSON.parse(await occ('background-job:list', '--output=json', '--limit=1000', '--class', `OCA\\Budget\\BackgroundJob\\Queued\\${className}`));
-    for (const row of rows) await occ('background-job:execute', '--force-execute', String(row.id));
-    return rows.length;
+    const wanted = rows.filter((row) => !user || row.argument.includes(`"${user}"`));
+    for (const row of wanted) await occ('background-job:execute', '--force-execute', String(row.id));
+    return wanted.length;
 }
 
 /** What the app sent to the outside services since the given time (seconds). */

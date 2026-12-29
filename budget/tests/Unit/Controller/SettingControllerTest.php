@@ -441,10 +441,10 @@ class SettingControllerTest extends TestCase {
 		$this->assertSame('GBP', $data['defaults']['default_currency']);
 	}
 
-	public function testResetKeepsTheEnableBankingKeysAndTheRunwayAlertState(): void {
+	public function testResetKeepsWhatIsNotAChoiceTheUserMade(): void {
 		$this->mapper->expects($this->once())
 			->method('deleteAll')
-			->with('user1', ['enablebanking_keys', 'runway_alert_baseline', 'runway_alert_checks'])
+			->with('user1', ['enablebanking_keys', 'runway_alert_baseline', 'runway_alert_checks', 'whats_new_seen'])
 			->willReturn(4);
 
 		$response = $this->controller->reset();

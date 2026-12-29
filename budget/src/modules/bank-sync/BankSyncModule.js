@@ -1077,6 +1077,8 @@ export default class BankSyncModule {
             });
 
             showSuccess(t('budget', 'Mapping updated'));
+            // The card counts the mapped accounts
+            await this.loadConnections();
         } catch (error) {
             showError(t('budget', 'Failed to update mapping'));
         }

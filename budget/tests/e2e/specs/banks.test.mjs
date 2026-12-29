@@ -192,3 +192,19 @@ app.feature('disconnect each bank; its transactions stay', ['bank.disconnect'], 
     await app.api.del('/api/bank-sync/enablebanking/settings');
     await app.api.put('/api/admin/settings', { bankSyncEnabled: false });
 });
+
+app.feature('only outside addresses can be added as SimpleFIN services', ['settings.admin'], async ({ $, view }) => {
+    await view('settings');
+    const box = $('#setting-simplefin-hosts');
+    app.expectHttp(400, '/api/admin/settings');
+    await box.fill('192.168.1.10');
+    await box.blur();
+    await app.toast(/./);
+    assert.deepEqual((await app.api.get('/api/admin/settings')).simplefinHosts, []);
+    await box.fill('finance.example.org, example.com');
+    await box.blur();
+    await app.toast(/./);
+    await app.open('settings');
+    assert.equal(await box.inputValue(), 'finance.example.org, example.com');
+    await app.api.put('/api/admin/settings', { simplefinHosts: '' });
+});

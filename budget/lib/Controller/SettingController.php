@@ -566,7 +566,9 @@ class SettingController extends Controller {
 	public function reset(): DataResponse {
 		try {
 			$this->leaveImportFilesAlone('');
-			$deleted = $this->mapper->deleteAll($this->getEffectiveUserId(), [...self::HIDDEN_KEYS, ...self::RUNWAY_ALERT_STATE]);
+			// Without its last-seen version, What's new would pop up again
+			$kept = [...self::HIDDEN_KEYS, ...self::RUNWAY_ALERT_STATE, 'whats_new_seen'];
+			$deleted = $this->mapper->deleteAll($this->getEffectiveUserId(), $kept);
 
 			return new DataResponse([
 				'message' => $this->l->t('All settings reset to defaults'),
