@@ -408,6 +408,10 @@
 
 #app-content-wrapper {
     padding: 8px;
+    /* Room for the reconciliation bar, which is fixed over the foot of the
+       window: TransactionsModule sets its height while a session is open,
+       so the list's last rows can be scrolled clear of it (#516) */
+    padding-bottom: calc(8px + var(--reconcile-bar-height, 0px));
     width: 100%;
     box-sizing: border-box;
 }
