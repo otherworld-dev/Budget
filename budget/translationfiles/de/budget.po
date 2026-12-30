@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-12-29 12:33+0000\n"
-"PO-Revision-Date: 2026-12-29 14:41+0000\n"
+"PO-Revision-Date: 2026-12-30 10:46+0000\n"
 "Last-Translator: SGiersch <Forum@SGiersch.de>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/nextcloud-budget/"
 "budget/de/>\n"
@@ -2698,10 +2698,8 @@ msgid "Failed to update setting"
 msgstr "Einstellung konnte nicht aktualisiert werden"
 
 #: /app/lib/Controller/SettingController.php:417
-#, fuzzy
-#| msgid "Invalid export file"
 msgid "Invalid saved filters"
-msgstr "Ungültige Exportdatei"
+msgstr "Ungültige gespeicherte Filter"
 
 #: /app/lib/Controller/SettingController.php:421
 msgid "Invalid colour setting"
@@ -3125,27 +3123,27 @@ msgstr "Bitte mindestens eine Ausgabe zum Begleichen auswählen"
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:738
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:760
 msgid "Failed to settle expenses"
-msgstr "Kostenausgleich fehlgeschlagen"
+msgstr "Die Ausgaben konnten nicht beglichen werden"
 
 #: /app/lib/Controller/SharedExpenseController.php:766
 msgid "Failed to record settlement"
-msgstr "Aufzeichnen der Abrechnung fehlgeschlagen"
+msgstr "Der Ausgleich konnte nicht erfasst werden"
 
 #: /app/lib/Controller/SharedExpenseController.php:793
 msgid "Failed to settle"
-msgstr "Abrechnung fehlgeschlagen"
+msgstr "Ausgleich fehlgeschlagen"
 
 #: /app/lib/Controller/SharedExpenseController.php:815
 msgid "Failed to get settlements"
-msgstr "Abrechnungen konnten nicht abgerufen werden"
+msgstr "Ausgleiche konnten nicht abgerufen werden"
 
 #: /app/lib/Controller/SharedExpenseController.php:832
 msgid "Settlement not found"
-msgstr "Ausgleichszahlung nicht gefunden"
+msgstr "Ausgleich nicht gefunden"
 
 #: /app/lib/Controller/SharedExpenseController.php:839
 msgid "Failed to delete settlement"
-msgstr "Abrechnung konnte nicht entfernt werden"
+msgstr "Der Ausgleich konnte nicht gelöscht werden"
 
 #: /app/lib/Controller/TagSetController.php:101
 msgid "Failed to retrieve tag sets"
@@ -4150,16 +4148,12 @@ msgstr ""
 "autorisieren“."
 
 #: /app/lib/Service/BankSync/SimpleFINProvider.php:45
-#, fuzzy
-#| msgid "Description is required"
 msgid "Setup token is required"
-msgstr "Eine Beschreibung ist erforderlich"
+msgstr "Ein Einrichtungstoken ist erforderlich"
 
 #: /app/lib/Service/BankSync/SimpleFINProvider.php:52
-#, fuzzy
-#| msgid "Invalid strategy"
 msgid "Invalid setup token"
-msgstr "Ungültige Strategie"
+msgstr "Ungültiges Einrichtungstoken"
 
 #: /app/lib/Service/BankSync/SimpleFINProvider.php:58
 #, php-format
@@ -4175,32 +4169,38 @@ msgstr ""
 msgid ""
 "A setup token only works once, so create a new one before you try again."
 msgstr ""
+"Ein Einrichtungstoken kann nur einmal verwendet werden. Erstelle daher ein "
+"neues, bevor du es erneut versuchst."
 
 #: /app/lib/Service/BankSync/SimpleFINProvider.php:232
 msgid ""
 "Check on the SimpleFIN website that your subscription is active and the "
 "token has not been revoked."
 msgstr ""
+"Prüfe auf der SimpleFIN-Website, ob dein Abonnement aktiv ist und das Token "
+"nicht widerrufen wurde."
 
 #: /app/lib/Service/BankSync/SimpleFINProvider.php:233
 msgid ""
 "The access details were rejected, so connect again with a new setup token."
 msgstr ""
+"Die Zugangsdaten wurden abgelehnt. Stelle die Verbindung mit einem neuen "
+"Einrichtungstoken erneut her."
 
 #: /app/lib/Service/BankSync/SimpleFINProvider.php:234
 msgid "The SimpleFIN service seems to be having problems, so try again later."
 msgstr ""
+"Beim SimpleFIN-Dienst scheint eine Störung vorzuliegen. Versuche es später "
+"erneut."
 
 #: /app/lib/Service/BankSync/SimpleFINProvider.php:237
 #, php-format
 msgid "SimpleFIN refused the request (HTTP %1$s)."
-msgstr ""
+msgstr "SimpleFIN hat die Anfrage abgelehnt (HTTP %1$s)."
 
 #: /app/lib/Service/BankSync/SimpleFINProvider.php:239
-#, fuzzy
-#| msgid "Other SimpleFIN services"
 msgid "Could not reach the SimpleFIN service."
-msgstr "Weitere SimpleFIN-Dienste"
+msgstr "Der SimpleFIN-Dienst konnte nicht erreicht werden."
 
 #: /app/lib/Service/Bill/BillIcsService.php:147
 #, php-format
@@ -7793,22 +7793,16 @@ msgstr "Nie"
 
 #: /app/src/modules/accounts/AccountsModule.js:1325
 #: /app/templates/index.php:1444
-#, fuzzy
-#| msgid "View details"
 msgid "Show full details"
-msgstr "Details anzeigen"
+msgstr "Vollständige Details anzeigen"
 
 #: /app/src/modules/accounts/AccountsModule.js:1350
-#, fuzzy
-#| msgid "Failed to open the file"
 msgid "Failed to show the full details"
-msgstr "Die Datei konnte nicht geöffnet werden"
+msgstr "Die vollständigen Details konnten nicht angezeigt werden"
 
 #: /app/src/modules/accounts/AccountsModule.js:1355
-#, fuzzy
-#| msgid "View details"
 msgid "Hide full details"
-msgstr "Details anzeigen"
+msgstr "Vollständige Details ausblenden"
 
 #: /app/src/modules/accounts/AccountsModule.js:1467
 #: /app/src/modules/forecast/ForecastModule.js:451
@@ -8349,19 +8343,15 @@ msgstr "Vermögenswert gelöscht"
 
 #: /app/src/modules/assets/AssetsModule.js:551
 msgid "Delete the value of {amount} recorded on {date}?"
-msgstr ""
+msgstr "Den am {date} erfassten Wert von {amount} löschen?"
 
 #: /app/src/modules/assets/AssetsModule.js:560
-#, fuzzy
-#| msgid "Failed to delete the price"
 msgid "Failed to delete the value"
-msgstr "Der Kurs konnte nicht gelöscht werden"
+msgstr "Der Wert konnte nicht gelöscht werden"
 
 #: /app/src/modules/assets/AssetsModule.js:566
-#, fuzzy
-#| msgid "Goal deleted"
 msgid "Value deleted"
-msgstr "Sparziel gelöscht"
+msgstr "Wert gelöscht"
 
 #: /app/src/modules/assets/AssetsModule.js:678
 msgid "Projected Appreciation"
@@ -10416,10 +10406,8 @@ msgid "Loans"
 msgstr "Kredite"
 
 #: /app/src/modules/dashboard/DashboardModule.js:2540
-#, fuzzy
-#| msgid "Money out"
 msgid "Money Market"
-msgstr "Geldabfluss"
+msgstr "Geldmarkt"
 
 #: /app/src/modules/dashboard/DashboardModule.js:2548
 msgid "%n account"
@@ -11499,7 +11487,7 @@ msgid ""
 "clear debts."
 msgstr ""
 "Teile Ausgaben mit deinen Kontakten und behalte im Blick, wer wem Geld "
-"schuldet. Erfasse Ausgleichszahlungen, um offene Schulden zu begleichen."
+"schuldet. Erfasse Ausgleiche, um offene Schulden zu begleichen."
 
 #: /app/src/modules/help/HelpModule.js:43
 msgid ""
@@ -13076,7 +13064,7 @@ msgstr "Betriebliche Altersvorsorge"
 #: /app/src/modules/pensions/PensionsModule.js:117
 #: /app/src/modules/pensions/PensionsModule.js:571
 msgid "Personal"
-msgstr "Persönliches"
+msgstr "Privat"
 
 #: /app/src/modules/pensions/PensionsModule.js:118
 #: /app/src/modules/pensions/PensionsModule.js:572
@@ -14618,43 +14606,38 @@ msgstr ""
 #: /app/src/modules/savings/SavingsModule.js:36
 msgid "Nothing saved lately. {amount} a month is needed to reach it in time."
 msgstr ""
+"Zuletzt hast du nichts angespart. Um das Ziel rechtzeitig zu erreichen, sind "
+"{amount} pro Monat erforderlich."
 
 #: /app/src/modules/savings/SavingsModule.js:37
 msgid "Nothing saved lately, so there is no forecast."
-msgstr ""
+msgstr "Zuletzt hast du nichts angespart. Deshalb ist keine Prognose möglich."
 
 #: /app/src/modules/savings/SavingsModule.js:46
-#, fuzzy
-#| msgid "{amount} a month going out"
 msgid "At {amount} a month it is a very long way off."
-msgstr "{amount} monatlicher Geldabfluss"
+msgstr "Bei {amount} pro Monat liegt das Ziel noch in weiter Ferne."
 
 #: /app/src/modules/savings/SavingsModule.js:50
-#, fuzzy
-#| msgid "{amount} a month"
 msgid "Ahead: {date} at {amount} a month."
-msgstr "{amount} pro Monat"
+msgstr "Dem Plan voraus: {date} bei {amount} pro Monat."
 
 #: /app/src/modules/savings/SavingsModule.js:52
-#, fuzzy
-#| msgid "Monthly drain {amount} · last {count} month"
-#| msgid_plural "Monthly drain {amount} · last {count} months"
 msgid "On track: {date} at {amount} a month."
-msgstr "Monatlicher Nettoabfluss {amount} · letzter {count} Monat"
+msgstr "Im Plan: {date} bei {amount} pro Monat."
 
 #: /app/src/modules/savings/SavingsModule.js:55
 msgid "Behind: {date} at {amount} a month, {needed} a month is needed."
 msgstr ""
+"Hinter dem Plan: {date} bei {amount} pro Monat; erforderlich sind {needed} "
+"pro Monat."
 
 #: /app/src/modules/savings/SavingsModule.js:56
-#, fuzzy
-#| msgid "{amount} a month"
 msgid "Behind: {date} at {amount} a month."
-msgstr "{amount} pro Monat"
+msgstr "Hinter dem Plan: {date} bei {amount} pro Monat."
 
 #: /app/src/modules/savings/SavingsModule.js:58
 msgid "Reached by {date} at {amount} a month."
-msgstr ""
+msgstr "Zielerreichung bis {date} bei {amount} pro Monat."
 
 #: /app/src/modules/savings/SavingsModule.js:93
 #: /app/src/modules/savings/SavingsModule.js:96
@@ -14697,7 +14680,7 @@ msgstr "von {amount}"
 
 #: /app/src/modules/savings/SavingsModule.js:211
 msgid "From what was saved in the last three months"
-msgstr ""
+msgstr "Auf Grundlage der Ersparnisse der letzten drei Monate"
 
 #: /app/src/modules/savings/SavingsModule.js:305
 msgid "Auto-calculated from tag"
@@ -15074,7 +15057,7 @@ msgstr "bezahlt von {name}"
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:511
 #: /app/templates/index.php:8311
 msgid "No settlements yet"
-msgstr "Noch keine Abrechnungen"
+msgstr "Noch keine Ausgleiche"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:520
 msgid "Cancelled out, nothing paid"
@@ -15095,37 +15078,35 @@ msgstr "Bezahlt"
 msgid "Undo this settlement? %n expense it settled will be open again."
 msgid_plural "Undo this settlement? %n expenses it settled will be open again."
 msgstr[0] ""
+"Diesen Ausgleich rückgängig machen? %n damit beglichene Ausgabe wird wieder "
+"als offen markiert."
 msgstr[1] ""
+"Diesen Ausgleich rückgängig machen? %n damit beglichene Ausgaben werden "
+"wieder als offen markiert."
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:544
 msgid ""
 "Remove this settlement? Budget has no record of which expenses it settled, "
 "so they stay settled."
 msgstr ""
+"Diesen Ausgleich entfernen? Budget hat nicht gespeichert, welche Ausgaben "
+"damit beglichen wurden. Sie bleiben daher als beglichen markiert."
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:546
-#, fuzzy
-#| msgid "No settlements yet"
 msgid "Undo settlement"
-msgstr "Noch keine Abrechnungen"
+msgstr "Ausgleich rückgängig machen"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:555
-#, fuzzy
-#| msgid "Failed to delete settlement"
 msgid "Failed to undo the settlement"
-msgstr "Abrechnung konnte nicht entfernt werden"
+msgstr "Der Ausgleich konnte nicht rückgängig gemacht werden"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:557
-#, fuzzy
-#| msgid "Settlement not found"
 msgid "Settlement undone"
-msgstr "Ausgleichszahlung nicht gefunden"
+msgstr "Ausgleich rückgängig gemacht"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:557
-#, fuzzy
-#| msgid "Settlement form"
 msgid "Settlement removed"
-msgstr "Formular zum Begleichen der Ausgaben"
+msgstr "Ausgleich entfernt"
 
 #: /app/src/modules/shared-expenses/SharedExpensesModule.js:597
 msgid "No unsettled expenses"
@@ -15770,72 +15751,56 @@ msgstr ""
 
 #: /app/src/modules/transactions/TransactionsModule.js:516
 #: /app/templates/index.php:1803
-#, fuzzy
-#| msgid "Saved Reports"
 msgid "Saved filters"
-msgstr "Gespeicherte Berichte"
+msgstr "Gespeicherte Filter"
 
 #: /app/src/modules/transactions/TransactionsModule.js:529
-#, fuzzy
-#| msgid "Failed to move the file"
 msgid "Failed to save the filters"
-msgstr "Die Datei konnte nicht verschoben werden"
+msgstr "Die Filter konnten nicht gespeichert werden"
 
 #: /app/src/modules/transactions/TransactionsModule.js:541
-#, fuzzy
-#| msgid "Please select a file first"
 msgid "Set at least one filter first"
-msgstr "Bitte wähle zuerst eine Datei aus"
+msgstr "Lege zuerst mindestens einen Filter fest"
 
 #: /app/src/modules/transactions/TransactionsModule.js:545
 msgid "Name for these filters"
-msgstr ""
+msgstr "Name für diese Filter"
 
 #: /app/src/modules/transactions/TransactionsModule.js:546
-#, fuzzy
-#| msgid "Filters"
 msgid "Save Filters"
-msgstr "Filter"
+msgstr "Filter speichern"
 
 #: /app/src/modules/transactions/TransactionsModule.js:556
-#, fuzzy
-#| msgid "Delete saved report \"{name}\"?"
 msgid "Replace the saved filter \"{name}\"?"
-msgstr "Gespeicherten Bericht „{name}“ löschen?"
+msgstr "Den gespeicherten Filter „{name}“ ersetzen?"
 
 #: /app/src/modules/transactions/TransactionsModule.js:557
-#, fuzzy
-#| msgid "Replace:"
 msgid "Replace"
-msgstr "Ersetzen:"
+msgstr "Ersetzen"
 
 #: /app/src/modules/transactions/TransactionsModule.js:562
 msgid "You can save up to {count} filters. Delete one first."
 msgstr ""
+"Du kannst höchstens {count} Filter speichern. Lösche zuerst einen "
+"vorhandenen Filter."
 
 #: /app/src/modules/transactions/TransactionsModule.js:568
-#, fuzzy
-#| msgid "Filters"
 msgid "Filters saved"
-msgstr "Filter"
+msgstr "Filter gespeichert"
 
 #: /app/src/modules/transactions/TransactionsModule.js:591
-#, fuzzy
-#| msgid "That import template no longer exists."
 msgid "The account, category or tag of this filter no longer exists"
-msgstr "Diese Importvorlage existiert nicht mehr."
+msgstr ""
+"Das Konto, die Kategorie oder das Schlagwort dieses Filters existiert nicht "
+"mehr"
 
 #: /app/src/modules/transactions/TransactionsModule.js:609
-#, fuzzy
-#| msgid "Delete saved report \"{name}\"?"
 msgid "Delete the saved filter \"{name}\"?"
-msgstr "Gespeicherten Bericht „{name}“ löschen?"
+msgstr "Den gespeicherten Filter „{name}“ löschen?"
 
 #: /app/src/modules/transactions/TransactionsModule.js:616
-#, fuzzy
-#| msgid "Saved report deleted"
 msgid "Saved filter deleted"
-msgstr "Gespeicherter Bericht gelöscht"
+msgstr "Gespeicherter Filter gelöscht"
 
 #: /app/src/modules/transactions/TransactionsModule.js:658
 msgid "{category} + {count} subcategory"
@@ -18294,22 +18259,16 @@ msgid "Balance History"
 msgstr "Saldohistorie"
 
 #: /app/templates/index.php:1430
-#, fuzzy
-#| msgid "±3 days"
 msgid "30 days"
-msgstr "±3 Tage"
+msgstr "30 Tage"
 
 #: /app/templates/index.php:1431
-#, fuzzy
-#| msgid "Last 90 days"
 msgid "90 days"
-msgstr "Letzte 90 Tage"
+msgstr "90 Tage"
 
 #: /app/templates/index.php:1432
-#, fuzzy
-#| msgid "Last year"
 msgid "1 year"
-msgstr "Letztes Jahr"
+msgstr "1 Jahr"
 
 #: /app/templates/index.php:1443
 msgid "Account Information"
@@ -18516,16 +18475,12 @@ msgid "Created To"
 msgstr "Erstellt bis"
 
 #: /app/templates/index.php:1804
-#, fuzzy
-#| msgid "Toggle advanced filters"
 msgid "Delete saved filter"
-msgstr "Erweiterte Filter ein-/ausblenden"
+msgstr "Gespeicherten Filter löschen"
 
 #: /app/templates/index.php:1806
-#, fuzzy
-#| msgid "Filters"
 msgid "Save Filters..."
-msgstr "Filter"
+msgstr "Filter speichern…"
 
 #: /app/templates/index.php:1821
 msgid "Unreconciled"
@@ -19910,10 +19865,8 @@ msgid "Projected Value"
 msgstr "Prognostizierter Wert"
 
 #: /app/templates/index.php:4321
-#, fuzzy
-#| msgid "Projected Value"
 msgid "Recorded Values"
-msgstr "Prognostizierter Wert"
+msgstr "Erfasste Werte"
 
 #: /app/templates/index.php:4352
 msgid "Total value"
@@ -22917,7 +22870,7 @@ msgstr "Zahlung erfassen"
 
 #: /app/templates/index.php:8300
 msgid "Settlement History"
-msgstr "Abrechnungshistorie"
+msgstr "Ausgleichsverlauf"
 
 #: /app/templates/index.php:8326
 msgid "Confirm Factory Reset"
@@ -23159,10 +23112,8 @@ msgid "Transaction saved!"
 msgstr "Buchung gespeichert!"
 
 #: /app/templates/quick-add.php:104
-#, fuzzy
-#| msgid "Please fill in all reconciliation fields"
 msgid "Please fill in all required fields"
-msgstr "Bitte fülle alle Felder für den Abgleich aus"
+msgstr "Bitte fülle alle Pflichtfelder aus"
 
 #: /app/templates/quick-add.php:106
 msgid ""
