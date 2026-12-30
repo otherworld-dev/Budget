@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [3.6.0] - 2026-12-31
 
 ### Added
 - **A year plan on the Budget page.** The new **Year plan** tab shows income, costs and what is left for every month of a year, from two years back to two years ahead. Bills and recurring income sit in the month they are due, and a budget adds only what the bills in it leave over, so nothing counts twice. Requested by @cri217 ([#507](https://github.com/otherworld-dev/Budget/issues/507))
@@ -32,8 +32,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Change a scheduled pension contribution.** A schedule can now be edited, it no longer has to be deleted and added again.
 
 ### Changed
-- **A much smaller download.** The app package goes from about 20 MB to about 4 MB. It carried every font of the library that makes the PDFs, of which Budget uses two, and debugging files.
-- **Translations.** Budget is now in Swedish, Brazilian Portuguese has grown from about 600 strings to nearly all of them, and German and French have new strings, from the translators on Weblate.
+- **A much smaller download.** The app package goes from about 20 MB to about 5 MB. It carried every font of the library that makes the PDFs, of which Budget uses two, and debugging files.
+- **Translations.** Budget is now fully translated into Swedish, German is complete again, Brazilian Portuguese has grown from about 600 strings to over 4,000, and French has a few new strings, from the translators on Weblate.
 
 ### Fixed
 - **Bitcoin and other crypto amounts keep their decimals in Assets and reconciliation.** An asset's current value, purchase price and value history were saved to two decimal places, so 0.07500000 BTC came back as 0.08, and so was the statement balance of a reconciliation. Both now keep up to eight decimal places. Reconciling a crypto account also works at its currency's decimals: the amounts on the reconciliation bar and in the account's reconciliation history are shown in the account's currency, and Finish waits for the difference to be zero to the last decimal, where before anything under 0.005 counted as balanced. Accounts in ordinary currencies reconcile to the penny as before. Reported by @OrionOrb ([#511](https://github.com/otherworld-dev/Budget/issues/511))
