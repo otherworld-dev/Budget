@@ -166,12 +166,10 @@ class DebtScenarioServiceTest extends TestCase {
 	}
 
 	public function testCreateWithSelectedDebtIdsJsonEncodes(): void {
-		$debt1 = $this->makeAccount(10, -3000.0);
-		$debt2 = $this->makeAccount(20, -2000.0);
-
-		$this->payoffService->method('getDebts')
-			->with('user1')
-			->willReturn([$debt1, $debt2]);
+		// Their total in the base currency, without any in credit
+		$this->payoffService->method('getSummary')
+			->with('user1', [10, 20])
+			->willReturn(['totalBalance' => 5000.0]);
 
 		$this->mapper->expects($this->once())
 			->method('insert')
@@ -310,6 +308,7 @@ class DebtScenarioServiceTest extends TestCase {
 				$this->assertTrue($s->getIsActive());
 				$this->assertEquals(12000.0, $s->getOriginalTotalDebt());
 				$this->assertNotNull($s->getUpdatedAt());
+				$this->assertNotNull($s->getActivatedAt());
 				return $s;
 			});
 
@@ -326,18 +325,13 @@ class DebtScenarioServiceTest extends TestCase {
 		$this->mapper->method('deactivateAll');
 		$this->mapper->method('find')->with(1, 'user1')->willReturn($scenario);
 
-		$debt1 = $this->makeAccount(10, -4000.0);
-		$debt2 = $this->makeAccount(20, -1000.0);
-		$debt3 = $this->makeAccount(30, -9000.0);
-
-		$this->payoffService->method('getDebts')
-			->with('user1')
-			->willReturn([$debt1, $debt2, $debt3]);
+		$this->payoffService->method('getSummary')
+			->with('user1', [10, 20])
+			->willReturn(['totalBalance' => 5000.0]);
 
 		$this->mapper->expects($this->once())
 			->method('update')
 			->willReturnCallback(function (DebtScenario $s) {
-				// Only debts 10 and 20 should be included (4000 + 1000)
 				$this->assertEquals(5000.0, $s->getOriginalTotalDebt());
 				return $s;
 			});

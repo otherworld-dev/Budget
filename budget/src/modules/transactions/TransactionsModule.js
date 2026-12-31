@@ -13,24 +13,33 @@
 import * as formatters from '../../utils/formatters.js';
 import * as dom from '../../utils/dom.js';
 import { showSuccess, showError, showWarning } from '../../utils/notifications.js';
-import { confirmDialog, alertDialog } from '../../utils/dialogs.js';
+import { confirmDialog, alertDialog, promptDialog } from '../../utils/dialogs.js';
 import { setDateValue } from '../../utils/datepicker.js';
 import { downloadTransactionsCsv } from '../../utils/helpers.js';
 import { apiFetch, ApiError } from '../../utils/api.js';
+import { roundMoney } from '../../utils/money.js';
 import { semanticColour } from '../../utils/amountColours.js';
 import { once } from '../../utils/submitGuard.js';
-import { selectPossiblyUnavailable, unavailableCategoryLabel } from '../../utils/formSelects.js';
+import { selectPossiblyUnavailable, unavailableCategoryLabel, categoryTypeFor } from '../../utils/formSelects.js';
 import { openAccounts, pickableAccounts, accountOptionLabel, selectAccountValue, usableCategories, categoryTreeOf, sharedAccountOwner, isReadOnlyShare } from '../../utils/accounts.js';
 import { offerableTags } from '../../utils/tags.js';
+import SplitTagField from './splitTagField.js';
 import { chooseBill, linkableBills } from '../../utils/billLinkDialog.js';
 import { floatCellPopup } from '../../utils/cellPopup.js';
 import { rememberedRulePayload, findRememberedRule } from '../../utils/receiptItemRules.js';
 import flatpickr from 'flatpickr';
 import { translate as t, translatePlural as n } from '@nextcloud/l10n';
 import { makeAmountInput } from '../../utils/amountInput.js';
+import {
+    SAVED_FILTERS_SETTING, MAX_SAVED_FILTERS, MAX_NAME_LENGTH, activeFilters, parseSavedFilters,
+    findSavedFilter, withSavedFilter, withoutSavedFilter, matchingSavedFilter, usableFilters,
+} from '../../utils/savedFilters.js';
 
 /** Width at which the transactions table turns into cards (shared with the account register). */
 const PHONE_CARD_QUERY = dom.PHONE_CARD_QUERY;
+
+/** Rows sent per bulk transfer request; the server takes at most 100. */
+const BULK_TRANSFER_CHUNK = 50;
 
 export default class TransactionsModule {
     constructor(app) {
@@ -148,7 +157,10 @@ export default class TransactionsModule {
         const applyFiltersBtn = document.getElementById('apply-filters-btn');
         if (applyFiltersBtn) {
             applyFiltersBtn.addEventListener('click', () => {
-                this.app.loadTransactions();
+                // Read the boxes now: what was typed a moment ago is still
+                // waiting out its delay, and loading without it cleared it
+                clearTimeout(this.filterTimeout);
+                this.updateFilters();
             });
         }
 
@@ -158,6 +170,12 @@ export default class TransactionsModule {
                 this.clearFilters();
             });
         }
+
+        document.getElementById('save-filters-btn')?.addEventListener('click', () => this.saveFilters());
+        document.getElementById('saved-filters-select')
+            ?.addEventListener('change', (e) => this.applySavedFilter(e.target.value));
+        document.getElementById('delete-saved-filter-btn')
+            ?.addEventListener('click', () => this.deleteSavedFilter());
 
         // Bulk actions
         const bulkActionsBtn = document.getElementById('bulk-actions-btn');
@@ -242,6 +260,15 @@ export default class TransactionsModule {
                 this.submitBulkTags();
             });
         }
+
+        document.getElementById('bulk-transfer-btn')?.addEventListener('click', () => this.showBulkTransferModal());
+        document.getElementById('bulk-transfer-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            once('bulk-transfer', document.getElementById('bulk-transfer-submit-btn'), () => this.submitBulkTransfer());
+        });
+        document.getElementById('bulk-transfer-close-btn')?.addEventListener('click', () => {
+            document.getElementById('bulk-transfer-modal').style.display = 'none';
+        });
 
         const cancelBulkTagsBtns = document.querySelectorAll('.cancel-bulk-tags-btn');
         cancelBulkTagsBtns.forEach(btn => {
@@ -473,6 +500,123 @@ export default class TransactionsModule {
         setValue('filter-amount-min', filters.amountMin);
         setValue('filter-amount-max', filters.amountMax);
         setValue('filter-search', filters.search);
+        this.renderSavedFilters();
+    }
+
+    get savedFilters() {
+        return parseSavedFilters(this.app.settings?.[SAVED_FILTERS_SETTING]);
+    }
+
+    /** The picker beside Save Filters, on the one the list shows now. */
+    renderSavedFilters() {
+        const select = document.getElementById('saved-filters-select');
+        if (!select) return;
+        const saved = this.savedFilters;
+        select.replaceChildren(
+            new Option(t('budget', 'Saved filters'), ''),
+            ...saved.map(({ name }) => new Option(name, name)),
+        );
+        select.value = matchingSavedFilter(saved, this.app.transactionFilters);
+        document.getElementById('saved-filters-pick').style.display = saved.length > 0 ? '' : 'none';
+        document.getElementById('delete-saved-filter-btn').disabled = select.value === '';
+    }
+
+    async _storeSavedFilters(saved) {
+        const value = JSON.stringify(saved);
+        await apiFetch('/apps/budget/api/settings', {
+            method: 'PUT',
+            body: { [SAVED_FILTERS_SETTING]: value },
+            errorMessage: t('budget', 'Failed to save the filters'),
+        });
+        this.app.settings[SAVED_FILTERS_SETTING] = value;
+        this.renderSavedFilters();
+    }
+
+    async saveFilters() {
+        // What the panel shows is what is saved, a box typed in a moment ago too
+        clearTimeout(this.filterTimeout);
+        this.updateFilters();
+        const filters = { ...this.app.transactionFilters };
+        if (Object.keys(activeFilters(filters)).length === 0) {
+            showWarning(t('budget', 'Set at least one filter first'));
+            return;
+        }
+
+        const answer = await promptDialog(t('budget', 'Name for these filters'), {
+            title: t('budget', 'Save Filters'),
+            defaultValue: matchingSavedFilter(this.savedFilters, filters),
+            confirmLabel: t('budget', 'Save'),
+        });
+        const name = (answer || '').trim().slice(0, MAX_NAME_LENGTH);
+        if (!name) return;
+
+        const saved = this.savedFilters;
+        const existing = findSavedFilter(saved, name);
+        if (existing && !await confirmDialog(
+            t('budget', 'Replace the saved filter "{name}"?', { name: existing.name }, undefined, { escape: false, sanitize: false }),
+            { confirmLabel: t('budget', 'Replace') }
+        )) {
+            return;
+        }
+        if (!existing && saved.length >= MAX_SAVED_FILTERS) {
+            showWarning(t('budget', 'You can save up to {count} filters. Delete one first.', { count: MAX_SAVED_FILTERS }));
+            return;
+        }
+
+        try {
+            await this._storeSavedFilters(withSavedFilter(saved, name, filters));
+            showSuccess(t('budget', 'Filters saved'));
+        } catch (error) {
+            showError(error.message);
+        }
+    }
+
+    async applySavedFilter(name) {
+        const entry = findSavedFilter(this.savedFilters, name);
+        if (!entry) {
+            this.renderSavedFilters();
+            return;
+        }
+        clearTimeout(this.filterTimeout);
+
+        if (entry.filters.tagIds) {
+            await this.loadFilterTags();
+        }
+        const filters = usableFilters(entry.filters, {
+            accounts: this.accounts || [],
+            categories: this.categories || [],
+            tags: (this.allFilterTagSets || []).flatMap(set => set.tags || []),
+        });
+        if (!filters) {
+            showWarning(t('budget', 'The account, category or tag of this filter no longer exists'));
+            // Left picked, so its delete button takes it away
+            document.getElementById('delete-saved-filter-btn').disabled = false;
+            return;
+        }
+
+        this.resetSelectionOnFilterChange();
+        this.app.transactionFilters = filters;
+        this.syncFilterControlsFromState();
+        this.refreshFilterTags();
+        this.app.currentPage = 1;
+        this.app.loadTransactions();
+        this._maybeCheckReconcileSession(filters.account || '');
+    }
+
+    async deleteSavedFilter() {
+        const name = document.getElementById('saved-filters-select').value;
+        if (!name || !await confirmDialog(
+            t('budget', 'Delete the saved filter "{name}"?', { name }, undefined, { escape: false, sanitize: false }),
+            { confirmLabel: t('budget', 'Delete'), destructive: true }
+        )) {
+            return;
+        }
+        try {
+            await this._storeSavedFilters(withoutSavedFilter(this.savedFilters, name));
+            showSuccess(t('budget', 'Saved filter deleted'));
+        } catch (error) {
+            showError(error.message);
+        }
     }
 
     /**
@@ -751,22 +895,34 @@ export default class TransactionsModule {
     }
 
     /**
-     * An every-match selection is defined by the filter it was made under —
-     * once the filter changes it would silently keep rows the user no longer
-     * sees, so drop the whole selection rather than risk a surprise bulk op.
+     * A selection belongs to the filter it was made under: once the filter
+     * changes it would silently keep rows the user no longer sees, so drop it
+     * rather than risk a surprise bulk op. In a reconciliation session the
+     * selection is the statement's ticks, which stay.
      */
-    resetAllMatchingSelectionOnFilterChange() {
-        if (this.allMatchingSelection) {
-            this.allMatchingSelection = null;
-            this.selectedTransactions.clear();
-            const selectAll = document.getElementById('select-all-transactions');
-            if (selectAll) { selectAll.checked = false; selectAll.indeterminate = false; }
-            this.updateBulkActionsState();
+    resetSelectionOnFilterChange() {
+        if (this.allMatchingSelection || (!this.reconcileMode && this.selectedTransactions?.size > 0)) {
+            this.clearSelection();
         }
     }
 
+    /** Untick every row, and show it in the header box and the bulk toolbar. */
+    clearSelection() {
+        this.selectedTransactions.clear();
+        this.allMatchingSelection = null;
+        // Uncheck any selected rows in place. The select column is always
+        // visible, so a full reload is unnecessary — and a reload here used
+        // to desync the persistent header cell from regenerated rows,
+        // misaligning the table until the page was refreshed (#279).
+        document.querySelectorAll('.transaction-checkbox:checked').forEach(cb => { cb.checked = false; });
+        const selectAll = document.getElementById('select-all-transactions');
+        if (selectAll) { selectAll.checked = false; selectAll.indeterminate = false; }
+        this.updateBulkActionsState();
+        this.refreshSelectAllBanner();
+    }
+
     updateFilters() {
-        this.resetAllMatchingSelectionOnFilterChange();
+        this.resetSelectionOnFilterChange();
         // A multi-id drill-down ('7,8,9' — a parent plus its subcategories,
         // #317) is now displayed honestly: syncFilterControlsFromState()
         // selects a synthetic option whose value IS the full list (#361), so
@@ -815,7 +971,7 @@ export default class TransactionsModule {
     }
 
     clearFilters() {
-        this.resetAllMatchingSelectionOnFilterChange();
+        this.resetSelectionOnFilterChange();
         // Clearing is just syncing to an empty filter set — one enumeration
         // of the controls, and the flatpickr clears no longer fire a change
         // (and with it a fetch) per date field.
@@ -872,17 +1028,7 @@ export default class TransactionsModule {
 
         bulkPanel.style.display = 'none';
         bulkBtn.classList.remove('active');
-        this.selectedTransactions.clear();
-        this.allMatchingSelection = null;
-        // Uncheck any selected rows in place. The select column is always
-        // visible, so a full reload is unnecessary — and a reload here used
-        // to desync the persistent header cell from regenerated rows,
-        // misaligning the table until the page was refreshed (#279).
-        document.querySelectorAll('.transaction-checkbox:checked').forEach(cb => { cb.checked = false; });
-        const selectAll = document.getElementById('select-all-transactions');
-        if (selectAll) { selectAll.checked = false; selectAll.indeterminate = false; }
-        this.updateBulkActionsState();
-        this.refreshSelectAllBanner();
+        this.clearSelection();
     }
 
     toggleAllTransactionSelection(checked) {
@@ -1072,6 +1218,7 @@ export default class TransactionsModule {
         const bulkUnreconcileBtn = document.getElementById('bulk-unreconcile-btn');
         const bulkEditBtn = document.getElementById('bulk-edit-btn');
         const bulkTagsBtn = document.getElementById('bulk-tags-btn');
+        const bulkTransferBtn = document.getElementById('bulk-transfer-btn');
 
         if (selectedCountElement) {
             selectedCountElement.textContent = selectedCount;
@@ -1101,6 +1248,10 @@ export default class TransactionsModule {
 
         if (bulkTagsBtn) {
             bulkTagsBtn.disabled = disabled;
+        }
+
+        if (bulkTransferBtn) {
+            bulkTransferBtn.disabled = disabled;
         }
     }
 
@@ -1135,8 +1286,7 @@ export default class TransactionsModule {
 
             if (result.success > 0) {
                 showSuccess(n('budget', 'Successfully deleted %n transaction', 'Successfully deleted %n transactions', result.success));
-                this.selectedTransactions.clear();
-                this.allMatchingSelection = null;
+                this.clearSelection();
                 this.app.currentPage = 1;
                 this.app.loadTransactions();
             }
@@ -1170,8 +1320,7 @@ export default class TransactionsModule {
 
             if (result.success > 0) {
                 showSuccess(n('budget', 'Successfully reconciled %n transaction', 'Successfully reconciled %n transactions', result.success));
-                this.selectedTransactions.clear();
-                this.allMatchingSelection = null;
+                this.clearSelection();
                 this.app.currentPage = 1;
                 this.app.loadTransactions();
             }
@@ -1205,8 +1354,7 @@ export default class TransactionsModule {
 
             if (result.success > 0) {
                 showSuccess(n('budget', 'Successfully unreconciled %n transaction', 'Successfully unreconciled %n transactions', result.success));
-                this.selectedTransactions.clear();
-                this.allMatchingSelection = null;
+                this.clearSelection();
                 this.app.currentPage = 1;
                 this.app.loadTransactions();
             }
@@ -1300,8 +1448,7 @@ export default class TransactionsModule {
 
             if (result.success > 0) {
                 showSuccess(n('budget', 'Successfully updated %n transaction', 'Successfully updated %n transactions', result.success));
-                this.selectedTransactions.clear();
-                this.allMatchingSelection = null;
+                this.clearSelection();
                 this.app.currentPage = 1;
                 this.app.loadTransactions();
 
@@ -1316,6 +1463,115 @@ export default class TransactionsModule {
             console.error('Bulk edit failed:', error);
             showError(t('budget', 'Failed to update transactions'));
         }
+    }
+
+    /**
+     * Link as Transfer for the selection (#510): each row is linked to its
+     * other side in one account, or gets one created there.
+     */
+    showBulkTransferModal() {
+        const modal = document.getElementById('bulk-transfer-modal');
+        const select = document.getElementById('bulk-transfer-account');
+        if (this.selectedTransactions.size === 0 || !modal || !select) {
+            return;
+        }
+
+        document.getElementById('bulk-transfer-description').textContent = n(
+            'budget',
+            'Link %n selected transaction with its other side in another account, so it counts as a transfer and not as income or spending.',
+            'Link %n selected transactions with their other side in another account, so they count as transfers and not as income or spending.',
+            this.selectedTransactions.size
+        );
+        // Not the account the selected rows on this page are all in
+        const inAccounts = new Set((this.transactions || [])
+            .filter(tx => this.selectedTransactions.has(tx.id))
+            .map(tx => tx.accountId));
+        const candidates = openAccounts(this.accounts).filter(a => !(inAccounts.size === 1 && inAccounts.has(a.id)));
+        select.innerHTML = `<option value="">${t('budget', 'Choose an account')}</option>`
+            + candidates.map(a => `<option value="${a.id}">${dom.escapeHtml(a.name)}</option>`).join('');
+
+        const result = document.getElementById('bulk-transfer-result');
+        result.hidden = true;
+        result.replaceChildren();
+        document.getElementById('bulk-transfer-submit-btn').style.display = '';
+        document.getElementById('bulk-transfer-close-btn').textContent = t('budget', 'Cancel');
+        modal.style.display = 'flex';
+    }
+
+    async submitBulkTransfer() {
+        const targetAccountId = parseInt(document.getElementById('bulk-transfer-account').value);
+        if (!targetAccountId) {
+            showWarning(t('budget', 'Please choose the other account'));
+            return;
+        }
+        const window = parseInt(document.getElementById('bulk-transfer-window').value);
+        const createMissing = document.getElementById('bulk-transfer-mode').value === 'create';
+        const ids = Array.from(this.selectedTransactions);
+
+        const outcome = { linked: 0, created: 0, skipped: [] };
+        let failure = null;
+        for (let i = 0; i < ids.length; i += BULK_TRANSFER_CHUNK) {
+            try {
+                const part = await apiFetch('/apps/budget/api/transactions/bulk-transfer', {
+                    method: 'POST',
+                    body: {
+                        ids: ids.slice(i, i + BULK_TRANSFER_CHUNK),
+                        targetAccountId,
+                        createMissing,
+                        dateWindow: Number.isNaN(window) ? 3 : window,
+                    },
+                    errorMessage: t('budget', 'Failed to link the transactions'),
+                });
+                outcome.linked += part.linked;
+                outcome.created += part.created;
+                outcome.skipped.push(...part.skipped);
+            } catch (error) {
+                failure = error.message;
+                break;
+            }
+        }
+
+        if (outcome.linked + outcome.created > 0) {
+            this.clearSelection();
+            this.app.loadTransactions();
+        } else if (failure !== null) {
+            showError(failure);
+            return;
+        }
+        this.showBulkTransferResult(outcome, failure);
+    }
+
+    /** What happened, in the dialog: the counts, and the skipped rows by reason. */
+    showBulkTransferResult({ linked, created, skipped }, failure) {
+        const result = document.getElementById('bulk-transfer-result');
+        const line = (text) => {
+            const p = document.createElement('p');
+            p.textContent = text;
+            return p;
+        };
+        const reasons = new Map();
+        skipped.forEach(({ reason }) => reasons.set(reason, (reasons.get(reason) || 0) + 1));
+
+        result.replaceChildren(
+            line(n('budget', '%n linked to a transaction already there', '%n linked to transactions already there', linked)),
+            line(n('budget', '%n other side created', '%n other sides created', created)),
+            line(n('budget', '%n skipped', '%n skipped', skipped.length)),
+        );
+        if (reasons.size > 0) {
+            const list = document.createElement('ul');
+            reasons.forEach((count, reason) => {
+                const item = document.createElement('li');
+                item.textContent = `${reason}: ${count}`;
+                list.append(item);
+            });
+            result.append(list);
+        }
+        if (failure !== null) {
+            result.append(line(t('budget', 'It stopped before the end: {message}', { message: failure })));
+        }
+        result.hidden = false;
+        document.getElementById('bulk-transfer-submit-btn').style.display = 'none';
+        document.getElementById('bulk-transfer-close-btn').textContent = t('budget', 'Close');
     }
 
     /**
@@ -1429,7 +1685,8 @@ export default class TransactionsModule {
         removeContainer.innerHTML = renderList('bulk-tag-remove');
 
         if (unaffected) {
-            unaffected.textContent = options.unaffectedCount > 0
+            // Only tag sets belong to a category; global tags go on any row
+            unaffected.textContent = tagSets.length > 0 && options.unaffectedCount > 0
                 ? n(
                     'budget',
                     '%n selected transaction is in a category these tags do not cover.',
@@ -1490,8 +1747,7 @@ export default class TransactionsModule {
 
             if (result.success > 0) {
                 showSuccess(this.bulkTagSummary(result));
-                this.selectedTransactions.clear();
-                this.allMatchingSelection = null;
+                this.clearSelection();
                 this.app.currentPage = 1;
                 this.app.loadTransactions();
                 document.getElementById('bulk-tags-modal').style.display = 'none';
@@ -1661,6 +1917,9 @@ export default class TransactionsModule {
         bar.className = 'reconcile-session-bar';
         const diff = state.difference || 0;
         const balanced = state.isBalanced;
+        // In the account's currency: a BTC statement is 0.07500000 BTC, not
+        // £0.08 (#511)
+        const money = (amount) => this.formatCurrency(amount, state.currency);
         const adjustmentType = diff > 0 ? 'credit' : 'debit';
         // Before anything is ticked the "difference" is the whole account
         // history, so an adjustment for it would be nonsense - the button is
@@ -1674,37 +1933,53 @@ export default class TransactionsModule {
             <div class="reconcile-bar-stats">
                 <div class="stat">
                     <label>${t('budget', 'Statement balance')}</label>
-                    <span>${this.formatCurrency(state.session.statementBalance)}</span>
+                    <span>${money(state.session.statementBalance)}</span>
                 </div>
                 <div class="stat">
                     <label>${t('budget', 'Starting balance')}</label>
-                    <span title="${t('budget', 'Where the account stood before this statement: the balance at your last reconciliation, or — the first time — the account\u2019s opening balance plus anything already marked reconciled. Check it against your statement\u2019s opening balance.')}">${this.formatCurrency(state.session.startingBalance)}</span>
+                    <span title="${t('budget', 'Where the account stood before this statement: the balance at your last reconciliation, or — the first time — the account\u2019s opening balance plus anything already marked reconciled. Check it against your statement\u2019s opening balance.')}">${money(state.session.startingBalance)}</span>
                 </div>
                 <div class="stat">
                     <label>${t('budget', 'Ticked ({count})', { count: state.tickedCount || 0 })}</label>
-                    <span>${this.formatCurrency(state.tickedSum || 0)}</span>
+                    <span>${money(state.tickedSum || 0)}</span>
                 </div>
                 <div class="stat ${balanced ? 'balanced' : 'unbalanced'}">
                     <label>${t('budget', 'Difference')}</label>
-                    <span class="reconcile-difference">${this.formatCurrency(diff)}</span>
+                    <span class="reconcile-difference">${money(diff)}</span>
                 </div>
             </div>
             <div class="reconcile-bar-actions">
                 <button id="finish-reconcile-btn" class="primary" ${!balanced ? 'disabled' : ''}>${t('budget', 'Finish')}</button>
                 ${untickedCount > 0 ? `<button id="tick-all-reconcile-btn" class="secondary">${n('budget', 'Tick %n transaction up to {date}', 'Tick all %n transactions up to {date}', untickedCount, { date: this.formatDate(state.session.statementDate) })}</button>` : ''}
-                ${offerAdjustment ? `<button id="adjust-reconcile-btn" class="secondary">${t('budget', 'Create {amount} adjustment', { amount: this.formatCurrency(Math.abs(diff)) })}</button>` : ''}
+                ${offerAdjustment ? `<button id="adjust-reconcile-btn" class="secondary">${t('budget', 'Create {amount} adjustment', { amount: money(Math.abs(diff)) })}</button>` : ''}
                 <button id="leave-reconcile-btn" class="secondary" title="${t('budget', 'Keep the session and come back later')}">${t('budget', 'Leave')}</button>
                 <button id="cancel-reconcile-session-btn" class="secondary">${t('budget', 'Cancel session')}</button>
             </div>
         `;
         document.body.appendChild(bar);
+        this.reserveReconcileBarRoom();
+        if (!this._reconBarResize) {
+            this._reconBarResize = () => this.reserveReconcileBarRoom();
+            window.addEventListener('resize', this._reconBarResize);
+        }
 
         document.getElementById('finish-reconcile-btn').addEventListener('click', () => this.finishReconciliation());
         document.getElementById('adjust-reconcile-btn')?.addEventListener('click', () =>
             this.createReconciliationAdjustment(adjustmentType, Math.abs(diff)));
         document.getElementById('tick-all-reconcile-btn')?.addEventListener('click', () => this.tickAllUpToStatementDate());
-        document.getElementById('leave-reconcile-btn').addEventListener('click', () => this.exitReconcileMode());
+        document.getElementById('leave-reconcile-btn').addEventListener('click', () => this.leaveReconcileSession());
         document.getElementById('cancel-reconcile-session-btn').addEventListener('click', () => this.cancelReconcileSession());
+    }
+
+    /**
+     * The bar is fixed over the foot of the window and wraps onto a second
+     * line in a narrower one, so keep that much room under the list
+     * (#app-content-wrapper's padding in style.css): without it the last
+     * rows stayed under the bar and could not be ticked (#516).
+     */
+    reserveReconcileBarRoom() {
+        const bar = document.getElementById('reconcile-session-bar');
+        if (bar) document.body.style.setProperty('--reconcile-bar-height', `${bar.offsetHeight}px`);
     }
 
     /**
@@ -1760,7 +2035,7 @@ export default class TransactionsModule {
             this.reconcileSession.tickedCount = (this.reconcileSession.tickedCount || 0) + (ticked ? 1 : -1);
             this.reconcileSession.difference = this.reconcileSession.session.statementBalance
                 - (this.reconcileSession.session.startingBalance + this.reconcileSession.tickedSum);
-            this.reconcileSession.isBalanced = Math.abs(this.reconcileSession.difference) < 0.005;
+            this.reconcileSession.isBalanced = formatters.isReconcileBalanced(this.reconcileSession.difference, this.reconcileSession.currency);
             this.renderReconcileBar();
         }
 
@@ -1862,6 +2137,12 @@ export default class TransactionsModule {
         document.getElementById('dismiss-resume-banner-btn').addEventListener('click', () => banner.remove());
     }
 
+    /** The Leave button: a tick made just before it is still to be saved. */
+    async leaveReconcileSession() {
+        await this.flushReconcileTicks();
+        this.exitReconcileMode();
+    }
+
     /** Leave session mode without touching the session (resumable later). */
     exitReconcileMode() {
         this.reconcileMode = false;
@@ -1870,6 +2151,9 @@ export default class TransactionsModule {
         clearTimeout(this._reconFlushTimer);
 
         document.getElementById('reconcile-session-bar')?.remove();
+        window.removeEventListener('resize', this._reconBarResize);
+        this._reconBarResize = null;
+        document.body.style.removeProperty('--reconcile-bar-height');
         document.getElementById('reconcile-panel').style.display = 'none';
         document.getElementById('reconcile-mode-btn')?.classList.remove('active');
 
@@ -1955,7 +2239,7 @@ export default class TransactionsModule {
                     type: type,
                     amount: amount,
                     description: t('budget', 'Reconciliation Adjustment'),
-                    notes: t('budget', 'Adjustment to match statement balance of {amount}', { amount: this.formatCurrency(this.reconcileSession.session.statementBalance) })
+                    notes: t('budget', 'Adjustment to match statement balance of {amount}', { amount: this.formatCurrency(this.reconcileSession.session.statementBalance, this.reconcileSession.currency) })
                 },
                 errorMessage: t('budget', 'Failed to create adjustment'),
             });
@@ -2057,6 +2341,9 @@ export default class TransactionsModule {
             // The saved transaction being edited, wherever it was opened from
             // (an account's register, a link): the list's page may not hold it.
             this._formTransaction = transaction?.id ? transaction : null;
+            // The one a new transaction is copied from: what the form has no
+            // box for is taken from it on save
+            this._duplicateOf = transaction && !transaction.id ? transaction : null;
 
             const titleEl = document.getElementById('transaction-modal-title');
             if (titleEl) {
@@ -2101,8 +2388,17 @@ export default class TransactionsModule {
                 // it only writes into fields that are empty.
                 this.setupReceiptScan(false);
 
-                // Load tag selectors for this transaction
-                this.app.renderTransactionTagSelectors(transaction.categoryId, transaction.id);
+                // Load tag selectors for this transaction; a copy has the
+                // original's tags ticked, to be saved with it
+                const tagsShown = this._renderFormTags({ categoryId: transaction.categoryId });
+                if (this._duplicateOf?.tagIds?.length) {
+                    Promise.resolve(tagsShown).then(() => {
+                        if (this._duplicateOf !== transaction) return;
+                        document.querySelectorAll('#transaction-tags-container input[type="checkbox"]').forEach(box => {
+                            box.checked = transaction.tagIds.includes(parseInt(box.value, 10));
+                        });
+                    });
+                }
             } else {
                 // Clear form (new transaction mode)
                 document.getElementById('transaction-form').reset();
@@ -2139,19 +2435,13 @@ export default class TransactionsModule {
                 }
 
                 // Clear tag selectors
-                this.app.renderTransactionTagSelectors(null, null);
+                this._renderFormTags({ categoryId: null });
             }
 
             // Set up category change listener to update tag selectors
             const categorySelect = document.getElementById('transaction-category');
             if (categorySelect) {
-                // Remove old listener if exists
-                const oldListener = categorySelect.onchange;
-                categorySelect.onchange = () => {
-                    if (oldListener) oldListener();
-                    const transactionId = document.getElementById('transaction-id').value;
-                    this.app.renderTransactionTagSelectors(categorySelect.value || null, transactionId || null);
-                };
+                categorySelect.onchange = () => this._renderFormTags({ keepTicked: true });
             }
 
             // Set up transaction type change listener to show/hide transfer fields
@@ -2168,7 +2458,13 @@ export default class TransactionsModule {
                     if (isTransfer) this._checkCrossCurrencyTransfer();
                 };
 
-                typeSelect.onchange = handleTypeChange;
+                // A new type lists that type's categories (#497); not on the
+                // first call, as the saved row's own category is restored below
+                typeSelect.onchange = () => {
+                    handleTypeChange();
+                    this._refreshFormCategoryOptions();
+                    this._renderFormTags({ keepTicked: true });
+                };
                 handleTypeChange();
             }
 
@@ -2185,7 +2481,12 @@ export default class TransactionsModule {
             const accountPicker = document.getElementById('transaction-account');
             if (accountPicker && !this._categoryScopeBound) {
                 this._categoryScopeBound = true;
-                accountPicker.addEventListener('change', () => this._refreshFormCategoryOptions());
+                accountPicker.addEventListener('change', () => {
+                    this._refreshFormCategoryOptions();
+                    this._renderFormTags({ keepTicked: true });
+                });
+                document.getElementById('transfer-to-account')
+                    ?.addEventListener('change', () => this._renderFormTags({ keepTicked: true }));
             }
 
             // Set up inline split toggle
@@ -2239,6 +2540,11 @@ export default class TransactionsModule {
         if (marker) marker.hidden = !required;
     }
 
+    /** The decimal places of the form's account: 8 for bitcoin, 0 for yen. */
+    _formDecimals() {
+        return formatters.currencyDecimals(this._formAccount()?.currency, this.settings || {});
+    }
+
     /** The account picked in the transaction form, if any. */
     _formAccount() {
         const id = document.getElementById('transaction-account')?.value;
@@ -2246,8 +2552,34 @@ export default class TransactionsModule {
     }
 
     /**
+     * Offer the tags the form's transaction can take. Your own can't go on a
+     * row in an account someone shared with you. A saved row's boxes save at
+     * once, so the account it is stored in counts, not the one picked; a new
+     * transfer tags both its sides, so either account counts.
+     *
+     * @param {object} [options]
+     * @param {number|string|null} [options.categoryId] - The one picked, if omitted
+     * @param {boolean} [options.keepTicked] - See renderTransactionTagSelectors()
+     */
+    _renderFormTags({ categoryId = document.getElementById('transaction-category')?.value, keepTicked = false } = {}) {
+        const id = document.getElementById('transaction-id')?.value || null;
+        const accountIds = id
+            ? [this._formTransaction?.accountId]
+            : [document.getElementById('transaction-account')?.value];
+        if (!id && document.getElementById('transaction-type')?.value === 'transfer') {
+            accountIds.push(document.getElementById('transfer-to-account')?.value);
+        }
+        const shared = (this.accounts || []).some(a => a._shared && accountIds.some(accountId => String(accountId) === String(a.id)));
+        return this.app.renderTransactionTagSelectors(categoryId || null, id, { shared, keepTicked });
+    }
+
+    /**
      * Rebuild the form's category choices, and its split rows', for the
-     * account picked. A row in an account someone shared with you is filed
+     * account and type picked. An expense lists only expense categories and
+     * income only income ones (#497); a transfer lists them all, as before.
+     * A category of the other type is cleared when the type changes, but a
+     * saved row being opened keeps its own, whatever its type, so opening
+     * and saving it never drops it. A row in an account someone shared with you is filed
      * in their ledger, which only takes their categories: your own were
      * offered and then refused on save ("Category not found"). The category
      * the transaction already has is always kept, even one its owner didn't
@@ -2266,18 +2598,25 @@ export default class TransactionsModule {
             || select.selectedOptions?.[0]?.dataset.unavailable === '1';
         const current = recordCategoryId !== undefined ? String(recordCategoryId ?? '') : select.value;
         const scoped = usableCategories(this.categories, [account], [current]);
+        const type = document.getElementById('transaction-type')?.value;
+        // The saved row's own category stays listed while it keeps its type
+        const record = this._formTransaction;
+        const keepId = record && record.type === type ? record.categoryId : undefined;
         select.innerHTML = `<option value="">${t('budget', 'No category')}</option>`;
-        dom.populateCategorySelect(select, scoped ? categoryTreeOf(scoped) : (this.categoryTree || this.categories));
+        dom.populateCategorySelect(select, scoped ? categoryTreeOf(scoped) : (this.categoryTree || this.categories), {
+            typeFilter: categoryTypeFor(type) || undefined,
+            keepId,
+        });
         if (keepUnlisted) {
             // Only the saved row's own category can be kept unlisted
-            const record = this._formTransaction;
             const name = record && String(record.categoryId ?? '') === current ? record.categoryName : null;
             selectPossiblyUnavailable(select, current, name ? unavailableCategoryLabel(name) : null);
         } else {
             select.value = current;
+            // Not offered for this type: cleared rather than left blank-but-set
+            if (select.value !== current) select.value = '';
         }
 
-        const type = document.getElementById('transaction-type')?.value;
         document.querySelectorAll('#inline-splits-container .inline-split-category').forEach(splitSelect => {
             const value = splitSelect.value;
             const name = splitSelect.selectedOptions?.[0]?.dataset.categoryName || null;
@@ -2285,6 +2624,7 @@ export default class TransactionsModule {
                 + this.app.getCategoryOptions(value ? parseInt(value, 10) : null, type, account, name);
             splitSelect.value = value;
         });
+        this._refreshSplitTags();
     }
 
     /**
@@ -2421,7 +2761,8 @@ export default class TransactionsModule {
 
         if (transaction) {
             // Open modal with all data pre-filled but no ID, so save creates a new transaction
-            const duplicate = { ...transaction, id: null };
+            const tags = await this.app.tagSetsModule.loadTransactionTags(id);
+            const duplicate = { ...transaction, id: null, tagIds: (tags || []).map(tag => tag.id) };
             this.showTransactionModal(duplicate);
         }
     }
@@ -2727,6 +3068,7 @@ export default class TransactionsModule {
             }
             this.offerRememberItemCategory(el, select, plan.rows[index]);
         });
+        this._refreshSplitTags();
 
         this.refreshInlineSplitRows();
         this.recomputeRemainderRow();
@@ -3097,7 +3439,7 @@ export default class TransactionsModule {
         // Editing a reconciled transaction in a balance-affecting way breaks
         // past statement reconciliations — warn before proceeding
         if (id) {
-            const existing = this.transactions?.find(tx => tx.id === parseInt(id));
+            const existing = this._editedTransaction(id);
             if (existing?.reconciled) {
                 const balanceChanged = parseFloat(existing.amount) !== amount
                     || existing.type !== type
@@ -3145,7 +3487,8 @@ export default class TransactionsModule {
                         description,
                         vendor: vendor || null,
                         categoryId: categoryId ? parseInt(categoryId) : null,
-                        notes: notes || null
+                        notes: notes || null,
+                        excludedFromForecast
                     },
                     errorMessage: 'Failed to create transfer debit transaction',
                 });
@@ -3169,7 +3512,8 @@ export default class TransactionsModule {
                         description,
                         vendor: vendor || null,
                         categoryId: categoryId ? parseInt(categoryId) : null,
-                        notes: notes || null
+                        notes: notes || null,
+                        excludedFromForecast
                     },
                     errorMessage: 'Failed to create transfer credit transaction',
                 });
@@ -3187,6 +3531,9 @@ export default class TransactionsModule {
                     await this.app.tagSetsModule.saveTransactionTags(debitTransactionId, selectedTagIds);
                     await this.app.tagSetsModule.saveTransactionTags(creditTransactionId, selectedTagIds);
                 }
+
+                // The receipt goes with the money going out
+                await this._attachChosenReceipts(debitTransactionId);
 
                 // Success
                 showSuccess(t('budget', 'Transfer created successfully'));
@@ -3221,6 +3568,9 @@ export default class TransactionsModule {
             notes: notes || null,
             excludedFromForecast
         };
+        if (!id && this._duplicateOf?.reference) {
+            data.reference = this._duplicateOf.reference;
+        }
 
         // If splitting is on, validate the parts before we create/update anything
         // (otherwise the server rejects the splits and we'd be left with an
@@ -3278,23 +3628,8 @@ export default class TransactionsModule {
                 await this.saveInlineSplits(txId);
             }
 
-            // Receipts chosen before the transaction existed — a scanned
-            // photo, or ones picked by hand — are attached now that it has
-            // an id. Failing here must not fail the save: the transaction
-            // is already recorded, and a re-submit would duplicate it.
             if (txId) {
-                if (this._scannedReceiptFile) {
-                    this._pendingAttachments.push({
-                        kind: 'file',
-                        file: this._scannedReceiptFile,
-                        name: this._scannedReceiptFile.name,
-                    });
-                    this._scannedReceiptFile = null;
-                }
-                const failed = await this.flushPendingAttachments(txId);
-                if (failed > 0) {
-                    showWarning(t('budget', 'The transaction was saved, but {count} receipt(s) could not be attached', { count: failed }));
-                }
+                await this._attachChosenReceipts(txId);
             }
 
             showSuccess(id ? t('budget', 'Transaction updated') : t('budget', 'Transaction created'));
@@ -3312,6 +3647,27 @@ export default class TransactionsModule {
         } catch (error) {
             console.error('Failed to save transaction:', error);
             showError(error.message || t('budget', 'Failed to save transaction'));
+        }
+    }
+
+    /**
+     * Receipts chosen before the transaction existed — a scanned photo, or
+     * ones picked by hand — are attached now that it has an id. Failing here
+     * must not fail the save: the transaction is already recorded, and a
+     * re-submit would duplicate it.
+     */
+    async _attachChosenReceipts(txId) {
+        if (this._scannedReceiptFile) {
+            this._pendingAttachments.push({
+                kind: 'file',
+                file: this._scannedReceiptFile,
+                name: this._scannedReceiptFile.name,
+            });
+            this._scannedReceiptFile = null;
+        }
+        const failed = await this.flushPendingAttachments(txId);
+        if (failed > 0) {
+            showWarning(t('budget', 'The transaction was saved, but {count} receipt(s) could not be attached', { count: failed }));
         }
     }
 
@@ -3350,6 +3706,7 @@ export default class TransactionsModule {
 
         // Reset state
         toggle.checked = false;
+        this._splitTagLists = null;
         this.hideInlineSplits();
 
         if (splitToggleGroup) {
@@ -3514,9 +3871,52 @@ export default class TransactionsModule {
         });
 
         container.appendChild(row);
+        this._addSplitTagField(row, existingSplit);
         if (!defer) {
             this.refreshInlineSplitRows();
         }
+    }
+
+    /**
+     * The part's own tags, under its row (#515).
+     *
+     * @param {HTMLElement} row
+     * @param {object|null} part - The stored part, if the row shows one
+     */
+    _addSplitTagField(row, part) {
+        // Every row offers much the same tags: asked for once per form
+        const lists = this._splitTagLists ??= new Map();
+        const load = (url) => {
+            if (!lists.has(url)) {
+                lists.set(url, apiFetch(url).then(list => (Array.isArray(list) ? list : null)).catch((error) => {
+                    console.error('Failed to load tags:', error);
+                    lists.delete(url);
+                    return null;
+                }));
+            }
+            return lists.get(url);
+        };
+        const select = row.querySelector('.inline-split-category');
+
+        row.dataset.splitId = part?.id ?? '';
+        row.splitTags = new SplitTagField(row, {
+            part,
+            context: () => ({
+                categoryId: parseInt(select.value, 10) || null,
+                shared: !!this._formAccount()?._shared,
+            }),
+            globalTags: () => load('/apps/budget/api/tags/global'),
+            // The tag sets of a category its owner didn't share are refused
+            tagSets: (categoryId) => (!this.categories?.length || this.categories.some(c => c.id === categoryId)
+                ? load(`/apps/budget/api/tag-sets?categoryId=${categoryId}`)
+                : Promise.resolve([])),
+        });
+        select.addEventListener('change', () => row.splitTags.refresh());
+    }
+
+    /** Offer every split row the tags its category and account take now. */
+    _refreshSplitTags() {
+        document.querySelectorAll('#inline-splits-container .split-row').forEach(row => row.splitTags?.refresh());
     }
 
     updateInlineSplitRemaining() {
@@ -3529,10 +3929,11 @@ export default class TransactionsModule {
         const remaining = totalAmount - allocated;
         const el = document.getElementById('inline-split-remaining');
         if (el) {
-            const balanced = Math.abs(remaining) < 0.01;
+            const decimals = this._formDecimals();
+            const balanced = roundMoney(remaining, decimals) === 0;
             el.textContent = balanced
                 ? t('budget', 'Fully allocated')
-                : t('budget', 'Remaining: {amount}', { amount: remaining.toFixed(2) });
+                : t('budget', 'Remaining: {amount}', { amount: remaining.toFixed(decimals) });
             // A readable green when balanced (the theme's success green was too
             // dark on the dark background), and the app's standard negative-amount
             // red while there's still an amount left to allocate.
@@ -3580,7 +3981,8 @@ export default class TransactionsModule {
             rows.slice(0, -1).forEach(r => {
                 sumOthers += parseFloat(r.querySelector('.inline-split-amount')?.value) || 0;
             });
-            const remainder = Math.round((totalAmount - sumOthers) * 100) / 100;
+            const decimals = this._formDecimals();
+            const remainder = roundMoney(totalAmount - sumOthers, decimals);
             // Normally a negative remainder means the user has over-allocated
             // by hand, and clamping to 0.00 keeps "Remaining: -5.00" as the
             // signal that something is wrong. But a receipt with a savings
@@ -3588,8 +3990,8 @@ export default class TransactionsModule {
             // than what was paid — so the clamp is lifted only for that case,
             // rather than changing what manual over-allocation looks like.
             lastInput.value = (remainder > 0 || this._allowNegativeRemainder)
-                ? remainder.toFixed(2)
-                : '0.00';
+                ? remainder.toFixed(decimals)
+                : (0).toFixed(decimals);
         }
         this.updateInlineSplitRemaining();
     }
@@ -3601,6 +4003,7 @@ export default class TransactionsModule {
      * @return {{ok: boolean, message?: string}}
      */
     validateInlineSplits() {
+        const decimals = this._formDecimals();
         const total = parseFloat(document.getElementById('transaction-amount')?.value) || 0;
         // Keep every part that carries a figure, including negative ones: a
         // receipt's savings line is a real part of the split, and dropping it
@@ -3611,16 +4014,16 @@ export default class TransactionsModule {
             document.querySelectorAll('#inline-splits-container .split-row .inline-split-amount')
         )
             .map(i => parseFloat(i.value))
-            .filter(a => Number.isFinite(a) && Math.abs(a) >= 0.005);
+            .filter(a => roundMoney(a, decimals) !== 0);
 
         if (amounts.length < 2) {
             return { ok: false, message: t('budget', 'A split needs at least two parts with an amount.') };
         }
-        const sum = Math.round(amounts.reduce((a, b) => a + b, 0) * 100) / 100;
-        if (Math.abs(sum - total) >= 0.01) {
+        const sum = amounts.reduce((a, b) => a + b, 0);
+        if (roundMoney(sum - total, decimals) !== 0) {
             return {
                 ok: false,
-                message: t('budget', 'Split amounts must add up to the transaction total ({total}).', { total: total.toFixed(2) }),
+                message: t('budget', 'Split amounts must add up to the transaction total ({total}).', { total: total.toFixed(decimals) }),
             };
         }
         return { ok: true };
@@ -3664,16 +4067,21 @@ export default class TransactionsModule {
     }
 
     async saveInlineSplits(transactionId) {
-        const rows = document.querySelectorAll('#inline-splits-container .split-row');
-        const splits = Array.from(rows).map(row => ({
+        const rows = Array.from(document.querySelectorAll('#inline-splits-container .split-row'));
+        // A category picked just before saving may still drop tags
+        await Promise.all(rows.map(row => row.splitTags?.ready));
+        const splits = rows.map(row => ({
+            // Which stored part this is, so the server can tell what changed
+            ...(row.dataset.splitId ? { id: parseInt(row.dataset.splitId, 10) } : {}),
             amount: parseFloat(row.querySelector('.inline-split-amount')?.value),
             categoryId: parseInt(row.querySelector('.inline-split-category')?.value) || null,
             description: row.querySelector('.inline-split-description')?.value?.trim() || null,
+            tagIds: row.splitTags?.tagIds ?? [],
         }))
             // Negative parts count: a receipt's savings line is one. Dropping
             // it left the rest summing higher than the total, so the server
             // refused the whole set. Blank and zero rows are still ignored.
-            .filter(s => Number.isFinite(s.amount) && Math.abs(s.amount) >= 0.005);
+            .filter(s => roundMoney(s.amount, this._formDecimals()) !== 0);
 
         if (splits.length < 2) return;
 
@@ -3697,7 +4105,9 @@ export default class TransactionsModule {
     }
 
     async deleteTransaction(id) {
-        const transaction = this.transactions.find(tx => tx.id === id);
+        // An account's own page may show a row the list's page doesn't hold
+        const transaction = this.transactions.find(tx => tx.id === id)
+            || this.app.accountsModule?.accountTransactions?.find(tx => tx.id === id);
         let message = t('budget', 'Are you sure you want to delete this transaction?');
 
         if (transaction) {
@@ -3730,6 +4140,10 @@ export default class TransactionsModule {
 
         if (transaction?.pensionContribId) {
             message += '\n\n' + t('budget', 'This transaction funds a pension contribution. Deleting it will unlink it from that contribution (the contribution itself is kept).');
+        }
+
+        if (transaction?.investTxId) {
+            message += '\n\n' + t('budget', 'This transaction belongs to an investment. Deleting it leaves the investment as it is, without its cash side.');
         }
 
         if (!await confirmDialog(message, { destructive: true })) {
@@ -3921,7 +4335,7 @@ export default class TransactionsModule {
                 const destInput = document.getElementById('transfer-dest-amount');
                 // Only auto-fill if user hasn't manually edited it
                 if (destInput && !destInput.dataset.userEdited) {
-                    destInput.value = data.convertedAmount;
+                    destInput.value = data.convertedAmount ?? '';
                 }
             }
         } catch (e) {
@@ -4381,6 +4795,9 @@ export default class TransactionsModule {
         resultsEl.style.display = 'none';
         emptyEl.style.display = 'none';
         if (confirmBtn) confirmBtn.style.display = 'none';
+        // The last scan put its button away
+        const scanBtn = document.getElementById('start-scan-btn');
+        if (scanBtn) scanBtn.style.display = '';
         document.getElementById('auto-matched-section').style.display = 'none';
         document.getElementById('needs-review-section').style.display = 'none';
         document.getElementById('auto-matched-list').innerHTML = '';
@@ -4434,7 +4851,7 @@ export default class TransactionsModule {
         const configEl = document.getElementById('bulk-match-config');
         const loadingEl = document.getElementById('bulk-match-loading');
 
-        const dateWindow = parseInt(document.getElementById('match-date-window').value) || 3;
+        const dateWindow = parseInt(document.getElementById('match-date-window').value, 10);
         const mode = document.querySelector('input[name="match-mode"]:checked')?.value || 'auto';
 
         // Hide config and scan button, show loading
@@ -4517,6 +4934,9 @@ export default class TransactionsModule {
         // Render auto-linked pairs (with undo buttons)
         if (autoLinkedCount > 0) {
             autoMatchedSection.style.display = 'block';
+            // "Review all matches" words these its own way
+            autoMatchedSection.querySelector('h4').textContent = t('budget', 'Auto-Matched Pairs');
+            autoMatchedSection.querySelector('.section-hint').textContent = t('budget', 'These transactions were automatically linked. Click Undo to unlink a pair.');
             autoMatchedList.innerHTML = singleMatches.map(c => this.renderAutoMatchedPair({
                 transaction: c.transaction,
                 linkedTo: c.matches[0]
@@ -5043,8 +5463,15 @@ export default class TransactionsModule {
             categoryData = this.categories;
         }
 
-        // Build flat list of categories for search
-        const flatCategories = categoryData ? this.getFlatCategoryList(categoryData) : [];
+        // Build flat list of categories for search: those of the row's type
+        // (#497), plus the row's own whatever its type. A linked transfer
+        // keeps them all, as before (both sides carry one category, #494).
+        const categoryType = transaction && transaction.linkedTransactionId == null
+            ? categoryTypeFor(transaction.type)
+            : null;
+        const flatCategories = (categoryData ? this.getFlatCategoryList(categoryData) : [])
+            .filter(c => !categoryType || !c.type || c.type === categoryType
+                || String(c.id) === String(currentCategoryId ?? ''));
 
         // Set current category name as value (one not shared with you is
         // kept as it is, named as the row came, as the cell shows it; only a
@@ -5625,12 +6052,14 @@ export default class TransactionsModule {
             });
             Object.assign(transaction, result);
 
-            if (field === 'accountId') {
+            if (['amount', 'date', 'accountId'].includes(field)) {
+                // The balances down the list and its total change with it
                 await this.app.loadAccounts();
+                await this.app.loadTransactions();
+            } else {
+                this.app.renderEnhancedTransactionsTable();
+                this.app.applyColumnVisibility();
             }
-
-            this.app.renderEnhancedTransactionsTable();
-            this.app.applyColumnVisibility();
             showSuccess(t('budget', 'Transaction updated'));
         } catch (error) {
             console.error('Failed to save inline edit:', error);
@@ -5663,7 +6092,7 @@ export default class TransactionsModule {
         let result = [];
 
         for (const cat of cats) {
-            result.push({ id: cat.id, name: cat.name, prefix });
+            result.push({ id: cat.id, name: cat.name, type: cat.type, prefix });
             if (cat.children && cat.children.length > 0) {
                 result = result.concat(this.getFlatCategoryList(cat.children, prefix + '  '));
             }

@@ -279,6 +279,11 @@ class ReportAggregatorTest extends TestCase {
 
 		$this->assertEqualsWithDelta(590.00, $result['totals']['totalIncome'], 0.01);
 		$this->assertEqualsWithDelta(150.00, $result['totals']['totalExpenses'], 0.01);
+		// The account's own row says the same
+		$this->assertEqualsWithDelta(590.00, $result['accounts'][0]['income'], 0.01);
+		$this->assertEqualsWithDelta(150.00, $result['accounts'][0]['expenses'], 0.01);
+		$this->assertEqualsWithDelta(440.00, $result['accounts'][0]['net'], 0.01);
+		$this->assertSame('checking', $result['accounts'][0]['type']);
 	}
 
 	public function testExcludedCategoryDeductionMultiCurrency(): void {

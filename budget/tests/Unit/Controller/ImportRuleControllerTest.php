@@ -860,4 +860,14 @@ class ImportRuleControllerTest extends TestCase {
 		$this->assertSame(Http::STATUS_OK, $response->getStatus());
 		$this->assertTrue($response->getData()['valid']);
 	}
+
+	// A builder rule has no pattern; NULL in its column failed the whole save
+	public function testUpdateKeepsAnEmptyPatternAString(): void {
+		$this->validationService->method('validatePattern')->willReturn(['valid' => true, 'sanitized' => null]);
+		$this->service->expects($this->once())->method('update')
+			->with(1, $this->anything(), $this->callback(fn (array $updates) => $updates['pattern'] === ''))
+			->willReturn($this->createMock(ImportRule::class));
+
+		$this->assertSame(Http::STATUS_OK, $this->controller->update(1, pattern: '')->getStatus());
+	}
 }

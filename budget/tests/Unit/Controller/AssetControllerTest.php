@@ -570,4 +570,16 @@ class AssetControllerTest extends TestCase {
 		$this->expectException(\TypeError::class);
 		$controller->index();
 	}
+
+	public function testUpdateTellsAnEmptiedFieldFromOneNotSent(): void {
+		$this->mockInput(json_encode(['description' => null, 'purchaseDate' => '', 'annualChangeRate' => 0]));
+		$this->service->expects($this->once())->method('update')
+			->willReturnCallback(function (...$args) {
+				$this->assertSame(0.0, $args[9], 'zero is a rate');
+				$this->assertSame(['description', 'purchaseDate'], $args[10]);
+				return $this->createMock(Asset::class);
+			});
+
+		$this->assertSame(Http::STATUS_OK, $this->controller->update(1)->getStatus());
+	}
 }

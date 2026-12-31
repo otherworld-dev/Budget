@@ -1677,7 +1677,7 @@ class BillController extends Controller {
 			return null;
 		}
 		$decimals = Currency::decimalsFor($data['account']['currency'] ?? null);
-		$row = [$this->l->t('Projected balance'), number_format((float)$data['account']['balance'], $decimals), ''];
+		$row = [$this->l->t('Projected balance'), number_format((float)($data['account']['openingBalance'] ?? $data['account']['balance']), $decimals), ''];
 		for ($m = 1; $m <= 12; $m++) {
 			$left = $data['projectedBalance'][$m] ?? null;
 			$row[] = $left === null ? '' : number_format((float)$left, $decimals);

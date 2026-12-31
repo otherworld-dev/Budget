@@ -41,6 +41,7 @@ class PensionLegQueries {
 			->andWhere($qb->expr()->isNotNull('import_id'))
 			->andWhere($qb->expr()->neq('import_id', $qb->createNamedParameter('')))
 			->andWhere($qb->expr()->isNull('pension_contrib_id'))
+			->andWhere($qb->expr()->isNull('invest_tx_id'))
 			->andWhere($qb->expr()->isNull('linked_transaction_id'))
 			->andWhere($qb->expr()->orX(
 				$qb->expr()->isNull('bill_id'),

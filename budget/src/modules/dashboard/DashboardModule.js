@@ -23,6 +23,7 @@ import { apiFetch, ApiError } from '../../utils/api.js';
 import { isClosedAccount } from '../../utils/accounts.js';
 import { isLiabilityType } from '../../utils/helpers.js';
 import { semanticColour } from '../../utils/amountColours.js';
+import { splitPartText } from '../../utils/tags.js';
 import { hiddenCategoryBranch, withoutHiddenCategories, categoryPickerRows } from '../../utils/categoryVisibility.js';
 import { rowCategoryName } from '../transactions/transactionRow.js';
 import { loadRunway, resetRunway, renderRunwayTile, openRunwaySetup, setRunwayContext, RUNWAY_TILE_KEYS } from './runway/RunwayTiles.js';
@@ -221,7 +222,7 @@ export default class DashboardModule {
             };
 
             // Load all dashboard data in parallel for better performance
-            const [summary, previousSummary, trendData, transactions, billsRaw, budgetDataRaw, goalsRaw, pensionRaw, assetRaw, netWorthRaw, alertsRaw, debtSummary, assetValueHistory] = await Promise.all([
+            const [summary, previousSummary, trendData, transactions, billsRaw, budgetDataRaw, goalsRaw, pensionRaw, assetRaw, netWorthRaw, alertsRaw, debtSummary, assetValueHistory, investmentRaw] = await Promise.all([
                 // Current budget cycle summary for hero stats
                 apiFetch(`/apps/budget/api/reports/summary?startDate=${periodStart}&endDate=${periodEnd}&_=${cacheBuster}`).catch(orEmpty({})),
                 // The same days of the cycle before, for the hero tiles' "vs last month"
@@ -237,7 +238,8 @@ export default class DashboardModule {
                 apiFetch('/apps/budget/api/net-worth/snapshots?days=30').catch(() => null),
                 apiFetch('/apps/budget/api/alerts').catch(() => null),
                 apiFetch('/apps/budget/api/debts/summary').catch(() => null),
-                apiFetch('/apps/budget/api/assets/value-history?days=30').catch(() => null)
+                apiFetch('/apps/budget/api/assets/value-history?days=30').catch(() => null),
+                apiFetch('/apps/budget/api/investments/summary').catch(() => null)
             ]);
 
             const bills = billsRaw ?? [];
@@ -250,7 +252,7 @@ export default class DashboardModule {
 
             // Update Hero Section (current month data)
             summary.previousTotals = previousSummary.totals || null;
-            this.updateDashboardHero(summary, pensionSummary, assetSummary);
+            this.updateDashboardHero(summary, pensionSummary, assetSummary, investmentRaw ?? {});
             this.updateHeroPeriodHints(budgetStartDay > 1 ? currentPeriod.label : null);
 
             // Reveal hero section after data is loaded
@@ -312,7 +314,7 @@ export default class DashboardModule {
 
             // Phase 1: Update New Widget Tiles (use existing data)
             if (trendData.spending) {
-                this.updateTopCategoriesWidget(trendData.spending);
+                this.updateTopCategoriesWidget(trendData.spending, trendData.currency);
                 this.widgetDataLoaded.topCategories = true;
             }
             this.updateAccountPerformanceWidget(summary.accounts || []);
@@ -328,10 +330,10 @@ export default class DashboardModule {
 
             // Update Charts (using 6-month trend data)
             if (trendData.spending) {
-                this.updateSpendingChart(trendData.spending, 'spendingChart', { dateFrom: sixMonthsAgo, dateTo: endOfMonth });
+                this.updateSpendingChart(trendData.spending, 'spendingChart', { dateFrom: sixMonthsAgo, dateTo: endOfMonth }, trendData.currency);
             }
             if (trendData.trends) {
-                this.updateTrendChart(trendData.trends);
+                this.updateTrendChart(trendData.trends, 'trendChart', trendData.currency);
             }
 
             // Update Net Worth History Chart
@@ -364,6 +366,8 @@ export default class DashboardModule {
 
             // Create DOM for any saved duplicate instances
             this.createSavedInstances();
+            // The other tiles got theirs when the lock state was applied
+            if (!this.dashboardLocked) this.addTileControls();
 
             // Initialize Gridstack for dashboard layout
             this.initGridstack();
@@ -395,20 +399,24 @@ export default class DashboardModule {
     // Hero Tile Updates
     // ===========================
 
-    updateDashboardHero(summary, pensionSummary = {}, assetSummary = {}) {
+    updateDashboardHero(summary, pensionSummary = {}, assetSummary = {}, investmentSummary = {}) {
         const totals = summary.totals || {};
-        const currency = summary.baseCurrency || this.getPrimaryCurrency();
+        // The accounts' money is in the currency they share, or the base
+        // currency; pensions, assets and investments are in the base currency
+        const baseCurrency = summary.baseCurrency || this.getPrimaryCurrency();
+        const currency = summary.currency || baseCurrency;
 
         // Show conversion indicator if multi-currency conversion was applied
         this.updateConversionIndicator(summary);
 
-        // Net Worth (accounts + pensions + assets)
+        // Net Worth (accounts + pensions + assets + investments)
         const netWorthEl = document.getElementById('hero-net-worth-value');
         if (netWorthEl) {
-            const netWorth = (totals.currentBalance || 0)
-                + (pensionSummary.totalPensionWorth || 0)
-                + (assetSummary.totalAssetWorth || 0);
-            netWorthEl.textContent = this.formatCurrency(netWorth, currency);
+            const otherWorth = (pensionSummary.totalPensionWorth || 0)
+                + (assetSummary.totalAssetWorth || 0)
+                + (investmentSummary.totalInvestmentWorth || 0);
+            const netWorth = (totals.currentBalance || 0) + otherWorth;
+            netWorthEl.textContent = this.formatCurrency(netWorth, otherWorth ? baseCurrency : currency);
             netWorthEl.className = `hero-value ${netWorth >= 0 ? '' : 'expenses'}`;
         }
 
@@ -576,7 +584,7 @@ export default class DashboardModule {
         const expenses = summary.totals.totalExpenses || 0;
         const cashFlow = income - expenses;
 
-        el.textContent = this.formatCurrency(cashFlow, summary.baseCurrency || this.getPrimaryCurrency());
+        el.textContent = this.formatCurrency(cashFlow, summary.currency || summary.baseCurrency || this.getPrimaryCurrency());
         el.className = `hero-value ${cashFlow >= 0 ? 'income' : 'expenses'}`;
 
         const changeEl = document.getElementById('hero-cash-flow-change');
@@ -1058,7 +1066,8 @@ export default class DashboardModule {
             return;
         }
 
-        const alertCount = Array.isArray(budgetAlerts) ? budgetAlerts.length : 0;
+        // A combined budget's alert is over categories counted already (#503)
+        const alertCount = Array.isArray(budgetAlerts) ? budgetAlerts.filter(a => !a.combinedBudgetId).length : 0;
         const onTrack = Math.max(totalBudgets - alertCount, 0);
         const healthScore = (onTrack / totalBudgets * 100);
 
@@ -1410,7 +1419,7 @@ export default class DashboardModule {
                 distinct.slice(0, MAX_SPLIT_CATEGORY_DOTS).map(part => dot(colorFor(part.categoryId))).join(''),
                 distinct.map(part => dom.escapeHtml(part.categoryName || uncategorized)).join(' / '),
                 parts.map(part => dom.escapeHtml(
-                    (part.categoryName || uncategorized) + ': ' + this.formatCurrency(part.amount)
+                    splitPartText(part, this.formatCurrency(part.amount), uncategorized)
                 )).join('&#10;')
             );
         }
@@ -1472,7 +1481,7 @@ export default class DashboardModule {
                         </div>
                     </div>
                     <div class="recent-transaction-amount ${isCredit ? 'credit' : 'debit'}">
-                        ${isCredit ? '+' : '-'}${this.formatCurrency(amount)}
+                        ${isCredit ? '+' : '-'}${this.formatCurrency(amount, tx.accountCurrency)}
                     </div>
                 </div>
             `;
@@ -1796,7 +1805,7 @@ export default class DashboardModule {
             const statsEl = document.getElementById('debt-chart-widget-stats');
             if (statsEl) {
                 const totalDebt = plan.debts.reduce((sum, d) => sum + (parseFloat(d.originalBalance) || 0), 0);
-                const payoffDate = plan.payoffDate ? new Date(plan.payoffDate).toLocaleDateString(formatters.userLocale(), { month: 'short', year: 'numeric' }) : 'N/A';
+                const payoffDate = plan.payoffDate ? formatters.parseLocalDate(plan.payoffDate).toLocaleDateString(formatters.userLocale(), { month: 'short', year: 'numeric' }) : 'N/A';
                 statsEl.innerHTML = `
                     <div style="flex:1;"><div style="font-size:10px;color:var(--color-text-maxcontrast);">${t('budget', 'Total Debt')}</div><div style="font-size:14px;font-weight:bold;color:var(--color-error);">${this.formatCurrency(totalDebt)}</div></div>
                     <div style="flex:1;"><div style="font-size:10px;color:var(--color-text-maxcontrast);">${t('budget', 'Debt Free')}</div><div style="font-size:14px;font-weight:bold;color:var(--color-success);">${payoffDate}</div></div>
@@ -1806,7 +1815,7 @@ export default class DashboardModule {
             // End date label
             const endEl = document.getElementById('debt-chart-widget-end');
             if (endEl && plan.payoffDate) {
-                endEl.textContent = new Date(plan.payoffDate).toLocaleDateString(formatters.userLocale(), { year: 'numeric' });
+                endEl.textContent = formatters.parseLocalDate(plan.payoffDate).toLocaleDateString(formatters.userLocale(), { year: 'numeric' });
             }
 
             // Mini sparkline chart
@@ -1869,7 +1878,8 @@ export default class DashboardModule {
             }
 
             // Progress bar
-            const currentDebt = Math.abs(summary.totalBalance || 0);
+            // An active scenario may cover only some of the debts
+            const currentDebt = progress.hasActiveScenario ? progress.actualBalance : Math.abs(summary.totalBalance || 0);
             const originalDebt = progress.hasActiveScenario ? progress.originalTotalDebt : currentDebt;
             const paidOff = originalDebt > 0 ? Math.max(0, Math.min(100, ((originalDebt - currentDebt) / originalDebt) * 100)) : 0;
 
@@ -1897,7 +1907,7 @@ export default class DashboardModule {
                     if (nextDebt && nextNameEl) {
                         nextNameEl.textContent = nextDebt.name;
                         const payoffDate = new Date();
-                        payoffDate.setMonth(payoffDate.getMonth() + nextDebt.payoffMonth);
+                        formatters.shiftMonthsClamped(payoffDate, nextDebt.payoffMonth);
                         if (nextDateEl) nextDateEl.textContent = payoffDate.toLocaleDateString(formatters.userLocale(), { month: 'short', year: 'numeric' });
                     }
                 }
@@ -2138,7 +2148,7 @@ export default class DashboardModule {
                 url += '&excludeShared=1';
             }
             const data = await apiFetch(url, { errorMessage: 'Failed to fetch spending data' });
-            this.updateTopCategoriesWidget(this._categorySpendingRows(data.data || []));
+            this.updateTopCategoriesWidget(this._categorySpendingRows(data.data || []), data.currency);
         } catch (error) {
             console.error('Failed to refresh top categories:', error);
         }
@@ -2338,7 +2348,7 @@ export default class DashboardModule {
     }
 
     // Phase 1: New Widget Tiles
-    updateTopCategoriesWidget(spending) {
+    updateTopCategoriesWidget(spending, currency = null) {
         const container = document.getElementById('top-categories-list');
         if (!container) return;
 
@@ -2381,7 +2391,7 @@ export default class DashboardModule {
                 <div class="top-category-item">
                     <span class="category-dot" style="background: ${color}"></span>
                     <span class="category-name">${dom.escapeHtml(name)}</span>
-                    <span class="category-amount">${this.formatCurrency(Math.abs(amount))}</span>
+                    <span class="category-amount">${this.formatCurrency(Math.abs(amount), currency)}</span>
                 </div>
             `;
         }).join('');
@@ -2396,12 +2406,9 @@ export default class DashboardModule {
             return;
         }
 
-        // Calculate balance changes (this would ideally use historical data, but we'll use current balance as proxy)
+        // What came in less what went out this month, in the account's currency
         const accountsWithPerformance = accounts
-            .map(acc => ({
-                ...acc,
-                changeAmount: acc.balance || 0  // In future, this could be balance - previousBalance
-            }))
+            .map(acc => ({ ...acc, changeAmount: acc.net || 0 }))
             .sort((a, b) => Math.abs(b.changeAmount) - Math.abs(a.changeAmount))
             .slice(0, 5);
 
@@ -2411,9 +2418,9 @@ export default class DashboardModule {
             return `
                 <div class="account-performance-item">
                     <div class="account-name">${dom.escapeHtml(account.name)}</div>
-                    <div class="account-balance">${this.formatCurrency(account.balance || 0)}</div>
+                    <div class="account-balance">${this.formatCurrency(account.balance || 0, account.currency)}</div>
                     <div class="account-change ${isPositive ? 'positive' : 'negative'}">
-                        ${isPositive ? '↑' : '↓'} ${this.formatCurrency(Math.abs(change))}
+                        ${isPositive ? '↑' : '↓'} ${this.formatCurrency(Math.abs(change), account.currency)}
                     </div>
                 </div>
             `;
@@ -2515,23 +2522,29 @@ export default class DashboardModule {
                 acc[type] = { count: 0, total: 0 };
             }
             acc[type].count++;
-            acc[type].total += (account.balance || 0);
+            // Another currency's balance comes converted as well
+            acc[type].total += (account.convertedBalance ?? account.balance ?? 0);
             return acc;
         }, {});
 
         const typeLabels = {
             'checking': t('budget', 'Checking'),
             'savings': t('budget', 'Savings'),
-            'credit': t('budget', 'Credit Cards'),
+            'cash': t('budget', 'Cash'),
+            'credit_card': t('budget', 'Credit Cards'),
             'investment': t('budget', 'Investments'),
             'loan': t('budget', 'Loans'),
+            'mortgage': t('budget', 'Mortgage'),
+            'line_of_credit': t('budget', 'Line of Credit'),
+            'cryptocurrency': t('budget', 'Cryptocurrency'),
+            'money_market': t('budget', 'Money Market'),
             'Other': t('budget', 'Other')
         };
 
         container.innerHTML = Object.entries(breakdown).map(([type, data]) => `
             <div class="payment-method-item">
                 <div class="payment-method-header">
-                    <span class="payment-method-name">${typeLabels[type] || type}</span>
+                    <span class="payment-method-name">${typeLabels[type] || dom.escapeHtml(type)}</span>
                     <span class="payment-method-count">${n('budget', '%n account', '%n accounts', data.count)}</span>
                 </div>
                 <div class="payment-method-total">${this.formatCurrency(data.total)}</div>
@@ -2548,24 +2561,20 @@ export default class DashboardModule {
             return;
         }
 
-        // In a real implementation, this would track unreconciled transactions
-        // For now, show account status
-        const accountsToReconcile = accounts.map(acc => ({
-            name: acc.name,
-            unreconciledCount: 0,  // Would be fetched from API
-            lastReconciled: null    // Would be fetched from API
-        })).filter(_a => true);  // Would filter to only show accounts needing reconciliation
+        // The summary doesn't say when an account was last reconciled; the
+        // account list does. The longest ago comes first, never before that.
+        const known = new Map((this.accounts || []).map(acc => [Number(acc.id), acc.lastReconciled || '']));
+        const byAge = accounts
+            .map(acc => ({ name: acc.name, lastReconciled: known.get(Number(acc.id)) || '' }))
+            .sort((a, b) => a.lastReconciled.localeCompare(b.lastReconciled));
 
-        if (accountsToReconcile.length === 0) {
-            container.innerHTML = `<div class="empty-state-small">${t('budget', 'All accounts reconciled')}</div>`;
-            return;
-        }
-
-        container.innerHTML = accountsToReconcile.slice(0, 5).map(account => `
+        container.innerHTML = byAge.slice(0, 5).map(account => `
             <div class="reconciliation-item">
                 <div class="reconciliation-name">${dom.escapeHtml(account.name)}</div>
                 <div class="reconciliation-status">
-                    <span class="reconciliation-badge">${t('budget', 'Up to date')}</span>
+                    <span class="reconciliation-badge">${account.lastReconciled
+                        ? formatters.formatDate(account.lastReconciled, this.settings)
+                        : t('budget', 'Never reconciled')}</span>
                 </div>
             </div>
         `).join('');
@@ -2603,12 +2612,12 @@ export default class DashboardModule {
             ${data.periodLabel ? `<div class="comparison-period">${dom.escapeHtml(data.periodLabel)}</div>` : ''}
             <div class="comparison-row">
                 <span class="comparison-label">${t('budget', 'Income')}</span>
-                <span class="comparison-value">${this.formatCurrency(currentIncome)}</span>
+                <span class="comparison-value">${this.formatCurrency(currentIncome, data.current.currency)}</span>
                 <span class="comparison-change ${incomeChange >= 0 ? 'positive' : 'negative'}">${incomeArrow} ${Math.abs(incomeChange)}%</span>
             </div>
             <div class="comparison-row">
                 <span class="comparison-label">${t('budget', 'Expenses')}</span>
-                <span class="comparison-value">${this.formatCurrency(currentExpenses)}</span>
+                <span class="comparison-value">${this.formatCurrency(currentExpenses, data.current.currency)}</span>
                 <span class="comparison-change ${expenseChange <= 0 ? 'positive' : 'negative'}">${expenseArrow} ${Math.abs(expenseChange)}%</span>
             </div>
         `;
@@ -2627,13 +2636,13 @@ export default class DashboardModule {
         // Sort by absolute amount descending
         const sorted = [...transactions].sort((a, b) => Math.abs(b.amount) - Math.abs(a.amount));
 
-        container.innerHTML = sorted.slice(0, 5).map(tx => `
+        container.innerHTML = sorted.slice(0, this._tileRowCount('largeTransactions')).map(tx => `
             <div class="widget-list-item">
                 <div class="widget-item-info">
                     <div class="widget-item-name">${dom.escapeHtml(tx.vendor || tx.description || t('budget', 'Unknown'))}</div>
                     <div class="widget-item-meta">${formatters.formatDate(tx.date, this.settings)}</div>
                 </div>
-                <div class="widget-item-amount ${tx.type === 'credit' ? 'positive' : 'negative'}">${this.formatCurrency(tx.amount)}</div>
+                <div class="widget-item-amount ${tx.type === 'credit' ? 'positive' : 'negative'}">${this.formatCurrency(tx.amount, tx.accountCurrency)}</div>
             </div>
         `).join('');
     }
@@ -2658,13 +2667,37 @@ export default class DashboardModule {
 
         container.innerHTML = `
             <div class="widget-stat">
-                <div class="widget-stat-value">${this.formatCurrency(total)}</div>
+                <div class="widget-stat-value">${this.formatCurrency(total, data[0]?.currency)}</div>
                 <div class="widget-stat-label">${dom.escapeHtml(spanLabel)}</div>
             </div>
             <div class="widget-stat">
-                <div class="widget-stat-value">${this.formatCurrency(avgDaily)}</div>
+                <div class="widget-stat-value">${this.formatCurrency(avgDaily, data[0]?.currency)}</div>
                 <div class="widget-stat-label">${t('budget', 'Daily average')}</div>
             </div>
+        `;
+    }
+
+    updateInvestmentsWidget() {
+        const container = document.getElementById('investments-widget-content');
+        if (!container) return;
+
+        const data = this.widgetData.investments;
+        if (!data || !data.portfolioCount) {
+            container.innerHTML = `<div class="empty-state-small">${t('budget', 'No investments yet')}</div>`;
+            return;
+        }
+
+        const gain = data.totalUnrealisedGain || 0;
+        container.innerHTML = `
+            <div class="widget-stat">
+                <div class="widget-stat-value">${dom.escapeHtml(this.formatCurrency(data.totalValue || 0, data.baseCurrency))}</div>
+                <div class="widget-stat-label">${gain > 0 ? '+' : ''}${dom.escapeHtml(this.formatCurrency(gain, data.baseCurrency))} ${t('budget', 'unrealised gain')}</div>
+            </div>
+            ${data.portfolios.map(portfolio => `
+                <div class="widget-list-item">
+                    <div class="widget-item-info"><div class="widget-item-name">${dom.escapeHtml(portfolio.name)}</div></div>
+                    <div class="widget-item-amount">${dom.escapeHtml(this.formatCurrency(Number(portfolio.value), portfolio.currency))}</div>
+                </div>`).join('')}
         `;
     }
 
@@ -2700,6 +2733,7 @@ export default class DashboardModule {
         if (!container) return;
 
         const transactions = this.widgetData.unmatchedTransfers;
+        if (!transactions) return; // still looking
         if (!Array.isArray(transactions) || transactions.length === 0) {
             container.innerHTML = `<div class="empty-state-small">${t('budget', 'No unmatched transfers')}</div>`;
             return;
@@ -2709,7 +2743,7 @@ export default class DashboardModule {
             <div class="widget-list-item">
                 <div class="widget-item-info">
                     <div class="widget-item-name">${dom.escapeHtml(tx.vendor || tx.description || t('budget', 'Unknown'))}</div>
-                    <div class="widget-item-meta">${formatters.formatDate(tx.date, this.settings)} · ${this.formatCurrency(tx.amount)}</div>
+                    <div class="widget-item-meta">${formatters.formatDate(tx.date, this.settings)} · ${this.formatCurrency(tx.amount, tx.accountCurrency)}</div>
                 </div>
             </div>
         `).join('');
@@ -2725,6 +2759,10 @@ export default class DashboardModule {
             return;
         }
 
+        // One account's figures are in its own currency
+        const accountId = this._validAccountId(this.dashboardConfig?.widgets?.tileSettings?.categoryTrends?.accountId);
+        const currency = accountId ? this.app.accounts?.find(a => Number(a.id) === Number(accountId))?.currency : undefined;
+
         container.innerHTML = data.slice(0, 5).map(cat => {
             const changePercent = cat.previousTotal > 0
                 ? ((cat.currentTotal - cat.previousTotal) / cat.previousTotal * 100).toFixed(1)
@@ -2738,7 +2776,7 @@ export default class DashboardModule {
                         <div class="widget-item-name">${dom.escapeHtml(cat.name)}</div>
                     </div>
                     <div class="widget-item-amount">
-                        ${this.formatCurrency(cat.currentTotal)}
+                        ${this.formatCurrency(cat.currentTotal, currency)}
                         <span class="comparison-change ${changePercent <= 0 ? 'positive' : 'negative'}" style="font-size: 0.8em; margin-left: 4px;">${arrow} ${Math.abs(changePercent)}%</span>
                     </div>
                 </div>
@@ -2855,7 +2893,7 @@ export default class DashboardModule {
                         <div class="widget-item-name">${dom.escapeHtml(income.name)}</div>
                         <div class="widget-item-meta">${income.nextExpectedDate ? dom.escapeHtml(formatters.formatDate(income.nextExpectedDate, this.settings)) : ''}</div>
                     </div>
-                    <div class="widget-item-amount positive">${this.formatCurrency(income.amount, income.currency || null)}</div>
+                    <div class="widget-item-amount positive">${this.formatCurrency(income.nextAmount ?? income.amount, income.currency || null)}</div>
                 </div>
             `).join('')}
         `;
@@ -2968,7 +3006,7 @@ export default class DashboardModule {
         return ids;
     }
 
-    updateSpendingChart(spending, instanceId = 'spendingChart', range = null) {
+    updateSpendingChart(spending, instanceId = 'spendingChart', range = null, currency = null) {
         let canvas;
         if (this.isDuplicateInstance(instanceId)) {
             const card = this.getWidgetCard(instanceId);
@@ -3036,6 +3074,7 @@ export default class DashboardModule {
                 dateFrom: range?.dateFrom || '',
                 dateTo: range?.dateTo || '',
                 accountId: tileAccountId || '',
+                report: { excludeShared: !!spendingSettings.excludeShared },
             });
         };
 
@@ -3064,7 +3103,7 @@ export default class DashboardModule {
                     legend: { display: false },
                     tooltip: {
                         callbacks: {
-                            label: (context) => `${context.label}: ${this.formatCurrency(context.raw)}`,
+                            label: (context) => `${context.label}: ${this.formatCurrency(context.raw, currency)}`,
                             footer: () => t('budget', 'Click to view transactions')
                         }
                     }
@@ -3096,7 +3135,7 @@ export default class DashboardModule {
                 <div class="spending-breakdown">
                     <div class="spending-breakdown-header">
                         <strong>${t('budget', 'Total Spending')}</strong>
-                        <strong>${this.formatCurrency(totalSpending)}</strong>
+                        <strong>${this.formatCurrency(totalSpending, currency)}</strong>
                     </div>
                     ${hiddenNote}
                     ${sortedData.map((item, index) => {
@@ -3110,7 +3149,7 @@ export default class DashboardModule {
                                 </div>
                                 <div class="spending-breakdown-values">
                                     <span class="spending-percentage">${percentage}%</span>
-                                    <span class="spending-amount">${this.formatCurrency(amount)}</span>
+                                    <span class="spending-amount">${this.formatCurrency(amount, currency)}</span>
                                 </div>
                             </div>
                         `;
@@ -3120,7 +3159,7 @@ export default class DashboardModule {
         }
     }
 
-    updateTrendChart(trends, instanceId = 'trendChart') {
+    updateTrendChart(trends, instanceId = 'trendChart', currency = null) {
         let canvas;
         if (this.isDuplicateInstance(instanceId)) {
             const card = this.getWidgetCard(instanceId);
@@ -3201,12 +3240,12 @@ export default class DashboardModule {
                                     ? t('budget', '{month} (so far)', { month: label })
                                     : label;
                             },
-                            label: (context) => `${context.dataset.label}: ${this.formatCurrency(context.raw)}`
+                            label: (context) => `${context.dataset.label}: ${this.formatCurrency(context.raw, currency)}`
                         }
                     }
                 },
                 scales: {
-                    y: { ticks: { callback: (value) => formatters.formatCurrencyCompact(value, null, this.settings) } }
+                    y: { ticks: { callback: (value) => formatters.formatCurrencyCompact(value, currency, this.settings) } }
                 }
             }
         });
@@ -3544,7 +3583,7 @@ export default class DashboardModule {
         canvas.style.display = 'block';
         if (emptyState) emptyState.style.display = 'none';
 
-        const currency = this.getPrimaryCurrency();
+        const currency = payload.currency || this.getPrimaryCurrency();
         const yoySettings = this.dashboardConfig?.widgets?.tileSettings?.[instanceId] || {};
         const yoyShowLegend = yoySettings.showLegend !== false;
 
@@ -3789,7 +3828,7 @@ export default class DashboardModule {
             const data = await apiFetch(url);
 
             if (data.trends) {
-                this.updateTrendChart(data.trends, instanceId);
+                this.updateTrendChart(data.trends, instanceId, data.currency);
             }
         } catch (error) {
             console.error('Failed to refresh trend chart:', error);
@@ -3815,7 +3854,7 @@ export default class DashboardModule {
             const data = await apiFetch(url);
 
             if (data.data) {
-                this.updateSpendingChart(this._categorySpendingRows(data.data), instanceId, { dateFrom: startStr, dateTo: endStr });
+                this.updateSpendingChart(this._categorySpendingRows(data.data), instanceId, { dateFrom: startStr, dateTo: endStr }, data.currency);
             }
         } catch (error) {
             console.error('Failed to refresh spending chart:', error);
@@ -4036,7 +4075,7 @@ export default class DashboardModule {
             }
 
             // Respect conditional widgets — don't override display:none set by data logic
-            const conditionalTiles = ['budgetAlerts', 'debtPayoff', 'debtChart', 'debtProgress', 'projects'];
+            const conditionalTiles = ['budgetAlerts', 'debtPayoff', 'projects'];
             if (visible) {
                 const isConditionallyHidden = conditionalTiles.includes(key) &&
                     element.style.display === 'none';
@@ -4098,6 +4137,11 @@ export default class DashboardModule {
 
         if (!this.dashboardLocked) {
             this.addTileControls();
+        }
+
+        if (widgetId === 'quickAdd' && !this.widgetDataLoaded.quickAdd) {
+            this.app.initQuickAddForm();
+            this.widgetDataLoaded.quickAdd = true;
         }
 
         // Lazy-load + render data for a just-added widget so it populates
@@ -4282,7 +4326,7 @@ export default class DashboardModule {
             const widgetId = card.dataset.widgetId;
             // Use saved visibility config as source of truth, but respect conditional
             // tiles that are hidden by data logic (e.g., budgetAlerts only shows with alerts)
-            const conditionalTiles = ['budgetAlerts', 'debtPayoff', 'debtChart', 'debtProgress', 'projects'];
+            const conditionalTiles = ['budgetAlerts', 'debtPayoff', 'projects'];
             const isConditional = conditionalTiles.includes(widgetId);
             const configVisible = visibility[widgetId] === true || (visibility[widgetId] === undefined && card.style.display !== 'none');
             const isVisible = configVisible && !(isConditional && card.style.display === 'none');
@@ -4932,7 +4976,16 @@ export default class DashboardModule {
 
                 case 'largeTransactions': {
                     const ltRange = this._tileRangeParams(widgetKey);
-                    this.widgetData.largeTransactions = await apiFetch(`/apps/budget/api/transactions?limit=10&sort=amount&dateFrom=${ltRange.startDate}&dateTo=${ltRange.endDate}${this._tileScopeParams(widgetKey)}`);
+                    const largest = await apiFetch(`/apps/budget/api/transactions?limit=${this._tileRowCount(widgetKey)}&sort=amount&dateFrom=${ltRange.startDate}&dateTo=${ltRange.endDate}${this._tileScopeParams(widgetKey)}`);
+                    this.widgetData.largeTransactions = largest?.transactions || [];
+                    break;
+                }
+
+                case 'investments': {
+                    this.widgetData.investments = await apiFetch('/apps/budget/api/investments/summary').catch((e) => {
+                        if (e instanceof ApiError) return null;
+                        throw e;
+                    });
                     break;
                 }
 
@@ -5026,13 +5079,17 @@ export default class DashboardModule {
                     // Inclusive span, so the renderer's daily average matches the
                     // window the user picked rather than assuming a week.
                     const wtDays = formatters.daysBetweenDates(wtRange.startDate, wtRange.endDate) + 1;
-                    this.widgetData.weeklyTrend = [{ total: weekData.totals?.totalExpenses || 0, days: wtDays }];
+                    this.widgetData.weeklyTrend = [{ total: weekData.totals?.totalExpenses || 0, days: wtDays, currency: weekData.currency }];
                     break;
                 }
 
                 case 'unmatchedTransfers': {
-                    const unmatchedData = await apiFetch('/apps/budget/api/transactions?limit=10&unmatched=true');
-                    this.widgetData.unmatchedTransfers = Array.isArray(unmatchedData) ? unmatchedData : [];
+                    // The Match Transfers page's own search over the newest
+                    // transactions. The tiles after this one don't wait for it.
+                    apiFetch('/apps/budget/api/transactions/unmatched-transfers').then((found) => {
+                        this.widgetData.unmatchedTransfers = (found?.candidates || []).map(pair => pair.transaction);
+                        this.updateUnmatchedTransfersWidget();
+                    }).catch(error => console.error('Failed to look for unmatched transfers:', error));
                     break;
                 }
 
@@ -5052,18 +5109,11 @@ export default class DashboardModule {
                     const ctThisMonth = { start: ctRange.startDate, end: ctRange.endDate };
                     const ctLastMonth = formatters.precedingWindow(ctRange.startDate, ctRange.endDate);
 
-                    // categories/spending only supports excludeShared (no accountId param)
-                    const ctScope = this._tileScopeParams('categoryTrends', { account: false });
-                    const [ctCurrent, ctPrev] = await Promise.all([
+                    const ctScope = this._tileScopeParams('categoryTrends');
+                    const [ctCurrentRows, ctPrevRows] = await Promise.all([
                         apiFetch(`/apps/budget/api/categories/spending?startDate=${ctThisMonth.start}&endDate=${ctThisMonth.end}${ctScope}`),
                         apiFetch(`/apps/budget/api/categories/spending?startDate=${ctLastMonth.start}&endDate=${ctLastMonth.end}${ctScope}`)
                     ]);
-
-                    // Build lookup for previous month
-                    const prevMap = {};
-                    if (Array.isArray(ctPrev)) {
-                        ctPrev.forEach(c => { prevMap[c.categoryId] = parseFloat(c.spent || 0); });
-                    }
 
                     // categories/spending returns netted, signed totals for
                     // ALL categories (income included) since v2.44.2. An
@@ -5077,8 +5127,19 @@ export default class DashboardModule {
                         .filter(cat => cat.type === 'income')
                         .map(cat => Number(cat.id)));
 
-                    this.widgetData.categoryTrends = (Array.isArray(ctCurrent) ? ctCurrent : [])
-                        .filter(c => !ctIncomeIds.has(Number(c.categoryId)))
+                    const ctTopLevel = !!this.dashboardConfig?.widgets?.tileSettings?.categoryTrends?.topLevelOnly;
+                    const ctExpenses = (rows) => {
+                        const expenses = (Array.isArray(rows) ? rows : []).filter(c => !ctIncomeIds.has(Number(c.categoryId)));
+                        return ctTopLevel ? this.aggregateToTopLevel(expenses) : expenses;
+                    };
+                    const ctCurrent = ctExpenses(ctCurrentRows);
+                    const ctPrev = ctExpenses(ctPrevRows);
+
+                    // Build lookup for previous month
+                    const prevMap = {};
+                    ctPrev.forEach(c => { prevMap[c.categoryId] = parseFloat(c.spent || 0); });
+
+                    this.widgetData.categoryTrends = ctCurrent
                         .map(c => ({
                             name: c.name,
                             color: c.color,
@@ -5097,7 +5158,7 @@ export default class DashboardModule {
                     const svDayOfMonth = svNow.getDate();
 
                     const svData = await apiFetch(`/apps/budget/api/reports/summary?startDate=${svMonthStart}&endDate=${svToday}`);
-                    const totalSpent = parseFloat(svData.totalExpenses || 0);
+                    const totalSpent = parseFloat(svData.totals?.totalExpenses || 0);
                     this.widgetData.spendingVelocity = {
                         dailyRate: svDayOfMonth > 0 ? totalSpent / svDayOfMonth : 0,
                     };
@@ -5119,11 +5180,7 @@ export default class DashboardModule {
         const toggleBtn = document.getElementById('toggle-dashboard-lock-btn');
         if (!toggleBtn) return;
 
-        // Load saved lock state
-        const savedLockState = this.settings.dashboard_locked !== 'false'; // Default to locked
-        this.app.dashboardLocked = savedLockState;
-        this.gridColumns = parseInt(this.app.settings?.dashboard_grid_columns) || 3;
-        this.updateDashboardLockUI();
+        this.applySavedLayoutSettings();
 
         toggleBtn.addEventListener('click', () => this.toggleDashboardLock());
 
@@ -5151,6 +5208,19 @@ export default class DashboardModule {
 
         // Setup tile-level config panels
         this.setupAccountsTileConfig();
+    }
+
+    /**
+     * The lock and the number of columns as they were left. The page is wired
+     * up before the settings arrive, so this runs again once they have.
+     */
+    applySavedLayoutSettings() {
+        this.app.dashboardLocked = this.settings.dashboard_locked !== 'false'; // Default to locked
+        this.gridColumns = parseInt(this.app.settings?.dashboard_grid_columns) || 3;
+        this.updateDashboardLockUI();
+        document.querySelectorAll('#dashboard-columns-picker .columns-btn').forEach(btn => {
+            btn.classList.toggle('active', parseInt(btn.dataset.cols) === this.gridColumns);
+        });
     }
 
     setupColumnPicker() {
@@ -5260,7 +5330,7 @@ export default class DashboardModule {
             // Remove all tile controls
             document.querySelectorAll('.widget-tile-controls').forEach(el => el.remove());
             // Inline selectors removed — settings are in the tile settings modal
-            document.querySelectorAll('.card-select, .card-header-controls .period-selector').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('#dashboard-view .card-select, #dashboard-view .card-header-controls .period-selector').forEach(el => el.style.display = 'none');
         } else {
             // Unlocked state
             btnText.textContent = t('budget', 'Lock Dashboard');
@@ -5273,7 +5343,7 @@ export default class DashboardModule {
             if (columnsPicker) columnsPicker.style.display = 'flex';
             document.querySelectorAll('.tile-settings-btn').forEach(b => b.style.display = '');
             // Hide inline selectors when unlocked — use gear icon / settings modal instead
-            document.querySelectorAll('.card-select, .card-header-controls .period-selector').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('#dashboard-view .card-select, #dashboard-view .card-header-controls .period-selector').forEach(el => el.style.display = 'none');
             // Add tile controls to all visible widgets
             this.addTileControls();
         }
@@ -5832,6 +5902,7 @@ export default class DashboardModule {
             // repainting the cached data would silently ignore the change.
             'monthlyComparison': () => this.loadWidgetData('monthlyComparison', true).then(() => this.updateMonthlyComparisonWidget?.()),
             'largeTransactions': () => this.loadWidgetData('largeTransactions', true).then(() => this.updateLargeTransactionsWidget?.()),
+            'investments': () => this.updateInvestmentsWidget?.(),
             'pensionProjection': () => this.updatePensionProjectionWidget?.(),
             'weeklyTrend': () => this.loadWidgetData('weeklyTrend', true).then(() => this.updateWeeklyTrendWidget?.()),
             'categoryTrends': () => this.loadWidgetData('categoryTrends', true).then(() => this.updateCategoryTrendsWidget?.()),
@@ -5986,6 +6057,7 @@ export default class DashboardModule {
         // Category display order and labels
         const categoryOrder = [
             { key: 'insights', label: t('budget', 'Insights & Analytics') },
+            { key: 'accounts', label: t('budget', 'Accounts') },
             { key: 'budgeting', label: t('budget', 'Budgeting') },
             { key: 'forecasting', label: t('budget', 'Forecasting') },
             { key: 'transactions', label: t('budget', 'Transactions') },

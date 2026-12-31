@@ -55,7 +55,7 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
 
         <div class="qa-form-group">
             <label for="qa-amount"><?php p($l->t('Amount')); ?></label>
-            <input type="number" id="qa-amount" step="0.01" min="0" required placeholder="0.00">
+            <input type="text" inputmode="decimal" id="qa-amount" required placeholder="0.00" autocomplete="off">
         </div>
 
         <div class="qa-form-group">
@@ -101,6 +101,7 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
         saving: <?php echo $js($l->t('Saving...')); ?>,
         save: <?php echo $js($l->t('Save Transaction')); ?>,
         saved: <?php echo $js($l->t('Transaction saved!')); ?>,
+        required: <?php echo $js($l->t('Please fill in all required fields')); ?>,
         saveFailed: <?php echo $js($l->t('Failed to save transaction')); ?>,
         readHint: <?php echo $js($l->t('Read receipt fills in the form from it for you to check, using the receipt scanning set up in Budget\'s Admin Settings.')); ?>,
         reading: <?php echo $js($l->t('Reading the receipt…')); ?>,
@@ -148,9 +149,9 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
 
     var accountSelect = document.getElementById('qa-account');
 
-    // Filter categories by type, and by the account's owner: an account
-    // someone shared with you takes only their categories (the server
-    // refuses any other there)
+    // Filter categories by type (#497), and by the account's owner: an
+    // account someone shared with you takes only their categories (the
+    // server refuses any other there)
     function offered(opt) {
         var catType = typeSelect.value === 'credit' ? 'income' : 'expense';
         var account = accountSelect.options[accountSelect.selectedIndex];
@@ -158,22 +159,35 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
         return opt.dataset.type === catType && (owner === '' || opt.dataset.owner === owner);
     }
 
+    // Every category the page came with, in order. Options not offered are
+    // taken out of the list rather than hidden: a phone's own picker (iOS
+    // Safari's) still shows hidden options, so the other type's categories
+    // were all still listed there.
+    var categoryOptions = Array.prototype.slice.call(categorySelect.querySelectorAll('option[data-type]'));
+
     function filterCategories() {
-        var options = categorySelect.querySelectorAll('option[data-type]');
-        options.forEach(function(opt) {
-            var show = offered(opt);
-            opt.style.display = show ? '' : 'none';
-            opt.disabled = !show;
+        var current = categorySelect.value;
+        categoryOptions.forEach(function(opt) {
+            if (opt.parentNode) {
+                opt.parentNode.removeChild(opt);
+            }
         });
-        // Reset selection if current is hidden
-        var selected = categorySelect.options[categorySelect.selectedIndex];
-        if (selected && selected.dataset.type && !offered(selected)) {
+        categoryOptions.forEach(function(opt) {
+            if (offered(opt)) {
+                categorySelect.appendChild(opt);
+            }
+        });
+        // A category not offered any more is cleared; Uncategorized stays
+        categorySelect.value = current;
+        if (categorySelect.value !== current) {
             categorySelect.value = '';
         }
     }
 
     typeSelect.addEventListener('change', filterCategories);
     accountSelect.addEventListener('change', filterCategories);
+    // Clear puts the type back to Expense once the reset is done
+    form.addEventListener('reset', function() { setTimeout(filterCategories, 0); });
     filterCategories();
 
     function showStatus(message, isError) {
@@ -406,6 +420,27 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
     accountSelect.addEventListener('change', renderReceipt);
     form.addEventListener('reset', clearReceipt);
 
+    // Today where the user is; toISOString() gives the day in London
+    function localToday() {
+        var now = new Date();
+        return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+    }
+
+    // A number field takes a decimal comma in some browsers only, and pence
+    // at most. As in the main app's amount boxes (amountInput.js, not loaded
+    // here), the last separator is the decimal point and the rest is dropped.
+    var amountInput = document.getElementById('qa-amount');
+    amountInput.addEventListener('input', function() {
+        var text = amountInput.value;
+        var point = Math.max(text.lastIndexOf('.'), text.lastIndexOf(','));
+        var tidy = text.split('').map(function(c, i) {
+            return i === point ? '.' : (c >= '0' && c <= '9' ? c : '');
+        }).join('');
+        if (tidy !== text) {
+            amountInput.value = tidy;
+        }
+    });
+
     form.addEventListener('submit', function(e) {
         e.preventDefault();
         if (saving || reading) {
@@ -424,7 +459,7 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
         };
 
         if (!data.accountId || !data.amount || !data.description) {
-            showStatus('Please fill in all required fields', true);
+            showStatus(strings.required, true);
             return;
         }
 
@@ -465,7 +500,7 @@ $js = static fn (string $text): string => json_encode($text, JSON_HEX_TAG | JSON
                 showStatus(strings.receiptNotAttached, true);
             }
             form.reset();
-            document.getElementById('qa-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('qa-date').value = localToday();
             filterCategories();
         })
         .catch(function(err) {

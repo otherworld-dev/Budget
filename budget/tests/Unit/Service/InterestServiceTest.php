@@ -106,6 +106,20 @@ class InterestServiceTest extends TestCase {
 			->willReturn($transactions);
 	}
 
+	public function testInterestIsRoundedNotCut(): void {
+		// 500 at 36.5% for 10 days is 5.00 exactly; 10/365 is not, and
+		// cutting what came of it showed 4.99.
+		$this->setupCalculation(
+			$this->makeAccount(['balance' => '-500.00', 'openingBalance' => '-500.00']),
+			[$this->makeRate(36.5, '2025-01-01', 'simple')]
+		);
+
+		$result = $this->service->calculateAccruedInterest(self::ACCOUNT_ID, self::USER_ID, '2025-01-11');
+
+		$this->assertSame(5.0, $result['accruedInterest']);
+		$this->assertSame(-505.0, $result['totalOwing']);
+	}
+
 	// ── Promotional rate ────────────────────────────────────────────
 
 	private function promoAccount(array $overrides = []): Account {

@@ -168,4 +168,22 @@ class TagDetailsTest extends IntegrationTestCase {
 		sort($seen);
 		$this->assertSame($expected, $seen);
 	}
+
+	public function testUsageCountsATransactionOnceWhetherItOrItsPartsHaveTheTag(): void {
+		$food = $this->makeCategory(['name' => 'Food']);
+		$account = $this->makeAccount()->getId();
+		$tag = $this->tag(null, 'Holiday');
+		$this->tagTransaction($this->makeTransaction($account), $tag);
+		$split = $this->makeSplitTransaction($account, [[$food, '3.00'], [$food, '5.00']]);
+		foreach ($this->splitIds($split) as $part) {
+			$this->tagSplit($part, $tag);
+		}
+		$both = $this->makeSplitTransaction($account, [[$food, '1.00'], [$food, '2.00']]);
+		$this->tagTransaction($both, $tag);
+		$this->tagSplit($this->splitIds($both)[0], $tag);
+
+		$usage = $this->service(\OCA\Budget\Db\TransactionTagMapper::class)->getTagUsageStats($this->userId);
+
+		$this->assertSame([$tag => 3], $usage);
+	}
 }

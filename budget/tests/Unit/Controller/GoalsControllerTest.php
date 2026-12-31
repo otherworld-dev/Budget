@@ -288,6 +288,17 @@ class GoalsControllerTest extends TestCase {
 		$this->assertSame(Http::STATUS_OK, $response->getStatus());
 	}
 
+	public function testUpdateClearsOnlyWhatWasSentEmpty(): void {
+		$goal = $this->makeGoal();
+		$this->request->method('getParams')->willReturn(['targetDate' => null]);
+		$this->service->expects($this->once())
+			->method('update')
+			->with(1, 'user1', null, null, null, null, null, null, null, false, null, false, null, false, true)
+			->willReturn($goal);
+
+		$this->assertSame(Http::STATUS_OK, $this->controller->update(1)->getStatus());
+	}
+
 	// ── destroy ─────────────────────────────────────────────────────
 
 	public function testDestroySuccess(): void {

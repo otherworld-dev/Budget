@@ -70,15 +70,37 @@ class ForecastServiceTest extends TestCase {
 		return $transaction;
 	}
 
-	// ===== invalidateCache =====
+	// ===== forgetCached =====
 
-	public function testInvalidateCacheRemovesEntries(): void {
-		// Live keys carry horizon/visibility suffixes — invalidation must
-		// prefix-clear them (a bare remove() never matched any stored key)
-		$this->cache->expects($this->once())->method('clear')->with('live_user1_');
-		$this->cache->expects($this->once())->method('remove')->with('forecast_user1_all');
+	public function testForgottenForecastIsWorkedOutAgain(): void {
+		$stored = [];
+		$cache = $this->createMock(ICache::class);
+		$cache->method('get')->willReturnCallback(function (string $key) use (&$stored) {
+			return $stored[$key] ?? null;
+		});
+		$cache->method('set')->willReturnCallback(function (string $key, $value) use (&$stored): bool {
+			$stored[$key] = $value;
+			return true;
+		});
+		$factory = $this->createMock(ICacheFactory::class);
+		$factory->method('createDistributed')->willReturn($cache);
+		$service = new ForecastService(
+			$this->accountMapper, $this->transactionMapper, $this->patternAnalyzer,
+			$this->trendCalculator, $this->scenarioBuilder, $this->projector, $factory
+		);
+		$reads = 0;
+		$this->accountMapper->method('findAll')->willReturnCallback(function () use (&$reads): array {
+			$reads++;
+			return [];
+		});
 
-		$this->service->invalidateCache('user1');
+		$service->getLiveForecast('user1');
+		$service->getLiveForecast('user1');
+		$this->assertSame(1, $reads, 'the second one is the stored one');
+
+		ForecastService::forgetCached($factory);
+		$service->getLiveForecast('user1');
+		$this->assertSame(2, $reads);
 	}
 
 	// ===== getLiveForecast - cache hit =====
@@ -144,11 +166,14 @@ class ForecastServiceTest extends TestCase {
 			$t->setLinkedTransactionId($linked);
 			return $t;
 		};
+		$shares = $tx(5, 'credit', null);
+		$shares->setInvestMove(true);
 		$this->transactionMapper->method('findAllByUserAndDateRange')->willReturn([
 			$tx(1, 'credit', null),   // salary
 			$tx(2, 'debit', 3),       // to savings ...
 			$tx(3, 'credit', 2),      // ... and arriving there
 			$tx(4, 'debit', 99),      // to an account the forecast doesn't cover
+			$shares,                  // shares sold: not income (#500)
 		]);
 		$seen = [];
 		$this->patternAnalyzer->method('aggregateMonthlyData')->willReturnCallback(function (array $transactions) use (&$seen) {
@@ -363,9 +388,8 @@ class ForecastServiceTest extends TestCase {
 			null // no cache factory
 		);
 
-		// invalidateCache should be a no-op
-		$serviceNoCache->invalidateCache('user1');
-		$this->assertTrue(true); // No exception thrown
+		$this->accountMapper->method('findAll')->willReturn([]);
+		$this->assertIsArray($serviceNoCache->getLiveForecast('user1'));
 	}
 
 	// ===== Budget months and complete history (#457) =====

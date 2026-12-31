@@ -204,6 +204,9 @@ class TransactionNormalizer {
 
 		// Fall back to single amount column if dual columns weren't used
 		if ($amount === null && !empty($transaction['amount'])) {
+			if (self::isWords($transaction['amount'])) {
+				throw new \Exception('Invalid amount: ' . trim($transaction['amount']));
+			}
 			$amount = $this->parseAmount($transaction['amount']);
 			$type = $amount >= 0 ? 'credit' : 'debit';
 			$amount = abs($amount);
@@ -367,8 +370,10 @@ class TransactionNormalizer {
 		return [
 			'date' => $txn['date'] ?? '',
 			'amount' => abs($amount),
-			'description' => $txn['description'] ?? $txn['name'] ?? '',
-			'reference' => $txn['reference'] ?? $txn['id'] ?? null,
+			// Rows imported before OFX "&amp;" was read as "&" were hashed with
+			// the text as the file has it
+			'description' => $txn['_rawDescription'] ?? $txn['description'] ?? $txn['name'] ?? '',
+			'reference' => $txn['_rawReference'] ?? $txn['reference'] ?? $txn['id'] ?? null,
 			'id' => $txn['id'] ?? null,
 		];
 	}
@@ -785,6 +790,19 @@ class TransactionNormalizer {
 		$value = $this->parseUnsignedAmount($amount);
 
 		return $negative ? -$value : $value;
+	}
+
+	/**
+	 * Whether an amount cell holds words and no number at all ("see note").
+	 * It used to come in as a 0.00 transaction with nothing said. A lone
+	 * dash, with or without a currency ("EUR -"), is how some exports write
+	 * zero, and stays one.
+	 */
+	private static function isWords(string|float $amount): bool {
+		return is_string($amount)
+			&& preg_match('/\d/', $amount) !== 1
+			&& preg_match('/\p{L}/u', $amount) === 1
+			&& preg_match('/[-\x{2212}\x{2013}\x{2014}]\s*$/u', $amount) !== 1;
 	}
 
 	/**

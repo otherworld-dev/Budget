@@ -65,6 +65,11 @@ class CrossUserLinksTest extends TestCase {
 				4 => ['share_id' => 1, 'entity_type' => 'account', 'entity_id' => 11, 'permission' => 'write'],
 				5 => ['share_id' => 2, 'entity_type' => 'account', 'entity_id' => 50, 'permission' => 'write'],
 			],
+			// Bob's combined budget over Alice's category, and two accounts of
+			// hers beside his own
+			'budget_cmb_budgets' => [
+				1 => $entity('bob', 'Shop', ['scope' => json_encode(['categoryIds' => [20], 'accountIds' => [10, 11, 50]])]),
+			],
 			'budget_transactions' => [
 				// Bob's Netflix in Alice's joint account: next one pending, last one paid
 				100 => $row(10, '2026-10-15', '9.99', 'debit', ['bill_id' => 40, 'status' => 'scheduled']),
@@ -131,6 +136,8 @@ class CrossUserLinksTest extends TestCase {
 		$this->assertTrue($t['budget_bills'][40]['auto_pay_enabled']);
 		$this->assertSame([['categoryId' => 220, 'amount' => 5.5]], json_decode($t['budget_bills'][40]['split_template'], true));
 		$this->assertSame(210, $t['budget_bills'][42]['destination_account_id']);
+		// So does his combined budget, less the account that is gone
+		$this->assertSame(['categoryIds' => [220], 'accountIds' => [210, 50]], json_decode($t['budget_cmb_budgets'][1]['scope'], true));
 		// His Mark Unpaid names the restored rows
 		$snapshot = json_decode($t['budget_bills'][40]['paid_undo_state'], true);
 		$this->assertSame([301], $snapshot['createdTransactionIds']);
@@ -148,7 +155,7 @@ class CrossUserLinksTest extends TestCase {
 		// stops auto-paying rather than marking itself paid with nothing booked
 		$this->assertNull($t['budget_bills'][41]['account_id']);
 		$this->assertFalse($t['budget_bills'][41]['auto_pay_enabled']);
-		$this->assertSame(1, $result['othersDetached']);
+		$this->assertSame(2, $result['othersDetached']); // with the combined budget
 	}
 
 	/**

@@ -23,7 +23,7 @@ use OCA\Budget\Service\MoneyCalculator;
  * category, and is budgeted: not out of budgeting (BudgetScope, so the
  * children of an excluded parent are out too) and not out of reports with
  * its branch, as the Budget page leaves both out. A month takes the budget
- * that applies to it, a snapshot's from the month it took effect as on the
+ * that applies to it, one set for that month only (#507) or else a snapshot's from the month it took effect as on the
  * Budget page (CategoryService::resolveEffectiveBudgets()), turned into a
  * month's share by the ratios the Budget page uses (BudgetPeriod::shareOf()):
  * a weekly 20 is 86.67, a quarterly 300 is 100 and a yearly 1,200 is 100 in
@@ -59,7 +59,7 @@ class BudgetCalendarEstimates {
 		}
 		return [
 			'currency' => $currency,
-			'rows' => self::estimates($categories, $this->snapshotMapper->findAll($userId), $months, Currency::decimalsFor($currency)),
+			'rows' => self::estimates($categories, $this->snapshotMapper->findAll($userId), $months, Currency::decimalsFor($currency), $this->snapshotMapper->findOneMonthBudgets($userId)),
 		];
 	}
 
@@ -77,9 +77,10 @@ class BudgetCalendarEstimates {
 	 * @param Category[] $categories the user's full category list
 	 * @param BudgetSnapshot[] $snapshots the user's snapshots, newest first (BudgetSnapshotMapper::findAll())
 	 * @param string[] $months 'YYYY-MM'
+	 * @param array<string, array<int, float>> $oneMonth budgets for one month only (BudgetSnapshotMapper::findOneMonthBudgets())
 	 * @return list<array{category: Category, amounts: array<string, string>, budgets: array<string, array{0: float, 1: string}>}>
 	 */
-	public static function estimates(array $categories, array $snapshots, array $months, int $decimals): array {
+	public static function estimates(array $categories, array $snapshots, array $months, int $decimals, array $oneMonth = []): array {
 		$notBudgeted = BudgetScope::excludedCategoryIds($categories) + BudgetScope::reportExcludedIds($categories);
 
 		$snapshotsByCategory = [];
@@ -100,7 +101,9 @@ class BudgetCalendarEstimates {
 			$amounts = [];
 			$budgets = [];
 			foreach ($months as $month) {
-				[$amount, $period] = self::budgetFor($category, $snapshotsByCategory[$id] ?? [], $month);
+				[$amount, $period] = isset($oneMonth[$month][$id])
+					? [$oneMonth[$month][$id], 'monthly']
+					: self::budgetFor($category, $snapshotsByCategory[$id] ?? [], $month);
 				if ($amount === null || $amount <= 0) {
 					continue;
 				}

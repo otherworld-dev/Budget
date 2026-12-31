@@ -231,19 +231,40 @@ class OfxParser {
 		}
 
 		$amountFloat = (float)$amount;
+		$name = $this->extractTagValue($content, 'NAME') ?? '';
+		$reference = $this->extractTagValue($content, 'REFNUM');
 
-		return [
+		$transaction = [
 			'id' => $fitId,
 			'date' => $this->parseOfxDate($datePosted),
 			'amount' => abs($amountFloat),
 			'type' => $amountFloat >= 0 ? 'credit' : 'debit',
 			'rawAmount' => $amountFloat,
-			'description' => $this->extractTagValue($content, 'NAME') ?? '',
-			'memo' => $this->extractTagValue($content, 'MEMO'),
+			'description' => self::decodeText($name),
+			'memo' => self::decodeText($this->extractTagValue($content, 'MEMO')),
 			'transactionType' => $this->extractTagValue($content, 'TRNTYPE'),
 			'checkNumber' => $this->extractTagValue($content, 'CHECKNUM'),
-			'reference' => $this->extractTagValue($content, 'REFNUM'),
+			'reference' => self::decodeText($reference),
 		];
+
+		// The import id of a row with no FITID is made of the text as it was
+		// first read, so a statement imported before is still recognised
+		// (TransactionNormalizer::ofxImportIdentity)
+		if ($transaction['description'] !== $name) {
+			$transaction['_rawDescription'] = $name;
+		}
+		if ($transaction['reference'] !== $reference) {
+			$transaction['_rawReference'] = $reference;
+		}
+
+		return $transaction;
+	}
+
+	/**
+	 * Text with OFX's escapes read: "FISH &amp; CHIPS" is "FISH & CHIPS".
+	 */
+	private static function decodeText(?string $text): ?string {
+		return $text === null ? null : trim(html_entity_decode(str_ireplace('&nbsp;', ' ', $text), ENT_QUOTES | ENT_XML1, 'UTF-8'));
 	}
 
 	/**

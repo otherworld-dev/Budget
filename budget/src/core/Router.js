@@ -130,6 +130,7 @@ export default class Router {
         'shared-expenses': 'loadSharedExpensesView',
         'pensions': 'loadPensionsView',
         'assets': 'loadAssetsView',
+        'investments': 'loadInvestmentsView',
         'exchange-rates': 'loadExchangeRatesView',
         'sharing': 'loadSharingView',
         'bank-sync': 'loadBankSyncView',

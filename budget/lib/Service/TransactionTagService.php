@@ -130,7 +130,7 @@ class TransactionTagService {
 	 * @param int[] $tagIds
 	 * @return int[]
 	 */
-	private function tagsUsableOn(?int $categoryId, array $tagIds, string $userId): array {
+	public function tagsUsableOn(?int $categoryId, array $tagIds, string $userId): array {
 		if ($tagIds === []) {
 			return [];
 		}
@@ -621,7 +621,7 @@ class TransactionTagService {
 	 * @param string $userId
 	 * @throws \Exception If any tag doesn't belong to the category's tag sets
 	 */
-	private function validateTagsForTransaction(?int $categoryId, array $tagIds, string $userId): void {
+	public function validateTagsForTransaction(?int $categoryId, array $tagIds, string $userId): void {
 		if (empty($tagIds)) {
 			return;
 		}

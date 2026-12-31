@@ -169,6 +169,18 @@ describe('transfers', () => {
 
         expect(requests).toEqual(['POST /apps/budget/api/bills/1/undo-skip']);
     });
+
+    it('undoes a payment, not the skip after it', async () => {
+        const mod = makeModule();
+        await mod.markTransferPaid(1);
+        await mod.skipTransfer(2);
+        requests.length = 0;
+
+        await toast(0).undo();
+
+        expect(requests).toEqual(['POST /apps/budget/api/bills/1/undo-paid']);
+        expect(mod.loadTransfers).toHaveBeenCalledTimes(3);
+    });
 });
 
 describe('income', () => {

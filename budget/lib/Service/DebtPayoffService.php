@@ -6,9 +6,11 @@ namespace OCA\Budget\Service;
 
 use OCA\Budget\Db\Account;
 use OCA\Budget\Db\AccountMapper;
+use OCA\Budget\Db\DebtScenario;
 use OCA\Budget\Db\DebtScenarioMapper;
 use OCA\Budget\Db\TransactionMapper;
 use OCA\Budget\Enum\Currency;
+use OCP\AppFramework\Db\DoesNotExistException;
 
 /**
  * Service for calculating debt payoff strategies.
@@ -74,9 +76,14 @@ class DebtPayoffService {
 
 	/**
 	 * Get debt summary for a user.
+	 *
+	 * @param int[]|null $debtIds Only these debts (null = all)
 	 */
-	public function getSummary(string $userId): array {
+	public function getSummary(string $userId, ?array $debtIds = null): array {
 		$debts = $this->getDebts($userId);
+		if ($debtIds !== null) {
+			$debts = array_filter($debts, static fn (Account $debt): bool => in_array($debt->getId(), $debtIds));
+		}
 
 		// Get future transaction adjustments to calculate balance as of today
 		// (the user's: a payment dated it is already in the stored balance)
@@ -87,6 +94,7 @@ class DebtPayoffService {
 		$totalMinimumPayment = '0.00';
 		$highestRate = 0.0;
 		$lowestBalance = PHP_FLOAT_MAX;
+		$activeDebtCount = 0;
 
 		foreach ($debts as $debt) {
 			// Calculate balance as of today (stored balance minus future transactions)
@@ -97,6 +105,7 @@ class DebtPayoffService {
 				// Paid off, or in credit — not a debt to plan a payoff for (#353)
 				continue;
 			}
+			$activeDebtCount++;
 			$balance = $this->toBase(abs($signedBalance), $debt, $userId);
 
 			// Use MoneyCalculator for precise accumulation
@@ -112,16 +121,6 @@ class DebtPayoffService {
 			}
 			if ($balance < $lowestBalance) {
 				$lowestBalance = $balance;
-			}
-		}
-
-		// Count active debts (those with balance > 0 after adjustment)
-		$activeDebtCount = 0;
-		foreach ($debts as $debt) {
-			$storedBal = (float)$debt->getBalance();
-			$futureChg = $futureChanges[$debt->getId()] ?? 0;
-			if (abs($storedBal - $futureChg) > 0) {
-				$activeDebtCount++;
 			}
 		}
 
@@ -146,6 +145,7 @@ class DebtPayoffService {
 	 * @param float $lumpSum One-time extra payment applied in $lumpSumMonth
 	 * @param int $lumpSumMonth Month number (1-based) in which to apply the lump sum
 	 * @param array<string,float>|null $rateOverrides Map of debt ID (string) to override APR percentage
+	 * @param string|null $startDate Plan from this day (Y-m-d), with what was owed at the end of it (null = today)
 	 */
 	public function calculatePayoffPlan(
 		string $userId,
@@ -155,13 +155,14 @@ class DebtPayoffService {
 		float $lumpSum = 0,
 		int $lumpSumMonth = 1,
 		?array $rateOverrides = null,
+		?string $startDate = null,
 	): array {
 		$debts = $this->getDebts($userId);
 		$extraPayment = $extraPayment ?? 0;
 
 		// Get future transaction adjustments to calculate balance as of today
 		// (the user's: a payment dated it is already in the stored balance)
-		$today = $this->userClock?->today($userId) ?? date('Y-m-d');
+		$today = $startDate ?? $this->userClock?->today($userId) ?? date('Y-m-d');
 		$futureChanges = $this->transactionMapper->getNetChangeAfterDateBatch($userId, $today);
 
 		// Filter to debts with balance > 0 (after adjustment)
@@ -242,6 +243,8 @@ class DebtPayoffService {
 				'interestPaid' => 0,
 				'paidOff' => false,
 				'payoffMonth' => null,
+				// Its place among the debts paid off: 1 is the first
+				'payoffOrder' => null,
 			];
 		}
 
@@ -287,6 +290,7 @@ class DebtPayoffService {
 		// Simulate payoff
 		$timeline = [];
 		$month = 0;
+		$paidOffCount = 0;
 		$totalInterest = 0;
 		$totalPaid = 0;
 
@@ -373,6 +377,7 @@ class DebtPayoffService {
 				if ($debt['balance'] <= 0.01) {
 					$debt['paidOff'] = true;
 					$debt['payoffMonth'] = $month;
+					$debt['payoffOrder'] = ++$paidOffCount;
 					$debt['balance'] = 0;
 					$monthData['debtsPaidOff'][] = $debt['name'];
 				}
@@ -407,6 +412,7 @@ class DebtPayoffService {
 				if ($debt['balance'] <= 0.01) {
 					$debt['paidOff'] = true;
 					$debt['payoffMonth'] = $month;
+					$debt['payoffOrder'] = ++$paidOffCount;
 					$debt['balance'] = 0;
 					if (!in_array($debt['name'], $monthData['debtsPaidOff'])) {
 						$monthData['debtsPaidOff'][] = $debt['name'];
@@ -437,8 +443,11 @@ class DebtPayoffService {
 		// Calculate payoff date
 		$payoffDate = null;
 		if ($month < self::MAX_MONTHS) {
-			$payoffDate = date('Y-m-d', strtotime("+{$month} months"));
+			$payoffDate = self::monthDate($today, $month + 1);
 		}
+
+		// The page lists them as Payoff Order; any never paid off come last
+		usort($debtData, static fn (array $a, array $b): int => ($a['payoffOrder'] ?? PHP_INT_MAX) <=> ($b['payoffOrder'] ?? PHP_INT_MAX));
 
 		// Build debt results
 		$debtResults = [];
@@ -500,10 +509,19 @@ class DebtPayoffService {
 
 	/**
 	 * Compare both strategies to help user decide.
+	 *
+	 * @param int|null $scenarioId Compare on this scenario's debts, rates and payments, not $extraPayment
+	 * @throws DoesNotExistException
 	 */
-	public function compareStrategies(string $userId, ?float $extraPayment = null): array {
-		$avalanche = $this->calculatePayoffPlan($userId, 'avalanche', $extraPayment);
-		$snowball = $this->calculatePayoffPlan($userId, 'snowball', $extraPayment);
+	public function compareStrategies(string $userId, ?float $extraPayment = null, ?int $scenarioId = null): array {
+		if ($scenarioId !== null && $this->scenarioMapper !== null) {
+			$scenario = $this->scenarioMapper->find($scenarioId, $userId);
+			$avalanche = $this->planScenario($scenario, $userId, 'avalanche');
+			$snowball = $this->planScenario($scenario, $userId, 'snowball');
+		} else {
+			$avalanche = $this->calculatePayoffPlan($userId, 'avalanche', $extraPayment);
+			$snowball = $this->calculatePayoffPlan($userId, 'snowball', $extraPayment);
+		}
 
 		// Remove timeline from comparison (too verbose)
 		unset($avalanche['timeline'], $snowball['timeline']);
@@ -526,6 +544,29 @@ class DebtPayoffService {
 	}
 
 	/**
+	 * The payoff plan of a scenario.
+	 *
+	 * @param string|null $strategy Another strategy than its own
+	 * @param string|null $startDate See calculatePayoffPlan()
+	 */
+	private function planScenario(DebtScenario $scenario, string $userId, ?string $strategy = null, ?string $startDate = null): array {
+		// No chosen debts means all of them, and no overrides means none
+		$debtIds = $scenario->getParsedSelectedDebtIds();
+		$rateOverrides = $scenario->getParsedRateOverrides();
+
+		return $this->calculatePayoffPlan(
+			$userId,
+			$strategy ?? $scenario->getStrategy(),
+			$scenario->getExtraPayment(),
+			$debtIds !== [] ? $debtIds : null,
+			$scenario->getLumpSum(),
+			$scenario->getLumpSumMonth(),
+			$rateOverrides !== [] ? $rateOverrides : null,
+			$startDate
+		);
+	}
+
+	/**
 	 * Compare actual current debt balance against the projected balance from the active scenario.
 	 */
 	public function getProgressVsActive(string $userId): array {
@@ -538,33 +579,23 @@ class DebtPayoffService {
 			return ['hasActiveScenario' => false];
 		}
 
-		$monthsElapsed = max(0, (int)round(
-			(time() - strtotime($scenario->getCreatedAt())) / (30.44 * 86400)
-		));
+		// The plan runs from the day it was made active. A scenario activated
+		// before that day was kept counts from the day it was created
+		$today = $this->userClock?->today($userId) ?? date('Y-m-d');
+		$startDate = min($today, substr($scenario->getActivatedAt() ?? $scenario->getCreatedAt(), 0, 10));
+		$monthsElapsed = (int)round((new \DateTimeImmutable($startDate))->diff(new \DateTimeImmutable($today))->days / 30.44);
 
-		// Resolve selected debt IDs — empty array means "all", so pass null
-		$parsedIds = $scenario->getParsedSelectedDebtIds();
-		$selectedDebtIds = !empty($parsedIds) ? $parsedIds : null;
-
-		// Resolve rate overrides — empty array means none
-		$parsedOverrides = $scenario->getParsedRateOverrides();
-		$rateOverrides = !empty($parsedOverrides) ? $parsedOverrides : null;
-
-		// Calculate plan using scenario params
-		$plan = $this->calculatePayoffPlan(
-			$userId,
-			$scenario->getStrategy(),
-			$scenario->getExtraPayment(),
-			$selectedDebtIds,
-			$scenario->getLumpSum(),
-			$scenario->getLumpSumMonth(),
-			$rateOverrides
-		);
+		// What should be owed by now comes from the plan as it stood on that
+		// day: replayed from today's balances, a debt nothing was paid on
+		// looked paid down and one paid as planned looked behind
+		$startPlan = $this->planScenario($scenario, $userId, null, $startDate);
+		// How long is left is from what is owed now
+		$plan = $this->planScenario($scenario, $userId);
 
 		// Find projected balance at current month from timeline
 		$projectedBalance = 0;
-		if ($monthsElapsed > 0 && $monthsElapsed <= count($plan['timeline'])) {
-			$entry = $plan['timeline'][$monthsElapsed - 1] ?? null;
+		if ($monthsElapsed > 0 && $monthsElapsed <= count($startPlan['timeline'])) {
+			$entry = $startPlan['timeline'][$monthsElapsed - 1] ?? null;
 			if ($entry) {
 				$balancesByDebt = [];
 				foreach ($entry['payments'] as $payment) {
@@ -578,8 +609,8 @@ class DebtPayoffService {
 		}
 		// If past the end of the timeline, projected is 0 (fully paid off)
 
-		// Get actual current total debt
-		$summary = $this->getSummary($userId);
+		// What the plan's own debts owe now
+		$summary = $this->getSummary($userId, $scenario->getParsedSelectedDebtIds() ?: null);
 		$actualBalance = abs($summary['totalBalance']);
 
 		$difference = $projectedBalance - $actualBalance;

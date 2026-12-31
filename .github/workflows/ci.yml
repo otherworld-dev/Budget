@@ -166,13 +166,13 @@ jobs:
         run: npm run build
 
       # The bundle is committed and served as-is, so a src/ change without a
-      # rebuild ships stale JS. Source maps are left out of the comparison:
-      # they embed every source file verbatim, so a bundle built from a CRLF
-      # (Windows) checkout differs from this LF one in the maps alone.
+      # rebuild ships stale JS. The source maps are compared too: they hold a
+      # copy of every source file, and .gitattributes keeps src/ LF on every
+      # checkout, so a correct build writes them byte for byte the same.
       - name: Committed bundle is up to date
         run: |
-          if ! git diff --quiet -- js css ':(exclude)*.map'; then
-            git diff --stat -- js css ':(exclude)*.map'
+          if ! git diff --quiet -- js css; then
+            git diff --stat -- js css
             echo "::error title=Stale bundle::js/ or css/ differs from a fresh npm run build. Rebuild and commit the bundle."
             exit 1
           fi

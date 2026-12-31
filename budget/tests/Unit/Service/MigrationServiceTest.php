@@ -776,6 +776,39 @@ class MigrationServiceTest extends TestCase {
 		$this->assertNull($row);
 	}
 
+	/**
+	 * A backup is a file the user supplies: a row holding what the app would
+	 * never have written stays out, and what hangs off it goes with it (#500)
+	 */
+	public function testInvestmentRowsHoldingAnythingOddAreDropped(): void {
+		$method = new \ReflectionMethod($this->service, 'remapRow');
+		$method->setAccessible(true);
+		$tables = MigrationService::EXTRA_TABLES_POST;
+		$idMaps = ['inv_ports' => [1 => 5], 'inv_secs' => [2 => 6], 'accounts' => [], 'transactions' => []];
+		$good = [
+			'inv_ports' => ['id' => 1, 'name' => 'A', 'currency' => 'EUR', 'account_id' => null],
+			'inv_txs' => ['id' => 3, 'portfolio_id' => 1, 'security_id' => 2, 'type' => 'buy', 'date' => '2026-01-31',
+				'quantity' => '1.5', 'price' => 1.0E-8, 'fees' => 0, 'tax' => null, 'amount' => null],
+			'inv_prices' => ['id' => 4, 'security_id' => 2, 'date' => '2026-01-31', 'price' => '80.5'],
+		];
+		foreach ($good as $key => $row) {
+			$this->assertNotNull($method->invoke($this->service, $row, $tables[$key], $idMaps), $key);
+		}
+
+		$bad = [
+			['inv_ports', ['currency' => '<img src=x>']], ['inv_ports', ['currency' => 'eur']],
+			['inv_ports', ['currency' => null]], ['inv_ports', ['currency' => ['EUR']]],
+			['inv_txs', ['type' => '<b>']], ['inv_txs', ['type' => null]], ['inv_txs', ['type' => 0]],
+			['inv_txs', ['date' => '2026-02-30']], ['inv_txs', ['date' => '31/01/2026']], ['inv_txs', ['date' => null]],
+			['inv_txs', ['quantity' => '1; DROP']], ['inv_txs', ['quantity' => '-1']], ['inv_txs', ['price' => '1e400']],
+			['inv_txs', ['ratio_old' => []]], ['inv_txs', ['portfolio_id' => 99]],
+			['inv_prices', ['price' => null]], ['inv_prices', ['price' => 'x']], ['inv_prices', ['date' => '2026-1-3']],
+		];
+		foreach ($bad as [$key, $change]) {
+			$this->assertNull($method->invoke($this->service, $change + $good[$key], $tables[$key], $idMaps), $key . ' ' . json_encode($change));
+		}
+	}
+
 	public function testRemapRowHandlesJsonFks(): void {
 		$method = new \ReflectionMethod($this->service, 'remapRow');
 		$method->setAccessible(true);
@@ -1593,6 +1626,29 @@ class MigrationServiceTest extends TestCase {
 
 		$this->assertSame('[40,30]', $settings['runway_account_ids']);
 		$this->assertSame('6', $settings['runway_window_months']);
+	}
+
+	/**
+	 * A saved filter keeps to what it was saved for: one whose account,
+	 * category or tags didn't come back would match everything else too.
+	 */
+	public function testSavedFiltersFollowTheRestoredIds(): void {
+		$idMaps = ['accounts' => [3 => 30], 'categories' => [7 => 70, 8 => 80], 'tags' => [5 => 50]];
+		$saved = static fn (string $name, array $filters): array => ['name' => $name, 'filters' => $filters];
+
+		$settings = $this->importedSettings(['transaction_saved_filters' => json_encode([
+			$saved('All', ['account' => '3', 'category' => '7,8,9', 'tagIds' => [5, 6], 'search' => 'é/3']),
+			$saved('Loose', ['category' => 'uncategorized', 'type' => 'debit']),
+			$saved('Account gone', ['account' => '4']),
+			$saved('Category gone', ['category' => '9']),
+			$saved('Tags gone', ['tagIds' => [6]]),
+			'nonsense',
+		])], $idMaps);
+
+		$this->assertSame([
+			$saved('All', ['account' => '30', 'category' => '70,80', 'tagIds' => [50], 'search' => 'é/3']),
+			$saved('Loose', ['category' => 'uncategorized', 'type' => 'debit']),
+		], json_decode($settings['transaction_saved_filters'], true));
 	}
 
 	public function testNoRunwayAccountsChosenIsRestoredAsItWas(): void {

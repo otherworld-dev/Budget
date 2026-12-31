@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 namespace OCA\Budget\Service\BankSync;
 
+use OCA\Budget\Exception\BankSyncException;
+use OCA\Budget\Service\AdminSettingService;
 use OCP\Http\Client\IClientService;
+use OCP\IL10N;
 use Psr\Log\LoggerInterface;
 
 /**
- * SimpleFIN Bridge provider for US bank integration.
+ * SimpleFIN provider: SimpleFIN Bridge (US banks), and any other service
+ * speaking the protocol whose host the administrator has allowed (#514).
  *
  * Authentication flow:
  * 1. User gets a setup token from https://beta-bridge.simplefin.org
@@ -22,6 +26,8 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 	public function __construct(
 		private IClientService $clientService,
 		private LoggerInterface $logger,
+		private AdminSettingService $adminSettings,
+		private IL10N $l,
 	) {
 	}
 
@@ -36,34 +42,38 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 	public function initializeConnection(array $params): array {
 		$setupToken = $params['setupToken'] ?? null;
 		if (!$setupToken) {
-			throw new \InvalidArgumentException('Setup token is required');
+			throw new BankSyncException($this->l->t('Setup token is required'));
 		}
 
 		// Decode the setup token to get the claim URL
 		$claimUrl = base64_decode($setupToken, true);
-		if ($claimUrl === false || !filter_var($claimUrl, FILTER_VALIDATE_URL)) {
-			throw new \InvalidArgumentException('Invalid setup token');
+		if ($claimUrl === false || !filter_var($claimUrl, FILTER_VALIDATE_URL)
+			|| strtolower((string)parse_url($claimUrl, PHP_URL_SCHEME)) !== 'https') {
+			throw new BankSyncException($this->l->t('Invalid setup token'));
 		}
 		// The token is user input the server then POSTs to: only ever send
-		// that request to SimpleFIN itself
-		if (!self::isSimpleFinUrl($claimUrl)) {
-			throw new \InvalidArgumentException('Invalid setup token: it must come from SimpleFIN (https://*.simplefin.org)');
+		// that request to SimpleFIN itself or a host the administrator allows
+		if (!$this->isAllowedUrl($claimUrl)) {
+			throw new BankSyncException($this->l->t(
+				'This setup token is for %1$s, which is not an allowed SimpleFIN address. An administrator can add it under Admin Settings.',
+				[parse_url($claimUrl, PHP_URL_HOST) ?: '?']
+			));
 		}
 
 		// Claim the token to get the access URL
 		$client = $this->clientService->newClient();
 		try {
-			$response = $client->post($claimUrl, ['timeout' => 30]);
+			$response = $client->post($claimUrl, ['timeout' => 30, 'allow_redirects' => $this->redirectsWithinList()]);
 			$accessUrl = $response->getBody();
 
 			if (empty($accessUrl) || !filter_var($accessUrl, FILTER_VALIDATE_URL)
-				|| !self::isSimpleFinUrl((string)$accessUrl)) {
+				|| !$this->isAllowedUrl((string)$accessUrl)) {
 				throw new \Exception('Invalid access URL received from SimpleFIN');
 			}
 		} catch (\Exception $e) {
 			$this->logger->error('SimpleFIN token claim failed: ' . $e->getMessage(), ['app' => 'budget']);
-			throw new \Exception('Failed to claim SimpleFIN token: ' . $this->describeHttpFailure($e)
-				. ' Note: setup tokens are single-use — generate a fresh token for each attempt.');
+			throw new BankSyncException($this->describeHttpFailure($e) . ' '
+				. $this->l->t('A setup token only works once, so create a new one before you try again.'));
 		}
 
 		// Fetch initial accounts to verify the connection works
@@ -80,7 +90,7 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 
 		// Parse the access URL to extract Basic Auth credentials
 		$parsed = parse_url($accessUrl);
-		if (!$parsed || empty($parsed['user']) || !self::isSimpleFinUrl($accessUrl)) {
+		if (!$parsed || empty($parsed['user']) || !$this->isAllowedUrl($accessUrl)) {
 			throw new \Exception('Invalid SimpleFIN access URL');
 		}
 
@@ -106,11 +116,12 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 			$response = $client->get($url, [
 				'auth' => [$username, $password],
 				'timeout' => 30,
+				'allow_redirects' => $this->redirectsWithinList(),
 			]);
 			$data = json_decode($response->getBody(), true);
 		} catch (\Exception $e) {
 			$this->logger->error('SimpleFIN fetch failed: ' . $e->getMessage(), ['app' => 'budget']);
-			throw new \Exception('Failed to fetch accounts from SimpleFIN: ' . $this->describeHttpFailure($e));
+			throw new BankSyncException($this->describeHttpFailure($e));
 		}
 
 		if (!is_array($data) || !isset($data['accounts'])) {
@@ -167,23 +178,45 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 	}
 
 	/**
-	 * Whether a URL points at SimpleFIN over https (bridge.simplefin.org,
-	 * beta-bridge.simplefin.org, ...).
+	 * Redirect options that stay on the allowed hosts: a server on the list
+	 * must not be able to send the request, and what comes back, elsewhere.
+	 */
+	private function redirectsWithinList(): array {
+		return [
+			'max' => 3,
+			'strict' => true,
+			'protocols' => ['https'],
+			'on_redirect' => function ($request, $response, $uri): void {
+				if (!$this->isAllowedUrl((string)$uri)) {
+					throw new \Exception('Redirected to a server that is not allowed');
+				}
+			},
+		];
+	}
+
+	/**
+	 * Whether a URL points over https at SimpleFIN (bridge.simplefin.org,
+	 * beta-bridge.simplefin.org, ...) or a host the administrator allows.
 	 *
 	 * The setup token decodes to an arbitrary URL that the server POSTs to,
 	 * and the claim answers with another URL the server then GETs with
-	 * credentials — both server-side requests steered by user input. The
-	 * protocol's own examples all live on simplefin.org, so nothing else is
-	 * accepted, for the claim URL, the access URL it returns, or a stored
-	 * access URL at sync time.
+	 * credentials — both server-side requests steered by user input. So
+	 * nothing off the list is accepted, for the claim URL, the access URL it
+	 * returns, or a stored access URL at sync time: taking a host off the
+	 * list stops its connections too.
 	 */
-	public static function isSimpleFinUrl(string $url): bool {
+	private function isAllowedUrl(string $url): bool {
 		$parts = parse_url($url);
 		if (!is_array($parts) || strtolower($parts['scheme'] ?? '') !== 'https') {
 			return false;
 		}
 		$host = strtolower(rtrim($parts['host'] ?? '', '.'));
-		return $host === 'simplefin.org' || str_ends_with($host, '.simplefin.org');
+		foreach (['simplefin.org', ...$this->adminSettings->getSimpleFinHosts()] as $allowed) {
+			if ($host === $allowed || str_ends_with($host, '.' . $allowed)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -196,14 +229,14 @@ class SimpleFINProvider implements BankSyncProviderInterface {
 		if (preg_match('/resulted in a `(\d{3})[^`]*`/', $e->getMessage(), $m)) {
 			$status = (int)$m[1];
 			$hint = match (true) {
-				$status === 402, $status === 403 => ' Check on the SimpleFIN Bridge website that your subscription is active and the token has not been revoked.',
-				$status === 401 => ' The access credentials were rejected — reconnect with a fresh setup token.',
-				$status >= 500 => ' The SimpleFIN service appears to be having problems — try again later.',
+				$status === 402, $status === 403 => $this->l->t('Check on the SimpleFIN website that your subscription is active and the token has not been revoked.'),
+				$status === 401 => $this->l->t('The access details were rejected, so connect again with a new setup token.'),
+				$status >= 500 => $this->l->t('The SimpleFIN service seems to be having problems, so try again later.'),
 				default => '',
 			};
-			return "SimpleFIN returned HTTP {$status}.{$hint}";
+			return trim($this->l->t('SimpleFIN refused the request (HTTP %1$s).', [$status]) . ' ' . $hint);
 		}
-		return 'Could not reach the SimpleFIN service.';
+		return $this->l->t('Could not reach the SimpleFIN service.');
 	}
 
 	public function requiresReauthorization(string $credentials): bool {

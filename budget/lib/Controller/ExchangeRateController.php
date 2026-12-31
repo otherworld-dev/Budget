@@ -149,15 +149,22 @@ class ExchangeRateController extends Controller {
 				]);
 			}
 
-			$converted = $this->conversionService->convert($amount, $from, $to);
-			$rate = $amount > 0 ? (float)$converted / $amount : 0;
+			// At the user's own rates where they set one. A rate not stored
+			// yet is fetched by convert(), so ask again after it
+			$converted = $this->conversionService->convertBetween($amount, $from, $to, $this->userId);
+			if ($converted === null) {
+				$this->conversionService->convert($amount, $from, $to);
+				$converted = $this->conversionService->convertBetween($amount, $from, $to, $this->userId);
+			}
+			$rate = $converted !== null && $amount > 0 ? (float)$converted / $amount : 0;
 
 			return new DataResponse([
 				'from' => $from,
 				'to' => $to,
 				'sourceAmount' => $amount,
-				'convertedAmount' => round((float)$converted, 2),
-				'rate' => round($rate, 6),
+				// null when there is no rate to convert at
+				'convertedAmount' => $converted !== null ? round((float)$converted, Currency::decimalsFor($to)) : null,
+				'rate' => round($rate, 10),
 			]);
 		} catch (\Exception $e) {
 			return $this->handleError($e, $this->l->t('Failed to convert currency'));

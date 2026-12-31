@@ -148,15 +148,17 @@ class TransactionTagMapperTest extends TestCase {
 			['tag_id' => '5', 'usage_count' => '15'],
 			['tag_id' => '10', 'usage_count' => '3'],
 		]);
-		$this->result->method('closeCursor');
-		$this->qb->method('executeQuery')->willReturn($this->result);
+		$parts = $this->createMock(IResult::class);
+		$parts->method('fetchAll')->willReturn([
+			['tag_id' => '10', 'usage_count' => '2'],
+			['tag_id' => '11', 'usage_count' => '1'],
+		]);
+		$this->qb->method('leftJoin')->willReturnSelf();
+		$this->qb->method('executeQuery')->willReturnOnConsecutiveCalls($this->result, $parts);
 
 		$stats = $this->mapper->getTagUsageStats('user1');
 
-		$this->assertArrayHasKey(5, $stats);
-		$this->assertArrayHasKey(10, $stats);
-		$this->assertEquals(15, $stats[5]);
-		$this->assertEquals(3, $stats[10]);
+		$this->assertSame([5 => 15, 10 => 5, 11 => 1], $stats, 'tags on split parts count too');
 	}
 
 	// ===== deleteAll =====
@@ -184,24 +186,30 @@ class TransactionTagMapperTest extends TestCase {
 
 	// ===== sumTransactionAmountsByTag =====
 
-	public function testSumTransactionAmountsByTagReturnsFloat(): void {
-		$this->result->method('fetchOne')->willReturn('450.75');
+	/** The whole transactions' rows, then the split parts' (#496). */
+	private function sumRows(array $wholes, array $parts): void {
+		$this->result->method('fetchAll')->willReturnOnConsecutiveCalls($wholes, $parts);
 		$this->result->method('closeCursor');
 		$this->qb->method('executeQuery')->willReturn($this->result);
+	}
 
-		$sum = $this->mapper->sumTransactionAmountsByTag(5, 'user1');
+	public function testSumTransactionAmountsByTagReturnsFloat(): void {
+		$this->sumRows([['tag_id' => '5', 'amount_sum' => '450.75']], []);
 
-		$this->assertEquals(450.75, $sum);
+		$this->assertSame(450.75, $this->mapper->sumTransactionAmountsByTag(5, 'user1'));
 	}
 
 	public function testSumTransactionAmountsByTagReturnsZeroForNull(): void {
-		$this->result->method('fetchOne')->willReturn(null);
-		$this->result->method('closeCursor');
-		$this->qb->method('executeQuery')->willReturn($this->result);
+		$this->sumRows([], []);
 
-		$sum = $this->mapper->sumTransactionAmountsByTag(5, 'user1');
+		$this->assertSame(0.0, $this->mapper->sumTransactionAmountsByTag(5, 'user1'));
+	}
 
-		$this->assertEquals(0.0, $sum);
+	public function testSumTransactionAmountsByTagAddsThePartsCarryingIt(): void {
+		$this->sumRows([['tag_id' => '5', 'amount_sum' => '0.1']], [['tag_id' => '5', 'amount_sum' => '0.2']]);
+
+		// Through MoneyCalculator: 0.1 + 0.2 as floats is not 0.3
+		$this->assertSame(0.3, $this->mapper->sumTransactionAmountsByTag(5, 'user1'));
 	}
 
 	// ===== sumTransactionAmountsByTags =====
@@ -215,12 +223,7 @@ class TransactionTagMapperTest extends TestCase {
 	}
 
 	public function testSumTransactionAmountsByTagsReturnsIndexedByTagId(): void {
-		$this->result->method('fetchAll')->willReturn([
-			['tag_id' => '5', 'amount_sum' => '300.00'],
-			['tag_id' => '10', 'amount_sum' => '150.50'],
-		]);
-		$this->result->method('closeCursor');
-		$this->qb->method('executeQuery')->willReturn($this->result);
+		$this->sumRows([['tag_id' => '5', 'amount_sum' => '300.00']], [['tag_id' => '10', 'amount_sum' => '150.50']]);
 
 		$sums = $this->mapper->sumTransactionAmountsByTags([5, 10], 'user1');
 

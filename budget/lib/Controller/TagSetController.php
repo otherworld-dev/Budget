@@ -336,10 +336,15 @@ class TagSetController extends Controller {
 
 	/**
 	 * @NoAdminRequired
+	 *
+	 * @param bool $usage add each tag's transactionCount, for the Tags page
 	 */
-	public function getGlobalTags(): DataResponse {
+	public function getGlobalTags(bool $usage = false): DataResponse {
 		try {
-			$tags = $this->service->getGlobalTags($this->getEffectiveUserId());
+			$userId = $this->getEffectiveUserId();
+			$tags = $usage
+				? $this->service->getGlobalTagsWithUsage($userId)
+				: $this->service->getGlobalTags($userId);
 			return new DataResponse($tags);
 		} catch (\Exception $e) {
 			return $this->handleError($e, $this->l->t('Failed to retrieve global tags'));

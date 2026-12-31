@@ -681,7 +681,7 @@ class ImportRuleServiceTest extends TestCase {
 		});
 		$composite = $this->createMock(\OCP\DB\QueryBuilder\ICompositeExpression::class);
 		$expr->method('orX')->willReturnCallback(function (...$parts) use (&$orParts, $composite) {
-			$orParts[] = array_map('strval', $parts);
+			$orParts[] = array_map(fn ($part) => is_string($part) ? $part : '', $parts);
 			return $composite;
 		});
 
@@ -708,7 +708,8 @@ class ImportRuleServiceTest extends TestCase {
 		$splitGuard = null;
 		foreach ($orParts as $parts) {
 			foreach ($parts as $part) {
-				if (str_contains($part, 't.is_split')) {
+				// The other one lets in the splits with an uncategorised part (#506)
+				if (str_contains($part, 't.is_split') && $splitGuard === null) {
 					$splitGuard = $parts;
 				}
 			}

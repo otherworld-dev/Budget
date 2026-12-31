@@ -80,6 +80,9 @@ class AssetService {
 	}
 
 	/**
+	 * Null leaves a field as it is; a field named in $clear is emptied.
+	 *
+	 * @param string[] $clear description, currentValue, purchasePrice, purchaseDate, annualChangeRate
 	 * @throws DoesNotExistException
 	 */
 	public function update(
@@ -93,8 +96,10 @@ class AssetService {
 		?float $purchasePrice = null,
 		?string $purchaseDate = null,
 		?float $annualChangeRate = null,
+		array $clear = [],
 	): Asset {
 		$asset = $this->assetMapper->find($id, $userId);
+		$oldValue = $asset->getCurrentValue();
 
 		if ($name !== null) {
 			$asset->setName($name);
@@ -121,9 +126,32 @@ class AssetService {
 			$asset->setAnnualChangeRate($annualChangeRate);
 		}
 
-		$asset->setUpdatedAt(date('Y-m-d H:i:s'));
+		if (in_array('description', $clear, true)) {
+			$asset->setDescription(null);
+		}
+		if (in_array('currentValue', $clear, true)) {
+			$asset->setCurrentValue(null);
+		}
+		if (in_array('purchasePrice', $clear, true)) {
+			$asset->setPurchasePrice(null);
+		}
+		if (in_array('purchaseDate', $clear, true)) {
+			$asset->setPurchaseDate(null);
+		}
+		if (in_array('annualChangeRate', $clear, true)) {
+			$asset->setAnnualChangeRate(null);
+		}
 
-		return $this->assetMapper->update($asset);
+		$asset->setUpdatedAt(date('Y-m-d H:i:s'));
+		$asset = $this->assetMapper->update($asset);
+
+		// A value typed here is today's, as one on create() is. Without it in
+		// the history, one entered later for an earlier day would replace it
+		if ($currentValue !== null && ($oldValue === null || MoneyCalculator::compare($oldValue, $currentValue, 8) !== 0)) {
+			$this->insertSnapshot($id, $userId, $currentValue, date('Y-m-d'));
+		}
+
+		return $asset;
 	}
 
 	/**
@@ -160,19 +188,15 @@ class AssetService {
 		// Verify asset exists and belongs to user
 		$asset = $this->assetMapper->find($assetId, $userId);
 
-		$snapshot = new AssetSnapshot();
-		$snapshot->setUserId($userId);
-		$snapshot->setAssetId($assetId);
-		$snapshot->setValue($value);
-		$snapshot->setDate($date);
-		$snapshot->setCreatedAt(date('Y-m-d H:i:s'));
+		$snapshot = $this->insertSnapshot($assetId, $userId, $value, $date);
 
-		$snapshot = $this->snapshotMapper->insert($snapshot);
-
-		// Update asset's current value to match latest snapshot
-		$asset->setCurrentValue($value);
-		$asset->setUpdatedAt(date('Y-m-d H:i:s'));
-		$this->assetMapper->update($asset);
+		// The newest value is what the asset is worth now. One entered for an
+		// earlier day only fills in its history
+		if ($this->isLatestSnapshot($snapshot, $userId)) {
+			$asset->setCurrentValue($value);
+			$asset->setUpdatedAt(date('Y-m-d H:i:s'));
+			$this->assetMapper->update($asset);
+		}
 
 		return $snapshot;
 	}
@@ -182,7 +206,38 @@ class AssetService {
 	 */
 	public function deleteSnapshot(int $snapshotId, string $userId): void {
 		$snapshot = $this->snapshotMapper->find($snapshotId, $userId);
+		$asset = $this->assetMapper->find($snapshot->getAssetId(), $userId);
+		// A current value typed into the asset itself since stays
+		$isCurrent = $this->isLatestSnapshot($snapshot, $userId)
+			&& $asset->getCurrentValue() !== null
+			&& MoneyCalculator::compare($asset->getCurrentValue(), $snapshot->getValue(), 8) === 0;
 		$this->snapshotMapper->delete($snapshot);
+
+		if (!$isCurrent) {
+			return;
+		}
+		try {
+			$asset->setCurrentValue($this->snapshotMapper->findLatest($asset->getId(), $userId)->getValue());
+		} catch (DoesNotExistException $e) {
+			$asset->setCurrentValue(null);
+		}
+		$asset->setUpdatedAt(date('Y-m-d H:i:s'));
+		$this->assetMapper->update($asset);
+	}
+
+	private function insertSnapshot(int $assetId, string $userId, float $value, string $date): AssetSnapshot {
+		$snapshot = new AssetSnapshot();
+		$snapshot->setUserId($userId);
+		$snapshot->setAssetId($assetId);
+		$snapshot->setValue($value);
+		$snapshot->setDate($date);
+		$snapshot->setCreatedAt(date('Y-m-d H:i:s'));
+
+		return $this->snapshotMapper->insert($snapshot);
+	}
+
+	private function isLatestSnapshot(AssetSnapshot $snapshot, string $userId): bool {
+		return $this->snapshotMapper->findLatest($snapshot->getAssetId(), $userId)->getId() === $snapshot->getId();
 	}
 
 	// =====================

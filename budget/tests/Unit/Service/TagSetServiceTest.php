@@ -491,4 +491,20 @@ class TagSetServiceTest extends TestCase {
 
 		$this->assertFalse($result->getHidden());
 	}
+
+	public function testGetGlobalTagsWithUsageCountsUnusedTagsAsZero(): void {
+		$tags = [];
+		foreach ([5 => 'Aardvark', 8 => 'Zebra'] as $id => $name) {
+			$tag = new Tag();
+			$tag->setId($id);
+			$tag->setName($name);
+			$tags[] = $tag;
+		}
+		$this->tagMapper->method('findGlobal')->with('user1')->willReturn($tags);
+		$this->transactionTagMapper->method('getTagUsageStats')->with('user1')->willReturn([8 => 4]);
+
+		$result = $this->service->getGlobalTagsWithUsage('user1');
+
+		$this->assertSame([['Aardvark', 0], ['Zebra', 4]], array_map(fn ($t) => [$t['name'], $t['transactionCount']], $result));
+	}
 }

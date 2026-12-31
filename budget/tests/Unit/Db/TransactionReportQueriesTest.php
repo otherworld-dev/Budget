@@ -321,6 +321,8 @@ class TransactionReportQueriesTest extends TestCase {
 			$this->resultOf([
 				['month' => '2026-01', 'tag_id' => '1', 'tag_name' => 'Groceries', 'color' => '#00ff00', 'total' => '200.00'],
 			]),
+			$this->resultOf([]),
+			// ... and a tag report the parts' own tags
 			$this->resultOf([])
 		);
 
@@ -341,6 +343,8 @@ class TransactionReportQueriesTest extends TestCase {
 			$this->resultOf([
 				['id' => '1', 'name' => 'Essential', 'color' => '#ff0000', 'total' => '300.00', 'count' => '15'],
 			]),
+			$this->resultOf([]),
+			// ... and a tag report the parts' own tags
 			$this->resultOf([])
 		);
 
@@ -363,6 +367,8 @@ class TransactionReportQueriesTest extends TestCase {
 				['tag_set_id' => '1', 'tag_set_name' => 'Priority', 'tag_id' => '11', 'tag_name' => 'Low', 'color' => '#00ff00', 'total' => '100.00', 'count' => '3'],
 				['tag_set_id' => '2', 'tag_set_name' => 'Type', 'tag_id' => '20', 'tag_name' => 'Essential', 'color' => '#0000ff', 'total' => '150.00', 'count' => '4'],
 			]),
+			$this->resultOf([]),
+			// ... and a tag report the parts' own tags
 			$this->resultOf([])
 		);
 
@@ -397,6 +403,8 @@ class TransactionReportQueriesTest extends TestCase {
 				// Transaction 3 has only tag 10 (filtered out by minCombinationSize)
 				['id' => '3', 'amount' => '75.00', 'tag_id' => '10', 'tag_name' => 'A', 'tag_set_id' => '1'],
 			]),
+			$this->resultOf([]),
+			// ... and a tag report the parts' own tags
 			$this->resultOf([])
 		);
 
@@ -419,6 +427,8 @@ class TransactionReportQueriesTest extends TestCase {
 				['id' => '2', 'amount' => '200.00', 'tag_id' => '30', 'tag_name' => 'C', 'tag_set_id' => '1'],
 				['id' => '2', 'amount' => '200.00', 'tag_id' => '40', 'tag_name' => 'D', 'tag_set_id' => '1'],
 			]),
+			$this->resultOf([]),
+			// ... and a tag report the parts' own tags
 			$this->resultOf([])
 		);
 
@@ -445,6 +455,8 @@ class TransactionReportQueriesTest extends TestCase {
 				['id' => '2', 'amount' => '50.00', 'tag_id' => '10', 'tag_name' => 'High', 'tag_set_id' => '1', 'color' => '#ff0000'],
 				['id' => '2', 'amount' => '50.00', 'tag_id' => '20', 'tag_name' => 'Essential', 'tag_set_id' => '2', 'color' => '#0000ff'],
 			]),
+			$this->resultOf([]),
+			// ... and a tag report the parts' own tags
 			$this->resultOf([])
 		);
 
@@ -632,7 +644,10 @@ class TransactionReportQueriesTest extends TestCase {
 		$this->assertContains('t->budget_categories', $joins, "{$method}: direct half joins its own category");
 		$this->assertContains('s->budget_categories', $joins, "{$method}: split half joins each part's category");
 		$this->assertContains('exc->budget_cat_mutes', $joins, "{$method}: the viewer's mutes apply");
-		$this->assertSame(['t'], $splitJoins, "{$method}: exactly one half reads the split parts");
+		// A tag report reads the parts twice: under the whole transaction's
+		// tags and under their own (#496)
+		$byTag = str_ends_with($method, 'ByTag');
+		$this->assertSame($byTag ? ['t', 't'] : ['t'], $splitJoins, "{$method}: exactly one half reads the split parts");
 	}
 
 	public static function reportGroupingProvider(): array {
@@ -703,5 +718,27 @@ class TransactionReportQueriesTest extends TestCase {
 		// Only a link to a tag that still exists makes a row tagged: a bill's
 		// payment linked to a deleted tag fell out of "Include untagged"
 		$this->assertStringContainsString('NOT EXISTS (SELECT 1 FROM *PREFIX*budget_transaction_tags btu INNER JOIN *PREFIX*budget_tags btg ON btg.id = btu.tag_id WHERE btu.transaction_id = t.id)', $sql);
+	}
+
+	/**
+	 * On the split half each part answers for itself (#496): tagged when the
+	 * transaction or the part carries a chosen tag, untagged when neither
+	 * carries any.
+	 */
+	public function testTagFilterReadsThePartsOwnTagsInTheSplitHalf(): void {
+		$this->qb->method('getTableName')->willReturnCallback(fn (string $t) => '*PREFIX*' . $t);
+		$where = [];
+		$this->expr->method('orX')->willReturnCallback(function (...$parts) use (&$where) {
+			array_push($where, ...array_filter($parts, 'is_string'));
+			return $this->createMock(ICompositeExpression::class);
+		});
+		$this->qb->method('executeQuery')->willReturnCallback(fn () => $this->resultOf([]));
+
+		$this->mapper->getCashFlowByMonth('user1', null, '2026-01-01', '2026-01-31', [4], true);
+
+		$onPart = array_values(array_filter($where, fn (string $sql) => str_contains($sql, 'budget_split_tags')));
+		$this->assertCount(2, $onPart, 'only the split half looks at the parts');
+		$this->assertStringContainsString(' OR EXISTS (SELECT 1 FROM *PREFIX*budget_split_tags bst WHERE bst.split_id = s.id AND bst.tag_id IN (4))', $onPart[0]);
+		$this->assertStringContainsString(' AND NOT EXISTS (SELECT 1 FROM *PREFIX*budget_split_tags bsu', $onPart[1]);
 	}
 }

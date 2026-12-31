@@ -258,7 +258,7 @@ class SettingControllerTest extends TestCase {
 	public static function keysTheAppSaves(): array {
 		$keys = [
 			// The Settings page
-			'anomaly_alerts_enabled', 'budget_alert_threshold', 'budget_from_bills', 'budget_period', 'budget_start_day', 'date_format',
+			'anomaly_alerts_enabled', 'budget_alert_threshold', 'budget_bills_counting', 'budget_bills_on_top', 'budget_from_bills', 'budget_period', 'budget_start_day', 'date_format',
 			'default_currency', 'digest_email_enabled', 'digest_enabled', 'digest_frequency', 'export_default_format',
 			'first_day_of_week', 'import_auto_apply_rules', 'import_folder', 'notification_budget_alert',
 			'notification_forecast_warning', 'number_format_decimal_sep', 'number_format_decimals',
@@ -441,10 +441,10 @@ class SettingControllerTest extends TestCase {
 		$this->assertSame('GBP', $data['defaults']['default_currency']);
 	}
 
-	public function testResetKeepsTheEnableBankingKeysAndTheRunwayAlertState(): void {
+	public function testResetKeepsWhatIsNotAChoiceTheUserMade(): void {
 		$this->mapper->expects($this->once())
 			->method('deleteAll')
-			->with('user1', ['enablebanking_keys', 'runway_alert_baseline', 'runway_alert_checks'])
+			->with('user1', ['enablebanking_keys', 'runway_alert_baseline', 'runway_alert_checks', 'whats_new_seen'])
 			->willReturn(4);
 
 		$response = $this->controller->reset();
@@ -787,6 +787,35 @@ class SettingControllerTest extends TestCase {
 			'notification_runway_alert' => 'true',
 			'runway_alert_months' => '2',
 		], $stored->getArrayCopy());
+	}
+
+	public function testUpdateStoresTheSavedFilters(): void {
+		$value = '[{"name":"Rent","filters":{"search":"rent"}}]';
+		$this->request->method('getParams')->willReturn(['transaction_saved_filters' => $value]);
+		$stored = $this->captureStoredValues();
+
+		$this->assertSame(Http::STATUS_OK, $this->controller->update()->getStatus());
+		$this->assertSame($value, $stored['transaction_saved_filters']);
+	}
+
+	#[\PHPUnit\Framework\Attributes\DataProvider('badSavedFilters')]
+	public function testUpdateRefusesSavedFiltersThatAreNotAShortList(mixed $value): void {
+		$this->request->method('getParams')->willReturn(['date_format' => 'd/m/Y', 'transaction_saved_filters' => $value]);
+		$this->mapper->expects($this->never())->method('insert');
+
+		$response = $this->controller->update();
+
+		$this->assertSame([Http::STATUS_BAD_REQUEST, 'Invalid saved filters'], [$response->getStatus(), $response->getData()['error']]);
+	}
+
+	public static function badSavedFilters(): array {
+		return [
+			'not JSON' => ['x'],
+			'an object' => ['{"a":1}'],
+			'not a string' => [[1]],
+			'too many' => [json_encode(array_fill(0, 51, ['name' => 'a', 'filters' => []]))],
+			'too long' => [json_encode([str_repeat('a', 60000)])],
+		];
 	}
 
 	public function testUpdateAcceptsNoRunwayAccountsAsTheDefaultSet(): void {

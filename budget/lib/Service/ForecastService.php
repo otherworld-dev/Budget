@@ -23,6 +23,8 @@ use OCP\ICacheFactory;
 class ForecastService {
 	private const CACHE_PREFIX = 'budget_forecast_';
 	private const CACHE_TTL = 300; // 5 minutes
+	/** Changes whenever something is written; part of every forecast's key */
+	private const CACHE_GENERATION = 'generation';
 
 	/**
 	 * Complete months of history a trend needs before the live forecast
@@ -313,7 +315,6 @@ class ForecastService {
 		}
 		$isBill = $item instanceof \OCA\Budget\Db\Bill;
 		$accountId = $item instanceof \OCA\Budget\Db\Bill && $type === 'credit' ? $item->getDestinationAccountId() : $item->getAccountId();
-		$expected = abs((float)$item->getAmount());
 		$name = mb_strtolower(trim((string)$item->getName()));
 		$pattern = trim((string)($item->getAutoDetectPattern() ?? ''));
 		// Before a bill was added, a row is its payment by amount alone only
@@ -336,6 +337,7 @@ class ForecastService {
 			$vendor = trim((string)($row->getVendor() ?? ''));
 			$recognised = ($name !== '' && strcmp(mb_strtolower($vendor), $name) === 0)
 				|| ($pattern !== '' && self::mentions(($row->getDescription() ?? '') . ' ' . $vendor, $pattern));
+			$expected = abs(self::amountOn($item, substr((string)$row->getDate(), 0, 10)));
 			$amountOff = abs((float)$row->getAmount() - $expected);
 			$near = $amountOff <= $expected * 0.2;
 			// Linked first, then recognised near the amount, then near the
@@ -392,6 +394,11 @@ class ForecastService {
 		return true;
 	}
 
+	/** An income can pay different amounts in different months (#508); a bill's is one amount. */
+	private static function amountOn(\OCA\Budget\Db\Bill|\OCA\Budget\Db\RecurringIncome $item, string $date): float {
+		return $item instanceof \OCA\Budget\Db\RecurringIncome ? $item->amountOn($date) : (float)$item->getAmount();
+	}
+
 	/**
 	 * What scheduled bills or income come to between two dates, in the
 	 * forecast's currency. A date before the next one due has been paid or
@@ -406,7 +413,7 @@ class ForecastService {
 			if ($dates === []) {
 				continue;
 			}
-			$amount = MoneyCalculator::multiply((string)$item->getAmount(), (string)count($dates), 10);
+			$amount = MoneyCalculator::sum(array_map(static fn (string $date) => (string)self::amountOn($item, $date), $dates), 10);
 			$total = MoneyCalculator::add($total, $rate === '1' ? $amount : MoneyCalculator::multiply($amount, $rate, 10), 10);
 		}
 		return $total;
@@ -531,19 +538,14 @@ class ForecastService {
 	}
 
 	/**
-	 * Invalidate all forecast cache entries for a user.
-	 * Call this when transactions are modified.
+	 * Make every cached forecast out of date, whoever it was made for: money
+	 * in a shared account is in the forecast of everyone who sees it. The
+	 * generation outlives the forecasts stored before it, and nothing is
+	 * cleared, since clearing a prefix empties the whole of some caches.
 	 */
-	public function invalidateCache(string $userId): void {
-		if ($this->cache === null) {
-			return;
-		}
-
-		// Prefix-clear: live keys carry horizon + visibility suffixes, so a
-		// plain remove() of the bare key never matched anything and toggles
-		// (e.g. exclude-from-forecast) appeared to do nothing for 5 minutes.
-		$this->cache->clear("live_{$userId}_");
-		$this->cache->remove("forecast_{$userId}_all");
+	public static function forgetCached(ICacheFactory $cacheFactory): void {
+		$cacheFactory->createDistributed(self::CACHE_PREFIX)
+			->set(self::CACHE_GENERATION, uniqid('', true), 2 * self::CACHE_TTL);
 	}
 
 	/**
@@ -623,7 +625,10 @@ class ForecastService {
 		// The months it counts in are part of the key too, so a change of
 		// the setting shows at once (#457)
 		$monthStartDay = $this->carryoverService?->reportMonthStartDay($userId) ?? 1;
-		$cacheKey = "live_{$userId}_{$forecastMonths}_{$monthStartDay}_" . md5(json_encode($visibleAccountIds ?? []));
+		// The generation is read before the figures: one stored after a write
+		// that came in meanwhile keeps the old key and is never read again
+		$generation = (string)($this->cache?->get(self::CACHE_GENERATION) ?? '');
+		$cacheKey = "live_{$userId}_{$forecastMonths}_{$monthStartDay}_{$generation}_" . md5(json_encode($visibleAccountIds ?? []));
 
 		// Try to get from cache
 		if ($this->cache !== null) {
@@ -1027,7 +1032,8 @@ class ForecastService {
 	private function filterForecastTransactions(array $transactions): array {
 		return array_values(array_filter(
 			$transactions,
-			fn ($t) => !($t->getExcludedFromForecast() ?? false)
+			// Shares bought or sold are not spending or income (#500)
+			fn ($t) => !($t->getExcludedFromForecast() ?? false) && !($t->getInvestMove() ?? false)
 		));
 	}
 

@@ -291,7 +291,7 @@ export default class TransfersModule {
                 e.preventDefault();
 
                 // Update active tab
-                document.querySelectorAll('.bills-tabs .tab-button').forEach(btn => {
+                document.querySelectorAll('#transfers-view .bills-tabs .tab-button').forEach(btn => {
                     btn.classList.remove('active');
                 });
                 e.target.classList.add('active');
@@ -390,6 +390,9 @@ export default class TransfersModule {
                 </div>
             `;
         }).join('');
+
+        // The new cards follow the tab that is open
+        this.filterTransfers(document.querySelector('#transfers-view .bills-tabs .tab-button.active')?.dataset.filter);
     }
 
     filterTransfers(filter) {
@@ -1062,23 +1065,56 @@ export default class TransfersModule {
             const { result } = sent;
             const usedPayment = choice.action === 'use' ? choice.payment : sent.usedPayment;
 
+            let message = t('budget', 'Transfer marked as paid');
             if (usedPayment) {
-                showSuccess(t('budget', 'Marked as paid with the payment of {date}', { date: formatters.formatDate(usedPayment.date, this.settings) }));
+                message = t('budget', 'Marked as paid with the payment of {date}', { date: formatters.formatDate(usedPayment.date, this.settings) });
             } else if (result && result.paymentTransactionRecorded === false) {
                 // Marked paid, but no money moved: say so rather than report
                 // a transfer that never reached either account
                 showWarning(t('budget', 'The transfer was marked as paid, but no transactions were recorded. Check both accounts, or add the transfer manually.'));
-            } else {
-                showSuccess(t('budget', 'Transfer marked as paid'));
             }
+
+            const undoData = { transferId, action: 'markPaid' };
+            this._undoData = undoData;
 
             await this.loadTransfers();
             this.renderTransfers();
             this.updateSummary();
+
+            // The toast undoes this payment, whatever was done since
+            showUndoNotification(message, () => this.undoMarkTransferPaid(undoData), () => this._dropUndo(undoData));
         } catch (error) {
             console.error('Failed to mark transfer as paid:', error);
             showError(error.message || t('budget', 'Failed to mark transfer as paid'));
             await this._reloadAfterRefusal(error);
+        }
+    }
+
+    /**
+     * @param {object} undoData - The payment to undo; each toast passes its
+     *   own, so an older toast never reverts a later action
+     */
+    async undoMarkTransferPaid(undoData = this._undoData) {
+        if (!undoData || undoData.spent || undoData.action !== 'markPaid') {
+            return;
+        }
+        undoData.spent = true;
+
+        try {
+            // The server reverts from the snapshot it stored on the bill
+            await apiFetch(`/apps/budget/api/bills/${undoData.transferId}/undo-paid`, {
+                method: 'POST',
+            });
+
+            if (this._undoData === undoData) this._undoData = null;
+            await this.loadTransfers();
+            this.renderTransfers();
+            this.updateSummary();
+
+            showSuccess(t('budget', 'Action undone'));
+        } catch (error) {
+            console.error('Failed to undo mark paid:', error);
+            showError(t('budget', 'Failed to undo action: {message}', { message: error.message }));
         }
     }
 

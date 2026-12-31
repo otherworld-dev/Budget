@@ -32,6 +32,8 @@ use OCP\AppFramework\Db\Entity;
  * @method void setColor(?string $color)
  * @method string getCreatedAt()
  * @method void setCreatedAt(string $createdAt)
+ * @method string|null getSavedLog() JSON [[date, amount]], see GoalsService::logSaved()
+ * @method void setSavedLog(?string $savedLog)
  */
 class SavingsGoal extends Entity implements JsonSerializable {
 	protected $userId;
@@ -45,6 +47,7 @@ class SavingsGoal extends Entity implements JsonSerializable {
 	protected $accountId;
 	protected $color;
 	protected $createdAt;
+	protected $savedLog;
 
 	public function __construct() {
 		$this->addType('id', 'integer');

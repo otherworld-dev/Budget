@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace OCA\Budget\Controller;
 
 use OCA\Budget\AppInfo\Application;
+use OCA\Budget\Db\TransactionSplit;
 use OCA\Budget\Exception\ReadOnlyShareException;
 use OCA\Budget\Service\Export\TransactionCsvExporter;
 use OCA\Budget\Service\GranularShareService;
+use OCA\Budget\Service\SplitTagService;
 use OCA\Budget\Service\TransactionService;
 use OCA\Budget\Service\TransactionSplitService;
 use OCA\Budget\Service\TransactionTagService;
@@ -49,6 +51,9 @@ class TransactionController extends Controller {
 		IL10N $l,
 		string $userId,
 		LoggerInterface $logger,
+		// The parts' own tags (#496, #515); last, as the tests build this
+		// controller by position
+		private ?SplitTagService $splitTagService = null,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 		$this->service = $service;
@@ -61,6 +66,25 @@ class TransactionController extends Controller {
 		$this->setLogger($logger);
 		$this->setInputValidator($validationService);
 		$this->setGranularShareService($granularShareService);
+	}
+
+	/**
+	 * The accounts a list looks in. The list behind a report's slice
+	 * ($inReports) looks in the ones the report covered, by the reports' own
+	 * rule, and its filters keep to what a report counts.
+	 *
+	 * @param array<string, mixed> $filters
+	 * @param int[]|null $accountIds the accounts ticked on the report
+	 * @return int[]
+	 */
+	private function scopeList(array &$filters, bool $excludeShared, bool $inReports, ?array $accountIds, bool $includeUntagged): array {
+		if (!$inReports) {
+			return $this->getEffectiveAccountIds($excludeShared);
+		}
+		[$filters['accountId'], $visibleAccountIds] = $this->resolveAccountScope($filters['accountId'], $accountIds, $excludeShared);
+		$filters['inReports'] = true;
+		$filters['includeUntagged'] = $includeUntagged;
+		return $visibleAccountIds;
 	}
 
 	/**
@@ -85,6 +109,9 @@ class TransactionController extends Controller {
 		?array $tagIds = null,
 		?bool $reconciled = null,
 		?bool $excludeShared = null,
+		?array $accountIds = null,
+		?bool $inReports = null,
+		?bool $includeUntagged = null,
 	): DataResponse {
 		try {
 			$offset = ($page - 1) * $limit;
@@ -107,7 +134,7 @@ class TransactionController extends Controller {
 				'reconciled' => $reconciled,
 			];
 
-			$visibleAccountIds = $this->getEffectiveAccountIds((bool)$excludeShared);
+			$visibleAccountIds = $this->scopeList($filters, (bool)$excludeShared, (bool)$inReports, $accountIds, $includeUntagged ?? true);
 			$result = $this->service->findWithFilters($this->userId, $filters, $limit, $offset, $visibleAccountIds);
 
 			$transactions = TransactionService::hideUnseenLinkedAccounts(
@@ -115,7 +142,7 @@ class TransactionController extends Controller {
 				$this->getVisibleAccountIds()
 			);
 			$responseData = [
-				'transactions' => $transactions,
+				'transactions' => $this->withListedPartTags($transactions),
 				'total' => $result['total'],
 				'page' => $page,
 				'totalPages' => ceil($result['total'] / $limit),
@@ -159,6 +186,9 @@ class TransactionController extends Controller {
 		?array $tagIds = null,
 		?bool $reconciled = null,
 		?bool $excludeShared = null,
+		?array $accountIds = null,
+		?bool $inReports = null,
+		?bool $includeUntagged = null,
 	): DataResponse {
 		try {
 			$filters = [
@@ -177,7 +207,7 @@ class TransactionController extends Controller {
 				'reconciled' => $reconciled,
 			];
 
-			$visibleAccountIds = $this->getEffectiveAccountIds((bool)$excludeShared);
+			$visibleAccountIds = $this->scopeList($filters, (bool)$excludeShared, (bool)$inReports, $accountIds, $includeUntagged ?? true);
 			$result = $this->service->findIdsWithFilters($this->userId, $filters, $visibleAccountIds);
 
 			return new DataResponse([
@@ -218,6 +248,9 @@ class TransactionController extends Controller {
 		?bool $reconciled = null,
 		?bool $excludeShared = null,
 		?string $filename = null,
+		?array $accountIds = null,
+		?bool $inReports = null,
+		?bool $includeUntagged = null,
 	): DataDownloadResponse|DataResponse {
 		try {
 			$filters = [
@@ -238,7 +271,7 @@ class TransactionController extends Controller {
 				'reconciled' => $reconciled,
 			];
 
-			$visibleAccountIds = $this->getEffectiveAccountIds((bool)$excludeShared);
+			$visibleAccountIds = $this->scopeList($filters, (bool)$excludeShared, (bool)$inReports, $accountIds, $includeUntagged ?? true);
 			$batches = $this->service->findAllForExport($this->userId, $filters, $visibleAccountIds);
 
 			$handle = fopen('php://memory', 'w+');
@@ -907,6 +940,21 @@ class TransactionController extends Controller {
 	}
 
 	/**
+	 * Transfers among the newest transactions that look unmatched, for the
+	 * dashboard tile. Matching costs a search per transaction, so the tile
+	 * doesn't go through all of them as Match Transfers does.
+	 *
+	 * @NoAdminRequired
+	 */
+	public function unmatchedTransfers(): DataResponse {
+		try {
+			return new DataResponse($this->service->scanForMatches($this->userId, 3, 50, $this->getWritableAccountIds(), true));
+		} catch (\Exception $e) {
+			return $this->handleError($e, $this->l->t('Failed to scan for matches'));
+		}
+	}
+
+	/**
 	 * Bulk link transaction pairs
 	 *
 	 * @NoAdminRequired
@@ -1278,6 +1326,43 @@ class TransactionController extends Controller {
 	}
 
 	/**
+	 * The parts with their own tags on them. The caller has found their
+	 * transaction for the user.
+	 *
+	 * @param TransactionSplit[] $splits
+	 * @return TransactionSplit[]
+	 */
+	private function withPartTags(array $splits): array {
+		return $this->splitTagService?->attachTags($splits) ?? $splits;
+	}
+
+	/**
+	 * Name each listed part's own tags, for the rows of the transactions list.
+	 *
+	 * @param array<int, array<string, mixed>> $transactions
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function withListedPartTags(array $transactions): array {
+		$partIds = [];
+		foreach ($transactions as $transaction) {
+			foreach ($transaction['splitCategories'] ?? [] as $part) {
+				$partIds[] = (int)$part['id'];
+			}
+		}
+		if ($partIds === [] || $this->splitTagService === null) {
+			return $transactions;
+		}
+		$tags = $this->splitTagService->getTagsForSplits($partIds);
+		foreach ($transactions as &$transaction) {
+			foreach ($transaction['splitCategories'] ?? [] as $i => $part) {
+				$transaction['splitCategories'][$i]['tags'] = $tags[(int)$part['id']] ?? [];
+			}
+		}
+		unset($transaction);
+		return $transactions;
+	}
+
+	/**
 	 * Get splits for a transaction
 	 *
 	 * @NoAdminRequired
@@ -1287,7 +1372,7 @@ class TransactionController extends Controller {
 			// Readable by anyone who can see the transaction, read-only too
 			[, $owner] = $this->findWithOwner($id, false);
 			$splits = $this->splitService->getSplits($id, $owner);
-			return new DataResponse($splits);
+			return new DataResponse($this->withPartTags($splits));
 		} catch (\Exception $e) {
 			return $this->handleNotFoundError($e, $this->l->t('Transaction'), ['id' => $id]);
 		}
@@ -1321,7 +1406,8 @@ class TransactionController extends Controller {
 				if (!isset($split['amount']) || !is_numeric($split['amount'])) {
 					return new DataResponse(['error' => $this->l->t('Split %1$s: amount is required', [$i])], Http::STATUS_BAD_REQUEST);
 				}
-				if (abs((float)$split['amount']) < 0.005) {
+				// At the column's scale: a part of a bitcoin can be tiny
+				if (abs((float)$split['amount']) < 0.000000005) {
 					return new DataResponse(['error' => $this->l->t('Split %1$s: amount cannot be zero', [$i])], Http::STATUS_BAD_REQUEST);
 				}
 			}
@@ -1335,8 +1421,8 @@ class TransactionController extends Controller {
 					);
 				}
 			}
-			$splits = $this->splitService->splitTransaction($id, $owner, $data['splits']);
-			return new DataResponse($splits, Http::STATUS_CREATED);
+			$splits = $this->splitService->splitTransaction($id, $owner, $data['splits'], $this->userId);
+			return new DataResponse($this->withPartTags($splits), Http::STATUS_CREATED);
 		} catch (\InvalidArgumentException $e) {
 			return $this->handleValidationError($e);
 		} catch (\Exception $e) {
@@ -1399,8 +1485,8 @@ class TransactionController extends Controller {
 					$owner, $this->userId, self::partCategoryOf($data['categoryId']), [$part->getCategoryId()]
 				);
 			}
-			$split = $this->splitService->updateSplit($splitId, $owner, $data);
-			return new DataResponse($split);
+			$split = $this->splitService->updateSplit($splitId, $owner, $data, $this->userId);
+			return new DataResponse($this->withPartTags([$split])[0]);
 		} catch (\InvalidArgumentException $e) {
 			return $this->handleValidationError($e);
 		} catch (\Exception $e) {

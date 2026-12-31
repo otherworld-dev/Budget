@@ -550,6 +550,33 @@ class TransactionServiceTest extends TestCase {
 		$this->assertSame('scheduled', $this->service->update(1, 'user1', ['status' => 'scheduled'])->getStatus());
 	}
 
+	/** @return array<string, array{0: array<string, mixed>, 1: string}> */
+	public static function movedToTheFuture(): array {
+		return [
+			'an ordinary row waits for its day' => [[], 'scheduled'],
+			'a pending one stays pending' => [['status' => 'pending'], 'pending'],
+			'a bill payment keeps its status' => [['billId' => 4], 'cleared'],
+			'a reconciled one is on a statement' => [['reconciled' => true], 'cleared'],
+			'one side of a transfer stays with the other' => [['linkedTransactionId' => 9], 'cleared'],
+			'one already on that day is not moved' => [['date' => date('Y-m-d', strtotime('+3 days'))], 'cleared'],
+		];
+	}
+
+	/** @dataProvider movedToTheFuture */
+	public function testMovingAClearedRowToAFutureDate(array $row, string $status): void {
+		$tx = $this->makeTransaction();
+		$tx->setStatus('cleared');
+		foreach ($row as $key => $value) {
+			$tx->{'set' . ucfirst($key)}($value);
+		}
+		$this->mapper->method('find')->willReturn($tx);
+		$this->mapper->method('update')->willReturnArgument(0);
+		$this->mapper->method('getNetChangeAll')->willReturn(0.0);
+		$this->accountMapper->method('find')->willReturn($this->makeAccount(['openingBalance' => 0.0]));
+
+		$this->assertSame($status, $this->service->update(1, 'user1', ['date' => date('Y-m-d', strtotime('+3 days'))])->getStatus());
+	}
+
 	public function testUpdateDateOnScheduledRowStillRecalculates(): void {
 		// Moving a scheduled row's date to today auto-clears it — that status
 		// flip changes the balance, so the recompute must still run even
@@ -1509,6 +1536,25 @@ class TransactionServiceTest extends TestCase {
 		$this->expectExceptionMessage('must have an account');
 
 		$this->service->createFromIncome('user1', $income);
+	}
+
+	/** Received late, it is still the amount of the month it was due in (#508) */
+	public function testCreateFromIncomeBooksTheAmountOfTheMonthDue(): void {
+		$income = $this->makeIncome(['nextExpectedDate' => '2026-03-25']);
+		$income->setMonthAmounts('{"3":111.5,"4":222}');
+		$this->accountMapper->method('find')->willReturn($this->makeAccount());
+		$this->accountMapper->method('updateBalance')->willReturn($this->makeAccount());
+		$booked = [];
+		$this->mapper->method('insert')->willReturnCallback(function (Transaction $tx) use (&$booked) {
+			$booked[] = $tx->getAmount();
+			$tx->setId(count($booked));
+			return $tx;
+		});
+
+		$this->service->createFromIncome('user1', $income, '2026-04-01', null, '2026-03-25');
+		$this->service->createFromIncome('user1', $income, '2026-04-01');
+
+		$this->assertSame([111.5, 222.0], $booked);
 	}
 
 	public function testCreateFromIncomeUsesOverrideDate(): void {

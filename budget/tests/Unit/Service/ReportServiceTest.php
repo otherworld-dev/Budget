@@ -285,8 +285,52 @@ class ReportServiceTest extends TestCase {
 		$this->service->exportReport('user1', 'summary', 'pdf', '2025-01-01', '2025-12-31');
 	}
 
+	public function testExportKeepsToTheTagsChosen(): void {
+		$this->exporter->method('export')->willReturn(['stream' => '', 'contentType' => 'text/csv', 'filename' => 'a.csv']);
+		$this->aggregator->expects($this->once())->method('generateSummaryWithComparison')
+			->with('user1', null, '2025-01-01', '2025-12-31', [7], false)->willReturn([]);
+		$this->aggregator->expects($this->once())->method('getCashFlowReport')
+			->with('user1', null, '2025-01-01', '2025-12-31', [7], false)->willReturn([]);
+		$this->calculator->expects($this->exactly(2))->method('getSpendingByCategory')
+			->with('user1', null, '2025-01-01', '2025-12-31', null, [7], false)->willReturn([]);
+		$this->calculator->expects($this->once())->method('getIncomeByCategory')
+			->with('user1', null, '2025-01-01', '2025-12-31', null, [7], false)->willReturn([]);
+
+		foreach (['summary', 'cashflow', 'spending', 'income-expense'] as $type) {
+			$this->service->exportReport('user1', $type, 'csv', '2025-01-01', '2025-12-31', tagIds: [7], includeUntagged: false);
+		}
+	}
+
 	public function testExportReportUnknownTypeThrows(): void {
 		$this->expectException(\InvalidArgumentException::class);
 		$this->service->exportReport('user1', 'invalid', 'csv', '2025-01-01', '2025-12-31');
+	}
+
+	/** @return array<string, array{callable(ReportService): array}> */
+	public static function reportsWithMoney(): array {
+		$from = '2026-01-01';
+		$to = '2026-01-31';
+		return [
+			'summary' => [static fn (ReportService $s) => $s->generateSummary('user1', $from, $to, 5, visibleAccountIds: [5, 6])],
+			'summary with comparison' => [static fn (ReportService $s) => $s->generateSummaryWithComparison('user1', $from, $to, 5, visibleAccountIds: [5, 6])],
+			'spending' => [static fn (ReportService $s) => $s->getSpendingReport('user1', $from, $to, 5, visibleAccountIds: [5, 6])],
+			'income' => [static fn (ReportService $s) => $s->getIncomeReport('user1', $from, $to, 5, visibleAccountIds: [5, 6])],
+			'income and expenses' => [static fn (ReportService $s) => $s->getIncomeExpenseReport('user1', $from, $to, 5, [5, 6])],
+			'cash flow' => [static fn (ReportService $s) => $s->getCashFlowReport('user1', $from, $to, 5, visibleAccountIds: [5, 6])],
+			'category by month' => [static fn (ReportService $s) => $s->getCategoryMonthlyReport('user1', $from, $to, 5, visibleAccountIds: [5, 6])],
+		];
+	}
+
+	/** A report on a euro account was labelled with the base currency. */
+	#[\PHPUnit\Framework\Attributes\DataProvider('reportsWithMoney')]
+	public function testAReportSaysWhichCurrencyItsMoneyIsIn(callable $report): void {
+		$this->calculator->method('calculateTotals')->willReturn(['amount' => 0.0, 'transactions' => 0]);
+		$currencies = $this->createMock(\OCA\Budget\Service\CurrencyTotals::class);
+		$currencies->method('reportCurrency')->with('user1', 5, [5, 6])->willReturn('EUR');
+		$service = new ReportService(
+			$this->calculator, $this->aggregator, $this->exporter, $this->tagReportService, $this->amountColours, null, $currencies
+		);
+
+		$this->assertSame('EUR', $report($service)['currency']);
 	}
 }

@@ -88,6 +88,8 @@ class ReportController extends Controller {
 		?int $categoryId = null,
 		?array $accountIds = null,
 		?bool $excludeShared = null,
+		?array $tagIds = null,
+		?bool $includeUntagged = null,
 	): DataResponse {
 		try {
 			if (!$startDate) {
@@ -106,7 +108,9 @@ class ReportController extends Controller {
 				$groupBy,
 				$tagSetId,
 				$categoryId,
-				$visibleAccountIds
+				$visibleAccountIds,
+				$tagIds ?? [],
+				$includeUntagged ?? true
 			);
 			return new DataResponse($spending);
 		} catch (\Exception $e) {
@@ -126,6 +130,8 @@ class ReportController extends Controller {
 		?int $categoryId = null,
 		?array $accountIds = null,
 		?bool $excludeShared = null,
+		?array $tagIds = null,
+		?bool $includeUntagged = null,
 	): DataResponse {
 		try {
 			if (!$startDate) {
@@ -144,7 +150,9 @@ class ReportController extends Controller {
 				$groupBy,
 				$tagSetId,
 				$categoryId,
-				$visibleAccountIds
+				$visibleAccountIds,
+				$tagIds ?? [],
+				$includeUntagged ?? true
 			);
 			return new DataResponse($income);
 		} catch (\Exception $e) {
@@ -163,6 +171,8 @@ class ReportController extends Controller {
 		?string $endDate = null,
 		?array $accountIds = null,
 		?bool $excludeShared = null,
+		?array $tagIds = null,
+		?bool $includeUntagged = null,
 	): DataResponse {
 		try {
 			if (!$startDate) {
@@ -178,7 +188,9 @@ class ReportController extends Controller {
 				$startDate,
 				$endDate,
 				$accountId,
-				$visibleAccountIds
+				$visibleAccountIds,
+				$tagIds ?? [],
+				$includeUntagged ?? true
 			);
 			return new DataResponse($report);
 		} catch (\Exception $e) {
@@ -197,6 +209,8 @@ class ReportController extends Controller {
 		?string $endDate = null,
 		?array $accountIds = null,
 		?bool $excludeShared = null,
+		?array $tagIds = null,
+		?bool $includeUntagged = null,
 	): DataDownloadResponse|DataResponse {
 		try {
 			if (!$startDate) {
@@ -214,7 +228,10 @@ class ReportController extends Controller {
 				$startDate,
 				$endDate,
 				$accountId,
-				$visibleAccountIds
+				$visibleAccountIds,
+				null,
+				$tagIds ?? [],
+				$includeUntagged ?? true
 			);
 
 			return new DataDownloadResponse(

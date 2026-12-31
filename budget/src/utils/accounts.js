@@ -297,3 +297,16 @@ export function importTargetAccounts(accounts, keepIds = []) {
     const keep = new Set((keepIds || []).filter(hasId).map(String));
     return list(accounts).filter(account => (!account._shared && !isClosedAccount(account)) || keep.has(String(account.id)));
 }
+
+/**
+ * The one currency the accounts counted in reports hold, or null when they
+ * hold more than one (their totals are then in the base currency) or there
+ * are none. The server's rule, CurrencyTotals::reportCurrency(), for totals
+ * that don't come with their currency.
+ */
+export function sharedCurrency(accounts, { excludeShared = false } = {}) {
+    const currencies = new Set(list(accounts)
+        .filter(account => !account.excludedFromReports && !(excludeShared && account._shared))
+        .map(account => account.currency || 'USD'));
+    return currencies.size === 1 ? [...currencies][0] : null;
+}

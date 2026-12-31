@@ -813,15 +813,40 @@ class BillServiceTest extends TestCase {
 		$this->assertEqualsWithDelta(1000.0 - array_sum($byMonth), $result['projectedBalance'][12], 0.001);
 	}
 
-	/** Another year has no today to start from, so the account is named but nothing is projected. */
-	public function testAnnualOverviewProjectsNothingForAnotherYear(): void {
+	/**
+	 * A later year opens on what the year before it is projected to end on
+	 * (#501): 100 a month of rent from January next year, with nothing due
+	 * before it, takes 1200 off by December and another 1200 the year after.
+	 */
+	public function testAnnualOverviewCarriesTheBalanceIntoLaterYears(): void {
+		$next = (int)date('Y') + 1;
+		$this->accountMapper->method('findAll')->willReturn([$this->makeAccount(5, 'Current')]);
+		$this->transactionService->method('getBalanceAsOf')->willReturn(5000.0);
+		$rent = $this->makeBill(['id' => 3, 'name' => 'Rent', 'amount' => 100.0, 'accountId' => 5, 'startDate' => "$next-01-15", 'nextDueDate' => "$next-01-15"]);
+		$this->mapper->method('findByType')->willReturn([$rent]);
+		$this->transactionService->method('findBillPaymentsInYear')->willReturn([]);
+		$this->incomeMapper->method('findActive')->willReturn([]);
+
+		$first = $this->service->getAnnualOverview('user1', $next, false, 'active', 5);
+		$second = $this->service->getAnnualOverview('user1', $next + 1, false, 'active', 5);
+
+		$this->assertEqualsWithDelta(5000.0, $first['account']['openingBalance'], 0.001);
+		$this->assertEqualsWithDelta(4900.0, $first['projectedBalance'][1], 0.001);
+		$this->assertEqualsWithDelta(3800.0, $first['projectedBalance'][12], 0.001);
+		$this->assertEqualsWithDelta(5000.0, $second['account']['balance'], 0.001, 'still today\'s');
+		$this->assertEqualsWithDelta(3800.0, $second['account']['openingBalance'], 0.001);
+		$this->assertEqualsWithDelta(2600.0, $second['projectedBalance'][12], 0.001);
+	}
+
+	/** A past year is over, so the account is named but nothing is projected. */
+	public function testAnnualOverviewProjectsNothingForAPastYear(): void {
 		$this->accountMapper->method('findAll')->willReturn([$this->makeAccount(5, 'Current')]);
 		$this->transactionService->method('getBalanceAsOf')->willReturn(1000.0);
 		$this->mapper->method('findByType')->willReturn([]);
 		$this->transactionService->method('findBillPaymentsInYear')->willReturn([]);
 		$this->incomeMapper->expects($this->never())->method('findActive');
 
-		$result = $this->service->getAnnualOverview('user1', (int)date('Y') + 1, false, 'active', 5);
+		$result = $this->service->getAnnualOverview('user1', (int)date('Y') - 1, false, 'active', 5);
 
 		$this->assertSame('Current', $result['account']['name']);
 		$this->assertNull($result['projectedBalance']);

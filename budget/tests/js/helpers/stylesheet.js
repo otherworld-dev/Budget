@@ -108,3 +108,14 @@ export function declarationsNaming(el, part) {
 export function declarationsFor(el) {
     return Object.assign({}, ...rulesMatching(el).map(rule => rule.declarations));
 }
+
+/**
+ * What the rules matching `el` give one property, or undefined: the same as
+ * declarationsFor(el)[property], but it only tries the rules that set it, which
+ * is much quicker when a test goes over the whole page.
+ */
+export function declaredValue(el, property) {
+    return RULES
+        .findLast(rule => !rule.media && Object.hasOwn(rule.declarations, property) && rule.selectors.some(s => matches(el, s)))
+        ?.declarations[property];
+}

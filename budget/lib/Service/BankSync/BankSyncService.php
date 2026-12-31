@@ -48,6 +48,7 @@ class BankSyncService {
 		private ?AccountService $accountService = null,
 		private ?TransactionMapper $transactionMapper = null,
 		private ?BankConnectionRevoker $revoker = null,
+		private ?\OCA\Budget\Service\Investment\InvestmentCashService $investmentCash = null,
 	) {
 	}
 
@@ -517,6 +518,12 @@ class BankSyncService {
 				$this->incomeService?->autoMatchReceivedFromImport($userId, $createdForBillMatch);
 			} catch (\Exception $e) {
 				$this->logger->warning('Pension leg match after sync failed: ' . $e->getMessage(), ['app' => 'budget']);
+			}
+			// The same for the cash of an investment transaction (#500)
+			try {
+				$this->investmentCash?->adoptImportedDuplicates($createdForBillMatch);
+			} catch (\Exception $e) {
+				$this->logger->warning('Investment cash match after sync failed: ' . $e->getMessage(), ['app' => 'budget']);
 			}
 		}
 
@@ -1303,7 +1310,7 @@ class BankSyncService {
 	 * hold was still listed beside it. Only a row imported after the hold
 	 * qualifies (an older one is an earlier payment), and only a plain one:
 	 * the copy is deleted when the hold takes it over, so a row with its own
-	 * bill, transfer, pension, split or reconciliation is left alone.
+	 * bill, transfer, pension, investment, split or reconciliation is left alone.
 	 *
 	 * @param \OCA\Budget\Db\Transaction[] $postedInFeed
 	 * @param array<int,bool> $takenIds
@@ -1315,7 +1322,7 @@ class BankSyncService {
 			if (isset($takenIds[$row->getId()])
 				|| $row->getBillId() !== null
 				|| $row->getLinkedTransactionId() !== null
-				|| $row->getPensionContribId() !== null
+				|| $row->isBookedLeg()
 				|| $row->getReconciled()
 				|| $row->getIsSplit()
 				|| (string)$row->getCreatedAt() < (string)$hold->getCreatedAt()) {

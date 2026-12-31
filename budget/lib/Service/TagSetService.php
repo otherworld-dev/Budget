@@ -296,6 +296,20 @@ class TagSetService extends AbstractCrudService {
 	}
 
 	/**
+	 * The global tags with the number of transactions each is on.
+	 *
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function getGlobalTagsWithUsage(string $userId): array {
+		$usage = $this->transactionTagMapper->getTagUsageStats($userId);
+
+		return array_map(
+			fn (Tag $tag) => $tag->jsonSerialize() + ['transactionCount' => $usage[$tag->getId()] ?? 0],
+			$this->getGlobalTags($userId)
+		);
+	}
+
+	/**
 	 * Create a new global tag (not bound to any tag set or category)
 	 */
 	public function createGlobalTag(string $userId, string $name, ?string $color = null): Tag {

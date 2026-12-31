@@ -6,6 +6,20 @@ import { escapeHtml } from './dom.js';
 import { usableCategories } from './accounts.js';
 
 /**
+ * The type of category a transaction of this type is filed under (#497):
+ * income for a credit, expense for a debit. Anything else (a transfer, or
+ * no type chosen yet) gives null, which lists every category.
+ *
+ * @param {string|null|undefined} transactionType 'debit', 'credit', ...
+ * @returns {'income'|'expense'|null}
+ */
+export function categoryTypeFor(transactionType) {
+    if (transactionType === 'credit') return 'income';
+    if (transactionType === 'debit') return 'expense';
+    return null;
+}
+
+/**
  * What a picker shows for a category it can't offer but keeps: one the
  * owner of an account shared with you filed a row under and didn't share
  * with you. The row comes with its category's name (it is shown wherever

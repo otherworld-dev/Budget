@@ -231,6 +231,31 @@ class ExchangeRateControllerTest extends TestCase {
 		$this->assertSame(Http::STATUS_BAD_REQUEST, $response->getStatus());
 	}
 
+	// ── convert ─────────────────────────────────────────────────────
+
+	public function testConvertKeepsACoinsDecimalsAndUsesTheUsersRates(): void {
+		$this->conversionService->expects($this->once())->method('convertBetween')
+			->with(100.0, 'GBP', 'BTC', 'user1')->willReturn('0.0012345678');
+		$this->conversionService->expects($this->never())->method('convert');
+
+		$data = $this->controller->convert('gbp', 'btc', 100.0)->getData();
+
+		$this->assertSame(0.00123457, $data['convertedAmount']);
+	}
+
+	public function testConvertRoundsMoneyToPennies(): void {
+		$this->conversionService->method('convertBetween')->willReturn('78.1249999');
+
+		$this->assertSame(78.12, $this->controller->convert('USD', 'GBP', 100.0)->getData()['convertedAmount']);
+	}
+
+	public function testConvertFetchesAMissingRateAndSaysWhenThereIsNone(): void {
+		$this->conversionService->expects($this->once())->method('convert')->willReturn('100');
+		$this->conversionService->expects($this->exactly(2))->method('convertBetween')->willReturn(null);
+
+		$this->assertNull($this->controller->convert('USD', 'XXX', 100.0)->getData()['convertedAmount']);
+	}
+
 	// ── removeManualRate ────────────────────────────────────────────
 
 	public function testRemoveManualRateSuccess(): void {

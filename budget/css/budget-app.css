@@ -43,6 +43,7 @@
 	background: var(--color-background-hover, #fff);
 	border-color: var(--color-border-dark, #d0d0d0);
 	margin-left: 20px;
+	width: auto;
 	margin-top: 6px;
 }
 
@@ -394,10 +395,23 @@
 	gap: 8px;
 	flex: 1;
 	flex-wrap: nowrap;
+	min-width: 0;
 }
 
 .action-config > div {
 	width: 100%;
+	min-width: 0;
+}
+
+/* The dialog is narrower than the longest rows: they wrap, and the fieldset
+   around them (as wide as its widest row on its own) stays inside it */
+.action-config .form-row {
+	flex-wrap: wrap;
+	white-space: normal;
+}
+
+#rule-modal fieldset {
+	min-width: 0;
 }
 
 .form-row {

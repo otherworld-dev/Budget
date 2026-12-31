@@ -275,4 +275,26 @@ OFX;
 		$this->assertEquals('111', $result['accounts'][0]['accountId']);
 		$this->assertEquals('222', $result['accounts'][1]['accountId']);
 	}
+
+	private function oneTransaction(string $tags): array {
+		return $this->parser->parse("<OFX><BANKMSGSRSV1><STMTTRNRS><STMTRS><CURDEF>GBP</CURDEF>
+			<BANKACCTFROM><ACCTID>111</ACCTID></BANKACCTFROM><BANKTRANLIST>
+			<STMTTRN><DTPOSTED>20260301</DTPOSTED><TRNAMT>-3.00</TRNAMT>$tags</STMTTRN>
+			</BANKTRANLIST></STMTRS></STMTTRNRS></BANKMSGSRSV1></OFX>")['accounts'][0]['transactions'][0];
+	}
+
+	public function testEscapedCharactersAreRead(): void {
+		$txn = $this->oneTransaction('<NAME>FISH &amp; CHIPS</NAME><MEMO>Salt &lt;extra&gt;&nbsp;AT&T</MEMO>');
+
+		$this->assertSame('FISH & CHIPS', $txn['description']);
+		$this->assertSame('Salt <extra> AT&T', $txn['memo']);
+	}
+
+	/** A row with no FITID is recognised by its text, so that stays as it was read before. */
+	public function testReadingEscapesKeepsTheImportId(): void {
+		$normalizer = new \OCA\Budget\Service\Import\TransactionNormalizer();
+		$identity = $normalizer->ofxImportIdentity($this->oneTransaction('<NAME>FISH &amp; CHIPS</NAME><REFNUM>A&amp;1</REFNUM>'));
+
+		$this->assertSame(['FISH &amp; CHIPS', 'A&amp;1'], [$identity['description'], $identity['reference']]);
+	}
 }

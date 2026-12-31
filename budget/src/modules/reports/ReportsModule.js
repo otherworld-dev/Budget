@@ -10,7 +10,7 @@ import { confirmDialog, promptDialog } from '../../utils/dialogs.js';
 import { setDateValue } from '../../utils/datepicker.js';
 import { translate as t, translatePlural as n } from '@nextcloud/l10n';
 import MultiSelect from '../../utils/multiselect.js';
-import { buildMoneyFlows, CENTER_KEY } from './moneyFlow.js';
+import { buildMoneyFlows, moneyFlowRows, CENTER_KEY } from './moneyFlow.js';
 import { apiFetch } from '../../utils/api.js';
 import { semanticColour } from '../../utils/amountColours.js';
 import { calendarCell, budgetTotalsByMonth } from '../../utils/billsCalendarCell.js';
@@ -65,6 +65,14 @@ export default class ReportsModule {
 
     getPrimaryCurrency() {
         return formatters.getPrimaryCurrency(this.accounts, this.settings);
+    }
+
+    /**
+     * The currency a report's money is in, as the server sent it: the picked
+     * account's own, or the base currency across several currencies.
+     */
+    getReportCurrency(report) {
+        return report?.currency || this.getPrimaryCurrency();
     }
 
     setupReportEventListeners() {
@@ -746,13 +754,13 @@ export default class ReportsModule {
         const section = document.getElementById('report-summary');
         if (section) section.style.display = 'block';
 
-        const currency = this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(data);
         const totals = data.totals || {};
         const comparison = data.comparison?.changes || {};
 
         // Update summary cards
         this.updateReportCard('report-total-income', totals.totalIncome, currency, 'report-income-change', comparison.income);
-        this.updateReportCard('report-total-expenses', totals.totalExpenses, currency, 'report-expenses-change', comparison.expenses);
+        this.updateReportCard('report-total-expenses', totals.totalExpenses, currency, 'report-expenses-change', comparison.expenses, false);
         this.updateReportCard('report-net-income', totals.netIncome, currency, 'report-net-change', comparison.netIncome);
 
         // Savings rate
@@ -765,13 +773,13 @@ export default class ReportsModule {
         }
 
         // Render trend chart
-        this.renderReportTrendChart(data.trends);
+        this.renderReportTrendChart(data.trends, currency);
 
         // Render accounts table
         this.renderReportAccountsTable(data.accounts || [], currency);
     }
 
-    updateReportCard(valueId, value, currency, changeId, change) {
+    updateReportCard(valueId, value, currency, changeId, change, moreIsBetter = true) {
         const valueEl = document.getElementById(valueId);
         if (valueEl) {
             valueEl.textContent = this.formatCurrency(value || 0, currency);
@@ -780,7 +788,8 @@ export default class ReportsModule {
         const changeEl = document.getElementById(changeId);
         if (changeEl && change) {
             const arrow = change.direction === 'up' ? '↑' : change.direction === 'down' ? '↓' : '';
-            const colorClass = change.direction === 'up' ? 'positive' : change.direction === 'down' ? 'negative' : '';
+            const better = change.direction === (moreIsBetter ? 'up' : 'down');
+            const colorClass = arrow ? (better ? 'positive' : 'negative') : '';
             changeEl.innerHTML = `${arrow} ${t('budget', '{percentage}% vs prior period', { percentage: change.percentage })}`;
             changeEl.className = `summary-change ${colorClass}`;
         } else if (changeEl) {
@@ -788,7 +797,7 @@ export default class ReportsModule {
         }
     }
 
-    renderReportTrendChart(trends) {
+    renderReportTrendChart(trends, currency) {
         const canvas = document.getElementById('report-trend-chart');
         if (!canvas || !trends) return;
         formatters.showMonthGroupingNote(document.getElementById('report-trend-month-note'), trends.monthStartDay || 1);
@@ -798,7 +807,6 @@ export default class ReportsModule {
         }
 
         const ctx = canvas.getContext('2d');
-        const currency = this.getPrimaryCurrency();
 
         this.reportCharts.trend = new Chart(ctx, {
             type: 'bar',
@@ -877,13 +885,20 @@ export default class ReportsModule {
         const section = document.getElementById('report-spending');
         if (section) section.style.display = 'block';
 
-        const currency = this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(categoryData);
         const totalSpending = categoryData.totals?.amount || 0;
 
         // Render category chart
-        this.renderReportSpendingChart(categoryData.data || [], totalSpending, {
+        this.renderReportSpendingChart(categoryData.data || [], totalSpending, currency, {
             dateFrom: params.get('startDate') || '',
             dateTo: params.get('endDate') || '',
+            // What the slices counted, for the list a click on one opens
+            report: {
+                accountIds: params.getAll('accountIds[]'),
+                excludeShared: params.has('excludeShared'),
+                tagIds: params.getAll('tagIds[]').map(Number),
+                includeUntagged: params.get('includeUntagged') === 'true',
+            },
         });
 
         // Render category table
@@ -893,7 +908,7 @@ export default class ReportsModule {
         this.renderReportVendorTable(vendorData.data || [], currency);
     }
 
-    renderReportSpendingChart(data, totalSpending, range = null) {
+    renderReportSpendingChart(data, totalSpending, currency, range = null) {
         const canvas = document.getElementById('report-spending-chart');
         if (!canvas) return;
 
@@ -940,6 +955,7 @@ export default class ReportsModule {
                         dateFrom: range?.dateFrom || '',
                         dateTo: range?.dateTo || '',
                         accountId: singleAccountId,
+                        report: range?.report || {},
                     });
                 },
                 onHover: (event, elements) => {
@@ -953,7 +969,7 @@ export default class ReportsModule {
                             label: (context) => {
                                 const value = context.raw;
                                 const pct = totalSpending > 0 ? ((value / totalSpending) * 100).toFixed(1) : 0;
-                                return `${context.label}: ${this.formatCurrency(value)} (${pct}%)`;
+                                return `${context.label}: ${this.formatCurrency(value, currency)} (${pct}%)`;
                             },
                             footer: () => t('budget', 'Click to view transactions')
                         }
@@ -963,10 +979,10 @@ export default class ReportsModule {
         });
 
         // Render custom legend
-        this.renderSpendingLegend(sortedData, totalSpending, 'report-spending-legend');
+        this.renderSpendingLegend(sortedData, totalSpending, 'report-spending-legend', currency);
     }
 
-    renderSpendingLegend(data, totalSpending, containerId) {
+    renderSpendingLegend(data, totalSpending, containerId, currency) {
         const container = document.getElementById(containerId);
         if (!container) return;
 
@@ -982,7 +998,7 @@ export default class ReportsModule {
                 <div class="spending-legend-item">
                     <span class="spending-legend-color" style="background: ${dom.escapeHtml(color)}"></span>
                     <span class="spending-legend-name">${dom.escapeHtml(categoryRowName(item))}</span>
-                    <span class="spending-legend-value">${this.formatCurrency(item.total)}</span>
+                    <span class="spending-legend-value">${this.formatCurrency(item.total, currency)}</span>
                     <span class="spending-legend-pct">${pct}%</span>
                 </div>
             `;
@@ -1021,7 +1037,7 @@ export default class ReportsModule {
         const section = document.getElementById('report-income-expense');
         if (section) section.style.display = 'block';
 
-        const currency = this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(data);
         this.renderIncomeExpenseTable('#report-income-table tbody', data.income?.data || [], currency);
         this.renderIncomeExpenseTable('#report-expenses-table tbody', data.expenses?.data || [], currency);
 
@@ -1087,7 +1103,7 @@ export default class ReportsModule {
         const section = document.getElementById('report-cashflow');
         if (section) section.style.display = 'block';
 
-        const currency = this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(data);
         const averages = data.averageMonthly || {};
 
         // Update average cards
@@ -1101,7 +1117,7 @@ export default class ReportsModule {
 
         // Render chart
         formatters.showMonthGroupingNote(document.getElementById('report-cashflow-month-note'), data.period?.monthStartDay || 1);
-        this.renderCashFlowChart(data.data || []);
+        this.renderCashFlowChart(data.data || [], currency);
 
         // Render table
         this.renderCashFlowTable(data.data || [], currency);
@@ -1127,7 +1143,7 @@ export default class ReportsModule {
         if (!container) return;
 
         const months = data.period?.months || [];
-        const currency = data.baseCurrency || this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(data);
         const rows = data.rows || [];
 
         if (rows.length === 0 || months.length === 0) {
@@ -1189,7 +1205,7 @@ export default class ReportsModule {
             </div>`;
     }
 
-    renderCashFlowChart(data) {
+    renderCashFlowChart(data, currency) {
         const canvas = document.getElementById('report-cashflow-chart');
         if (!canvas) return;
 
@@ -1198,7 +1214,6 @@ export default class ReportsModule {
         }
 
         const ctx = canvas.getContext('2d');
-        const currency = this.getPrimaryCurrency();
 
         this.reportCharts.cashflow = new Chart(ctx, {
             type: 'bar',
@@ -1285,23 +1300,14 @@ export default class ReportsModule {
      * Money Flow (Sankey) report (#366): income categories on the left flow
      * into a central "Cash Flow" node, which fans out on the right into
      * expense parent categories and their subcategories, with the gap
-     * becoming a Surplus or Deficit node. Two calls to the existing
-     * categories/spending endpoint (credit + debit) feed the pure transform
-     * in moneyFlow.js -- no new backend.
-     *
-     * That endpoint has no accountIds parameter (unlike the report#* family
-     * used elsewhere on this page), so -- like the Bills Calendar report --
-     * the account multiselect at the top of the page doesn't scope this one;
-     * only the date range and "Exclude shared accounts" apply.
+     * becoming a Surplus or Deficit node. The Income & Expenses report's
+     * figures feed the pure transform in moneyFlow.js, so the dates,
+     * accounts and tags chosen apply here as they do there and the surplus
+     * is the one Cash Flow gives.
      */
     async generateMoneyFlowReport(params) {
-        const startDate = encodeURIComponent(params.get('startDate') || '');
-        const endDate = encodeURIComponent(params.get('endDate') || '');
-        const excludeSharedQuery = this.excludeShared ? '&excludeShared=1' : '';
-
-        const [incomeRows, expenseRows, freshCategories] = await Promise.all([
-            apiFetch(`/apps/budget/api/categories/spending?startDate=${startDate}&endDate=${endDate}&transactionType=credit${excludeSharedQuery}`),
-            apiFetch(`/apps/budget/api/categories/spending?startDate=${startDate}&endDate=${endDate}&transactionType=debit${excludeSharedQuery}`),
+        const [report, freshCategories] = await Promise.all([
+            apiFetch(`/apps/budget/api/reports/income-expense?${params}`),
             // The transform filters every spending row by its category's
             // type, so a category the app-level list doesn't know yet (made
             // after page load, or by another client) would silently drop its
@@ -1314,11 +1320,11 @@ export default class ReportsModule {
         const section = document.getElementById('report-moneyflow');
         if (section) section.style.display = 'block';
 
-        const result = buildMoneyFlows(incomeRows, expenseRows, categories);
-        this.renderMoneyFlowChart(result);
+        const rows = moneyFlowRows(report, categories);
+        this.renderMoneyFlowChart(buildMoneyFlows(rows.income, rows.expenses, categories), this.getReportCurrency(report));
     }
 
-    renderMoneyFlowChart(result) {
+    renderMoneyFlowChart(result, currency) {
         const canvas = document.getElementById('report-moneyflow-chart');
         const chartContainer = document.getElementById('report-moneyflow-chart-container');
         const emptyEl = document.getElementById('report-moneyflow-empty');
@@ -1336,7 +1342,6 @@ export default class ReportsModule {
         if (!hasFlows) return;
 
         const { labels, colors } = result;
-        const currency = this.getPrimaryCurrency();
 
         // Each node's own amount is its total inflow, or -- for a pure source
         // node like an income category or the deficit node, which has no
@@ -1496,7 +1501,7 @@ export default class ReportsModule {
     }
 
     displayYoYComparison(data) {
-        const currency = this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(data);
         const summaryEl = document.getElementById('yoy-summary');
         const cardsEl = document.getElementById('yoy-year-cards');
         const chartContainer = document.getElementById('yoy-chart-container');
@@ -1553,10 +1558,10 @@ export default class ReportsModule {
         }
 
         // Render chart
-        this.renderYoYChart(data.years);
+        this.renderYoYChart(data.years, currency);
     }
 
-    renderYoYChart(years) {
+    renderYoYChart(years, currency) {
         const canvas = document.getElementById('yoy-chart');
         if (!canvas) return;
 
@@ -1565,7 +1570,6 @@ export default class ReportsModule {
         }
 
         const ctx = canvas.getContext('2d');
-        const currency = this.getPrimaryCurrency();
 
         this.reportCharts.yoy = new Chart(ctx, {
             type: 'bar',
@@ -1620,7 +1624,7 @@ export default class ReportsModule {
         if (!tableContainer || !headerRow || !tbody) return;
 
         tableContainer.style.display = '';
-        const currency = this.getPrimaryCurrency();
+        const currency = this.getReportCurrency(data);
 
         // Build header with year columns
         const years = data.categories[0]?.years || [];
@@ -1680,6 +1684,7 @@ export default class ReportsModule {
     async exportStandardReport(format, reportType) {
         const startDate = document.getElementById('report-start-date')?.value;
         const endDate = document.getElementById('report-end-date')?.value;
+        const tagIds = this.selectedReportTags ? Array.from(this.selectedReportTags) : [];
 
         return apiFetch('/apps/budget/api/reports/export', {
             method: 'POST',
@@ -1689,7 +1694,11 @@ export default class ReportsModule {
                 startDate,
                 endDate,
                 accountIds: this.getSelectedReportAccountIds(), // multi-select scope (#299)
-                excludeShared: !!this.excludeShared
+                excludeShared: !!this.excludeShared,
+                ...(tagIds.length && {
+                    tagIds,
+                    includeUntagged: document.getElementById('report-include-untagged')?.checked ?? true,
+                })
             },
             responseType: 'blob',
         });
@@ -1829,14 +1838,14 @@ export default class ReportsModule {
         const picked = Number(yearSelect.value) || currentYear;
         yearSelect.innerHTML = '';
 
-        // Add 5 years: 2 past, current, 2 future
-        for (let year = currentYear - 2; year <= currentYear + 2; year++) {
+        // 2 past, current, 5 future
+        for (let year = currentYear - 2; year <= currentYear + 5; year++) {
             const option = document.createElement('option');
             option.value = year;
             option.textContent = year;
             yearSelect.appendChild(option);
         }
-        yearSelect.value = String(picked >= currentYear - 2 && picked <= currentYear + 2 ? picked : currentYear);
+        yearSelect.value = String(picked >= currentYear - 2 && picked <= currentYear + 5 ? picked : currentYear);
     }
 
     async generateBillsCalendar() {
@@ -2051,7 +2060,8 @@ export default class ReportsModule {
      * income still due (#393). Drawn in the account's own currency; the
      * months already gone are blank. Each cell's tooltip breaks the month
      * down and the row's gives the starting balance and the lowest point.
-     * With no account picked, or another year, there is no balance to start
+     * A later year opens on the balance the year before it ends on (#501).
+     * With no account picked, or a past year, there is no balance to start
      * from, so a hint stands in for the row. An account shared with the user
      * gets none either: the server knows only the user's own bills and
      * income, so the other person's bills on it would be missing.
@@ -2063,10 +2073,10 @@ export default class ReportsModule {
             if (picked && picked._shared) {
                 return `<tr class="balance-hint-row"><td colspan="13">${t('budget', 'The projected balance is only shown for your own accounts, not ones shared with you.')}</td></tr>`;
             }
-            return `<tr class="balance-hint-row"><td colspan="13">${t('budget', 'Pick an account above to see its projected balance for the rest of the year.')}</td></tr>`;
+            return `<tr class="balance-hint-row"><td colspan="13">${t('budget', 'Pick an account above to see its projected balance.')}</td></tr>`;
         }
         if (!projectedBalance) {
-            return `<tr class="balance-hint-row"><td colspan="13">${t('budget', 'The projected balance is only shown for the current year.')}</td></tr>`;
+            return `<tr class="balance-hint-row"><td colspan="13">${t('budget', 'The projected balance is only shown for this year and later years.')}</td></tr>`;
         }
 
         const monthNames = Array.from({ length: 12 }, (_, i) => formatters.monthName(i + 1));
@@ -2093,10 +2103,17 @@ export default class ReportsModule {
             cells.push(`<td class="balance-cell${balance < 0 ? ' negative' : ''}" title="${dom.escapeHtml(title)}">${money(balance)}</td>`);
         }
 
-        let title = t('budget', '{account} today: {balance}. Each month carries on from the month before, less the bills and plus the transfers and recurring income still due.', {
-            account: account.name,
-            balance: money(account.balance),
-        });
+        const laterYear = this.billsCalendarData?.year > new Date().getFullYear();
+        let title = laterYear
+            ? t('budget', '{account} at the start of {year}: {balance}, as projected from today. Each month carries on from the month before, less the bills and plus the transfers and recurring income still due.', {
+                account: account.name,
+                year: this.billsCalendarData.year,
+                balance: money(account.openingBalance),
+            })
+            : t('budget', '{account} today: {balance}. Each month carries on from the month before, less the bills and plus the transfers and recurring income still due.', {
+                account: account.name,
+                balance: money(account.balance),
+            });
         if (lowest !== null) {
             title += ' ' + t('budget', 'Lowest: {balance} in {month}.', {
                 balance: money(lowest.balance),

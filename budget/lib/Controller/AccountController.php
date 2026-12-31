@@ -278,8 +278,19 @@ class AccountController extends Controller {
 				$liabilityInCredit,
 				$promoRate,
 				$promoStart,
-				$promoEnd
+				$promoEnd,
+				filter_var($data['excludedFromBudget'] ?? false, FILTER_VALIDATE_BOOLEAN)
 			);
+
+			// Interest tracking ticked on the form, as update() handles it
+			if (filter_var($data['interestEnabled'] ?? false, FILTER_VALIDATE_BOOLEAN)) {
+				$compounding = $data['compoundingFrequency'] ?? null;
+				if (!in_array($compounding, ['simple', 'daily', 'monthly', 'yearly'], true)) {
+					$compounding = 'daily';
+				}
+				$this->interestService->enableInterest($account->getId(), $account->getUserId(), $compounding);
+				$account = $this->service->find($account->getId(), $account->getUserId());
+			}
 
 			// Audit log the account creation
 			$this->auditService->logAccountCreated($this->getEffectiveUserId(), $account->getId(), $name);
@@ -492,6 +503,11 @@ class AccountController extends Controller {
 			// Exclude-from-reports flag (#286)
 			if (array_key_exists('excludedFromReports', $data)) {
 				$updates['excludedFromReports'] = filter_var($data['excludedFromReports'], FILTER_VALIDATE_BOOLEAN);
+			}
+
+			// Leave-out-of-budgets flag (#503)
+			if (array_key_exists('excludedFromBudget', $data)) {
+				$updates['excludedFromBudget'] = filter_var($data['excludedFromBudget'], FILTER_VALIDATE_BOOLEAN);
 			}
 
 			// Closed flag (#372). The service gates a close on the stored state

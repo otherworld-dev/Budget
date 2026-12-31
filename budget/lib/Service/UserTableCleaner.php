@@ -84,6 +84,12 @@ class UserTableCleaner {
 		'scope' => ['joins' => [['budget_tags', 'tag_id']]],
 	];
 
+	/** The same for the user's tags on the parts of others' split transactions. */
+	public const TAGS_ON_OTHERS_PARTS = [
+		'table' => 'budget_split_tags',
+		'scope' => ['joins' => [['budget_tags', 'tag_id']]],
+	];
+
 	public function __construct(
 		private IDBConnection $db,
 	) {
@@ -93,12 +99,16 @@ class UserTableCleaner {
 	 * Registry specs in clearing order: POST before PRE, because PRE holds
 	 * tag sets and tags, which POST rows (transaction tags, savings goals)
 	 * point at. The user's tags on other users' rows go in between, while
-	 * the tags that find them are still there.
+	 * the tags that find them are still there. The tags on split parts go
+	 * first of all: they are found through the parts, which the registry
+	 * holds before them because a restore needs that order.
 	 *
 	 * @return array<string, array> registry key => spec
 	 */
 	public static function clearOrder(): array {
-		return MigrationService::EXTRA_TABLES_POST
+		return ['tags_on_others_parts' => self::TAGS_ON_OTHERS_PARTS]
+			+ ['split_tags' => MigrationService::EXTRA_TABLES_POST['split_tags']]
+			+ MigrationService::EXTRA_TABLES_POST
 			+ ['tags_on_others_rows' => self::TAGS_ON_OTHERS_ROWS]
 			+ MigrationService::EXTRA_TABLES_PRE;
 	}

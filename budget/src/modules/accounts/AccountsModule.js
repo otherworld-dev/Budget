@@ -14,6 +14,8 @@ import { showLoading, clearLoading, showLoadError } from '../../utils/loading.js
 import { apiFetch, ApiError } from '../../utils/api.js';
 import { renderTransactionRow } from '../transactions/transactionRow.js';
 import { showRowsOf } from '../../utils/rowsScroll.js';
+import { categoryTypeFor } from '../../utils/formSelects.js';
+import Chart from '../../utils/chart.js';
 
 // Which account attributes are rendered in the accounts view (tiles + list).
 // User-configurable through the gear menu in the accounts header, stored in
@@ -53,6 +55,16 @@ const ACCOUNT_SORT_DEFAULTS = { field: 'name', direction: 'asc' };
 // The account page's reconciliation history opens on this many of its
 // newest rows; a toggle under the table shows the rest (#418).
 const RECON_HISTORY_COLLAPSED_ROWS = 2;
+
+/** The bank details the server masks, and where the account page shows them. */
+const BANK_DETAILS = {
+    accountNumber: 'account-number',
+    routingNumber: 'routing-number',
+    iban: 'account-iban',
+    sortCode: 'sort-code',
+    swiftBic: 'swift-bic',
+    walletAddress: 'wallet-address',
+};
 
 export default class AccountsModule {
     constructor(app) {
@@ -536,6 +548,7 @@ export default class AccountsModule {
                         <div class="account-meta">
                             ${account.closed ? `<span class="account-closed-badge" title="${t('budget', 'Closed: history kept, no new activity')}">${t('budget', 'Closed')}</span>` : ''}
                             ${account.excludedFromReports ? `<span class="account-excluded-badge" title="${t('budget', 'Excluded from reports, dashboard & forecast')}">${t('budget', 'Excluded')}</span>` : ''}
+                            ${account.excludedFromBudget ? `<span class="account-excluded-badge" title="${t('budget', 'Spending in this account does not count towards budgets')}">${t('budget', 'Not in budgets')}</span>` : ''}
                             ${order.filter(key => ACCOUNT_META_KEYS.includes(key) && attributes[key]).map(key => metaItems[key]()).join('')}
                         </div>
                     </div>
@@ -1084,6 +1097,7 @@ export default class AccountsModule {
             await this.loadAccountTransactions(accountId);
             await this.loadAccountMetrics(accountId);
             this.loadReconciliationHistory(accountId);
+            this.loadBalanceHistory(accountId);
 
             // Setup account details event listeners
             this.setupAccountDetailsEventListeners();
@@ -1116,8 +1130,13 @@ export default class AccountsModule {
         // Re-render the account overview with fresh data
         this.populateAccountOverview(updatedAccount);
 
-        // Reload transactions to show the newly added/updated transaction
-        await this.loadAccountTransactions(updatedAccount.id);
+        // Reload transactions to show the newly added/updated transaction,
+        // and the figures above them that it changes
+        await Promise.all([
+            this.loadAccountTransactions(updatedAccount.id),
+            this.loadAccountMetrics(updatedAccount.id),
+            this.loadBalanceHistory(updatedAccount.id),
+        ]);
     }
 
     populateAccountOverview(account) {
@@ -1182,10 +1201,12 @@ export default class AccountsModule {
         document.getElementById('account-current-balance').textContent = this.formatCurrency(displayBalance, currency);
         document.getElementById('account-current-balance').className = `balance-amount ${isLiabilityAccount ? (currentBalance < 0 ? 'negative' : 'positive') : (currentBalance >= 0 ? 'positive' : 'negative')}`;
 
-        // Calculate available balance
+        // Calculate available balance. What a card owes is negative, so one in
+        // credit has more than its limit to spend.
         let availableBalance = currentBalance;
-        if (account.type === 'credit_card' && account.creditLimit) {
-            availableBalance = account.creditLimit - Math.abs(currentBalance);
+        const hasCreditLimit = account.type === 'credit_card' && !!account.creditLimit;
+        if (hasCreditLimit) {
+            availableBalance = account.creditLimit + currentBalance;
             // Show credit info
             document.getElementById('credit-info').style.display = 'block';
             document.getElementById('account-credit-limit-display').textContent = this.formatCurrency(account.creditLimit, currency);
@@ -1224,9 +1245,12 @@ export default class AccountsModule {
         // Payment bill tile / setup button for card accounts (#347)
         this.updateCardPaymentInfo(account);
 
-        const displayAvailable = isLiabilityAccount ? Math.abs(availableBalance) : availableBalance;
-        document.getElementById('account-available-balance').textContent = this.formatCurrency(displayAvailable, currency);
-        document.getElementById('account-available-balance').className = `balance-amount ${isLiabilityAccount ? (availableBalance < 0 ? 'negative' : 'positive') : (availableBalance >= 0 ? 'positive' : 'negative')}`;
+        const availableEl = document.getElementById('account-available-balance');
+        availableEl.textContent = this.formatCurrency(availableBalance, currency);
+        availableEl.className = `balance-amount ${availableBalance >= 0 ? 'positive' : 'negative'}`;
+        // A debt without a credit limit has nothing available to spend
+        const availableItem = availableEl.closest('.balance-item');
+        if (availableItem) availableItem.style.display = isLiabilityAccount && !hasCreditLimit ? 'none' : '';
 
         // Show projected balance (including scheduled future transactions) if
         // different from current. The server works it out: the stored
@@ -1270,14 +1294,124 @@ export default class AccountsModule {
         }
 
         // Update account details
-        document.getElementById('account-number').textContent = account.accountNumber ? '***' + account.accountNumber.slice(-4) : t('budget', 'Not provided');
-        document.getElementById('routing-number').textContent = account.routingNumber || t('budget', 'Not provided');
-        document.getElementById('account-iban').textContent = account.iban || t('budget', 'Not provided');
-        document.getElementById('sort-code').textContent = account.sortCode || t('budget', 'Not provided');
-        document.getElementById('swift-bic').textContent = account.swiftBic || t('budget', 'Not provided');
+        this.showMaskedBankDetails(account);
         document.getElementById('account-display-currency').textContent = currency;
-        document.getElementById('account-opened').textContent = account.openedDate ? this.formatDate(account.openedDate) : t('budget', 'Not provided');
+        document.getElementById('account-opened').textContent = account.openingDate ? this.formatDate(account.openingDate) : t('budget', 'Not provided');
         document.getElementById('last-reconciled').textContent = account.lastReconciled ? this.formatDate(account.lastReconciled) : t('budget', 'Never');
+    }
+
+    /** @param {object} details An account, masked or in full */
+    _writeBankDetails(details) {
+        for (const [field, id] of Object.entries(BANK_DETAILS)) {
+            const element = document.getElementById(id);
+            if (element) element.textContent = details[field] || t('budget', 'Not provided');
+        }
+        const wallet = document.getElementById('wallet-address-item');
+        if (wallet) wallet.style.display = details.walletAddress ? '' : 'none';
+    }
+
+    showMaskedBankDetails(account) {
+        this._writeBankDetails({
+            ...account,
+            accountNumber: account.accountNumber ? '***' + account.accountNumber.slice(-4) : '',
+        });
+
+        // Only the account's owner may see them in full
+        const button = document.getElementById('reveal-bank-details-btn');
+        this._bankDetailsShown = false;
+        if (!button) return;
+        const hasAny = Object.keys(BANK_DETAILS).some(field => account[field]);
+        button.style.display = hasAny && !account._shared ? '' : 'none';
+        button.textContent = t('budget', 'Show full details');
+    }
+
+    /**
+     * Show the bank details in full, or masked again. The server asks for the
+     * user's password first, unless it was given a short while ago.
+     */
+    async toggleBankDetails() {
+        const account = this.currentAccount;
+        if (!account) return;
+        if (this._bankDetailsShown) {
+            this.showMaskedBankDetails(account);
+            return;
+        }
+
+        try {
+            await new Promise((resolve, reject) => {
+                OC.PasswordConfirmation.requirePasswordConfirmation(resolve, {}, reject);
+            });
+        } catch {
+            return; // the password dialog was closed
+        }
+
+        try {
+            const details = await apiFetch(`/apps/budget/api/accounts/${account.id}/reveal`, {
+                errorMessage: t('budget', 'Failed to show the full details'),
+            });
+            // Another account may have been opened meanwhile
+            if (this.currentAccount?.id !== account.id) return;
+            this._writeBankDetails(details);
+            document.getElementById('reveal-bank-details-btn').textContent = t('budget', 'Hide full details');
+            this._bankDetailsShown = true;
+        } catch (error) {
+            showError(error.message);
+        }
+    }
+
+    /** Draw the account's balance over the period picked above the chart. */
+    async loadBalanceHistory(accountId) {
+        const section = document.getElementById('account-balance-history-section');
+        const canvas = document.getElementById('account-balance-chart');
+        if (!section || !canvas) return;
+
+        const days = Number(section.querySelector('.period-btn.active')?.dataset.days) || 30;
+        const history = await apiFetch(`/apps/budget/api/accounts/${accountId}/balance-history?days=${days}`).catch(() => null);
+        // A slower answer for an account or period no longer shown
+        const shown = Number(section.querySelector('.period-btn.active')?.dataset.days) || 30;
+        if (this.currentAccount?.id !== accountId || shown !== days) return;
+
+        this.app.charts.accountBalance?.destroy();
+        this.app.charts.accountBalance = null;
+        section.style.display = Array.isArray(history) && history.length > 0 ? '' : 'none';
+        if (section.style.display === 'none') return;
+
+        const currency = this.currentAccount.currency || null;
+        const points = [...history].sort((a, b) => a.date.localeCompare(b.date));
+        this.app.charts.accountBalance = new Chart(canvas.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: points.map(point => this.formatDate(point.date)),
+                datasets: [{
+                    label: t('budget', 'Balance'),
+                    data: points.map(point => point.balance),
+                    borderColor: '#0082c9',
+                    backgroundColor: 'rgba(0, 130, 201, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0,
+                    pointRadius: 0,
+                    pointHitRadius: 8,
+                }],
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        displayColors: false,
+                        callbacks: { label: (context) => this.formatCurrency(context.parsed.y, currency) },
+                    },
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0 } },
+                    // In full: a month's changes are often too small to show in thousands
+                    y: { ticks: { maxTicksLimit: 7, callback: (value) => this.formatCurrency(value, currency) } },
+                },
+            },
+        });
     }
 
     async loadReconciliationHistory(accountId) {
@@ -1292,10 +1426,12 @@ export default class AccountsModule {
                 return;
             }
 
+            // In the account's own currency, at its own decimals (#511)
+            const currency = this.currentAccount?.currency || null;
             body.innerHTML = history.map(session => `
                 <tr>
                     <td>${this.formatDate(session.statementDate)}</td>
-                    <td>${this.formatCurrency(session.statementBalance)}</td>
+                    <td>${this.formatCurrency(session.statementBalance, currency)}</td>
                     <td>${session.reconciledCount}</td>
                     <td>${session.completedAt ? this.formatDate(session.completedAt) : '-'}</td>
                 </tr>
@@ -1360,7 +1496,8 @@ export default class AccountsModule {
 
             if (totalOwingInfo && totalOwingEl) {
                 totalOwingInfo.style.display = 'block';
-                totalOwingEl.textContent = this.formatCurrency(data.totalOwing, currency);
+                // What is owed shows without a minus, as Current Balance does
+                totalOwingEl.textContent = this.formatCurrency(data.isLiability ? Math.abs(data.totalOwing) : data.totalOwing, currency);
                 totalOwingEl.className = `balance-amount ${data.totalOwing >= 0 ? 'positive' : 'negative'}`;
             }
 
@@ -1425,7 +1562,8 @@ export default class AccountsModule {
         const addBtn = document.getElementById('add-rate-change-btn');
         if (addBtn && !addBtn._hasListener) {
             addBtn._hasListener = true;
-            addBtn.addEventListener('click', () => this.showAddRateChangeModal(accountId));
+            // The button is bound once, so it goes by the account now open
+            addBtn.addEventListener('click', () => this.showAddRateChangeModal(this.currentAccount.id));
         }
     }
 
@@ -1589,13 +1727,7 @@ export default class AccountsModule {
         if (!this.accountTransactions || this.accountTransactions.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="6" class="empty-state">
-                        <div class="empty-content">
-                            <span class="icon-menu" aria-hidden="true"></span>
-                            <h3>${t('budget', 'No transactions found')}</h3>
-                            <p>${t('budget', 'This account doesn\'t have any transactions yet.')}</p>
-                        </div>
-                    </td>
+                    <td colspan="7" class="empty-state-small">${t('budget', 'No transactions found')}</td>
                 </tr>
             `;
             return;
@@ -1829,6 +1961,20 @@ export default class AccountsModule {
         if (backBtn) {
             backBtn.addEventListener('click', () => this.hideAccountDetails());
         }
+
+        document.getElementById('reveal-bank-details-btn')
+            ?.addEventListener('click', () => this.toggleBankDetails());
+
+        const periods = document.getElementById('account-balance-periods');
+        periods?.addEventListener('click', (e) => {
+            const picked = e.target.closest('.period-btn');
+            if (!picked) return;
+            periods.querySelectorAll('.period-btn').forEach(button => {
+                button.classList.toggle('active', button === picked);
+                button.setAttribute('aria-pressed', String(button === picked));
+            });
+            this.loadBalanceHistory(this.currentAccount.id);
+        });
 
         // Edit account button
         const editBtn = document.getElementById('edit-account-btn');
@@ -2447,6 +2593,8 @@ export default class AccountsModule {
             if (dateInput) {
                 setDateValue(dateInput, formatters.getTodayDateString());
             }
+            // The type is back to none chosen: list every category again
+            this._fillQuickAddCategories?.();
         }
         // Hide message
         const messageEl = document.getElementById('quick-add-message');
@@ -2486,21 +2634,32 @@ export default class AccountsModule {
 
         // Populate category dropdown (hierarchical with indentation), for the
         // account picked: one someone shared with you takes only their
-        // categories (usableCategories), so it follows the account
+        // categories (usableCategories), so it follows the account. Only the
+        // categories of the type chosen are listed (#497), every one while
+        // no type is chosen; a category of the other type is cleared.
         const categorySelect = document.getElementById('quick-add-category');
+        const typeSelect = document.getElementById('quick-add-type');
         const fillCategories = () => {
             if (!categorySelect) return;
             const current = categorySelect.value;
             const account = (this.accounts || []).find(a => String(a.id) === accountSelect?.value);
             const scoped = usableCategories(this.categories, [account], [current]);
             categorySelect.innerHTML = '<option value="">' + t('budget', 'No category') + '</option>';
-            dom.populateCategorySelect(categorySelect, scoped ? categoryTreeOf(scoped) : (this.categoryTree || this.categories));
+            dom.populateCategorySelect(categorySelect, scoped ? categoryTreeOf(scoped) : (this.categoryTree || this.categories), {
+                typeFilter: categoryTypeFor(typeSelect?.value) || undefined,
+            });
             categorySelect.value = current;
+            if (categorySelect.value !== current) categorySelect.value = '';
         };
+        this._fillQuickAddCategories = fillCategories;
         fillCategories();
         if (accountSelect && !accountSelect.dataset.categoryScopeBound) {
             accountSelect.dataset.categoryScopeBound = '1';
-            accountSelect.addEventListener('change', fillCategories);
+            accountSelect.addEventListener('change', () => this._fillQuickAddCategories?.());
+        }
+        if (typeSelect && !typeSelect.dataset.categoryScopeBound) {
+            typeSelect.dataset.categoryScopeBound = '1';
+            typeSelect.addEventListener('change', () => this._fillQuickAddCategories?.());
         }
 
         // Set today's date as default
@@ -2606,7 +2765,8 @@ export default class AccountsModule {
                 statementDay: getFormValue('account-statement-day', null, true),
                 interestEnabled: document.getElementById('account-interest-enabled')?.checked || false,
                 compoundingFrequency: getFormValue('account-compounding-frequency', 'daily'),
-                excludedFromReports: document.getElementById('account-excluded-from-reports')?.checked || false
+                excludedFromReports: document.getElementById('account-excluded-from-reports')?.checked || false,
+                excludedFromBudget: document.getElementById('account-excluded-from-budget')?.checked || false
             };
 
             // The sign of a liability balance is decided by intent, not by what was
@@ -3002,6 +3162,8 @@ export default class AccountsModule {
             if (compoundingEl) compoundingEl.value = account.compoundingFrequency || 'daily';
             const excludedEl = document.getElementById('account-excluded-from-reports');
             if (excludedEl) excludedEl.checked = account.excludedFromReports || false;
+            const offBudgetEl = document.getElementById('account-excluded-from-budget');
+            if (offBudgetEl) offBudgetEl.checked = account.excludedFromBudget || false;
             this.syncClosedControl(account);
             return true;
         } catch (error) {
@@ -3070,7 +3232,7 @@ export default class AccountsModule {
             // convention and mark it dirty, so the flip always carries an
             // explicit value and the server never has to guess.
             const typed = parseFloat(field.value) || 0;
-            field.value = isLiability ? Math.abs(typed) : -Math.abs(typed);
+            field.value = isLiability || inCreditBox?.checked ? Math.abs(typed) : -Math.abs(typed);
             field.dataset.dirty = 'true';
             if (inCreditBox) {
                 inCreditBox.checked = false;
@@ -3553,6 +3715,16 @@ export default class AccountsModule {
                 color: '#D0021B',
                 label: t('budget', 'Loan')
             },
+            'mortgage': {
+                icon: 'icon-home',
+                color: '#B8541A',
+                label: t('budget', 'Mortgage')
+            },
+            'line_of_credit': {
+                icon: 'icon-category-integration',
+                color: '#C2185B',
+                label: t('budget', 'Line of Credit')
+            },
             'cash': {
                 icon: 'icon-category-monitoring',
                 color: '#9013FE',
@@ -3578,7 +3750,7 @@ export default class AccountsModule {
 
         // For credit cards, check credit utilization
         if (type === 'credit_card' && account.creditLimit) {
-            const utilization = Math.abs(balance) / account.creditLimit;
+            const utilization = Math.max(0, -balance) / account.creditLimit;
             if (utilization > 0.9) {
                 return {
                     class: 'critical',
@@ -3594,21 +3766,22 @@ export default class AccountsModule {
             }
         }
 
-        // For regular accounts, check for negative balances
-        if (balance < 0 && !['credit_card', 'loan', 'mortgage', 'line_of_credit'].includes(type)) {
-            return {
-                class: 'warning',
-                icon: 'icon-triangle-s',
-                tooltip: t('budget', 'Negative balance')
-            };
-        }
-
         // Check overdraft limits
         if (account.overdraftLimit && balance < -account.overdraftLimit) {
             return {
                 class: 'critical',
                 icon: 'icon-error',
                 tooltip: t('budget', 'Exceeds overdraft limit')
+            };
+        }
+
+        // For regular accounts, check for negative balances. Inside an agreed
+        // overdraft is nothing to warn about.
+        if (balance < 0 && !account.overdraftLimit && !['credit_card', 'loan', 'mortgage', 'line_of_credit'].includes(type)) {
+            return {
+                class: 'warning',
+                icon: 'icon-triangle-s',
+                tooltip: t('budget', 'Negative balance')
             };
         }
 

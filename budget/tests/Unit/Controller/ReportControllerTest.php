@@ -136,6 +136,20 @@ class ReportControllerTest extends TestCase {
 
 	// ── export ──────────────────────────────────────────────────────
 
+	public function testTheTagFilterReachesEveryReportThatTakesOne(): void {
+		$this->service->expects($this->once())->method('getSpendingReport')
+			->with('user1', '2026-01-01', '2026-01-31', null, 'category', null, null, [], [7], false)->willReturn([]);
+		$this->service->expects($this->once())->method('getIncomeExpenseReport')
+			->with('user1', '2026-01-01', '2026-01-31', null, [], [7], false)->willReturn([]);
+		$this->service->expects($this->once())->method('exportReport')
+			->with('user1', 'summary', 'csv', '2026-01-01', '2026-01-31', null, [], null, [7], false)
+			->willReturn(['stream' => '', 'filename' => 'a.csv', 'contentType' => 'text/csv']);
+
+		$this->controller->spending(null, '2026-01-01', '2026-01-31', tagIds: [7], includeUntagged: false);
+		$this->controller->incomeExpense(null, '2026-01-01', '2026-01-31', tagIds: [7], includeUntagged: false);
+		$this->controller->export('summary', 'csv', null, '2026-01-01', '2026-01-31', tagIds: [7], includeUntagged: false);
+	}
+
 	public function testExportHandlesError(): void {
 		$this->service->method('exportReport')
 			->willThrowException(new \RuntimeException('error'));

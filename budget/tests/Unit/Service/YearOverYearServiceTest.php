@@ -185,6 +185,9 @@ class YearOverYearServiceTest extends TestCase {
 
 		$month3 = $service->compareMonth('user1', 3, 1, $accountId)['years'][0];
 		$trend = $service->getMonthlyTrends('user1', 1, $accountId)['years'][0];
+		$this->assertSame($currency, $service->compareYears('user1', 1, $accountId)['currency']);
+		$this->assertSame($currency, $service->compareMonth('user1', 3, 1, $accountId)['currency']);
+		$this->assertSame($currency, $service->compareCategorySpending('user1', 1, $accountId)['currency']);
 
 		$this->assertSame($expected, [$month3['income'], $month3['expenses']]);
 		$this->assertSame($expected, [$trend['months'][2]['income'], $trend['months'][2]['expenses']]);
@@ -325,7 +328,7 @@ class YearOverYearServiceTest extends TestCase {
 
 		$lastYear = (int)date('Y') - 1;
 		$this->assertSame(
-			[[1, 2], date('Y') . '-01-01', date('Y-m-d'), 'debit', null, true, 'user1', [7, 8], true],
+			[[1, 2], date('Y') . '-01-01', date('Y-m-d'), 'debit', null, true, 'user1', [7, 8], true, false],
 			$calls[0]
 		);
 		$this->assertSame(["$lastYear-01-01", "$lastYear-12-31"], [$calls[1][1], $calls[1][2]]);

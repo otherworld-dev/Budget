@@ -65,6 +65,15 @@ The PHP in `lib/` is used directly, so only changes under `src/` need a rebuild.
 | `make lint` | PHP syntax check and ESLint |
 | `make psalm` | Psalm static analysis |
 
+### Built files
+
+The built frontend in `budget/js/` and `budget/css/` is committed: the bundles, their `.map` source maps and their `.LICENSE.txt` files. CI rebuilds them and fails if they differ from what is committed.
+
+- If you changed anything under `budget/src/`, run `npm run build` in `budget/` and commit everything it changes under `budget/js/` and `budget/css/`. Use `npm run build`, not `npm run watch` or `npm run dev`: those make a development build, which is not what gets committed.
+- If you did not touch `budget/src/`, `npm run build` should change nothing. If it does change something, say so in your pull request or report. Don't commit those files and don't just discard them.
+
+The sources are kept LF on every checkout (see `.gitattributes`), so every machine builds the same files.
+
 ## Troubleshooting
 
 **"App can't be installed"**: check the PHP version is 8.1 or later, the BCMath extension is installed, and your Nextcloud version is between 30 and 35.

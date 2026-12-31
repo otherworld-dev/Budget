@@ -241,6 +241,27 @@ class ReportExporterTest extends TestCase {
 		$this->assertStringContainsString('"Nicht kategorisiert",800,3', $csv);
 	}
 
+	/** PostgreSQL and MySQL hand sums over as strings. */
+	public function testPdfsAcceptSumsThatAreStrings(): void {
+		$data = $this->incomeExpenseData();
+		foreach (['income', 'expenses'] as $side) {
+			foreach ($data[$side]['data'] as &$row) {
+				$row['total'] = sprintf('%.2f', $row['total']);
+				$row['count'] = (string)$row['count'];
+			}
+			unset($row);
+		}
+		$spending = $this->spendingData();
+		foreach ($spending['data'] as &$row) {
+			$row['total'] = sprintf('%.2f', $row['total']);
+		}
+		unset($row);
+
+		$pdf = $this->exporter->export($data, 'income-expense', 'pdf')['stream'];
+		$this->assertStringContainsString('4,200.00', $this->pdfText($pdf));
+		$this->assertStringStartsWith('%PDF', $this->exporter->export($spending, 'spending', 'pdf')['stream']);
+	}
+
 	public function testIncomeExpenseCsvEndsWithTheNet(): void {
 		$csv = $this->exporter->export($this->incomeExpenseData(), 'income-expense', 'csv')['stream'];
 

@@ -83,6 +83,7 @@ import { categoryOptionsHtml } from './utils/formSelects.js';
 import { apiFetch, ApiError } from './utils/api.js';
 import { openAccounts } from './utils/accounts.js';
 import { showRowsOf } from './utils/rowsScroll.js';
+import { partOnlyTags, tagChipHtml } from './utils/tags.js';
 import { duplicateDetails, repairResultMessage, stuckIncomeItem } from './utils/repairFindings.js';
 
 // Configuration
@@ -124,6 +125,7 @@ const LAZY_MODULES = {
     forecastModule: () => import(/* webpackChunkName: "forecast" */ './modules/forecast/ForecastModule.js'),
     pensionsModule: () => import(/* webpackChunkName: "pensions" */ './modules/pensions/PensionsModule.js'),
     assetsModule: () => import(/* webpackChunkName: "assets" */ './modules/assets/AssetsModule.js'),
+    investmentsModule: () => import(/* webpackChunkName: "investments" */ './modules/investments/InvestmentsModule.js'),
     importModule: () => import(/* webpackChunkName: "import" */ './modules/import/ImportModule.js'),
     bankSyncModule: () => import(/* webpackChunkName: "bank-sync" */ './modules/bank-sync/BankSyncModule.js'),
     rulesModule: () => import(/* webpackChunkName: "rules" */ './modules/rules/RulesModule.js'),
@@ -419,6 +421,8 @@ class BudgetApp {
         const inCreditBox = document.getElementById('account-liability-in-credit');
         if (inCreditBox) {
             inCreditBox.addEventListener('change', () => {
+                // The amount means something else now, so it is saved again
+                document.getElementById('account-opening-balance').dataset.dirty = 'true';
                 this.accountsModule.renderLiabilityBalanceControl();
             });
         }
@@ -908,6 +912,7 @@ class BudgetApp {
                 // Parse dashboard config
                 this.dashboardConfig.hero = this.parseDashboardConfig(this.settings.dashboard_hero_config, 'hero');
                 this.dashboardConfig.widgets = this.parseDashboardConfig(this.settings.dashboard_widgets_config, 'widgets');
+                this.dashboardModule.applySavedLayoutSettings();
 
                 // Initialize flatpickr on all date inputs with user's format
                 initDatePickers(this.settings);
@@ -1338,21 +1343,20 @@ class BudgetApp {
             this.transactionTags = {};
         }
 
-        const tags = this.transactionTags[transactionId];
+        const tags = this.transactionTags[transactionId] || [];
+        const uncategorized = t('budget', 'Uncategorized');
+        // The parts' own tags follow, outlined: ticking tags on the row
+        // is about the whole transaction, and doesn't touch them (#515)
+        const partTags = partOnlyTags(this.transactions?.find(tx => tx.id === transactionId), tags, uncategorized);
 
-        if (!tags || tags.length === 0) {
+        if (tags.length === 0 && partTags.length === 0) {
             return '<span style="color: var(--color-text-maxcontrast); font-size: 11px;">-</span>';
         }
 
-        return tags.map(tag => `
-            <span class="tag-chip"
-                  style="display: inline-block; background-color: ${dom.escapeHtml(tag.color)}; color: white;
-                         padding: 2px 6px; border-radius: 10px; font-size: 10px; line-height: 14px; margin: 0 2px 2px 0;
-                         vertical-align: middle;"
-                  title="${dom.escapeHtml(tag.name)}">
-                ${dom.escapeHtml(tag.name)}
-            </span>
-        `).join('');
+        return tags.map(tag => tagChipHtml(tag)).join('') + partTags.map(({ tag, categories }) => tagChipHtml(tag, {
+            part: true,
+            title: t('budget', '{tag}, on a split part: {categories}', { tag: tag.name, categories: categories.join(', ') }, undefined, { escape: false, sanitize: false }),
+        })).join('');
     }
 
     /**
@@ -1459,6 +1463,13 @@ class BudgetApp {
             this.transactionFilters.tagIds.forEach(tagId => {
                 params.append('tagIds[]', tagId);
             });
+        }
+        const report = this.transactionFilters?.report;
+        if (report) {
+            params.append('inReports', 'true');
+            (report.accountIds || []).forEach(id => params.append('accountIds[]', id));
+            if (report.excludeShared) params.append('excludeShared', 'true');
+            if (report.tagIds?.length) params.append('includeUntagged', String(!!report.includeUntagged));
         }
 
         return params;
@@ -2765,11 +2776,11 @@ class BudgetApp {
         const dateEl = document.getElementById('debt-payoff-date-value');
         if (dateEl) {
             if (plan.payoffDate) {
-                const date = new Date(plan.payoffDate);
+                const date = formatters.parseLocalDate(plan.payoffDate);
                 dateEl.textContent = date.toLocaleDateString(formatters.userLocale(), { month: 'short', year: 'numeric' });
             } else if (plan.totalMonths) {
                 const now = new Date();
-                now.setMonth(now.getMonth() + plan.totalMonths);
+                formatters.shiftMonthsClamped(now, plan.totalMonths);
                 dateEl.textContent = now.toLocaleDateString(formatters.userLocale(), { month: 'short', year: 'numeric' });
             } else {
                 dateEl.textContent = t('budget', 'N/A');
@@ -2941,7 +2952,7 @@ class BudgetApp {
             let payoffDateStr = '';
             if (debt.payoffMonth) {
                 const payoffDate = new Date();
-                payoffDate.setMonth(payoffDate.getMonth() + debt.payoffMonth);
+                formatters.shiftMonthsClamped(payoffDate, debt.payoffMonth);
                 payoffDateStr = payoffDate.toLocaleDateString(formatters.userLocale(), { month: 'short', year: 'numeric' });
             }
 
@@ -3182,15 +3193,13 @@ class BudgetApp {
     }
 
     async compareStrategies() {
-        // Use selected scenario params or defaults
-        let extraPayment = 0;
-        if (this.selectedScenarioId) {
-            const scenario = this.debtScenarios.find(s => s.id === this.selectedScenarioId);
-            if (scenario) extraPayment = parseFloat(scenario.extraPayment) || 0;
-        }
+        // On the selected scenario's debts, rates and payments, or every debt
+        // as it is
+        const scenario = this.debtScenarios?.find(s => s.id === this.selectedScenarioId);
+        const query = scenario ? `?scenarioId=${scenario.id}` : '';
 
         try {
-            const comparison = await apiFetch(`/apps/budget/api/debts/compare?extraPayment=${extraPayment}`, {
+            const comparison = await apiFetch(`/apps/budget/api/debts/compare${query}`, {
                 errorMessage: t('budget', 'Failed to compare strategies'),
             });
             this.displayComparison(comparison);
@@ -3559,9 +3568,12 @@ class BudgetApp {
      * spending pie charts (#317). categoryId may be a single id, an array of
      * ids (an aggregated top-level slice plus its subcategories), or null
      * for uncategorized spending. The date range mirrors the chart's period
-     * so the listed transactions match the clicked slice.
+     * so the listed transactions match the clicked slice. `report` says the
+     * slice is one of a report's ({accountIds, excludeShared, tagIds,
+     * includeUntagged}): the list then leaves out what reports don't count,
+     * until a filter is changed.
      */
-    openTransactionsForCategory(categoryId, { dateFrom = '', dateTo = '', accountId = '', type = 'debit' } = {}) {
+    openTransactionsForCategory(categoryId, { dateFrom = '', dateTo = '', accountId = '', type = 'debit', report = null } = {}) {
         const category = Array.isArray(categoryId)
             ? categoryId.join(',')
             : (categoryId ? String(categoryId) : 'uncategorized');
@@ -3573,6 +3585,7 @@ class BudgetApp {
             dateFrom: dateFrom || '',
             dateTo: dateTo || '',
             account: accountId ? String(accountId) : '',
+            ...(report ? { report, tagIds: report.tagIds || [] } : {}),
         };
         this.currentPage = 1;
         this.showView('transactions');
@@ -3932,6 +3945,10 @@ class BudgetApp {
             'pension-contribution-modal',
             'asset-modal',
             'asset-value-modal',
+            'investment-portfolio-modal',
+            'investment-security-modal',
+            'investment-price-modal',
+            'investment-tx-modal',
             'manual-rate-modal',
             'global-tag-modal',
             'duplicates-modal',
@@ -3960,7 +3977,7 @@ class BudgetApp {
     }
 
     // =====================
-    // Pensions and Assets (their modules load with the view)
+    // Pensions, Assets and Investments (their modules load with the view)
     // =====================
 
     async loadPensionsView() {
@@ -3969,6 +3986,10 @@ class BudgetApp {
 
     async loadAssetsView() {
         return (await this.lazyModule('assetsModule')).loadAssetsView();
+    }
+
+    async loadInvestmentsView() {
+        return (await this.lazyModule('investmentsModule')).loadInvestmentsView();
     }
 
     parseColumnVisibility(settingValue) {
@@ -4081,8 +4102,8 @@ class BudgetApp {
         return this.tagSetsModule.renderCategoryTagSetsUI(categoryId);
     }
 
-    async renderTransactionTagSelectors(categoryId, transactionId) {
-        return this.tagSetsModule.renderTransactionTagSelectors(categoryId, transactionId);
+    async renderTransactionTagSelectors(categoryId, transactionId, options) {
+        return this.tagSetsModule.renderTransactionTagSelectors(categoryId, transactionId, options);
     }
 
     async loadAndDisplayTransactionTags() {
@@ -4183,7 +4204,7 @@ class BudgetApp {
             return;
         }
 
-        const currencySelects = document.querySelectorAll('#account-currency, #setting-default-currency, #pension-currency, #asset-currency');
+        const currencySelects = document.querySelectorAll('#account-currency, #setting-default-currency, #pension-currency, #asset-currency, #investment-portfolio-currency');
         currencySelects.forEach(select => {
             // Store current value to preserve it
             const currentValue = select.value;

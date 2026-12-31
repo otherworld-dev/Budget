@@ -2,17 +2,18 @@
  * Working out who owes what when a transaction is split between several
  * people (#391).
  *
- * Everything is done in whole pennies, so the parts always add back up to the
+ * Everything is done in whole pennies (or the smallest unit of a currency
+ * with more decimals), so the parts always add back up to the
  * total. The penny that will not divide evenly stays with you when you are in
  * the split, and otherwise goes to the first people listed.
  */
-import { toCents } from '../../utils/money.js';
+import { toCents, toUnits } from '../../utils/money.js';
 
 /** Percentages are compared in hundredths of a percent; 33.33 x 3 is close enough */
 const FULL_PERCENT = 10000;
 const PERCENT_SLACK = 1;
 
-export { toCents };
+export { toCents, toUnits };
 
 /** A percentage to two places, as whole hundredths of a percent */
 const toHundredths = toCents;
@@ -27,21 +28,25 @@ const toHundredths = toCents;
  * @param {string|number|null} [split.myValue] your percentage (percent)
  * @param {Array<{id: number, value: string|number|null}>} split.people everyone
  *        else in the split, value being their percentage or amount
+ * @param {boolean} [split.allowOnlyMe] accept a split with nobody but you in
+ *        it, for something another person paid entirely on your behalf
+ * @param {number} [split.decimals] the currency's decimals, when not pennies
  * @returns {{shares: Array<{id: number, cents: number}>, mineCents: number, error: ?object}}
  *          error codes: nobody, too-small, missing {id}, percent-total {percent},
  *          over-total {overCents}
  */
-export function computeSplit({ totalCents, method, includeMe = false, myValue = null, people }) {
+export function computeSplit({ totalCents, method, includeMe = false, myValue = null, people, allowOnlyMe = false, decimals = 2 }) {
     const fail = (error) => ({ shares: [], mineCents: 0, error });
 
-    if (people.length === 0) {
+    // By amount you hold whatever the others don't, so you are always in
+    if (people.length === 0 && !(allowOnlyMe && (includeMe || method === 'amount'))) {
         return fail({ code: 'nobody' });
     }
 
     if (method === 'amount') {
         const shares = [];
         for (const person of people) {
-            const cents = toCents(person.value);
+            const cents = toUnits(person.value, decimals);
             if (!(cents > 0)) {
                 return fail({ code: 'missing', id: person.id });
             }

@@ -6,14 +6,18 @@ namespace OCA\Budget\Tests\Unit\Service;
 
 use OCA\Budget\Db\Account;
 use OCA\Budget\Db\AccountMapper;
+use OCA\Budget\Db\DebtScenario;
+use OCA\Budget\Db\DebtScenarioMapper;
 use OCA\Budget\Db\TransactionMapper;
 use OCA\Budget\Service\DebtPayoffService;
+use OCA\Budget\Service\UserClock;
 use PHPUnit\Framework\TestCase;
 
 class DebtPayoffServiceTest extends TestCase {
 	private AccountMapper $accountMapper;
 	private TransactionMapper $transactionMapper;
 	private DebtPayoffService $service;
+	private ?DebtScenario $scenario = null;
 
 	protected function setUp(): void {
 		$this->accountMapper = $this->createMock(AccountMapper::class);
@@ -140,13 +144,13 @@ class DebtPayoffServiceTest extends TestCase {
 		]);
 		$this->transactionMapper->method('getNetChangeAfterDateBatch')->willReturn([]);
 
-		$plan = $this->service->calculatePayoffPlan('user1', 'avalanche');
+		$plan = $this->service->calculatePayoffPlan('user1', 'avalanche', 50.0);
 
 		// In avalanche, highest interest rate should be first
 		$this->assertSame('Debt Avalanche', $plan['strategyName']);
 		$this->assertGreaterThan(0, $plan['totalMonths']);
 		$this->assertCount(2, $plan['debts']);
-		// First debt in results should have higher interest rate
+		// The extra goes to the higher rate, which is so paid off first
 		$this->assertEquals(20.0, $plan['debts'][0]['interestRate']);
 	}
 
@@ -273,5 +277,112 @@ class DebtPayoffServiceTest extends TestCase {
 		$this->assertSame(0, $comparison['avalanche']['totalMonths']);
 		$this->assertSame(0, $comparison['snowball']['totalMonths']);
 		$this->assertSame('either', $comparison['comparison']['recommendation']);
+	}
+
+	// ── the order, the count and the date ───────────────────────────
+
+	public function testDebtsAreListedInTheOrderTheyArePaidOff(): void {
+		$this->accountMapper->method('findAll')->willReturn([
+			$this->makeAccount(['id' => 1, 'name' => 'Card', 'balance' => -1200, 'interestRate' => 24.0, 'minimumPayment' => 100]),
+			$this->makeAccount(['id' => 2, 'name' => 'Car', 'type' => 'loan', 'balance' => -300, 'interestRate' => 12.0, 'minimumPayment' => 50]),
+			$this->makeAccount(['id' => 3, 'name' => 'Overdraft', 'type' => 'line_of_credit', 'balance' => -500, 'interestRate' => 0.0, 'minimumPayment' => 25]),
+		]);
+		$this->transactionMapper->method('getNetChangeAfterDateBatch')->willReturn([]);
+
+		foreach (['avalanche', 'snowball'] as $strategy) {
+			$months = array_column($this->service->calculatePayoffPlan('user1', $strategy)['debts'], 'payoffMonth');
+			$sorted = $months;
+			sort($sorted);
+			$this->assertSame($sorted, $months, $strategy);
+		}
+	}
+
+	public function testAnOverpaidDebtIsNotCounted(): void {
+		$this->accountMapper->method('findAll')->willReturn([
+			$this->makeAccount(['id' => 1, 'balance' => -500]),
+			$this->makeAccount(['id' => 2, 'balance' => 40]),
+		]);
+		$this->transactionMapper->method('getNetChangeAfterDateBatch')->willReturn([]);
+
+		$this->assertSame(1, $this->service->getSummary('user1')['debtCount']);
+	}
+
+	private function serviceOn(string $today): DebtPayoffService {
+		$clock = $this->createMock(UserClock::class);
+		$clock->method('today')->willReturn($today);
+		$scenarios = $this->createMock(DebtScenarioMapper::class);
+		$scenarios->method('findActive')->willReturnCallback(fn () => $this->scenario);
+		$scenarios->method('find')->willReturnCallback(fn () => $this->scenario);
+		return new DebtPayoffService($this->accountMapper, $this->transactionMapper, $scenarios, $clock);
+	}
+
+	public function testThePayoffDateOfAPlanMadeAtAMonthsEndStaysInItsMonth(): void {
+		$this->accountMapper->method('findAll')->willReturn([
+			$this->makeAccount(['balance' => -100, 'interestRate' => 0.0, 'minimumPayment' => 100]),
+		]);
+		$this->transactionMapper->method('getNetChangeAfterDateBatch')->willReturn([]);
+
+		$this->assertSame('2027-02-28', $this->serviceOn('2027-01-31')->calculatePayoffPlan('user1')['payoffDate']);
+	}
+
+	// ── a scenario's own debts, rates and start ─────────────────────
+
+	private function scenario(array $debtIds, array $rates = [], ?string $activated = null): DebtScenario {
+		$scenario = new DebtScenario();
+		$scenario->setId(9);
+		$scenario->setName('Plan');
+		$scenario->setStrategy('avalanche');
+		$scenario->setExtraPayment(0.0);
+		$scenario->setLumpSum(0.0);
+		$scenario->setLumpSumMonth(1);
+		$scenario->setSelectedDebtIds(json_encode($debtIds));
+		$scenario->setRateOverrides(json_encode($rates));
+		$scenario->setOriginalTotalDebt(3000.0);
+		$scenario->setCreatedAt('2026-01-10 09:00:00');
+		$scenario->setActivatedAt($activated);
+		return $scenario;
+	}
+
+	public function testCompareKeepsToTheScenariosDebtsAndRates(): void {
+		$this->accountMapper->method('findAll')->willReturn([
+			$this->makeAccount(['id' => 1, 'balance' => -5000, 'interestRate' => 20.0]),
+			$this->makeAccount(['id' => 2, 'balance' => -500, 'interestRate' => 0.0, 'minimumPayment' => 100]),
+		]);
+		$this->transactionMapper->method('getNetChangeAfterDateBatch')->willReturn([]);
+		$this->scenario = $this->scenario([2], [2 => 12]);
+
+		$compared = $this->serviceOn('2026-06-01')->compareStrategies('user1', null, 9);
+
+		foreach (['avalanche', 'snowball'] as $strategy) {
+			$this->assertSame([2], array_column($compared[$strategy]['debts'], 'id'));
+			$this->assertSame(12.0, $compared[$strategy]['debts'][0]['interestRate']);
+		}
+	}
+
+	/** @return array{0: int, 1: float, 2: float, 3: string, 4: int} */
+	private function progressAfter(float $paid): array {
+		$this->accountMapper->method('findAll')->willReturn([
+			$this->makeAccount(['id' => 1, 'type' => 'loan', 'balance' => -3000 + $paid, 'interestRate' => 0.0, 'minimumPayment' => 100]),
+			// Not in the plan
+			$this->makeAccount(['id' => 2, 'balance' => -9000]),
+		]);
+		// Everything paid was paid after it was made active on 1 March
+		$this->transactionMapper->method('getNetChangeAfterDateBatch')
+			->willReturnCallback(static fn ($user, $date) => $date === '2026-03-01' ? [1 => $paid] : []);
+		$this->scenario = $this->scenario([1], [], '2026-03-01 08:00:00');
+		$progress = $this->serviceOn('2026-06-01')->getProgressVsActive('user1');
+		return [$progress['monthsElapsed'], $progress['projectedBalance'], $progress['actualBalance'], $progress['status'], $progress['totalMonths']];
+	}
+
+	public function testProgressAsPlannedIsOnTrack(): void {
+		$this->assertSame([3, 2700.0, 2700.0, 'on_track', 27], $this->progressAfter(300.0));
+	}
+
+	public function testProgressWithNothingPaidIsBehind(): void {
+		$this->assertSame([3, 2700.0, 3000.0, 'behind', 30], $this->progressAfter(0.0));
+	}
+
+	public function testProgressWithMorePaidIsAhead(): void {
+		$this->assertSame([3, 2700.0, 2100.0, 'ahead', 21], $this->progressAfter(900.0));
 	}
 }

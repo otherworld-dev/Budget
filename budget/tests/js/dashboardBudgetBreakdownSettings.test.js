@@ -71,7 +71,7 @@ describe('Budget Breakdown settings', () => {
         await dash.refreshBudgetBreakdownWidget('budgetBreakdown');
 
         expect(requested).toHaveLength(1);
-        expect(requested[0]).toContain('/reports/budget?startDate=2026-08-12&endDate=2026-11-10');
+        expect(requested[0]).toContain('/reports/budget?startDate=2026-08-13&endDate=2026-11-10');
         expect(requested[0]).toContain('accountId=7');
         expect(requested[0]).toContain('excludeShared=1');
         expect(requested[0]).not.toContain('snapshotMonth');

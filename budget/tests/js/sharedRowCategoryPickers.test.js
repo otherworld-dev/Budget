@@ -137,7 +137,8 @@ describe('the transaction form', () => {
         const mod = makeTransactions();
         mod.showTransactionModal({ id: 5, accountId: JOINT.id, type: 'debit', amount: 4, description: 'Gym', date: '2026-10-01', categoryId: 31 });
 
-        expect(offeredIn('#transaction-category')).toEqual([30, 31, 32]);
+        // ... of the row's type (#497)
+        expect(offeredIn('#transaction-category')).toEqual([30, 31]);
         expect(document.getElementById('transaction-category').value).toBe('31');
     });
 
@@ -148,7 +149,7 @@ describe('the transaction form', () => {
         account.value = String(OWN.id);
         account.dispatchEvent(new Event('change'));
 
-        expect(offeredIn('#transaction-category')).toEqual([20, 21, 30, 31, 32]);
+        expect(offeredIn('#transaction-category')).toEqual([20, 21, 30, 31]);
     });
 
     it('keeps a category the owner didn\'t share with you, so a save sends it back', () => {

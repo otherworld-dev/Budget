@@ -443,11 +443,39 @@ class QueryFilterBuilderTest extends TestCase {
 		$this->builder->applyTransactionFilters($this->qb, ['vendor' => 'Amazon'], 't');
 	}
 
-	public function testTagIdsFilterJoinsAndUsesIn(): void {
-		$this->qb->expects($this->once())->method('innerJoin');
-		$this->expr->expects($this->once())->method('in');
+	/** The SQL strings a tag filter hands to andX() and orX(). */
+	private function tagFilterSql(array $filters): string {
+		$sql = [];
+		$collect = function (...$parts) use (&$sql) {
+			array_push($sql, ...array_filter($parts, 'is_string'));
+			return $this->createMock(\OCP\DB\QueryBuilder\ICompositeExpression::class);
+		};
+		$this->expr->method('orX')->willReturnCallback($collect);
+		$this->expr->method('andX')->willReturnCallback($collect);
+		// A join would list a transaction once per matching tag or part
+		$this->qb->expects($this->never())->method('innerJoin');
 
-		$this->builder->applyTransactionFilters($this->qb, ['tagIds' => [1, 2, 3]], 't');
+		$this->builder->applyTransactionFilters($this->qb, $filters, 't');
+
+		return implode("\n", $sql);
+	}
+
+	public function testTagIdsFilterFindsTheTagOnTheTransactionOrOnAPart(): void {
+		$sql = $this->tagFilterSql(['tagIds' => [1, 2, 3]]);
+
+		$this->assertStringContainsString('EXISTS (SELECT 1 FROM `*PREFIX*budget_transaction_tags` btt WHERE btt.transaction_id = t.id', $sql);
+		$this->assertStringContainsString('EXISTS (SELECT 1 FROM `*PREFIX*budget_tx_splits` bsp INNER JOIN `*PREFIX*budget_split_tags` bst', $sql);
+		$this->assertStringNotContainsString('bsp.category_id', $sql);
+	}
+
+	public function testTagAndCategoryFiltersMustMeetOnTheSamePart(): void {
+		$this->assertStringContainsString('AND bsp.category_id IN (7, 8)', $this->tagFilterSql(['tagIds' => [1], 'category' => '7,8']));
+	}
+
+	public function testThePublicApiFiltersByTheTransactionsOwnTagsOnly(): void {
+		$this->tagFilterSql(['tagIds' => [1], 'tagsOnParts' => false]);
+
+		$this->assertSame(['budget_transaction_tags'], $this->tablesNamed);
 	}
 
 	public function testCustomAliasIsUsed(): void {

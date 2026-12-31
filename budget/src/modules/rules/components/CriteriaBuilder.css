@@ -29,6 +29,7 @@
 	background: var(--color-background-hover, #fff);
 	border-color: var(--color-border-dark, #d0d0d0);
 	margin-left: 20px;
+	width: auto;
 	margin-top: 6px;
 }
 
