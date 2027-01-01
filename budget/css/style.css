@@ -8407,6 +8407,19 @@ label .required {
     height: 300px !important;
 }
 
+#report-moneyflow-chart-container {
+    box-sizing: border-box;
+    min-height: 280px;
+    height: 480px;
+    resize: vertical;
+    overflow: hidden;
+}
+
+#report-moneyflow-chart-container canvas {
+    height: 100% !important;
+    max-height: none !important;
+}
+
 /* Category Trends */
 .category-trends {
     background: var(--color-background-hover);
