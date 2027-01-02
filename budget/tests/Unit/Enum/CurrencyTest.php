@@ -71,6 +71,16 @@ class CurrencyTest extends TestCase {
 		$this->assertSame('monero', ExchangeRateService::getCoinGeckoId('XMR'));
 	}
 
+	public function testXnoIsSupported(): void {
+		$xno = Currency::tryFromString('xno');
+
+		$this->assertSame(Currency::XNO, $xno);
+		$this->assertSame('Nano', $xno->name());
+		$this->assertSame(8, $xno->decimals());
+		$this->assertTrue($xno->isCrypto());
+		$this->assertSame('nano', ExchangeRateService::getCoinGeckoId('XNO'));
+	}
+
 	/**
 	 * A crypto with no CoinGecko id never gets a rate, so its accounts can't
 	 * be converted to the base currency.
