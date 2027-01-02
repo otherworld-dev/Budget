@@ -8407,6 +8407,56 @@ label .required {
     height: 300px !important;
 }
 
+/* Money Flow: the chart sets its own size, and scrolls sideways when wider than the page */
+#report-moneyflow-chart-container {
+    overflow-x: auto;
+}
+
+.moneyflow-canvas {
+    position: relative;
+}
+
+.report-section .moneyflow-canvas canvas {
+    height: 100% !important;
+    max-height: none !important;
+}
+
+.moneyflow-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.moneyflow-controls label {
+    min-width: max-content;
+    font-size: 13px;
+    color: var(--color-text-maxcontrast);
+}
+
+.moneyflow-control,
+.moneyflow-zoom {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+@media (max-width: 768px) {
+    #report-moneyflow .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+.moneyflow-zoom button {
+    margin: 0;
+}
+
+#moneyflow-zoom-reset {
+    min-width: 64px;
+}
+
 /* Category Trends */
 .category-trends {
     background: var(--color-background-hover);

@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **The Money Flow report is readable with a lot of categories.** The chart is now as tall as your categories need, each name has its own space and the bands no longer cross. Above the chart you can sort by largest first or alphabetically, change the spacing and zoom in or out, and it is remembered in your browser. Requested by @St0rml ([#519](https://github.com/otherworld-dev/Budget/issues/519))
+
 ## [3.6.0] - 2026-12-31
 
 ### Added

@@ -4,13 +4,15 @@
 import * as formatters from '../../utils/formatters.js';
 import * as dom from '../../utils/dom.js';
 import Chart from '../../utils/chart.js';
-import { SankeyController, Flow } from 'chartjs-chart-sankey';
+import { color } from 'chart.js/helpers';
+import { Flow } from 'chartjs-chart-sankey';
 import { showSuccess, showError, showWarning } from '../../utils/notifications.js';
 import { confirmDialog, promptDialog } from '../../utils/dialogs.js';
 import { setDateValue } from '../../utils/datepicker.js';
 import { translate as t, translatePlural as n } from '@nextcloud/l10n';
 import MultiSelect from '../../utils/multiselect.js';
 import { buildMoneyFlows, moneyFlowRows, CENTER_KEY } from './moneyFlow.js';
+import { layoutMoneyFlow, MoneyFlowController, SPACINGS, ZOOM } from './moneyFlowLayout.js';
 import { apiFetch } from '../../utils/api.js';
 import { semanticColour } from '../../utils/amountColours.js';
 import { calendarCell, budgetTotalsByMonth } from '../../utils/billsCalendarCell.js';
@@ -22,7 +24,10 @@ import { roundMoney } from '../../utils/money.js';
  */
 const categoryRowName = (row) => (row.uncategorized ? t('budget', 'Uncategorized') : (row.name || ''));
 
-Chart.register(SankeyController, Flow);
+Chart.register(MoneyFlowController, Flow);
+
+/** How this browser last had the Money Flow chart set */
+const MONEY_FLOW_VIEW_KEY = 'budget-money-flow-view';
 
 export default class ReportsModule {
     constructor(app) {
@@ -120,6 +125,8 @@ export default class ReportsModule {
                 this.generateReport();
             });
         }
+
+        this.setupMoneyFlowControls();
 
         // "Exclude shared accounts" toggle — shown only when the user has shared
         // accounts (see syncExcludeSharedToggle); drives the whole reports page.
@@ -1324,10 +1331,62 @@ export default class ReportsModule {
         this.renderMoneyFlowChart(buildMoneyFlows(rows.income, rows.expenses, categories), this.getReportCurrency(report));
     }
 
+    /** Order, spacing and zoom of the Money Flow chart (#519), kept in this browser. */
+    moneyFlowView() {
+        if (!this._moneyFlowView) {
+            let saved = {};
+            try {
+                saved = JSON.parse(localStorage.getItem(MONEY_FLOW_VIEW_KEY)) || {};
+            } catch {
+                // Unreadable or blocked storage: start from the defaults
+            }
+            const zoom = Number(saved.zoom);
+            this._moneyFlowView = {
+                order: saved.order === 'alpha' ? 'alpha' : 'amount',
+                spacing: Object.hasOwn(SPACINGS, saved.spacing ?? '') ? saved.spacing : 'normal',
+                zoom: zoom >= ZOOM.min && zoom <= ZOOM.max ? zoom : 1,
+            };
+        }
+        return this._moneyFlowView;
+    }
+
+    setMoneyFlowView(change) {
+        this._moneyFlowView = { ...this.moneyFlowView(), ...change };
+        try {
+            localStorage.setItem(MONEY_FLOW_VIEW_KEY, JSON.stringify(this._moneyFlowView));
+        } catch {
+            // Still applies until the page is reloaded
+        }
+        if (this._moneyFlowData) this.renderMoneyFlowChart(...this._moneyFlowData);
+    }
+
+    setupMoneyFlowControls() {
+        const on = (id, event, handler) => document.getElementById(id)?.addEventListener(event, handler);
+        const zoomBy = (step) => this.setMoneyFlowView({
+            zoom: Math.min(ZOOM.max, Math.max(ZOOM.min, this.moneyFlowView().zoom + step)),
+        });
+        on('moneyflow-order', 'change', (e) => this.setMoneyFlowView({ order: e.target.value }));
+        on('moneyflow-spacing', 'change', (e) => this.setMoneyFlowView({ spacing: e.target.value }));
+        on('moneyflow-zoom-out', 'click', () => zoomBy(-ZOOM.step));
+        on('moneyflow-zoom-in', 'click', () => zoomBy(ZOOM.step));
+        on('moneyflow-zoom-reset', 'click', () => this.setMoneyFlowView({ zoom: 1 }));
+    }
+
+    showMoneyFlowView({ order, spacing, zoom }) {
+        const set = (id, props) => Object.assign(document.getElementById(id) || {}, props);
+        set('moneyflow-order', { value: order });
+        set('moneyflow-spacing', { value: spacing });
+        set('moneyflow-zoom-reset', { textContent: `${Math.round(zoom * 100)}%` });
+        set('moneyflow-zoom-out', { disabled: zoom <= ZOOM.min });
+        set('moneyflow-zoom-in', { disabled: zoom >= ZOOM.max });
+    }
+
     renderMoneyFlowChart(result, currency) {
+        this._moneyFlowData = [result, currency];
         const canvas = document.getElementById('report-moneyflow-chart');
         const chartContainer = document.getElementById('report-moneyflow-chart-container');
         const emptyEl = document.getElementById('report-moneyflow-empty');
+        const controls = document.getElementById('moneyflow-controls');
         if (!canvas) return;
 
         if (this.reportCharts.moneyflow) {
@@ -1339,6 +1398,7 @@ export default class ReportsModule {
         const hasFlows = flows.length > 0;
         if (emptyEl) emptyEl.style.display = hasFlows ? 'none' : '';
         if (chartContainer) chartContainer.style.display = hasFlows ? '' : 'none';
+        if (controls) controls.style.display = hasFlows ? '' : 'none';
         if (!hasFlows) return;
 
         const { labels, colors } = result;
@@ -1364,8 +1424,35 @@ export default class ReportsModule {
         const borderColor = getComputedStyle(document.documentElement).getPropertyValue('--color-border').trim() || '#999';
 
         const ctx = canvas.getContext('2d');
+        const view = this.moneyFlowView();
+        const { zoom } = view;
+        this.showMoneyFlowView(view);
+        const padding = { left: 12, right: 12, top: 28 * zoom, bottom: 16 };
+        const layout = layoutMoneyFlow(flows, { ...view, labels, minHeight: 440 });
+        const font = { family: Chart.defaults.font.family, size: 12 * zoom };
+        // A band thinner than its name would strike it through
+        const backdrop = color(getComputedStyle(chartContainer).backgroundColor).alpha(0.75).rgbString();
+        const labelBackgrounds = {};
+        Object.keys(displayLabels).forEach(key => {
+            if (nodeAmount(key) * layout.scale < font.size * 1.5) labelBackgrounds[key] = backdrop;
+        });
+
+        // As tall as the categories need, and wide enough for the longest
+        // name to fit between two columns. What doesn't fit the page scrolls.
+        ctx.font = `${font.size}px ${font.family}`;
+        const longest = Math.max(...Object.values(displayLabels).map(label => ctx.measureText(label).width));
+        const columnWidth = Math.min(longest, 300 * zoom) + 48 * zoom;
+        const height = Math.ceil(layout.height + padding.top + padding.bottom);
+        const minWidth = Math.ceil(columnWidth * (layout.columns - 1));
+        const sizer = canvas.parentElement;
+        sizer.style.height = `${height}px`;
+        sizer.style.width = `${Math.max(100, zoom * 100)}%`;
+        sizer.style.minWidth = `${minWidth}px`;
+        // Browsers draw nothing on a canvas past about 16,000 pixels a side
+        const devicePixelRatio = Math.min(window.devicePixelRatio || 1, 16000 / Math.max(height, sizer.clientWidth));
+
         this.reportCharts.moneyflow = new Chart(ctx, {
-            type: 'sankey',
+            type: 'moneyFlow',
             data: {
                 datasets: [{
                     label: t('budget', 'Money Flow'),
@@ -1374,22 +1461,27 @@ export default class ReportsModule {
                     colorTo: (c) => colors[c.dataset.data[c.dataIndex].to] || '#888',
                     colorMode: 'gradient',
                     labels: displayLabels,
-                    nodeLabels: { color: textColor },
+                    moneyFlowLayout: layout,
+                    // Every band one column long, so they stay in order
+                    modeX: 'even',
+                    // The center's name goes above it, clear of the next column's
+                    nodeLabels: { color: textColor, font, position: { [CENTER_KEY]: 'top' }, backgroundColor: labelBackgrounds, borderRadius: 4 },
                     borderColor,
                     borderWidth: 1,
-                    // Breathing room: thicker node bars and a clear vertical
-                    // gap between the nodes in a column, so adjacent
-                    // categories and their labels don't run together.
-                    nodeWidth: 14,
-                    nodePadding: 28
+                    nodeWidth: 14 * zoom
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
+                devicePixelRatio,
                 // Keep edge labels off the container walls
-                layout: {
-                    padding: { left: 12, right: 12, top: 16, bottom: 16 }
+                layout: { padding },
+                // The exact range: left to itself the scale rounds it up,
+                // which left up to half of the chart empty
+                scales: {
+                    x: { max: layout.columns - 1 },
+                    y: { max: layout.height / layout.scale }
                 },
                 plugins: {
                     legend: { display: false },
