@@ -172,25 +172,26 @@ class YearOverYearServiceTest extends TestCase {
 	 */
 	#[\PHPUnit\Framework\Attributes\DataProvider('currencyCases')]
 	public function testFiguresAreRoundedToTheReportsCurrencyNotTruncated(string $currency, ?int $accountId, array $month, array $expected): void {
+		// January, as the trend leaves the months still to come blank
 		$aggregator = $this->createMock(\OCA\Budget\Service\Report\ReportAggregator::class);
 		$aggregator->method('getCashFlowReport')
-			->willReturn(['data' => [$this->month(date('Y') . '-03', $month[0], $month[1], 2)]]);
+			->willReturn(['data' => [$this->month(date('Y') . '-01', $month[0], $month[1], 2)]]);
 		$this->reportQueries->method('getCashFlowByMonth')
-			->willReturn([$this->month(date('Y') . '-03', $month[0], $month[1], 2)]);
+			->willReturn([$this->month(date('Y') . '-01', $month[0], $month[1], 2)]);
 		$currencies = $this->createMock(\OCA\Budget\Service\CurrencyTotals::class);
 		$currencies->method('reportCurrency')->with('user1', $accountId, null)->willReturn($currency);
 		$service = new YearOverYearService(
 			$this->transactionMapper, $this->categoryMapper, $this->reportQueries, null, $aggregator, $currencies
 		);
 
-		$month3 = $service->compareMonth('user1', 3, 1, $accountId)['years'][0];
+		$january = $service->compareMonth('user1', 1, 1, $accountId)['years'][0];
 		$trend = $service->getMonthlyTrends('user1', 1, $accountId)['years'][0];
 		$this->assertSame($currency, $service->compareYears('user1', 1, $accountId)['currency']);
-		$this->assertSame($currency, $service->compareMonth('user1', 3, 1, $accountId)['currency']);
+		$this->assertSame($currency, $service->compareMonth('user1', 1, 1, $accountId)['currency']);
 		$this->assertSame($currency, $service->compareCategorySpending('user1', 1, $accountId)['currency']);
 
-		$this->assertSame($expected, [$month3['income'], $month3['expenses']]);
-		$this->assertSame($expected, [$trend['months'][2]['income'], $trend['months'][2]['expenses']]);
+		$this->assertSame($expected, [$january['income'], $january['expenses']]);
+		$this->assertSame($expected, [$trend['months'][0]['income'], $trend['months'][0]['expenses']]);
 		$this->assertSame($expected, [$trend['totalIncome'], $trend['totalExpenses']]);
 	}
 

@@ -3702,12 +3702,36 @@ style('budget', 'budget-app');
                     <div class="dashboard-card dashboard-card-large">
                         <div class="card-header">
                             <h3><?php p($l->t('Money Flow')); ?></h3>
+                            <div id="moneyflow-controls" class="moneyflow-controls">
+                                <div class="moneyflow-control">
+                                    <label for="moneyflow-order"><?php p($l->t('Sort')); ?></label>
+                                    <select id="moneyflow-order" class="report-select">
+                                        <option value="amount"><?php p($l->t('Largest first')); ?></option>
+                                        <option value="alpha"><?php p($l->t('Alphabetical')); ?></option>
+                                    </select>
+                                </div>
+                                <div class="moneyflow-control">
+                                    <label for="moneyflow-spacing"><?php p($l->t('Spacing')); ?></label>
+                                    <select id="moneyflow-spacing" class="report-select">
+                                        <option value="compact"><?php p($l->t('Compact')); ?></option>
+                                        <option value="normal"><?php p($l->t('Normal')); ?></option>
+                                        <option value="wide"><?php p($l->t('Wide')); ?></option>
+                                    </select>
+                                </div>
+                                <div class="moneyflow-zoom">
+                                    <button type="button" id="moneyflow-zoom-out" aria-label="<?php p($l->t('Zoom out')); ?>" title="<?php p($l->t('Zoom out')); ?>">−</button>
+                                    <button type="button" id="moneyflow-zoom-reset" title="<?php p($l->t('Reset zoom')); ?>">100%</button>
+                                    <button type="button" id="moneyflow-zoom-in" aria-label="<?php p($l->t('Zoom in')); ?>" title="<?php p($l->t('Zoom in')); ?>">+</button>
+                                </div>
+                            </div>
                         </div>
                         <div id="report-moneyflow-empty" class="empty-state" style="display: none;">
                             <p><?php p($l->t('No income or expenses in this period.')); ?></p>
                         </div>
-                        <div id="report-moneyflow-chart-container" class="chart-container chart-container-large" style="height: 480px;">
-                            <canvas id="report-moneyflow-chart"></canvas>
+                        <div id="report-moneyflow-chart-container" class="chart-container">
+                            <div class="moneyflow-canvas">
+                                <canvas id="report-moneyflow-chart"></canvas>
+                            </div>
                         </div>
                     </div>
                 </div>
